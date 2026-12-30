@@ -73,6 +73,22 @@ Recorded architectural, brand, licensing, and workflow decisions for `yusef-bran
 6. **Footer attribution:** Added **Yusef Emuna** and `[PLACEHOLDER: contact email]`.
 7. **Security & Seed Accuracy:** Audited all 26 `innerHTML` assignments, escaped all API-fed and user-influenced fields, restored all 18 seed verses to full 1-to-1 word-level coherence, and defined missing Hebrew utility/letter definitions (`HEBREW_LETTERS`, `stripHebrewNiqqud`, `transliterateHebrew`, `analyzeHebrewWord`) so the Torah reader and Hebrew Live Morphology work offline and online.
 
+## 2026-12-30 — DivineRightly UX Lock-In (Direction C) & Stage 2 Cleanup Sprint
+
+1. **Approved UX direction — Direction C (Olive Spine + Crimson Accent):**
+   - **Olive study spine (`--color-accent`):** `#4C5D49` (light) / `#8CA087` (dark) for primary study chrome, active nav tabs, primary buttons, controls, and focus rings.
+   - **Crimson sanctuary accent (`--color-sanctuary`):** `#9E2A2B` (light) / `#DF6B6D` (dark, lifted for `>= 4.5:1` AA contrast) reserved for Daily Contemplation emblem, active verse marker, and active morphology word/root highlight.
+   - **Brass highlight (`--color-highlight`):** `#7D5E29` (light text-safe, `5.12:1` on canvas) / `#C29C5F` (dark, `7.36:1`); `#A8844A` reserved strictly for decorative borders/rules (`--color-highlight-rule`).
+   - **Grounds & ink:** Warm parchment `#F4ECE1` / `#FAF5ED` / `#EAE0D0` and ink `#241C17` / `#615145` (light); `#14110F` / `#1C1815` / `#251F1B` and ink `#ECE3D6` / `#B0A293` (dark).
+   - **Typography (all SIL OFL, self-hosted via `@fontsource` / WOFF2):** `Newsreader` (display), `Source Serif 4` (English reading), `Inter` (UI), `Scheherazade New` (Arabic RTL), `Frank Ruhl Libre` (Hebrew RTL), `Gentium Plus` (Koine Greek LTR). `Noto Serif Ethiopic` / `Abyssinica SIL` planned when Ge'ez/Amharic begins.
+2. **Stage 2 cleanup sprint scope (branch `stage2-cleanup`, review before merge):**
+   - Compile Tailwind CSS v4 at build time (Vite + `@tailwindcss/vite`), removing Tailwind Play CDN.
+   - Self-host SIL OFL WOFF2 fonts, removing Google Fonts CDN.
+   - Convert all `43` physical Tailwind classes + `9` raw CSS physical properties to logical CSS equivalents.
+   - Apply Direction C tokens with verified WCAG AA contrast in both light and dark modes.
+   - Zero feature changes, zero scripture text changes (all 18 seed verses re-verified token-for-token).
+3. **Library Hadith license gap closed in log:** Added `40 Hadith Nawawi` (#15, #16, #32) and `Riyad as-Salihin` (46, 222) alongside Bukhari/Muslim as `"To verify before public launch"`.
+
 ---
 
 ## Scripture, Translation, Tafsir & Audio License Log
@@ -90,6 +106,8 @@ Recorded architectural, brand, licensing, and workflow decisions for `yusef-bran
 | Quran — Word-by-word glosses & transliteration | Islam | Lexicon / Glosses | `api.quran.com/api/v4` | **To verify before public launch** | Best-effort live enrichment for non-seeded surahs; confirm Quran.com API terms before public launch | 2026-12-29 |
 | Quran — Arabic Audio Streams (Alafasy, Husary, Minshawi, Abdul Basit, Sudais) | Islam | Audio (Arabic) | `cdn.islamic.network`, `everyayah.com` | **To verify before public launch** | Allowed as streams during Stage 1 personal use only; verify reuse/redistribution terms before public launch | 2026-12-29 |
 | Hadith — Library excerpts (Bukhari 1, 13, 6018; Muslim 2564, 2588) | Islam | Hadith Summaries | Embedded in prototype Library view | **To verify before public launch** | Short unattributed English summaries; verify translator/PD source before public launch | 2026-12-29 |
+| Hadith — Library excerpts (`40 Hadith Nawawi` #15, #16, #32) | Islam | Hadith Summaries | Embedded in prototype Library view (`L6630–L6632`) | **To verify before public launch** | Unattributed English summaries; verify translator/PD source before public launch | 2026-12-30 |
+| Hadith — Library excerpts (`Riyad as-Salihin` 46, 222) | Islam | Hadith Summaries | Embedded in prototype Library view (`L6635–L6636`) | **To verify before public launch** | Unattributed English summaries; verify translator/PD source before public launch | 2026-12-30 |
 | Torah — Masoretic Text (WLC) | Judaism | Original Text | Westminster Leningrad Codex / Sefaria API | Public Domain (WLC text) | Verify Sefaria API attribution terms before public launch | 2026-12-29 |
 | Torah — JPS 1917 (`en`) | Judaism | Translation | Jewish Publication Society (1917) / Sefaria API | Public Domain | Published 1917; PD in US | 2026-12-29 |
 | Gospels — Textus Receptus (`TR`) | Christianity | Original Text | Bolls.life API (`TR`) | Public Domain | Historical Greek text (1516–1894); verify Bolls.life API terms | 2026-12-29 |
