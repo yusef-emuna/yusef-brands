@@ -1,0 +1,13 @@
+{
+  "name": "@yusef-brands/ui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Shared UI placeholder primitives for yusef-brands.",
+  "exports": {
+    "./CommerceSlot.astro": "./src/CommerceSlot.astro"
+  },
+  "scripts": {
+    "check": "node -e \"const fs=require('fs'); const s=fs.readFileSync('src/CommerceSlot.astro','utf8'); if(!s.includes('enabled')) throw new Error('Invalid CommerceSlot.astro'); console.log('ui placeholder component verified');\"",
+    "build": "echo 'ui Astro component ready (compiled by consuming Astro apps)'"
+  }
+}

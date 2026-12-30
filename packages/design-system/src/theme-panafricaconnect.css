@@ -1,0 +1,25 @@
+/* PanAfricaConnect — Dignified, practical, bridge-building */
+[data-brand="panafricaconnect"] {
+  --color-bg: #f6f1e6;
+  --color-surface: #ebe2d2;
+  --color-border: #cfc1a9;
+  --color-ink: #1f1b16;          /* deep espresso */
+  --color-ink-muted: #594f42;
+  --color-accent: #1f4d3a;       /* forest green */
+  --color-accent-contrast: #f6f1e6;
+  --color-highlight: #b07a2c;    /* warm ochre */
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --radius-md: 0.5rem;
+}
+
+[data-brand="panafricaconnect"][data-theme="dark"] {
+  --color-bg: #14120f;
+  --color-surface: #1e1a15;
+  --color-border: #3a3228;
+  --color-ink: #f1eadf;
+  --color-ink-muted: #b3a796;
+  --color-accent: #6aa88d;
+  --color-accent-contrast: #14120f;
+  --color-highlight: #d4a14f;
+}

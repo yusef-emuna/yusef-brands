@@ -1,0 +1,25 @@
+/* Collective.Remembering — Cinematic, archival, soulful */
+[data-brand="collective-remembering"] {
+  --color-bg: #f6f2eb;
+  --color-surface: #ece5d9;
+  --color-border: #cfc4b3;
+  --color-ink: #1e1916;
+  --color-ink-muted: #5c5046;
+  --color-accent: #8f472e;       /* muted terracotta */
+  --color-accent-contrast: #faf6f0;
+  --color-highlight: #a87f42;    /* archival ochre */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --radius-md: 0.25rem;
+}
+
+[data-brand="collective-remembering"][data-theme="dark"] {
+  --color-bg: #151210;
+  --color-surface: #1f1a17;
+  --color-border: #3a312b;
+  --color-ink: #f1ebe2;
+  --color-ink-muted: #b0a396;
+  --color-accent: #c97a5b;
+  --color-accent-contrast: #151210;
+  --color-highlight: #c9a15d;
+}

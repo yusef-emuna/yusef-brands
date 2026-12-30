@@ -1,0 +1,31 @@
+---
+/**
+ * Disabled commerce slot placeholder for Stage 1.
+ * Renders nothing when `enabled` is false (the Stage 1 default).
+ * No payment SDKs, accounts, or checkout flows are wired here.
+ */
+interface Props {
+  enabled?: boolean;
+  label?: string;
+  note?: string;
+}
+
+const {
+  enabled = false,
+  label = "[PLACEHOLDER: Future store or support link]",
+  note = "Support and offerings open in a later stage.",
+} = Astro.props;
+---
+
+{
+  enabled && (
+    <aside
+      data-commerce-slot="placeholder"
+      aria-label="Future offerings"
+      style="margin-block-start: var(--space-8); padding: var(--space-4); border: 1px dashed var(--color-border); border-radius: var(--radius-md); color: var(--color-ink-muted); text-align: start;"
+    >
+      <p style="margin: 0; font-size: var(--text-sm); font-weight: 600;">{label}</p>
+      <p style="margin: var(--space-1) 0 0; font-size: var(--text-xs);">{note}</p>
+    </aside>
+  )
+}

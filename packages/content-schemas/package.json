@@ -1,0 +1,23 @@
+{
+  "name": "@yusef-brands/content-schemas",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Shared Zod content and scripture schemas for yusef-brands.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  }
+}

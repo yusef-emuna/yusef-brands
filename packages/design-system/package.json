@@ -1,0 +1,18 @@
+{
+  "name": "@yusef-brands/design-system",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Shared CSS design tokens, RTL logical base rules, and per-brand themes for yusef-brands.",
+  "exports": {
+    "./tokens.css": "./src/tokens.css",
+    "./index.css": "./src/index.css",
+    "./themes/collective-remembering.css": "./src/theme-collective-remembering.css",
+    "./themes/divinerightly.css": "./src/theme-divinerightly.css",
+    "./themes/emuna-institute.css": "./src/theme-emuna-institute.css",
+    "./themes/panafricaconnect.css": "./src/theme-panafricaconnect.css"
+  },
+  "scripts": {
+    "check": "node -e \"const fs=require('fs'); ['tokens.css','index.css','theme-collective-remembering.css','theme-divinerightly.css','theme-emuna-institute.css','theme-panafricaconnect.css'].forEach(f=>{const s=fs.readFileSync('src/'+f,'utf8'); if(!s.trim()) throw new Error('Empty '+f);}); console.log('design-system CSS files verified');\"",
+    "build": "echo 'design-system CSS ready (no compile step required)'"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "yusef-brands",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Staged monorepo for Yusef Emuna's four brands: Collective.Remembering, DivineRightly, Emuna.Institute, and PanAfricaConnect.",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "check": "pnpm -r --if-present run check",
+    "build": "pnpm -r --if-present run build",
+    "clean": "pnpm -r --if-present run clean"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

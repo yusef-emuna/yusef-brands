@@ -1,0 +1,117 @@
+/* Shared design tokens for the Yusef Emuna brand family.
+ * Uses CSS custom properties and logical properties for native RTL support.
+ */
+
+:root {
+  /* Spacing scale (8-point rhythm, 4px base) */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-24: 6rem;     /* 96px */
+
+  /* Fluid modular type scale */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.45rem + 1.5vw, 2.75rem);
+  --text-4xl: clamp(2.25rem, 1.65rem + 2.2vw, 3.5rem);
+
+  /* Reading measure & layout */
+  --measure-prose: 65ch;
+  --container-max: 72rem;
+  --container-pad: clamp(1rem, 4vw, 2.5rem);
+
+  /* Line heights */
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+
+  /* Radii & borders */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Script font stacks (self-hosted OFL targets) */
+  --font-script-ar: "Scheherazade New", "Amiri", serif;
+  --font-script-he: "Frank Ruhl Libre", "SBL Hebrew", Georgia, serif;
+  --font-script-el: "Gentium Plus", "Cardo", Georgia, serif;
+  --font-script-gez: "Noto Serif Ethiopic", "Abyssinica SIL", serif;
+
+  /* Default neutral theme fallbacks (overridden by brand themes) */
+  --color-bg: #faf9f6;
+  --color-surface: #f2efe9;
+  --color-border: #d8d2c7;
+  --color-ink: #1e1c1a;
+  --color-ink-muted: #5a544d;
+  --color-accent: #2c4a3e;
+  --color-accent-contrast: #faf9f6;
+  --color-highlight: #9c7a3c;
+  --font-display: Georgia, serif;
+  --font-body: system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Logical base rules for native LTR and RTL support */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 100%;
+  line-height: var(--leading-normal);
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  text-align: start;
+}
+
+.prose {
+  max-inline-size: var(--measure-prose);
+  line-height: var(--leading-relaxed);
+}
+
+.container {
+  inline-size: min(100% - (2 * var(--container-pad)), var(--container-max));
+  margin-inline: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

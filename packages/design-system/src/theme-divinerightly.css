@@ -1,0 +1,25 @@
+/* DivineRightly — Quiet, precise, contemplative */
+[data-brand="divinerightly"] {
+  --color-bg: #f4ece1;
+  --color-surface: #faf5ed;
+  --color-border: #d5c5b0;
+  --color-ink: #241c17;
+  --color-ink-muted: #615145;
+  --color-accent: #4c5d49;       /* muted olive/sage */
+  --color-accent-contrast: #faf5ed;
+  --color-highlight: #a8844a;    /* antique brass */
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --radius-md: 0.5rem;
+}
+
+[data-brand="divinerightly"][data-theme="dark"] {
+  --color-bg: #14110f;
+  --color-surface: #1c1815;
+  --color-border: #3a312a;
+  --color-ink: #ece3d6;
+  --color-ink-muted: #b0a293;
+  --color-accent: #8ca087;
+  --color-accent-contrast: #14110f;
+  --color-highlight: #c29c5f;
+}
