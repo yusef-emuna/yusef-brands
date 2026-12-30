@@ -1,6 +1,6 @@
 # Yusef Emuna Brands — Master Architecture & Action Plan
 
-> **Status:** Active — Foundation complete (`99639fc`); `DivineRightly` Stage 1 stabilized.
+> **Status:** Active — Foundation complete (`99639fc`); `DivineRightly` Stage 1 deploy-ready (Netlify deploy on owner's side from `origin/main`).
 > **Last updated:** 2026-12-29
 > **Scope:** Four brands in one staged monorepo: `DivineRightly`, `Collective.Remembering`, `Emuna.Institute`, and `PanAfricaConnect`.
 
@@ -257,10 +257,11 @@ Will capture verbatim:
 3. **AI teacher authority/hallucination risk (Stage 3):** Mitigated by mandatory source citations, explicit limitation statements, referral to qualified scholars, and a hard prohibition on issuing fatwa.
 4. **Asset readiness:** Logo/photo quality and dimensions depend on the files you upload to the repo.
 
-### Still Needed Later
-- Uploaded logos and selected photography for `Collective.Remembering`, `Emuna.Institute`, `PanAfricaConnect`, and `DivineRightly`.
-- Confirmation on whether the next three brands (`Collective.Remembering`, `Emuna.Institute`, `PanAfricaConnect`) deploy to Cloudflare Pages or Netlify, and whether `theme-divinerightly.css` should adopt the prototype's archival crimson (`#9E2A2B`) palette in Stage 2.
-- Final contact emails and domain purchases (deferred until Stage 2).
+### Open Decisions
+- **Hosting consolidation:** Keep remaining brands (`Collective.Remembering`, `Emuna.Institute`, `PanAfricaConnect`) on Cloudflare Pages (`*.pages.dev`) or consolidate all four on Netlify alongside `DivineRightly`.
+- **`DivineRightly` palette reconciliation:** Keep archival crimson (`#9E2A2B` from the Canvas prototype) or switch to the muted olive (`#4c5d49`) in `packages/design-system/src/theme-divinerightly.css` during Stage 2 cleanup.
+- **Domains (deferred):** Buy nothing in Stage 1; decide later between `emuna.institute` and `.com` alternatives (`collectiveremembering.com`, `divinerightly.com`, `panafricaconnect.com`).
+- **Pending inputs for `Collective.Remembering`:** Selected repository-uploaded photos (no Google Drive), one-line essence statement, and Stage 1 offerings/focus areas list.
 
 ---
 
@@ -278,4 +279,6 @@ Before any site (or foundation) is marked "done":
 
 ## Summary & Single Next Step
 
-The monorepo foundation is live and verified, and `DivineRightly` Stage 1 is stabilized for static deployment from `apps/divinerightly` with verified offline seed scriptures, timeout-guarded API fallbacks, escaped `innerHTML` sinks, and zero Sahih International (`en.sahih` / `en.walk`) references. **Next step:** build `Collective.Remembering` as the first Astro quiet-presence editorial site once you're ready.
+**Current state (2026-12-29):** The monorepo foundation is complete and verified, and `DivineRightly` Stage 1 (`apps/divinerightly/index.html`) is deploy-ready for personal use — all 18 offline seed verses verified word-for-word, missing Hebrew morphology helpers implemented, timeout-guarded API fallbacks added, `innerHTML` sinks audited and escaped, Sahih International (`en.sahih` / `en.walk`) removed, and browser-verified with zero app/API/favicon console errors. Static deployment to Netlify happens on the owner's side from GitHub (`origin/main`, publish directory `apps/divinerightly`, build command empty).
+
+**Exact next step when returning:** Build **`Collective.Remembering`** as the first Astro quiet-presence editorial site — pending the owner's answers on selected photos (uploaded to the repo), one-line essence statement, and Stage 1 focus areas/offerings.
