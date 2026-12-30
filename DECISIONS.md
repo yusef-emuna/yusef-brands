@@ -4,10 +4,10 @@ Recorded architectural, brand, licensing, and workflow decisions for `yusef-bran
 
 ## 2026-12-29 — Approved Plan Adjustments
 
-1. **Order of work:**
-   1. Monorepo foundation only (structure, `AGENTS.md`, design tokens, Zod schemas, disabled `CommerceSlot` placeholder). Show file tree, `AGENTS.md`, and verified build before any brand pages.
-   2. `Collective.Remembering` — first quiet-presence site to prove the system.
-   3. `DivineRightly` — audit, stabilize, and deploy existing Gemini Canvas prototype only.
+1. **Order of work (updated 2026-12-29 evening):**
+   1. Monorepo foundation (committed at `99639fc`).
+   2. `DivineRightly` — audit, stabilize, and deploy existing Gemini Canvas prototype only (moved ahead of `Collective.Remembering` for personal use).
+   3. `Collective.Remembering` — first editorial quiet-presence site.
    4. `Emuna.Institute` — quiet presence.
    5. `PanAfricaConnect` — quiet presence (English Stage 1, i18n-ready).
 
