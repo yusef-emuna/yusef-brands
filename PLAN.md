@@ -1,8 +1,8 @@
 # Yusef Emuna Brands — Master Architecture & Action Plan
 
-> **Status:** Approved with adjustments (2026-12-29) — awaiting final confirmation before scaffolding the monorepo foundation.
+> **Status:** Active — Foundation complete (`99639fc`); `DivineRightly` Stage 1 stabilized.
 > **Last updated:** 2026-12-29
-> **Scope:** Four brands in one staged monorepo: `Collective.Remembering`, `DivineRightly`, `Emuna.Institute`, and `PanAfricaConnect`.
+> **Scope:** Four brands in one staged monorepo: `DivineRightly`, `Collective.Remembering`, `Emuna.Institute`, and `PanAfricaConnect`.
 
 ---
 
@@ -221,14 +221,14 @@ Will capture verbatim:
 
 ## 6. Order of Work
 
-1. **Monorepo foundation only:** workspace config, `AGENTS.md`, `packages/design-system`, `packages/content-schemas`, disabled `CommerceSlot` placeholder in `packages/ui` & `packages/commerce`. Show file tree and verify build **before** creating any brand pages.
-2. **`Collective.Remembering`:** first quiet-presence site to prove the monorepo, design tokens, Content Collections, and Cloudflare Pages deploy flow.
-3. **`DivineRightly` (capped):** audit, stabilize, and deploy existing Gemini Canvas prototype only. Stop and report back if stabilization exceeds a small effort.
+1. **Monorepo foundation (completed `99639fc`):** workspace config, `AGENTS.md`, `packages/design-system`, `packages/content-schemas`, disabled `CommerceSlot` placeholder in `packages/ui` & `packages/commerce`.
+2. **`DivineRightly` (capped Stage 1 stabilization — moved first on 2026-12-29 evening):** audit, stabilize, verify scripture accuracy, and deploy existing Gemini Canvas prototype only (static deploy from `apps/divinerightly` via Netlify).
+3. **`Collective.Remembering`:** first editorial quiet-presence site to prove the Astro + design-system + Content Collections flow.
 4. **`Emuna.Institute`:** quiet presence with uploaded logo and scaffolded `proofs/` schema.
 5. **`PanAfricaConnect`:** quiet presence in English with uploaded logo, i18n-ready URL structure, and scaffolded `profiles/` schema.
 
 **Where parallel agent work is safe:** Independent content/media work inside separate `apps/<brand>/` folders once shared `packages/` are locked.
-**Where parallel work is NOT safe:** Concurrent edits to `packages/*` or `pnpm-lock.yaml`, or editing `DivineRightly` before auditing the Canvas prototype.
+**Where parallel work is NOT safe:** Concurrent edits to `packages/*` or `pnpm-lock.yaml`, or modifying `DivineRightly` seed/data modules concurrently.
 
 ---
 
@@ -238,9 +238,9 @@ Will capture verbatim:
 
 | Item | Provider | Cost | Free Alternative / Notes |
 | :--- | :--- | :--- | :--- |
-| Hosting (4 new sites) | Cloudflare Pages (free tier) | **$0/mo** | Free `*.pages.dev` subdomains, unlimited bandwidth, 500 builds/mo. Existing portfolio stays on Netlify ($0/mo). |
+| Hosting (4 new sites) | Netlify / Cloudflare Pages (free tiers) | **$0/mo** | `DivineRightly` Stage 1 deploys from GitHub to Netlify (static `apps/divinerightly`); Cloudflare Pages (`*.pages.dev`, unlimited bandwidth) planned for the remaining sites unless consolidated. Existing portfolio stays untouched on Netlify ($0/mo). |
 | Code hosting & CI | GitHub (free) | **$0/mo** | Already connected. |
-| Fonts (Latin + AR/HE/EL/Ge'ez) | SIL OFL self-hosted | **$0** | Zero licensing fees. |
+| Fonts (Latin + AR/HE/EL/Ge'ez) | SIL OFL self-hosted | **$0** | Zero licensing fees (Google Fonts retained as temporary debt on `DivineRightly` Stage 1 prototype). |
 | Analytics (Stage 1) | None | **$0/mo** | Optional Cloudflare Web Analytics later (cookieless, free). |
 | Payments (Stage 1) | None (placeholder only) | **$0/mo** | No Stripe or Lemon Squeezy accounts in Stage 1. |
 | Domains (Stage 2, deferred) | Cloudflare Registrar (at-cost) | **~$10–$30/yr per domain** | Deferred. Later candidates: `emuna.institute` (~$20–$30/yr) + `.com` alternatives (~$10–$12/yr each). Buy nothing now. |
@@ -252,14 +252,14 @@ Will capture verbatim:
 ## 8. Risks and Open Questions
 
 ### Key Risks
-1. **DivineRightly stabilization risk:** If the existing Gemini Canvas prototype depends on external CDNs, inline API keys, or heavy logic, stabilizing it could exceed a small effort—we will audit first and report back before expanding scope.
+1. **DivineRightly external API & audio dependency:** Non-seeded chapters rely on third-party APIs (`alquran.cloud`, `quran.com`, `sefaria.org`, `bolls.life`) and reciter MP3 CDNs (`cdn.islamic.network`, `everyayah.com`). Stage 1 mitigates outages with 8-second timeouts and graceful offline notices/seeds; public launch requires verifying third-party terms logged in `DECISIONS.md`.
 2. **Scripture, tafsir & audio licensing:** Enforced by strict policy—public-domain or verifiably licensed only, logged in `DECISIONS.md` before bundling.
 3. **AI teacher authority/hallucination risk (Stage 3):** Mitigated by mandatory source citations, explicit limitation statements, referral to qualified scholars, and a hard prohibition on issuing fatwa.
 4. **Asset readiness:** Logo/photo quality and dimensions depend on the files you upload to the repo.
 
-### Still Needed Later (Not Blocking Monorepo Foundation)
+### Still Needed Later
 - Uploaded logos and selected photography for `Collective.Remembering`, `Emuna.Institute`, `PanAfricaConnect`, and `DivineRightly`.
-- Your `DivineRightly` Gemini Canvas code/export (needed when we reach Step 3).
+- Confirmation on whether the next three brands (`Collective.Remembering`, `Emuna.Institute`, `PanAfricaConnect`) deploy to Cloudflare Pages or Netlify, and whether `theme-divinerightly.css` should adopt the prototype's archival crimson (`#9E2A2B`) palette in Stage 2.
 - Final contact emails and domain purchases (deferred until Stage 2).
 
 ---
@@ -268,14 +268,14 @@ Will capture verbatim:
 
 Before any site (or foundation) is marked "done":
 1. **Build & Schema Check:** `pnpm check` and `pnpm build` pass with zero TypeScript, Astro, or Zod errors.
-2. **Performance Budget:** Editorial sites: initial JS `< 50 KB` gzipped, initial page weight `< 500 KB` (excluding lazy gallery plates), LCP `< 2.0 s` on simulated 4G, CLS `< 0.05`. `DivineRightly` shell: `< 120 KB` gzipped.
+2. **Performance Budget:** Editorial sites: initial JS `< 50 KB` gzipped, initial page weight `< 500 KB` (excluding lazy gallery plates), LCP `< 2.0 s` on simulated 4G, CLS `< 0.05`. `DivineRightly` shell: `< 120 KB` gzipped (Tailwind Play CDN runtime debt logged separately for Stage 1).
 3. **Accessibility & RTL Check:** WCAG AA contrast, keyboard navigation, visible focus states, semantic landmarks, `alt` text, and verified `dir="rtl"` / diacritic glyph rendering.
 4. **Automated Audits:** Lighthouse `>= 95` (Performance, Accessibility, Best Practices, SEO) on mobile and desktop.
 5. **Browser-Agent Screenshot Walkthroughs:** Mobile (`390px`), tablet (`768px`), and desktop (`1440px`) visually inspected.
-6. **Values, Honesty & Licensing Gate:** Confirm zero riba/alcohol/tobacco/gambling content, no unverified claims, `[PLACEHOLDER: ...]` clearly marked, founder attributed as **Yusef Emuna**, and every scripture/tafsir/audio license logged in `DECISIONS.md`.
+6. **Values, Honesty & Licensing Gate:** Confirm zero riba/alcohol/tobacco/gambling content, no unverified claims, `[PLACEHOLDER: ...]` clearly marked, founder attributed as **Yusef Emuna**, every displayed seed verse verified word-for-word, and every scripture/tafsir/audio license logged in `DECISIONS.md`.
 
 ---
 
 ## Summary & Single Next Step
 
-This updated plan locks in a `$0/month` Stage 1 monorepo on Cloudflare Pages (`*.pages.dev` subdomains, Netlify portfolio untouched), proves the system first with `Collective.Remembering`, strictly caps `DivineRightly` Stage 1 to auditing/stabilizing/deploying your existing Gemini Canvas prototype, enforces public-domain/licensed scripture sources and scholar-deferring AI teacher rules, keeps commerce as a disabled placeholder with zero payment accounts, and uses repo-uploaded assets with **Yusef Emuna** attributed on all four sites. **The single next step:** confirm you're ready for me to scaffold the **monorepo foundation only** (folder structure, `AGENTS.md`, design tokens, Zod schemas, disabled `CommerceSlot` placeholder), show you the file tree, and verify the build before building any brand pages.
+The monorepo foundation is live and verified, and `DivineRightly` Stage 1 is stabilized for static deployment from `apps/divinerightly` with verified offline seed scriptures, timeout-guarded API fallbacks, escaped `innerHTML` sinks, and zero Sahih International (`en.sahih` / `en.walk`) references. **Next step:** build `Collective.Remembering` as the first Astro quiet-presence editorial site once you're ready.

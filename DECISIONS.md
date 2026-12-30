@@ -20,8 +20,9 @@ Recorded architectural, brand, licensing, and workflow decisions for `yusef-bran
    - Selected logos and photography will be uploaded directly into the repository.
    - Do **not** connect Google Drive.
 
-4. **Domains deferred (buy nothing in Stage 1):**
-   - Stage 1 launches on free `*.pages.dev` subdomains (Cloudflare Pages).
+4. **Domains & hosting (buy nothing in Stage 1):**
+   - `DivineRightly` Stage 1 deploys from GitHub to **Netlify** (static publish directory `apps/divinerightly`, $0/mo).
+   - Cloudflare Pages free tier (`*.pages.dev` subdomains) remains planned for the other three brands unless consolidated on Netlify (open decision for owner).
    - Existing portfolio remains untouched on Netlify free tier.
    - Later domain candidates noted for Stage 2: `emuna.institute` and `.com` alternatives (`collectiveremembering.com`, `divinerightly.com`, `panafricaconnect.com`). Note: `.remembering` and `.rightly` are not valid ICANN TLDs.
 
@@ -56,15 +57,21 @@ Recorded architectural, brand, licensing, and workflow decisions for `yusef-bran
     - Stage 1 uses Git-backed Markdown/MDX edited in GitHub or Antigravity ($0, zero extra maintenance). Optional Git-backed visual editor (Pages CMS / Keystatic) considered in Stage 2.
     - Zero analytics in Stage 1.
 
-## 2026-12-29 — DivineRightly Prototype Audit Decisions
+## 2026-12-29 — DivineRightly Prototype Audit & Stabilization Decisions
 
-1. **Sahih International (`en.sahih`) removed** from Stage 1 until a verified license is obtained. Keep Pickthall (1930), Yusuf Ali (1934), JPS 1917, WEB, and Textus Receptus.
-2. **Audio CDNs (`cdn.islamic.network`, `everyayah.com`)** stay as streams for the Stage 1 prototype; terms are flagged **"to verify before public launch"**.
-3. **Rename "Daily Contemplation Oracle" → "Daily Contemplation"** everywhere, including code identifiers where safe.
-4. **Known technical debt accepted for Stage 1 prototype deploy:** Tailwind Play CDN (`cdn.tailwindcss.com`) and Google Fonts stay for the Stage 1 prototype deploy; replace with self-hosted OFL fonts and compiled CSS during foundation cleanup.
+1. **Sahih International (`en.sahih` text and `en.walk` Ibrahim Walk MP3 audio) completely removed** from UI and code until a verified license is obtained. Keep Pickthall (1930), Yusuf Ali (1934), JPS 1917, WEB, and Textus Receptus.
+2. **Arabic Quran audio CDNs (`cdn.islamic.network`, `everyayah.com`)** stay as streams for Stage 1 personal use; terms are logged as **"to verify before public launch"**.
+3. **Rename "Daily Contemplation Oracle" → "Daily Contemplation"** everywhere, including DOM IDs and JS identifiers.
+4. **Known technical debt accepted & deferred (logged below):**
+   - Tailwind Play CDN (`cdn.tailwindcss.com`) and Google Fonts stay for Stage 1 prototype deploy; replace with self-hosted OFL fonts and compiled CSS during foundation cleanup.
+   - `packages/design-system/src/theme-divinerightly.css` uses muted olive (`#4c5d49`) while the Canvas prototype uses archival crimson (`#9E2A2B`); reconcile palette choice in Stage 2.
+   - Embedded Library Hadith excerpts (`Sahih al-Bukhari` / `Sahih Muslim`) are unattributed English summaries; verify translator/PD source before public launch.
+   - `api.quran.com/api/v4` word-by-word glosses and `api.alquran.cloud` `en.transliteration` require license/terms verification before public launch.
+   - Non-seeded chapters rely on live third-party APIs (`alquran.cloud`, `quran.com`, `sefaria.org`, `bolls.life`); Stage 1 guards all fetches with 8s timeouts and graceful offline notices rather than bundling full corpora.
+   - `DivineRightly` Stage 1 HTML uses physical CSS utility classes (`text-right`, `border-l-4`, `ml-1`) from the prototype; convert to logical CSS properties during Stage 2 cleanup.
 5. **Ge'ez / Amharic (Ethiopian Orthodox tradition):** Recorded as a deliberate later stage, not a permanent exclusion.
-6. **Footer attribution:** Add **Yusef Emuna** and `[PLACEHOLDER: contact email]` during stabilization.
-7. **Security check:** Spot-check `innerHTML` uses fed by API data during stabilization and report any unescaped fields.
+6. **Footer attribution:** Added **Yusef Emuna** and `[PLACEHOLDER: contact email]`.
+7. **Security & Seed Accuracy:** Audited all 26 `innerHTML` assignments, escaped all API-fed and user-influenced fields, restored all 18 seed verses to full 1-to-1 word-level coherence, and defined missing Hebrew utility/letter definitions (`HEBREW_LETTERS`, `stripHebrewNiqqud`, `transliterateHebrew`, `analyzeHebrewWord`) so the Torah reader and Hebrew Live Morphology work offline and online.
 
 ---
 
@@ -74,12 +81,16 @@ Recorded architectural, brand, licensing, and workflow decisions for `yusef-bran
 
 | Item / Text | Tradition | Type | Source / Publisher | License | Verification Notes | Date Added |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Quran — Arabic (`quran-uthmani`) | Islam | Original Text | Tanzil / `api.alquran.cloud` | CC BY 3.0 (Tanzil text terms) / to verify API mirror attribution | Confirm Tanzil attribution notice before public launch | 2026-12-29 |
+| Quran — Arabic (`quran-uthmani`) | Islam | Original Text | Tanzil / `api.alquran.cloud` & `api.quran.com/api/v4` | CC BY 3.0 (Tanzil text terms) | Confirm Tanzil attribution notice before public launch | 2026-12-29 |
 | Quran — Pickthall (1930) (`en.pickthall`) | Islam | Translation | Marmaduke Pickthall / `api.alquran.cloud` | Public Domain | First published 1930; pre-1931 PD in US | 2026-12-29 |
 | Quran — Yusuf Ali (1934) (`en.yusufali`) | Islam | Translation | Abdullah Yusuf Ali / `api.alquran.cloud` | Public Domain (1934 ed.) | Verify API serves original 1934 PD edition, not later copyrighted revisions | 2026-12-29 |
 | Quran — Sahih International (`en.sahih`) | Islam | Translation | Saheeh International / Abul-Qasim Publishing | **Copyrighted — REMOVED** | Excluded until a verified license is obtained | 2026-12-29 |
+| Quran — Ibrahim Walk (`en.walk`) | Islam | Audio (English, Sahih Intl) | `cdn.islamic.network` | **Copyrighted text — REMOVED** | Removed alongside `en.sahih` (reads Sahih International) | 2026-12-29 |
+| Quran — Transliteration (`en.transliteration`) | Islam | Transliteration | `api.alquran.cloud` | **To verify before public launch** | Fetched live for non-seeded surahs and search results; verify edition attribution/license | 2026-12-29 |
+| Quran — Word-by-word glosses & transliteration | Islam | Lexicon / Glosses | `api.quran.com/api/v4` | **To verify before public launch** | Best-effort live enrichment for non-seeded surahs; confirm Quran.com API terms before public launch | 2026-12-29 |
+| Quran — Arabic Audio Streams (Alafasy, Husary, Minshawi, Abdul Basit, Sudais) | Islam | Audio (Arabic) | `cdn.islamic.network`, `everyayah.com` | **To verify before public launch** | Allowed as streams during Stage 1 personal use only; verify reuse/redistribution terms before public launch | 2026-12-29 |
+| Hadith — Library excerpts (Bukhari 1, 13, 6018; Muslim 2564, 2588) | Islam | Hadith Summaries | Embedded in prototype Library view | **To verify before public launch** | Short unattributed English summaries; verify translator/PD source before public launch | 2026-12-29 |
 | Torah — Masoretic Text (WLC) | Judaism | Original Text | Westminster Leningrad Codex / Sefaria API | Public Domain (WLC text) | Verify Sefaria API attribution terms before public launch | 2026-12-29 |
 | Torah — JPS 1917 (`en`) | Judaism | Translation | Jewish Publication Society (1917) / Sefaria API | Public Domain | Published 1917; PD in US | 2026-12-29 |
 | Gospels — Textus Receptus (`TR`) | Christianity | Original Text | Bolls.life API (`TR`) | Public Domain | Historical Greek text (1516–1894); verify Bolls.life API terms | 2026-12-29 |
 | Gospels — World English Bible (`WEB`) | Christianity | Translation | eBible.org / Bolls.life API (`WEB`) | Public Domain | Explicitly dedicated to the public domain | 2026-12-29 |
-| Quran Audio Streams (Alafasy, Husary, Minshawi, Abdul Basit, Sudais, Ibrahim Walk) | Islam | Audio | `cdn.islamic.network`, `everyayah.com` | **To verify before public launch** | Allowed as streams during Stage 1 prototype only; verify reuse/redistribution terms before public launch | 2026-12-29 |

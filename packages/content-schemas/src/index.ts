@@ -13,13 +13,15 @@ export const ContentStatusSchema = z.enum(["draft", "coming-soon", "published"])
 export type ContentStatus = z.infer<typeof ContentStatusSchema>;
 
 /** Shared base frontmatter schema for journal posts, notes, and essays. */
+const IsoDateOrDateSchema = z.union([z.string().date(), z.date()]);
+
 export const BaseEntrySchema = z.object({
   title: z.string().min(1),
-  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase kebab-case slugs"),
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase kebab-case slugs").optional(),
   summary: z.string().min(1).max(280),
   status: ContentStatusSchema.default("draft"),
-  publishedAt: z.string().date().optional(),
-  updatedAt: z.string().date().optional(),
+  publishedAt: IsoDateOrDateSchema.optional(),
+  updatedAt: IsoDateOrDateSchema.optional(),
   tags: z.array(z.string().min(1)).default([]),
   lang: LanguageCodeSchema.default("en"),
   dir: TextDirectionSchema.default("ltr"),

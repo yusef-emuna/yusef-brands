@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Divine Rightly — Al-Fatiha, Quran, Torah, Gospels &amp; Asma-ul-Husna</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239E2A2B'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23FAF5ED' stroke-width='2'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23FAF5ED' stroke-width='1.8'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -674,7 +675,7 @@
 
   <!-- Persistent Floating Audio Player -->
   <div id="floatingAudioBar" class="audio-bar px-3 sm:px-4 py-2.5">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
       <!-- Transport & Now Playing -->
       <div class="flex items-center gap-2 min-w-0">
         <button type="button" id="audioPrevBtn" class="btn-outline px-2.5 py-1.5 text-[11px] font-medium" title="Previous Verse">Prev</button>
@@ -691,7 +692,7 @@
       </div>
 
       <!-- Modes, Speed & Minimize -->
-      <div class="flex items-center gap-1.5 flex-wrap sm:flex-nowrap justify-end">
+      <div class="flex items-center gap-1.5 flex-wrap lg:flex-nowrap justify-end">
         <button type="button" id="toggleLiveDockBtn" class="btn-outline px-2 py-1 text-[11px] bg-[var(--accent-crimson)] text-[#FAF5ED]" title="Toggle Inline Live Morphology Dock">Morph</button>
         <select id="audioModeSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-1 text-[11px] text-[var(--ink-primary)]" title="Playback Mode">
           <option value="bilingual">Bilingual (Orig → EN)</option>
@@ -1213,9 +1214,22 @@
       --------------------------------------------------------- */
       Sanctuary.Utils = {
         escapeHtml(str) {
-          return String(str || '').replace(/[&<>"']/g, function (c) {
+          return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
             return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
           });
+        },
+        async fetchWithTimeout(url, timeoutMs) {
+          const ms = timeoutMs || 8000;
+          const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+          let timer = null;
+          try {
+            if (ctrl) {
+              timer = setTimeout(() => ctrl.abort(), ms);
+            }
+            return await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+          } finally {
+            if (timer) clearTimeout(timer);
+          }
         },
         segmentGraphemes(text, locale) {
           if (!text) return [];
@@ -1547,6 +1561,112 @@
         if (cluster.includes('\u064C')) return 'Tanwin Damm (ٌ) — “-un”';
         if (cluster.includes('\u0670')) return 'Dagger Alif (ٰ) — subtle long “ā”';
         return 'Implicit / Unmarked';
+      };
+
+      Sanctuary.HEBREW_LETTERS = {
+        'א': { name: 'Alef', tr: 'ʾ', sound: 'Silent / glottal stop', gem: 1, forms: ['א','א','א','א'], meaning: 'First letter of the Hebrew alphabet; unity, origin, ox-head (alef).' },
+        'ב': { name: 'Bet / Vet', tr: 'b / v', sound: 'b (with dagesh) or v', gem: 2, forms: ['ב','ב','ב','ב'], meaning: 'House (bayit); dwelling, interiority, preposition “in”.' },
+        'ג': { name: 'Gimel', tr: 'g', sound: 'Hard g as in go', gem: 3, forms: ['ג','ג','ג','ג'], meaning: 'Movement, giving, camel (gamal).' },
+        'ד': { name: 'Dalet', tr: 'd', sound: 'd as in door', gem: 4, forms: ['ד','ד','ד','ד'], meaning: 'Doorway (delet); threshold and passage.' },
+        'ה': { name: 'He', tr: 'h', sound: 'Soft breath h (or silent at end)', gem: 5, forms: ['ה','ה','ה','ה'], meaning: 'Breath, revelation, definite article prefix “the” (ha-).' },
+        'ו': { name: 'Vav', tr: 'v / o / u', sound: 'v consonant, or o/u vowel (mater lectionis)', gem: 6, forms: ['ו','ו','ו','ו'], meaning: 'Hook or peg; conjunction prefix “and” (ve-/va-).' },
+        'ז': { name: 'Zayin', tr: 'z', sound: 'z as in zebra', gem: 7, forms: ['ז','ז','ז','ז'], meaning: 'Cutting instrument, nourishment, sustenance.' },
+        'ח': { name: 'Chet', tr: 'ch', sound: 'Voiceless pharyngeal/uvular fricative', gem: 8, forms: ['ח','ח','ח','ח'], meaning: 'Enclosure, life (chayyim), grace (chen).' },
+        'ט': { name: 'Tet', tr: 't', sound: 'Emphatic t', gem: 9, forms: ['ט','ט','ט','ט'], meaning: 'Goodness (tov), enclosure, basket.' },
+        'י': { name: 'Yod', tr: 'y / i', sound: 'y consonant, or i/e vowel', gem: 10, forms: ['י','י','י','י'], meaning: 'Hand (yad); point of origin, imperfect verb prefix.' },
+        'כ': { name: 'Kaf / Khaf', tr: 'k / kh', sound: 'k (with dagesh) or kh', gem: 20, forms: ['כ','כ','כ','ך'], meaning: 'Palm of hand (kaf); preposition “like / as”.' },
+        'ך': { name: 'Kaf Sofit', tr: 'kh', sound: 'Word-final kh', gem: 20, forms: ['כ','כ','כ','ך'], meaning: 'Word-final (sofit) form of Kaf.' },
+        'ל': { name: 'Lamed', tr: 'l', sound: 'l as in light', gem: 30, forms: ['ל','ל','ל','ל'], meaning: 'Teaching, goad (lamad); preposition “to / for”.' },
+        'מ': { name: 'Mem', tr: 'm', sound: 'm as in water (mayim)', gem: 40, forms: ['מ','מ','מ','ם'], meaning: 'Waters (mayim); source, preposition “from” (min).' },
+        'ם': { name: 'Mem Sofit', tr: 'm', sound: 'Word-final m', gem: 40, forms: ['מ','מ','מ','ם'], meaning: 'Word-final (sofit) form of Mem; masculine plural ending (-im).' },
+        'נ': { name: 'Nun', tr: 'n', sound: 'n as in noon', gem: 50, forms: ['נ','נ','נ','ן'], meaning: 'Continuity, seed, fish; faithful endurance.' },
+        'ן': { name: 'Nun Sofit', tr: 'n', sound: 'Word-final n', gem: 50, forms: ['נ','נ','נ','ן'], meaning: 'Word-final (sofit) form of Nun.' },
+        'ס': { name: 'Samekh', tr: 's', sound: 's as in sun', gem: 60, forms: ['ס','ס','ס','ס'], meaning: 'Support, prop (samakh), surrounding protection.' },
+        'ע': { name: 'Ayin', tr: 'ʿ', sound: 'Voiced pharyngeal / silent in modern reading', gem: 70, forms: ['ע','ע','ע','ע'], meaning: 'Eye, spring/well (ayin); perception and depth.' },
+        'פ': { name: 'Pe / Fe', tr: 'p / f', sound: 'p (with dagesh) or f', gem: 80, forms: ['פ','פ','פ','ף'], meaning: 'Mouth (peh); speech, opening.' },
+        'ף': { name: 'Pe Sofit', tr: 'f', sound: 'Word-final f', gem: 80, forms: ['פ','פ','פ','ף'], meaning: 'Word-final (sofit) form of Pe.' },
+        'צ': { name: 'Tsadi', tr: 'ts', sound: 'ts as in cats', gem: 90, forms: ['צ','צ','צ','ץ'], meaning: 'Righteousness (tzedek), side, alignment.' },
+        'ץ': { name: 'Tsadi Sofit', tr: 'ts', sound: 'Word-final ts', gem: 90, forms: ['צ','צ','צ','ץ'], meaning: 'Word-final (sofit) form of Tsadi.' },
+        'ק': { name: 'Qof', tr: 'k / q', sound: 'Deep k / q', gem: 100, forms: ['ק','ק','ק','ק'], meaning: 'Holiness (kodesh), back of head, calling (kara).' },
+        'ר': { name: 'Resh', tr: 'r', sound: 'r', gem: 200, forms: ['ר','ר','ר','ר'], meaning: 'Head, beginning (rosh / reshit).' },
+        'ש': { name: 'Shin / Sin', tr: 'sh / s', sound: 'sh (shin dot right) or s (sin dot left)', gem: 300, forms: ['ש','ש','ש','ש'], meaning: 'Tooth, fire, peace (shalom), heavens (shamayim).' },
+        'ת': { name: 'Tav', tr: 't', sound: 't as in truth', gem: 400, forms: ['ת','ת','ת','ת'], meaning: 'Mark, sign, seal (tav); completion and truth (emet).' }
+      };
+
+      Sanctuary.Utils.stripHebrewNiqqud = function (str) {
+        return String(str == null ? '' : str)
+          .replace(/[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g, '')
+          .replace(/[׃.,;:!?()\[\]"']/g, '')
+          .trim();
+      };
+
+      Sanctuary.Utils.transliterateHebrew = function (str) {
+        const consonantMap = {
+          'א': '', 'ב': 'v', 'ג': 'g', 'ד': 'd', 'ה': 'h', 'ו': 'v', 'ז': 'z',
+          'ח': 'ch', 'ט': 't', 'י': 'y', 'כ': 'kh', 'ך': 'kh', 'ל': 'l', 'מ': 'm',
+          'ם': 'm', 'נ': 'n', 'ן': 'n', 'ס': 's', 'ע': '', 'פ': 'f', 'ף': 'f',
+          'צ': 'tz', 'ץ': 'tz', 'ק': 'k', 'ר': 'r', 'ש': 'sh', 'ת': 't'
+        };
+        const dageshMap = { 'ב': 'b', 'כ': 'k', 'פ': 'p' };
+        const vowelMap = {
+          '\u05B0': 'e', '\u05B1': 'e', '\u05B2': 'a', '\u05B3': 'o',
+          '\u05B4': 'i', '\u05B5': 'ei', '\u05B6': 'e', '\u05B7': 'a',
+          '\u05B8': 'a', '\u05B9': 'o', '\u05BA': 'o', '\u05BB': 'u'
+        };
+        return String(str == null ? '' : str).split(/\s+/).filter(Boolean).map(word => {
+          const cleanWord = word.replace(/׃/g, '');
+          const chars = Array.from(cleanWord);
+          let out = '';
+          for (let i = 0; i < chars.length; i++) {
+            const ch = chars[i];
+            if (ch === '־') { out += '-'; continue; }
+            if (/[\u0591-\u05AF]/.test(ch)) continue;
+            if (ch in consonantMap) {
+              let j = i + 1;
+              let hasDagesh = false;
+              let isSin = false;
+              let vowel = '';
+              while (j < chars.length && /[\u0591-\u05C7]/.test(chars[j])) {
+                const m = chars[j];
+                if (m === '\u05BC') hasDagesh = true;
+                else if (m === '\u05C2') isSin = true;
+                else if (m in vowelMap && !vowel) vowel = vowelMap[m];
+                j++;
+              }
+              if (ch === 'ו' && hasDagesh && !vowel) {
+                out += 'u';
+              } else if (ch === 'ו' && vowel === 'o') {
+                out += 'o';
+              } else if (ch === 'ש' && isSin) {
+                out += 's' + vowel;
+              } else {
+                const c = (hasDagesh && dageshMap[ch]) ? dageshMap[ch] : consonantMap[ch];
+                out += c + vowel;
+              }
+              i = j - 1;
+            }
+          }
+          return out || cleanWord;
+        }).join(' ');
+      };
+
+      Sanctuary.Utils.analyzeHebrewWord = function (rawWord) {
+        const clean = this.stripHebrewNiqqud(rawWord).replace(/־/g, '');
+        const tr = this.transliterateHebrew(rawWord);
+        let root = clean;
+        if (clean.length > 3 && /^[והבכלמש]/.test(clean)) root = clean.slice(1);
+        if (root.length > 3 && /[םןתיהו]$/.test(root)) root = root.slice(0, -1);
+        if (root.length > 3) root = root.slice(0, 3);
+        const pos = /^ו/.test(clean) ? 'Conj + Hebrew Token'
+          : (/^ה/.test(clean) ? 'Def. Article + Noun / Token' : 'Biblical Hebrew Token');
+        return {
+          t: rawWord,
+          tr,
+          g: '',
+          root: root || clean || '—',
+          pos,
+          etym: 'Masoretic Hebrew token with estimated shoresh (root) and transliteration. Tap any letter tile below for gematria and classical meaning.'
+        };
       };
 
       Sanctuary.GREEK_LETTERS = {
@@ -3965,26 +4085,10 @@
                 translit: 'Bismi Allāhi r-raḥmāni r-raḥīm',
                 en: 'In the name of Allah, the Beneficent, the Merciful.',
                 words: [
-                  { t: 'يَٰٓأَيُّهَا', tr: 'Yā ayyuhā', g: 'O you', root: '—', pos: 'Vocative Particle' },
-                  { t: 'ٱلنَّاسُ', tr: 'an-nāsu', g: 'mankind', root: 'أ ن س', pos: 'Definite Noun (Nom)' },
-                  { t: 'إِنَّا', tr: 'innā', g: 'indeed We', root: '—', pos: 'Emphatic Particle + 1p Pl' },
-                  { t: 'خَلَقْنَٰكُم', tr: 'khalaqnākum', g: 'created you', root: 'خ ل ق', pos: 'Verb Form I (Perf, 1p Pl)' },
-                  { t: 'مِّن', tr: 'min', g: 'from', root: '—', pos: 'Preposition' },
-                  { t: 'ذَكَرٍ', tr: 'dhakarin', g: 'a male', root: 'ذ ك ر', pos: 'Noun (Gen)' },
-                  { t: 'وَأُنثَىٰ', tr: 'wa-unthā', g: 'and a female', root: 'أ ن ث', pos: 'Conj + Noun (Gen)' },
-                  { t: 'وَجَعَلْنَٰكُمْ', tr: 'wa-jaʿalnākum', g: 'and made you', root: 'ج ع ل', pos: 'Verb Form I (Perf, 1p Pl)' },
-                  { t: 'شُعُوبًا', tr: 'shuʿūban', g: 'nations / peoples', root: 'ش ع ب', pos: 'Plural Noun (Acc)' },
-                  { t: 'وَقَبَآئِلَ', tr: 'wa-qabāʾila', g: 'and tribes', root: 'ق ب ل', pos: 'Conj + Plural Noun (Acc)' },
-                  { t: 'لِتَعَارَفُوٓا۟', tr: 'li-taʿārafū', g: 'that you may know one another', root: 'ع ر ف', pos: 'Verb Form VI (Subj, 2p Pl)' },
-                  { t: 'إِنَّ', tr: 'inna', g: 'indeed', root: '—', pos: 'Emphatic Particle' },
-                  { t: 'أَكْرَمَكُمْ', tr: 'akramakum', g: 'the noblest of you', root: 'ك ر م', pos: 'Elative Noun + Obj Pron' },
-                  { t: 'عِندَ', tr: 'ʿinda', g: 'in the sight of', root: 'ع ن د', pos: 'Preposition / Place' },
-                  { t: 'ٱللَّهِ', tr: 'Allāhi', g: 'Allah', root: 'أ ل ه', pos: 'Proper Noun (Gen)' },
-                  { t: 'أَتْقَىٰكُمْ', tr: 'atqākum', g: 'the most righteous of you', root: 'و ق ي', pos: 'Elative Noun + Obj Pron' },
-                  { t: 'إِنَّ', tr: 'inna', g: 'indeed', root: '—', pos: 'Emphatic Particle' },
-                  { t: 'ٱللَّهَ', tr: 'Allāha', g: 'Allah', root: 'أ ل ه', pos: 'Proper Noun (Acc)' },
-                  { t: 'عَلِيمٌ', tr: 'ʿalīmun', g: 'All-Knowing', root: 'ع ل م', pos: 'Intensive Adj (Nom)' },
-                  { t: 'خَبِيرٌ', tr: 'khabīr', g: 'All-Aware', root: 'خ ب ر', pos: 'Intensive Adj (Nom)' }
+                  { t: 'بِسْمِ', tr: 'Bismi', g: 'In the name', root: 'س م و', pos: 'Prep + Noun (Gen)' },
+                  { t: 'ٱللَّهِ', tr: 'Allāhi', g: 'of Allah', root: 'أ ل ه', pos: 'Proper Noun (Gen)' },
+                  { t: 'ٱلرَّحْمَٰنِ', tr: 'ar-raḥmāni', g: 'the Beneficent', root: 'ر ح م', pos: 'Adj (Gen)' },
+                  { t: 'ٱلرَّحِيمِ', tr: 'ar-raḥīm', g: 'the Merciful', root: 'ر ح م', pos: 'Adj (Gen)' }
                 ]
               },
               {
@@ -4068,14 +4172,30 @@
               {
                 num: 13, globalNum: 4625,
                 orig: 'يَٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقْنَٰكُم مِّن ذَكَرٍ وَأُنثَىٰ وَجَعَلْنَٰكُمْ شُعُوبًا وَقَبَآئِلَ لِتَعَارَفُوٓا۟ ۚ إِنَّ أَكْرَمَكُمْ عِندَ ٱللَّهِ أَتْقَىٰكُمْ ۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٌ',
-                translit: 'Yā ayyuhā n-nāsu innā khalaqnākum min dhakarin wa-unthā wa-jaʿalnākum shuʿūban wa-qabāʾila li-taʿārafū...',
+                translit: 'Yā ayyuhā n-nāsu innā khalaqnākum min dhakarin wa-unthā wa-jaʿalnākum shuʿūban wa-qabāʾila li-taʿārafū; inna akramakum ʿinda llāhi atqākum; inna llāha ʿalīmun khabīr',
                 en: 'O mankind! Lo! We have created you male and female, and have made you nations and tribes that ye may know one another. Lo! the noblest of you, in the sight of Allah, is the best in conduct. Lo! Allah is Knower, Aware.',
                 commentary: 'Multi-Lens Note (Li-Ta\'arafu): Root ع ر ف (ʿ-r-f) — mutual knowing, recognition, and dignity across nations and tribes, echoed in ethical universalism.',
                 words: [
+                  { t: 'يَٰٓأَيُّهَا', tr: 'Yā ayyuhā', g: 'O you', root: '—', pos: 'Vocative Particle' },
+                  { t: 'ٱلنَّاسُ', tr: 'an-nāsu', g: 'mankind', root: 'أ ن س', pos: 'Definite Noun (Nom)' },
+                  { t: 'إِنَّا', tr: 'innā', g: 'indeed We', root: '—', pos: 'Emphatic Particle + 1p Pl' },
+                  { t: 'خَلَقْنَٰكُم', tr: 'khalaqnākum', g: 'created you', root: 'خ ل ق', pos: 'Verb Form I (Perf, 1p Pl)' },
+                  { t: 'مِّن', tr: 'min', g: 'from', root: '—', pos: 'Preposition' },
+                  { t: 'ذَكَرٍ', tr: 'dhakarin', g: 'a male', root: 'ذ ك ر', pos: 'Noun (Gen)' },
+                  { t: 'وَأُنثَىٰ', tr: 'wa-unthā', g: 'and a female', root: 'أ ن ث', pos: 'Conj + Noun (Gen)' },
+                  { t: 'وَجَعَلْنَٰكُمْ', tr: 'wa-jaʿalnākum', g: 'and made you', root: 'ج ع ل', pos: 'Verb Form I (Perf, 1p Pl)' },
+                  { t: 'شُعُوبًا', tr: 'shuʿūban', g: 'nations / peoples', root: 'ش ع ب', pos: 'Plural Noun (Acc)' },
+                  { t: 'وَقَبَآئِلَ', tr: 'wa-qabāʾila', g: 'and tribes', root: 'ق ب ل', pos: 'Conj + Plural Noun (Acc)' },
                   { t: 'لِتَعَارَفُوٓا۟', tr: 'li-taʿārafū', g: 'that you may know one another', root: 'ع ر ف', pos: 'Verb Form VI (Subj, 2p Pl)' },
-                  { t: 'أَتْقَىٰكُمْ', tr: 'atqākum', g: 'the most righteous of you', root: 'و ق ي', pos: 'Elative Noun' },
-                  { t: 'عَلِيمٌ', tr: 'ʿalīmun', g: 'All-Knowing', root: 'ع ل م', pos: 'Intensive Adj' },
-                  { t: 'خَبِيرٌ', tr: 'khabīr', g: 'All-Aware', root: 'خ ب ر', pos: 'Intensive Adj' }
+                  { t: 'إِنَّ', tr: 'inna', g: 'indeed', root: '—', pos: 'Emphatic Particle' },
+                  { t: 'أَكْرَمَكُمْ', tr: 'akramakum', g: 'the noblest of you', root: 'ك ر م', pos: 'Elative Noun + Obj Pron' },
+                  { t: 'عِندَ', tr: 'ʿinda', g: 'in the sight of', root: 'ع ن د', pos: 'Preposition / Place' },
+                  { t: 'ٱللَّهِ', tr: 'Allāhi', g: 'Allah', root: 'أ ل ه', pos: 'Proper Noun (Gen)' },
+                  { t: 'أَتْقَىٰكُمْ', tr: 'atqākum', g: 'the most righteous of you', root: 'و ق ي', pos: 'Elative Noun + Obj Pron' },
+                  { t: 'إِنَّ', tr: 'inna', g: 'indeed', root: '—', pos: 'Emphatic Particle' },
+                  { t: 'ٱللَّهَ', tr: 'Allāha', g: 'Allah', root: 'أ ل ه', pos: 'Proper Noun (Acc)' },
+                  { t: 'عَلِيمٌ', tr: 'ʿalīmun', g: 'All-Knowing', root: 'ع ل م', pos: 'Intensive Adj (Nom)' },
+                  { t: 'خَبِيرٌ', tr: 'khabīr', g: 'All-Aware', root: 'خ ب ر', pos: 'Intensive Adj (Nom)' }
                 ]
               }
             ]
@@ -4094,51 +4214,80 @@
                   { t: 'בְּרֵאשִׁית', tr: 'Bereishit', g: 'In the beginning', root: 'ראש', pos: 'Prep + Noun (H7225)', binyan: '—' },
                   { t: 'בָּרָא', tr: 'bara', g: 'created', root: 'ברא', pos: 'Verb Qal Perf (H1254)', binyan: 'Qal' },
                   { t: 'אֱלֹהִים', tr: 'Elohim', g: 'God', root: 'אלה', pos: 'Noun Masc Pl (H430)', binyan: '—' },
+                  { t: 'אֵת', tr: 'et', g: '(direct object marker)', root: 'את', pos: 'Direct Object Particle (H853)', binyan: '—' },
                   { t: 'הַשָּׁמַיִם', tr: 'ha-shamayim', g: 'the heaven', root: 'שמה', pos: 'Art + Noun (H8064)', binyan: '—' },
-                  { t: 'הָאָרֶץ', tr: 'ha-aretz', g: 'the earth', root: 'ארץ', pos: 'Art + Noun (H776)', binyan: '—' }
+                  { t: 'וְאֵת', tr: 've-et', g: 'and (direct object marker)', root: 'את', pos: 'Conj + Object Particle (H853)', binyan: '—' },
+                  { t: 'הָאָרֶץ׃', tr: 'ha-aretz', g: 'the earth', root: 'ארץ', pos: 'Art + Noun (H776)', binyan: '—' }
                 ]
               },
               {
                 num: 2,
-                orig: 'וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם',
-                translit: 'Ve-ha-aretz haytah tohu va-vohu ve-choshekh al-pnei tehom.',
-                en: 'Now the earth was unformed and void, and darkness was upon the face of the deep.',
+                orig: 'וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם׃',
+                translit: 'Ve-ha-aretz haytah tohu va-vohu ve-choshekh al-pnei tehom ve-ruach Elohim merachefet al-pnei ha-mayim.',
+                en: 'Now the earth was unformed and void, and darkness was upon the face of the deep; and the spirit of God hovered over the face of the waters.',
                 words: [
+                  { t: 'וְהָאָרֶץ', tr: 'Ve-ha-aretz', g: 'Now the earth', root: 'ארץ', pos: 'Conj + Art + Noun (H776)', binyan: '—' },
+                  { t: 'הָיְתָה', tr: 'haytah', g: 'was', root: 'היה', pos: 'Verb Qal Perf 3f Sg (H1961)', binyan: 'Qal' },
                   { t: 'תֹהוּ', tr: 'tohu', g: 'unformed', root: 'תהה', pos: 'Noun (H8414)', binyan: '—' },
                   { t: 'וָבֹהוּ', tr: 'va-vohu', g: 'and void', root: 'בהה', pos: 'Conj + Noun (H922)', binyan: '—' },
-                  { t: 'תְהוֹם', tr: 'tehom', g: 'the deep', root: 'הום', pos: 'Noun (H8415)', binyan: '—' }
+                  { t: 'וְחֹשֶׁךְ', tr: 've-choshekh', g: 'and darkness', root: 'חשך', pos: 'Conj + Noun (H2822)', binyan: '—' },
+                  { t: 'עַל־פְּנֵי', tr: 'al-pnei', g: 'upon the face of', root: 'פנה', pos: 'Prep + Noun Const Pl (H5921/H6440)', binyan: '—' },
+                  { t: 'תְהוֹם', tr: 'tehom', g: 'the deep', root: 'הום', pos: 'Noun (H8415)', binyan: '—' },
+                  { t: 'וְרוּחַ', tr: 've-ruach', g: 'and the spirit of', root: 'רוח', pos: 'Conj + Noun (H7307)', binyan: '—' },
+                  { t: 'אֱלֹהִים', tr: 'Elohim', g: 'God', root: 'אלה', pos: 'Noun Masc Pl (H430)', binyan: '—' },
+                  { t: 'מְרַחֶפֶת', tr: 'merachefet', g: 'hovered', root: 'רחף', pos: 'Verb Piel Part Fem Sg (H7363)', binyan: 'Piel' },
+                  { t: 'עַל־פְּנֵי', tr: 'al-pnei', g: 'over the face of', root: 'פנה', pos: 'Prep + Noun Const Pl (H5921/H6440)', binyan: '—' },
+                  { t: 'הַמָּיִם׃', tr: 'ha-mayim', g: 'the waters', root: 'מים', pos: 'Art + Noun Masc Pl (H4325)', binyan: '—' }
                 ]
               },
               {
                 num: 3,
                 orig: 'וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי־אוֹר׃',
-                translit: 'Va-yomer Elohim yehi or va-yehi or.',
+                translit: 'Va-yomer Elohim yehi or va-yehi-or.',
                 en: 'And God said: "Let there be light." And there was light.',
                 words: [
-                  { t: 'וַיֹּאמֶר', tr: 'Va-yomer', g: 'And said', root: 'אמר', pos: 'Verb Qal Impf (H559)', binyan: 'Qal' },
+                  { t: 'וַיֹּאמֶר', tr: 'Va-yomer', g: 'And said', root: 'אמר', pos: 'Verb Qal Wayyiqtol (H559)', binyan: 'Qal' },
+                  { t: 'אֱלֹהִים', tr: 'Elohim', g: 'God', root: 'אלה', pos: 'Noun Masc Pl (H430)', binyan: '—' },
                   { t: 'יְהִי', tr: 'yehi', g: 'Let there be', root: 'היה', pos: 'Jussive Qal (H1961)', binyan: 'Qal' },
-                  { t: 'אוֹר', tr: 'or', g: 'light', root: 'אור', pos: 'Noun Masc (H216)', binyan: '—' }
+                  { t: 'אוֹר', tr: 'or', g: 'light', root: 'אור', pos: 'Noun Masc (H216)', binyan: '—' },
+                  { t: 'וַיְהִי־אוֹר׃', tr: 'va-yehi-or', g: 'And there was light', root: 'היה', pos: 'Verb Qal Wayyiqtol + Noun (H1961/H216)', binyan: 'Qal' }
                 ]
               },
               {
                 num: 4,
-                orig: 'וַיַּרְא אֱלֹהִים אֶת־הָאוֹר כִּי־טוֹב',
-                translit: 'Va-yar Elohim et-ha-or ki-tov.',
-                en: 'And God saw the light, that it was good.',
+                orig: 'וַיַּרְא אֱלֹהִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹהִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ׃',
+                translit: 'Va-yar Elohim et-ha-or ki-tov va-yavdel Elohim bein ha-or u-vein ha-choshekh.',
+                en: 'And God saw the light, that it was good; and God divided the light from the darkness.',
                 words: [
-                  { t: 'וַיַּרְא', tr: 'Va-yar', g: 'And saw', root: 'ראה', pos: 'Verb Qal (H7200)', binyan: 'Qal' },
-                  { t: 'טוֹב', tr: 'tov', g: 'good', root: 'טוב', pos: 'Adj (H2896)', binyan: '—' }
+                  { t: 'וַיַּרְא', tr: 'Va-yar', g: 'And saw', root: 'ראה', pos: 'Verb Qal Wayyiqtol (H7200)', binyan: 'Qal' },
+                  { t: 'אֱלֹהִים', tr: 'Elohim', g: 'God', root: 'אלה', pos: 'Noun Masc Pl (H430)', binyan: '—' },
+                  { t: 'אֶת־הָאוֹר', tr: 'et-ha-or', g: 'the light', root: 'אור', pos: 'Obj Marker + Art + Noun (H216)', binyan: '—' },
+                  { t: 'כִּי־טוֹב', tr: 'ki-tov', g: 'that it was good', root: 'טוב', pos: 'Conj + Adj (H3588/H2896)', binyan: '—' },
+                  { t: 'וַיַּבְדֵּל', tr: 'va-yavdel', g: 'and divided', root: 'בדל', pos: 'Verb Hiphil Wayyiqtol (H914)', binyan: 'Hiphil' },
+                  { t: 'אֱלֹהִים', tr: 'Elohim', g: 'God', root: 'אלה', pos: 'Noun Masc Pl (H430)', binyan: '—' },
+                  { t: 'בֵּין', tr: 'bein', g: 'between', root: 'בין', pos: 'Preposition (H996)', binyan: '—' },
+                  { t: 'הָאוֹר', tr: 'ha-or', g: 'the light', root: 'אור', pos: 'Art + Noun (H216)', binyan: '—' },
+                  { t: 'וּבֵין', tr: 'u-vein', g: 'and between', root: 'בין', pos: 'Conj + Preposition (H996)', binyan: '—' },
+                  { t: 'הַחֹשֶׁךְ׃', tr: 'ha-choshekh', g: 'the darkness', root: 'חשך', pos: 'Art + Noun (H2822)', binyan: '—' }
                 ]
               },
               {
                 num: 5,
-                orig: 'וַיִּקְרָא אֱלֹהִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה',
-                translit: 'Va-yikra Elohim la-or yom ve-la-choshekh kara laylah.',
-                en: 'And God called the light Day, and the darkness He called Night.',
+                orig: 'וַיִּקְרָא אֱלֹהִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד׃',
+                translit: 'Va-yikra Elohim la-or yom ve-la-choshekh kara laylah va-yehi-erev va-yehi-voker yom echad.',
+                en: 'And God called the light Day, and the darkness He called Night. And there was evening and there was morning, one day.',
                 words: [
-                  { t: 'וַיִּקְרָא', tr: 'Va-yikra', g: 'And called', root: 'קרא', pos: 'Verb Qal (H7121)', binyan: 'Qal' },
+                  { t: 'וַיִּקְרָא', tr: 'Va-yikra', g: 'And called', root: 'קרא', pos: 'Verb Qal Wayyiqtol (H7121)', binyan: 'Qal' },
+                  { t: 'אֱלֹהִים', tr: 'Elohim', g: 'God', root: 'אלה', pos: 'Noun Masc Pl (H430)', binyan: '—' },
+                  { t: 'לָאוֹר', tr: 'la-or', g: 'the light', root: 'אור', pos: 'Prep + Art + Noun (H216)', binyan: '—' },
                   { t: 'יוֹם', tr: 'yom', g: 'Day', root: 'יום', pos: 'Noun (H3117)', binyan: '—' },
-                  { t: 'לָיְלָה', tr: 'laylah', g: 'Night', root: 'ליל', pos: 'Noun (H3915)', binyan: '—' }
+                  { t: 'וְלַחֹשֶׁךְ', tr: 've-la-choshekh', g: 'and the darkness', root: 'חשך', pos: 'Conj + Prep + Art + Noun (H2822)', binyan: '—' },
+                  { t: 'קָרָא', tr: 'kara', g: 'He called', root: 'קרא', pos: 'Verb Qal Perf (H7121)', binyan: 'Qal' },
+                  { t: 'לָיְלָה', tr: 'laylah', g: 'Night', root: 'ליל', pos: 'Noun (H3915)', binyan: '—' },
+                  { t: 'וַיְהִי־עֶרֶב', tr: 'va-yehi-erev', g: 'And there was evening', root: 'ערב', pos: 'Verb Qal + Noun (H1961/H6153)', binyan: 'Qal' },
+                  { t: 'וַיְהִי־בֹקֶר', tr: 'va-yehi-voker', g: 'and there was morning', root: 'בקר', pos: 'Verb Qal + Noun (H1961/H1242)', binyan: 'Qal' },
+                  { t: 'יוֹם', tr: 'yom', g: 'day', root: 'יום', pos: 'Noun (H3117)', binyan: '—' },
+                  { t: 'אֶחָד׃', tr: 'echad', g: 'one', root: 'אחד', pos: 'Numeral Adj (H259)', binyan: '—' }
                 ]
               }
             ]
@@ -4154,9 +4303,23 @@
                 translit: 'En archē ēn ho logos, kai ho logos ēn pros ton theon, kai theos ēn ho logos.',
                 en: 'In the beginning was the Word, and the Word was with God, and the Word was God.',
                 words: [
+                  { t: 'Ἐν', tr: 'En', g: 'In', root: 'ἐν', pos: 'Preposition (G1722)' },
                   { t: 'ἀρχῇ', tr: 'archē', g: 'beginning', root: 'ἀρχή', pos: 'Noun Dat Fem Sg (G746)' },
+                  { t: 'ἦν', tr: 'ēn', g: 'was', root: 'εἰμί', pos: 'Verb Impf Act 3s (G1510)' },
+                  { t: 'ὁ', tr: 'ho', g: 'the', root: 'ὁ', pos: 'Def Article Nom Masc Sg (G3588)' },
+                  { t: 'λόγος,', tr: 'logos', g: 'Word', root: 'λόγος', pos: 'Noun Nom Masc Sg (G3056)' },
+                  { t: 'καὶ', tr: 'kai', g: 'and', root: 'καί', pos: 'Conjunction (G2532)' },
+                  { t: 'ὁ', tr: 'ho', g: 'the', root: 'ὁ', pos: 'Def Article Nom Masc Sg (G3588)' },
                   { t: 'λόγος', tr: 'logos', g: 'Word', root: 'λόγος', pos: 'Noun Nom Masc Sg (G3056)' },
-                  { t: 'θεόν', tr: 'theon', g: 'God', root: 'θεός', pos: 'Noun Acc Masc Sg (G2316)' }
+                  { t: 'ἦν', tr: 'ēn', g: 'was', root: 'εἰμί', pos: 'Verb Impf Act 3s (G1510)' },
+                  { t: 'πρὸς', tr: 'pros', g: 'with / toward', root: 'πρός', pos: 'Preposition (G4314)' },
+                  { t: 'τὸν', tr: 'ton', g: 'the', root: 'ὁ', pos: 'Def Article Acc Masc Sg (G3588)' },
+                  { t: 'θεόν,', tr: 'theon', g: 'God', root: 'θεός', pos: 'Noun Acc Masc Sg (G2316)' },
+                  { t: 'καὶ', tr: 'kai', g: 'and', root: 'καί', pos: 'Conjunction (G2532)' },
+                  { t: 'θεὸς', tr: 'theos', g: 'God', root: 'θεός', pos: 'Noun Nom Masc Sg (G2316)' },
+                  { t: 'ἦν', tr: 'ēn', g: 'was', root: 'εἰμί', pos: 'Verb Impf Act 3s (G1510)' },
+                  { t: 'ὁ', tr: 'ho', g: 'the', root: 'ὁ', pos: 'Def Article Nom Masc Sg (G3588)' },
+                  { t: 'λόγος.', tr: 'logos', g: 'Word', root: 'λόγος', pos: 'Noun Nom Masc Sg (G3056)' }
                 ]
               },
               {
@@ -4165,17 +4328,33 @@
                 translit: 'Houtos ēn en archē pros ton theon.',
                 en: 'The same was in the beginning with God.',
                 words: [
-                  { t: 'οὗτος', tr: 'Houtos', g: 'This one / He', root: 'οὗτος', pos: 'Dem Pron Nom (G3778)' }
+                  { t: 'οὗτος', tr: 'Houtos', g: 'This one / The same', root: 'οὗτος', pos: 'Dem Pron Nom (G3778)' },
+                  { t: 'ἦν', tr: 'ēn', g: 'was', root: 'εἰμί', pos: 'Verb Impf Act 3s (G1510)' },
+                  { t: 'ἐν', tr: 'en', g: 'in', root: 'ἐν', pos: 'Preposition (G1722)' },
+                  { t: 'ἀρχῇ', tr: 'archē', g: 'beginning', root: 'ἀρχή', pos: 'Noun Dat Fem Sg (G746)' },
+                  { t: 'πρὸς', tr: 'pros', g: 'with / toward', root: 'πρός', pos: 'Preposition (G4314)' },
+                  { t: 'τὸν', tr: 'ton', g: 'the', root: 'ὁ', pos: 'Def Article Acc Masc Sg (G3588)' },
+                  { t: 'θεόν.', tr: 'theon', g: 'God', root: 'θεός', pos: 'Noun Acc Masc Sg (G2316)' }
                 ]
               },
               {
                 num: 3,
-                orig: 'πάντα δι’ αὐτοῦ ἐγένετο, καὶ χωρὶς αὐτοῦ ἐγένετο οὐδὲ ἕν.',
-                translit: 'Panta di’ autou egeneto, kai chōris autou egeneto oude hen.',
+                orig: 'πάντα δι’ αὐτοῦ ἐγένετο, καὶ χωρὶς αὐτοῦ ἐγένετο οὐδὲ ἕν ὃ γέγονεν.',
+                translit: 'Panta di’ autou egeneto, kai chōris autou egeneto oude hen ho gegonen.',
                 en: 'All things were made through him. Without him, nothing was made that has been made.',
                 words: [
                   { t: 'πάντα', tr: 'Panta', g: 'All things', root: 'πᾶς', pos: 'Adj Nom Neut Pl (G3956)' },
-                  { t: 'ἐγένετο', tr: 'egeneto', g: 'came to be', root: 'γίνομαι', pos: 'Verb Aor Mid (G1096)' }
+                  { t: 'δι’', tr: 'di’', g: 'through', root: 'διά', pos: 'Preposition (G1223)' },
+                  { t: 'αὐτοῦ', tr: 'autou', g: 'him', root: 'αὐτός', pos: 'Pronoun Gen Masc Sg (G846)' },
+                  { t: 'ἐγένετο,', tr: 'egeneto', g: 'came to be / were made', root: 'γίνομαι', pos: 'Verb Aor Mid 3s (G1096)' },
+                  { t: 'καὶ', tr: 'kai', g: 'and', root: 'καί', pos: 'Conjunction (G2532)' },
+                  { t: 'χωρὶς', tr: 'chōris', g: 'without / apart from', root: 'χωρίς', pos: 'Preposition (G5565)' },
+                  { t: 'αὐτοῦ', tr: 'autou', g: 'him', root: 'αὐτός', pos: 'Pronoun Gen Masc Sg (G846)' },
+                  { t: 'ἐγένετο', tr: 'egeneto', g: 'came to be', root: 'γίνομαι', pos: 'Verb Aor Mid 3s (G1096)' },
+                  { t: 'οὐδὲ', tr: 'oude', g: 'not even', root: 'οὐδέ', pos: 'Negative Conj (G3761)' },
+                  { t: 'ἕν', tr: 'hen', g: 'one thing', root: 'εἷς', pos: 'Numeral Nom Neut Sg (G1520)' },
+                  { t: 'ὃ', tr: 'ho', g: 'which / that', root: 'ὅς', pos: 'Relative Pron Nom Neut Sg (G3739)' },
+                  { t: 'γέγονεν.', tr: 'gegonen', g: 'has been made', root: 'γίνομαι', pos: 'Verb Perf Act 3s (G1096)' }
                 ]
               },
               {
@@ -4184,8 +4363,18 @@
                 translit: 'En autō zōē ēn, kai hē zōē ēn to phōs tōn anthrōpōn;',
                 en: 'In him was life, and the life was the light of men.',
                 words: [
+                  { t: 'ἐν', tr: 'En', g: 'In', root: 'ἐν', pos: 'Preposition (G1722)' },
+                  { t: 'αὐτῷ', tr: 'autō', g: 'him', root: 'αὐτός', pos: 'Pronoun Dat Masc Sg (G846)' },
                   { t: 'ζωὴ', tr: 'zōē', g: 'life', root: 'ζωή', pos: 'Noun Nom Fem Sg (G2222)' },
-                  { t: 'φῶς', tr: 'phōs', g: 'light', root: 'φῶς', pos: 'Noun Nom Neut Sg (G5457)' }
+                  { t: 'ἦν,', tr: 'ēn', g: 'was', root: 'εἰμί', pos: 'Verb Impf Act 3s (G1510)' },
+                  { t: 'καὶ', tr: 'kai', g: 'and', root: 'καί', pos: 'Conjunction (G2532)' },
+                  { t: 'ἡ', tr: 'hē', g: 'the', root: 'ὁ', pos: 'Def Article Nom Fem Sg (G3588)' },
+                  { t: 'ζωὴ', tr: 'zōē', g: 'life', root: 'ζωή', pos: 'Noun Nom Fem Sg (G2222)' },
+                  { t: 'ἦν', tr: 'ēn', g: 'was', root: 'εἰμί', pos: 'Verb Impf Act 3s (G1510)' },
+                  { t: 'τὸ', tr: 'to', g: 'the', root: 'ὁ', pos: 'Def Article Nom Neut Sg (G3588)' },
+                  { t: 'φῶς', tr: 'phōs', g: 'light', root: 'φῶς', pos: 'Noun Nom Neut Sg (G5457)' },
+                  { t: 'τῶν', tr: 'tōn', g: 'of the', root: 'ὁ', pos: 'Def Article Gen Masc Pl (G3588)' },
+                  { t: 'ἀνθρώπων·', tr: 'anthrōpōn', g: 'men / humanity', root: 'ἄνθρωπος', pos: 'Noun Gen Masc Pl (G444)' }
                 ]
               },
               {
@@ -4194,8 +4383,19 @@
                 translit: 'Kai to phōs en tē skotia phainei, kai hē skotia auto ou katelaben.',
                 en: 'The light shines in the darkness, and the darkness hasn’t overcome it.',
                 words: [
+                  { t: 'καὶ', tr: 'Kai', g: 'And', root: 'καί', pos: 'Conjunction (G2532)' },
+                  { t: 'τὸ', tr: 'to', g: 'the', root: 'ὁ', pos: 'Def Article Nom Neut Sg (G3588)' },
+                  { t: 'φῶς', tr: 'phōs', g: 'light', root: 'φῶς', pos: 'Noun Nom Neut Sg (G5457)' },
+                  { t: 'ἐν', tr: 'en', g: 'in', root: 'ἐν', pos: 'Preposition (G1722)' },
+                  { t: 'τῇ', tr: 'tē', g: 'the', root: 'ὁ', pos: 'Def Article Dat Fem Sg (G3588)' },
                   { t: 'σκοτίᾳ', tr: 'skotia', g: 'darkness', root: 'σκοτία', pos: 'Noun Dat Fem Sg (G4653)' },
-                  { t: 'φαίνει', tr: 'phainei', g: 'shines', root: 'φαίνω', pos: 'Verb Pres Act (G5316)' }
+                  { t: 'φαίνει,', tr: 'phainei', g: 'shines', root: 'φαίνω', pos: 'Verb Pres Act 3s (G5316)' },
+                  { t: 'καὶ', tr: 'kai', g: 'and', root: 'καί', pos: 'Conjunction (G2532)' },
+                  { t: 'ἡ', tr: 'hē', g: 'the', root: 'ὁ', pos: 'Def Article Nom Fem Sg (G3588)' },
+                  { t: 'σκοτία', tr: 'skotia', g: 'darkness', root: 'σκοτία', pos: 'Noun Nom Fem Sg (G4653)' },
+                  { t: 'αὐτὸ', tr: 'auto', g: 'it', root: 'αὐτός', pos: 'Pronoun Acc Neut Sg (G846)' },
+                  { t: 'οὐ', tr: 'ou', g: 'not', root: 'οὐ', pos: 'Negative Particle (G3756)' },
+                  { t: 'κατέλαβεν.', tr: 'katelaben', g: 'overcame / comprehended', root: 'καταλαμβάνω', pos: 'Verb Aor Act 3s (G2638)' }
                 ]
               }
             ]
@@ -4316,7 +4516,7 @@
 
           try {
             const url = `https://api.alquran.cloud/v1/surah/${surahNum}/editions/quran-uthmani,${editionId},en.transliteration`;
-            const res = await fetch(url);
+            const res = await Sanctuary.Utils.fetchWithTimeout(url, 8000);
             if (!res.ok) throw new Error('Network error');
             const json = await res.json();
             if (!json.data || json.data.length < 2) throw new Error('Invalid response');
@@ -4340,7 +4540,7 @@
             };
             // Best-effort live word-by-word enrichment from Quran.com v4 (transliteration + English gloss)
             try {
-              const wRes = await fetch(`https://api.quran.com/api/v4/verses/by_chapter/${surahNum}?words=true&word_fields=text_uthmani,transliteration,translation&per_page=50&page=1`);
+              const wRes = await Sanctuary.Utils.fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_chapter/${surahNum}?words=true&word_fields=text_uthmani,transliteration,translation&per_page=50&page=1`, 8000);
               if (wRes.ok) {
                 const wJson = await wRes.json();
                 const allVerses = Array.isArray(wJson.verses) ? wJson.verses.slice() : [];
@@ -4348,7 +4548,7 @@
                 if (totalPages > 1) {
                   const extra = await Promise.all(
                     Array.from({ length: Math.min(totalPages - 1, 5) }, (_, i) =>
-                      fetch(`https://api.quran.com/api/v4/verses/by_chapter/${surahNum}?words=true&word_fields=text_uthmani,transliteration,translation&per_page=50&page=${i + 2}`)
+                      Sanctuary.Utils.fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_chapter/${surahNum}?words=true&word_fields=text_uthmani,transliteration,translation&per_page=50&page=${i + 2}`, 8000)
                         .then(r => r.ok ? r.json() : null).catch(() => null)
                     )
                   );
@@ -4383,8 +4583,10 @@
               return Sanctuary.SEED_DATA.quran[surahNum];
             }
             return {
-              sourceMeta: 'Offline fallback (API unreachable)',
-              verses: [{ num: 1, globalNum: 1, orig: 'تعذّر الاتصال بالخادم مؤقتًا', translit: 'Offline mode', en: 'Unable to fetch this Surah right now. Al-Fatiha (1) and Al-Hujurat (49:13) remain available offline.', words: [] }]
+              sourceMeta: 'Offline fallback (API unavailable)',
+              offlineNotice: 'We could not reach the Quran text service right now. Al-Fatiha (Surah 1) and Al-Hujurat (49:13) remain available offline.',
+              fallbackAction: { label: 'Open Al-Fatiha (Offline)', tab: 'quran', surah: 1 },
+              verses: []
             };
           }
         },
@@ -4392,9 +4594,9 @@
         async loadTorahChapter(bookName, chapterNum) {
           const key = `torah:${bookName}:${chapterNum}`;
           if (this.cache.has(key)) return this.cache.get(key);
-          if (Sanctuary.SEED_DATA.torah[`${bookName}:${chapterNum}`]) {
-            const s = Sanctuary.SEED_DATA.torah[`${bookName}:${chapterNum}`];
-            // Ensure every Hebrew verse token has complete etymological & morphological data
+          const seedKey = `${bookName}:${chapterNum}`;
+          if (Sanctuary.SEED_DATA.torah[seedKey]) {
+            const s = Sanctuary.SEED_DATA.torah[seedKey];
             s.verses.forEach(v => {
               if (!v.orig) return;
               if (!v.translit) v.translit = Sanctuary.Utils.transliterateHebrew(v.orig);
@@ -4418,17 +4620,18 @@
             return s;
           }
           try {
-            const res = await fetch(`https://www.sefaria.org/api/texts/${encodeURIComponent(bookName)}.${chapterNum}?context=0`);
+            const res = await Sanctuary.Utils.fetchWithTimeout(`https://www.sefaria.org/api/texts/${encodeURIComponent(bookName)}.${chapterNum}?context=0`, 8000);
             if (!res.ok) throw new Error('Sefaria unavailable');
             const json = await res.json();
             const heArr = Array.isArray(json.he) ? json.he : [];
             const enArr = Array.isArray(json.text) ? json.text : [];
             const count = Math.max(heArr.length, enArr.length);
+            if (!count) throw new Error('Empty Sefaria response');
             const payload = {
               sourceMeta: 'Sefaria · WLC / JPS',
               verses: Array.from({ length: count }, (_, i) => {
                 const orig = String(heArr[i] || '').replace(/<[^>]+>/g, '').replace(/&nbsp;|&thinsp;/g, ' ').trim();
-                const en = String(enArr[i] || '').replace(/<[^>]+>/g, '');
+                const en = String(enArr[i] || '').replace(/<[^>]+>/g, '').replace(/&nbsp;|&thinsp;/g, ' ').trim();
                 return {
                   num: i + 1,
                   orig,
@@ -4444,12 +4647,17 @@
             this.cache.set(key, payload);
             return payload;
           } catch (err) {
-            if (Sanctuary.SEED_DATA.torah[`${bookName}:${chapterNum}`]) {
-              const s = Sanctuary.SEED_DATA.torah[`${bookName}:${chapterNum}`];
+            if (Sanctuary.SEED_DATA.torah[seedKey]) {
+              const s = Sanctuary.SEED_DATA.torah[seedKey];
               this.cache.set(key, s);
               return s;
             }
-            return Sanctuary.SEED_DATA.torah['Genesis:1'];
+            return {
+              sourceMeta: 'Offline fallback (API unavailable)',
+              offlineNotice: `We could not reach Sefaria for ${bookName} ${chapterNum} right now. Genesis 1:1–5 remains available offline.`,
+              fallbackAction: { label: 'Open Genesis 1 (Offline)', tab: 'torah', book: 'Genesis', chapter: 1 },
+              verses: []
+            };
           }
         },
 
@@ -4460,7 +4668,25 @@
           if (Sanctuary.SEED_DATA.gospels[seedKey]) {
             const s = Sanctuary.SEED_DATA.gospels[seedKey];
             (s.verses || []).forEach(v => {
-              if (v.orig && !v.translit) v.translit = Sanctuary.Utils.transliterateGreek(v.orig);
+              if (!v.orig) return;
+              if (!v.translit) v.translit = Sanctuary.Utils.transliterateGreek(v.orig);
+              const tokens = v.orig.split(/\s+/).filter(Boolean);
+              if (!Array.isArray(v.words) || v.words.length !== tokens.length) {
+                const existingMap = new Map((v.words || []).map(w => [String(w.t || '').replace(/[.,;:··!?()\[\]«»"']/g, '').toLowerCase(), w]));
+                v.words = tokens.map(tok => {
+                  const clean = tok.replace(/[.,;:··!?()\[\]«»"']/g, '').toLowerCase();
+                  const gInfo = Sanctuary.Utils.analyzeGreekWord(tok);
+                  const ex = existingMap.get(clean);
+                  return {
+                    t: tok,
+                    tr: (ex && ex.tr) || gInfo.tr,
+                    g: (ex && ex.g) || gInfo.g,
+                    root: (ex && ex.root && ex.root !== '—') ? ex.root : gInfo.root,
+                    pos: (ex && ex.pos) || gInfo.pos,
+                    autoNote: gInfo.etym
+                  };
+                });
+              }
             });
             this.cache.set(key, s);
             return s;
@@ -4468,8 +4694,8 @@
           const bookMeta = Sanctuary.Config.gospelBooks.find(b => b.id === bookName) || Sanctuary.Config.gospelBooks[3];
           try {
             const [grRes, enRes] = await Promise.all([
-              fetch(`https://bolls.life/get-text/TR/${bookMeta.bollsId}/${chapterNum}/`),
-              fetch(`https://bolls.life/get-text/WEB/${bookMeta.bollsId}/${chapterNum}/`)
+              Sanctuary.Utils.fetchWithTimeout(`https://bolls.life/get-text/TR/${bookMeta.bollsId}/${chapterNum}/`, 8000),
+              Sanctuary.Utils.fetchWithTimeout(`https://bolls.life/get-text/WEB/${bookMeta.bollsId}/${chapterNum}/`, 8000)
             ]);
             if (!grRes.ok || !enRes.ok) throw new Error('Gospel API unavailable');
             const [grArr, enArr] = await Promise.all([grRes.json(), enRes.json()]);
@@ -4496,11 +4722,22 @@
                 })
               };
             });
+            if (!verses.length) throw new Error('Empty Gospel response');
             const payload = { sourceMeta: 'TR (Textus Receptus) · WEB', verses };
             this.cache.set(key, payload);
             return payload;
           } catch (err) {
-            return Sanctuary.SEED_DATA.gospels['John:1'];
+            if (Sanctuary.SEED_DATA.gospels[seedKey]) {
+              const s = Sanctuary.SEED_DATA.gospels[seedKey];
+              this.cache.set(key, s);
+              return s;
+            }
+            return {
+              sourceMeta: 'Offline fallback (API unavailable)',
+              offlineNotice: `We could not reach Bolls.life for ${bookName} ${chapterNum} right now. John 1:1–5 remains available offline.`,
+              fallbackAction: { label: 'Open John 1 (Offline)', tab: 'gospels', book: 'John', chapter: 1 },
+              verses: []
+            };
           }
         }
       };
@@ -5317,18 +5554,8 @@
             if (isStale()) break;
 
             if (mode === 'english' || mode === 'bilingual') {
-              if (false && tab === 'quran' && v.globalNum && Sanctuary.AppState.audio.audioTranslation === 'en.walk') {
-                const walkUrl = `https://cdn.islamic.network/quran/audio/192/en.walk/${v.globalNum}.mp3`;
-                const ok = await this.playUrl(walkUrl, sessionId);
-                if (ok) versePlayedOk = true;
-                else if (!isStale()) {
-                  const sOk = await this.speak(v.en, 'en-US');
-                  if (sOk) versePlayedOk = true;
-                }
-              } else {
-                const sOk = await this.speak(v.en, 'en-US');
-                if (sOk) versePlayedOk = true;
-              }
+              const sOk = await this.speak(v.en, 'en-US');
+              if (sOk) versePlayedOk = true;
             }
             if (isStale()) break;
 
@@ -5388,6 +5615,24 @@
          9. Views
       --------------------------------------------------------- */
       Sanctuary.Views = {
+        renderOfflineNotice(message, action) {
+          return `
+            <div class="surface-card p-6 text-center space-y-3">
+              <p class="text-sm text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(message)}</p>
+              ${action ? `<button type="button" class="btn-crimson px-4 py-2 text-xs font-semibold offline-fallback-btn">${Sanctuary.Utils.escapeHtml(action.label)}</button>` : ''}
+            </div>
+          `;
+        },
+        bindOfflineFallback(container, action) {
+          if (!container || !action) return;
+          const btn = container.querySelector('.offline-fallback-btn');
+          if (!btn) return;
+          btn.addEventListener('click', () => {
+            if (action.tab === 'quran') { Sanctuary.AppState.quran.surah = action.surah; Sanctuary.AppState.quran.edition = 'en.pickthall'; Sanctuary.Views.renderQuran(); }
+            else if (action.tab === 'torah') { Sanctuary.AppState.torah.book = action.book; Sanctuary.AppState.torah.chapter = action.chapter; Sanctuary.Views.renderTorah(); }
+            else if (action.tab === 'gospels') { Sanctuary.AppState.gospels.book = action.book; Sanctuary.AppState.gospels.chapter = action.chapter; Sanctuary.Views.renderGospels(); }
+          });
+        },
         renderVerseCard(v, idx, scriptType, displayMode) {
           const dir = scriptType === 'el' ? 'ltr' : 'rtl';
           const textCls = scriptType === 'ar'
@@ -5415,7 +5660,7 @@
             } else if (shouldMask) {
               maskCls = isRevealed ? 'hifz-revealed' : 'hifz-masked';
             }
-            return `<span class="word-token ${scriptType === 'ar' ? 'ar-word' : ''} ${maskCls}" data-vidx="${idx}" data-widx="${wIdx}" data-script="${scriptType}" data-revkey="${revKey}" title="${shouldMask || firstLetterMode ? 'Tap to reveal word' : 'Click to inspect morphology'}">${Sanctuary.Utils.escapeHtml(dispText)}</span>`;
+            return `<span class="word-token ${scriptType === 'ar' ? 'ar-word' : ''} ${maskCls}" data-vidx="${idx}" data-widx="${wIdx}" data-script="${scriptType}" data-revkey="${Sanctuary.Utils.escapeHtml(revKey)}" title="${shouldMask || firstLetterMode ? 'Tap to reveal word' : 'Click to inspect morphology'}">${Sanctuary.Utils.escapeHtml(dispText)}</span>`;
           }).join(' ');
 
           const showOrig = displayMode !== 'en';
@@ -5439,9 +5684,9 @@
                 <div class="flex items-center gap-1.5 flex-wrap">
                   ${isHifz ? `
                     <div class="inline-flex items-center gap-1 mr-1" role="group" aria-label="Memorization mastery">
-                      <button type="button" class="hifz-mastery-btn px-2 py-0.5 rounded-full border text-[10px] font-medium transition ${masteryBtnCls('learning')}" data-mkey="${masteryKey}" data-lvl="learning">Learning</button>
-                      <button type="button" class="hifz-mastery-btn px-2 py-0.5 rounded-full border text-[10px] font-medium transition ${masteryBtnCls('practicing')}" data-mkey="${masteryKey}" data-lvl="practicing">Practicing</button>
-                      <button type="button" class="hifz-mastery-btn px-2 py-0.5 rounded-full border text-[10px] font-medium transition ${masteryBtnCls('memorized')}" data-mkey="${masteryKey}" data-lvl="memorized">Memorized</button>
+                      <button type="button" class="hifz-mastery-btn px-2 py-0.5 rounded-full border text-[10px] font-medium transition ${masteryBtnCls('learning')}" data-mkey="${Sanctuary.Utils.escapeHtml(masteryKey)}" data-lvl="learning">Learning</button>
+                      <button type="button" class="hifz-mastery-btn px-2 py-0.5 rounded-full border text-[10px] font-medium transition ${masteryBtnCls('practicing')}" data-mkey="${Sanctuary.Utils.escapeHtml(masteryKey)}" data-lvl="practicing">Practicing</button>
+                      <button type="button" class="hifz-mastery-btn px-2 py-0.5 rounded-full border text-[10px] font-medium transition ${masteryBtnCls('memorized')}" data-mkey="${Sanctuary.Utils.escapeHtml(masteryKey)}" data-lvl="memorized">Memorized</button>
                     </div>
                     <button type="button" class="btn-outline px-2.5 py-1 text-[11px] hifz-loop-btn" data-vidx="${idx}" title="Loop this ayah for memorization">${Sanctuary.AppState.quran.hifzLoop === 'inf' ? '∞ Loop' : Sanctuary.AppState.quran.hifzLoop + '× Loop'}</button>
                   ` : ''}
@@ -5689,21 +5934,35 @@
             if (e.key === 'Enter') this.runQuranSearch();
           });
 
-          const data = await Sanctuary.DataRegistry.loadQuranSurah(st.surah, st.edition);
-          st.data = data;
-          const vBox = document.getElementById('quranVersesContainer');
-          if (vBox) {
-            const visibleEntries = data.verses
-              .map((v, i) => ({ v, i }))
-              .filter(({ v }) => {
-                if (!isHifz || st.hifzFilter === 'all') return true;
-                const lvl = st.hifzMastery[`${st.surah}:${v.num}`] || 'learning';
-                return lvl === st.hifzFilter;
-              });
-            vBox.innerHTML = visibleEntries.length
-              ? visibleEntries.map(({ v, i }) => this.renderVerseCard(v, i, 'ar', st.displayMode)).join('')
-              : `<div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">No verses match the <strong>${st.hifzFilter}</strong> filter in this Surah yet.</div>`;
-            this.updateHifzProgressUI();
+          try {
+            const data = await Sanctuary.DataRegistry.loadQuranSurah(st.surah, st.edition);
+            st.data = data;
+            const vBox = document.getElementById('quranVersesContainer');
+            if (vBox) {
+              if (data.offlineNotice && (!data.verses || !data.verses.length)) {
+                vBox.innerHTML = this.renderOfflineNotice(data.offlineNotice, data.fallbackAction);
+                this.bindOfflineFallback(vBox, data.fallbackAction);
+              } else {
+                const visibleEntries = data.verses
+                  .map((v, i) => ({ v, i }))
+                  .filter(({ v }) => {
+                    if (!isHifz || st.hifzFilter === 'all') return true;
+                    const lvl = st.hifzMastery[`${st.surah}:${v.num}`] || 'learning';
+                    return lvl === st.hifzFilter;
+                  });
+                vBox.innerHTML = visibleEntries.length
+                  ? visibleEntries.map(({ v, i }) => this.renderVerseCard(v, i, 'ar', st.displayMode)).join('')
+                  : `<div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">No verses match the <strong>${Sanctuary.Utils.escapeHtml(st.hifzFilter)}</strong> filter in this Surah yet.</div>`;
+              }
+              this.updateHifzProgressUI();
+            }
+          } catch (err) {
+            const vBox = document.getElementById('quranVersesContainer');
+            if (vBox) {
+              const fb = { label: 'Open Al-Fatiha (Offline)', tab: 'quran', surah: 1 };
+              vBox.innerHTML = this.renderOfflineNotice('Unable to display this Surah right now. Al-Fatiha (Surah 1) remains available offline.', fb);
+              this.bindOfflineFallback(vBox, fb);
+            }
           }
           Sanctuary.AudioEngine.updateBarUI();
         },
@@ -5737,7 +5996,8 @@
           resBox.classList.remove('hidden');
           resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Searching Al-Quran Cloud...</div>`;
           try {
-            const r = await fetch(`https://api.alquran.cloud/v1/search/${encodeURIComponent(q)}/all/${Sanctuary.AppState.quran.edition}`);
+            const r = await Sanctuary.Utils.fetchWithTimeout(`https://api.alquran.cloud/v1/search/${encodeURIComponent(q)}/all/${Sanctuary.AppState.quran.edition}`, 8000);
+            if (!r.ok) throw new Error('Search unavailable');
             const j = await r.json();
             const matches = (j.data && j.data.matches) ? j.data.matches.slice(0, 12) : [];
             if (!matches.length) {
@@ -5758,20 +6018,26 @@
                 this.renderQuran();
               });
             });
-            // Best-effort inline transliteration fetch for each search hit
-            resBox.querySelectorAll('.qres-btn').forEach(async btn => {
-              const gNum = btn.dataset.global;
-              const slot = btn.querySelector('.qres-translit-slot');
-              if (!gNum || !slot) return;
-              try {
-                const trRes = await fetch(`https://api.alquran.cloud/v1/ayah/${gNum}/en.transliteration`);
-                const trJson = await trRes.json();
-                const trText = trJson && trJson.data && trJson.data.text;
-                if (trText) slot.textContent = trText;
-              } catch (e) {}
-            });
+            // Best-effort inline transliteration fetch, serialized gently to avoid Al-Quran Cloud burst rate-limiting
+            const btns = Array.from(resBox.querySelectorAll('.qres-btn'));
+            (async () => {
+              for (const btn of btns) {
+                if (!document.body.contains(btn)) break;
+                const gNum = btn.dataset.global;
+                const slot = btn.querySelector('.qres-translit-slot');
+                if (!gNum || !slot) continue;
+                try {
+                  const trRes = await Sanctuary.Utils.fetchWithTimeout(`https://api.alquran.cloud/v1/ayah/${encodeURIComponent(gNum)}/en.transliteration`, 5000);
+                  if (!trRes.ok) break;
+                  const trJson = await trRes.json();
+                  const trText = trJson && trJson.data && trJson.data.text;
+                  if (trText) slot.textContent = trText;
+                } catch (e) { break; }
+                await new Promise(resolve => setTimeout(resolve, 150));
+              }
+            })();
           } catch (err) {
-            resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Search requires live internet connection.</div>`;
+            resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Search could not reach Al-Quran Cloud right now. Offline verses remain readable below.</div>`;
           }
         },
 
@@ -5829,11 +6095,25 @@
             btn.addEventListener('click', () => { st.displayMode = btn.dataset.mode; this.renderTorah(); });
           });
 
-          const data = await Sanctuary.DataRegistry.loadTorahChapter(st.book, st.chapter);
-          st.data = data;
-          const vBox = document.getElementById('torahVersesContainer');
-          if (vBox) {
-            vBox.innerHTML = data.verses.map((v, i) => this.renderVerseCard(v, i, 'he', st.displayMode)).join('');
+          try {
+            const data = await Sanctuary.DataRegistry.loadTorahChapter(st.book, st.chapter);
+            st.data = data;
+            const vBox = document.getElementById('torahVersesContainer');
+            if (vBox) {
+              if (data.offlineNotice && (!data.verses || !data.verses.length)) {
+                vBox.innerHTML = this.renderOfflineNotice(data.offlineNotice, data.fallbackAction);
+                this.bindOfflineFallback(vBox, data.fallbackAction);
+              } else {
+                vBox.innerHTML = data.verses.map((v, i) => this.renderVerseCard(v, i, 'he', st.displayMode)).join('');
+              }
+            }
+          } catch (err) {
+            const vBox = document.getElementById('torahVersesContainer');
+            if (vBox) {
+              const fb = { label: 'Open Genesis 1 (Offline)', tab: 'torah', book: 'Genesis', chapter: 1 };
+              vBox.innerHTML = this.renderOfflineNotice('Unable to display this Torah chapter right now. Genesis 1:1–5 remains available offline.', fb);
+              this.bindOfflineFallback(vBox, fb);
+            }
           }
           Sanctuary.AudioEngine.updateBarUI();
         },
@@ -5883,11 +6163,25 @@
             btn.addEventListener('click', () => { st.displayMode = btn.dataset.mode; this.renderGospels(); });
           });
 
-          const data = await Sanctuary.DataRegistry.loadGospelChapter(st.book, st.chapter);
-          st.data = data;
-          const vBox = document.getElementById('gospelVersesContainer');
-          if (vBox) {
-            vBox.innerHTML = data.verses.map((v, i) => this.renderVerseCard(v, i, 'el', st.displayMode)).join('');
+          try {
+            const data = await Sanctuary.DataRegistry.loadGospelChapter(st.book, st.chapter);
+            st.data = data;
+            const vBox = document.getElementById('gospelVersesContainer');
+            if (vBox) {
+              if (data.offlineNotice && (!data.verses || !data.verses.length)) {
+                vBox.innerHTML = this.renderOfflineNotice(data.offlineNotice, data.fallbackAction);
+                this.bindOfflineFallback(vBox, data.fallbackAction);
+              } else {
+                vBox.innerHTML = data.verses.map((v, i) => this.renderVerseCard(v, i, 'el', st.displayMode)).join('');
+              }
+            }
+          } catch (err) {
+            const vBox = document.getElementById('gospelVersesContainer');
+            if (vBox) {
+              const fb = { label: 'Open John 1 (Offline)', tab: 'gospels', book: 'John', chapter: 1 };
+              vBox.innerHTML = this.renderOfflineNotice('Unable to display this Gospel chapter right now. John 1:1–5 remains available offline.', fb);
+              this.bindOfflineFallback(vBox, fb);
+            }
           }
           Sanctuary.AudioEngine.updateBarUI();
         },
@@ -6761,7 +7055,7 @@
                   <div class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)] font-semibold">Four Positional Forms</div>
                   <div class="grid grid-cols-4 gap-2 text-center font-ar text-2xl" dir="rtl">
                     ${['Isolated','Initial','Medial','Final'].map((lbl, fIdx) =>
-                      `<div class="panel-card py-2"><div class="leading-none">${arInfo.forms[fIdx]}</div><div class="font-sans text-[10px] text-[var(--ink-secondary)] mt-1">${lbl}</div></div>`
+                      `<div class="panel-card py-2"><div class="leading-none">${Sanctuary.Utils.escapeHtml(arInfo.forms[fIdx])}</div><div class="font-sans text-[10px] text-[var(--ink-secondary)] mt-1">${lbl}</div></div>`
                     ).join('')}
                   </div>
                 </div>
@@ -6774,7 +7068,7 @@
                 <div class="grid grid-cols-2 gap-2 text-xs">
                   <div class="panel-card p-2.5">
                     <div class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">Gematria Value</div>
-                    <div class="font-semibold mt-0.5 text-[var(--accent-crimson)]">${heInfo.gem}</div>
+                    <div class="font-semibold mt-0.5 text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(heInfo.gem)}</div>
                   </div>
                   <div class="panel-card p-2.5">
                     <div class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">Phonetic Sound</div>
@@ -6784,8 +7078,8 @@
                 <div class="space-y-1.5">
                   <div class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)] font-semibold">Standard &amp; Sofit (Final) Form</div>
                   <div class="grid grid-cols-2 gap-2 text-center font-he text-3xl" dir="rtl">
-                    <div class="panel-card py-2"><div class="leading-none">${heInfo.forms[0]}</div><div class="font-sans text-[10px] text-[var(--ink-secondary)] mt-1">Standard</div></div>
-                    <div class="panel-card py-2"><div class="leading-none">${heInfo.forms[3]}</div><div class="font-sans text-[10px] text-[var(--ink-secondary)] mt-1">Word-Final (Sofit)</div></div>
+                    <div class="panel-card py-2"><div class="leading-none">${Sanctuary.Utils.escapeHtml(heInfo.forms[0])}</div><div class="font-sans text-[10px] text-[var(--ink-secondary)] mt-1">Standard</div></div>
+                    <div class="panel-card py-2"><div class="leading-none">${Sanctuary.Utils.escapeHtml(heInfo.forms[3])}</div><div class="font-sans text-[10px] text-[var(--ink-secondary)] mt-1">Word-Final (Sofit)</div></div>
                   </div>
                 </div>
                 <div class="panel-card p-3 border-l-4 border-l-[var(--accent-brass)] text-xs leading-relaxed">
@@ -6807,9 +7101,9 @@
                 <div class="space-y-1.5">
                   <div class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)] font-semibold">Uppercase / Lowercase / Final</div>
                   <div class="grid grid-cols-3 gap-2 text-center font-el text-2xl">
-                    <div class="panel-card py-2"><div class="leading-none">${elInfo.forms[0]}</div><div class="font-sans text-[10px] text-[var(--ink-secondary)] mt-1">Uppercase</div></div>
-                    <div class="panel-card py-2"><div class="leading-none">${elInfo.forms[1]}</div><div class="font-sans text-[10px] text-[var(--ink-secondary)] mt-1">Lowercase</div></div>
-                    <div class="panel-card py-2"><div class="leading-none">${elInfo.forms[3]}</div><div class="font-sans text-[10px] text-[var(--ink-secondary)] mt-1">Final</div></div>
+                    <div class="panel-card py-2"><div class="leading-none">${Sanctuary.Utils.escapeHtml(elInfo.forms[0])}</div><div class="font-sans text-[10px] text-[var(--ink-secondary)] mt-1">Uppercase</div></div>
+                    <div class="panel-card py-2"><div class="leading-none">${Sanctuary.Utils.escapeHtml(elInfo.forms[1])}</div><div class="font-sans text-[10px] text-[var(--ink-secondary)] mt-1">Lowercase</div></div>
+                    <div class="panel-card py-2"><div class="leading-none">${Sanctuary.Utils.escapeHtml(elInfo.forms[3])}</div><div class="font-sans text-[10px] text-[var(--ink-secondary)] mt-1">Final</div></div>
                   </div>
                 </div>
                 <div class="panel-card p-3 border-l-4 border-l-[var(--accent-brass)] text-xs leading-relaxed">
@@ -6838,18 +7132,18 @@
         },
         drawContemplation() {
           const pool = [
-            { tab: 'quran', surah: 1, verseIdx: 0, label: 'Al-Fatiha 1:1', orig: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', en: 'In the name of Allah, the Beneficent, the Merciful.' },
-            { tab: 'quran', surah: 49, verseIdx: 0, label: 'Al-Hujurat 49:13', orig: 'وَجَعَلْنَٰكُمْ شُعُوبًا وَقَبَآئِلَ لِتَعَارَفُوٓا۟', en: 'And have made you nations and tribes that ye may know one another.' },
-            { tab: 'torah', book: 'Genesis', chapter: 1, verseIdx: 2, label: 'Genesis 1:3', orig: 'וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר', en: 'And God said: "Let there be light." And there was light.' },
-            { tab: 'gospels', book: 'John', chapter: 1, verseIdx: 4, label: 'John 1:5', orig: 'καὶ τὸ φῶς ἐν τῇ σκοτίᾳ φαίνει', en: 'The light shines in the darkness, and the darkness hasn’t overcome it.' }
+            { tab: 'quran', surah: 1, verseIdx: 0, verseNum: 1, label: 'Al-Fatiha 1:1', orig: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', en: 'In the name of Allah, the Beneficent, the Merciful.' },
+            { tab: 'quran', surah: 49, verseIdx: 0, verseNum: 13, label: 'Al-Hujurat 49:13 (excerpt)', orig: 'وَجَعَلْنَٰكُمْ شُعُوبًا وَقَبَآئِلَ لِتَعَارَفُوٓا۟', en: 'And have made you nations and tribes that ye may know one another.' },
+            { tab: 'torah', book: 'Genesis', chapter: 1, verseIdx: 2, verseNum: 3, label: 'Genesis 1:3', orig: 'וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי־אוֹר׃', en: 'And God said: "Let there be light." And there was light.' },
+            { tab: 'gospels', book: 'John', chapter: 1, verseIdx: 4, verseNum: 5, label: 'John 1:5', orig: 'καὶ τὸ φῶς ἐν τῇ σκοτίᾳ φαίνει, καὶ ἡ σκοτία αὐτὸ οὐ κατέλαβεν.', en: 'The light shines in the darkness, and the darkness hasn’t overcome it.' }
           ];
           const pick = pool[Math.floor(Math.random() * pool.length)];
           this.contemplationTarget = pick;
           document.getElementById('contemplationBody').innerHTML = `
             <div class="panel-card p-4 text-center space-y-2">
-              <div class="text-xs font-semibold text-[var(--accent-crimson)]">${pick.label}</div>
-              <div class="${pick.tab === 'torah' ? 'font-he text-3xl' : (pick.tab === 'gospels' ? 'font-el text-2xl' : 'font-ar text-3xl')} leading-relaxed" dir="${pick.tab === 'gospels' ? 'ltr' : 'rtl'}">${pick.orig}</div>
-              <p class="font-serif-body text-sm text-[var(--ink-primary)]">${pick.en}</p>
+              <div class="text-xs font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(pick.label)}</div>
+              <div class="${pick.tab === 'torah' ? 'font-he text-3xl' : (pick.tab === 'gospels' ? 'font-el text-2xl' : 'font-ar text-3xl')} leading-relaxed" dir="${pick.tab === 'gospels' ? 'ltr' : 'rtl'}">${Sanctuary.Utils.escapeHtml(pick.orig)}</div>
+              <p class="font-serif-body text-sm text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(pick.en)}</p>
             </div>
           `;
         },
@@ -7307,7 +7601,13 @@
             if (t.tab === 'gospels') { Sanctuary.AppState.gospels.book = t.book; Sanctuary.AppState.gospels.chapter = t.chapter; }
             Sanctuary.AppState.activeVerseIdx = t.verseIdx;
             this.switchTab(t.tab);
-            setTimeout(() => Sanctuary.AudioEngine.playFrom(t.verseIdx), 600);
+            setTimeout(() => {
+              const vs = Sanctuary.AudioEngine.getCurrentVerses();
+              const foundIdx = t.verseNum ? vs.findIndex(v => Number(v.num) === Number(t.verseNum)) : -1;
+              const idx = foundIdx >= 0 ? foundIdx : t.verseIdx;
+              Sanctuary.AppState.activeVerseIdx = idx;
+              Sanctuary.AudioEngine.playFrom(idx);
+            }, 600);
           });
 
           // Shahadah Modal Audio buttons
