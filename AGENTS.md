@@ -23,7 +23,7 @@ These rules apply to every AI coding agent and contributor working in this repos
 
 ## 3. Scripture Content & AI Teacher Rules
 - **Licensing (all stages, no exceptions):** Use public-domain or verifiably licensed translations, tafsir, and audio only. Log every text/source license in `DECISIONS.md` before bundling or serving it.
-  - **Excluded:** `en.sahih` (Sahih International) is prohibited until a verified license is held.
+  - **Excluded:** `en.sahih` (Sahih International text) and `en.walk` (Ibrahim Walk Sahih International MP3 audio) are prohibited until a verified license is held.
   - **Approved PD/logged sources:** Pickthall (1930), Yusuf Ali (1934 ed.), JPS 1917, World English Bible (WEB), Textus Receptus (TR).
 - **Ethiopian Orthodox / Ge'ez / Amharic:** Deliberate later stage, never framed as a permanent exclusion.
 - **Future AI Teacher (Stage 3 only):** Must cite sources for every answer, state its limits clearly, and direct users to qualified scholars. It never issues fatwa or poses as a religious authority.
@@ -31,12 +31,13 @@ These rules apply to every AI coding agent and contributor working in this repos
 ## 4. Assets, Domains & Hosting
 - **Do not connect Google Drive.** Selected logos and photography are uploaded directly into the repository.
 - **Archived prototype:** Never modify `prototypes/divinerightly-canvas/DivineRIghlyCanvasPrototype`. Keep it untouched as the historical reference.
-- **Stage 1 hosting:** Cloudflare Pages free tier (`*.pages.dev` subdomains). Leave the existing Netlify portfolio untouched.
+- **Stage 1 hosting:** Free static hosting (`apps/divinerightly` deployed to Netlify from GitHub for Stage 1; Cloudflare Pages `*.pages.dev` planned for the other brands unless consolidated on Netlify — confirm before deploying). Leave the existing Netlify portfolio untouched.
 - **Commerce in Stage 1:** Disabled placeholder component only (`<CommerceSlot enabled={false} />`). Do not create Stripe or Lemon Squeezy accounts or add payment SDKs in Stage 1.
 
 ## 5. Architecture & Coding Conventions
 - **Monorepo:** `pnpm` workspaces with `apps/<brand>/` and shared `packages/` (`design-system`, `ui`, `content-schemas`, `commerce`).
-- **Build order:** (1) Foundation → (2) `Collective.Remembering` → (3) `DivineRightly` stabilization (capped: no new features, no backend, no accounts) → (4) `Emuna.Institute` → (5) `PanAfricaConnect`.
+- **Build order:** (1) Foundation (done) → (2) `DivineRightly` stabilization (capped: no new features, no backend, no accounts) → (3) `Collective.Remembering` → (4) `Emuna.Institute` → (5) `PanAfricaConnect`.
+- **Conflict disclosure:** If any recommendation or request conflicts with the critical constraints, state the conflict explicitly instead of quietly complying or quietly refusing.
 - **Separation of concerns:**
   - `src/content/` & `src/data/` hold editable words, metadata, and structured data (validated with Zod schemas from `@yusef-brands/content-schemas`).
   - `src/components/` holds pure reusable UI (`PascalCase.astro` / `PascalCase.tsx`).
