@@ -956,7 +956,7 @@
   <footer class="relative z-10 mx-auto max-w-7xl px-3 sm:px-6 pt-6 pb-28 text-xs text-[var(--ink-secondary)] border-t border-[var(--border-hairline)] mt-8">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <div>DivineRightly · by <span class="font-semibold text-[var(--ink-primary)]">Yusef Emuna</span></div>
-      <div>Contact: <span>[PLACEHOLDER: contact email]</span></div>
+      <div>Contact: <a href="mailto:emunainstitute@gmail.com" class="underline decoration-[var(--border-hairline)] hover:text-[var(--accent-crimson)] transition">emunainstitute@gmail.com</a></div>
     </div>
   </footer>
 
@@ -985,7 +985,7 @@
         <button type="button" id="audioJumpBtn" class="btn-outline px-2 py-1 text-[11px] font-medium hidden sm:inline-flex shrink-0" title="Jump to Active Verse">Locate</button>
         <div class="min-w-0 ms-1 hidden sm:block">
           <div id="audioNowTitle" class="text-xs font-semibold text-[var(--ink-primary)] truncate">Al-Fatiha 1:1</div>
-          <div id="audioNowSub" class="text-[11px] text-[var(--ink-secondary)] truncate">Ready · Uthmani · Pickthall (1930)</div>
+          <div id="audioNowSub" class="text-[11px] text-[var(--ink-secondary)] truncate">Ready · Uthmani · Yusuf Ali (1934)</div>
         </div>
       </div>
 
@@ -1442,8 +1442,8 @@
       --------------------------------------------------------- */
       Sanctuary.Config = {
         quranEditions: [
-          { id: 'en.pickthall', label: 'Pickthall (1930)' },
-          { id: 'en.yusufali', label: 'Yusuf Ali (1934)' }
+          { id: 'en.yusufali', label: 'Yusuf Ali (1934)' },
+          { id: 'en.pickthall', label: 'Pickthall (1930)' }
         ],
         torahBooks: [
           // Torah (Pentateuch — 5 books)
@@ -4793,7 +4793,7 @@
         activeTab: 'quran',
         quran: {
           surah: 1,
-          edition: 'en.pickthall',
+          edition: 'en.yusufali',
           displayMode: 'both',
           subMode: 'explore', // 'explore' | 'memorize'
           hifzMask: 'none',   // 'none' | 'partial' | 'first-letter' | 'all'
@@ -4832,6 +4832,10 @@
       };
 
       try {
+        const savedEdition = localStorage.getItem('sanctuary_quran_edition');
+        if (savedEdition && Sanctuary.Config.quranEditions.some(e => e.id === savedEdition)) {
+          Sanctuary.AppState.quran.edition = savedEdition;
+        }
         const savedTasbih = localStorage.getItem('sanctuary_tasbih');
         if (savedTasbih) Sanctuary.AppState.asma.tasbihCount = parseInt(savedTasbih, 10) || 0;
         const savedMastery = localStorage.getItem('sanctuary_hifz_mastery');
@@ -4857,7 +4861,7 @@
           const key = `quran:${surahNum}:${editionId}`;
           if (this.cache.has(key)) return this.cache.get(key);
 
-          // Immediate verified offline seed for Al-Fatiha (when default Pickthall)
+          // Immediate verified offline seed for Al-Fatiha when Pickthall is selected
           if (surahNum === 1 && editionId === 'en.pickthall' && Sanctuary.SEED_DATA.quran[1]) {
             this.cache.set(key, Sanctuary.SEED_DATA.quran[1]);
             return Sanctuary.SEED_DATA.quran[1];
@@ -4929,7 +4933,13 @@
             return payload;
           } catch (err) {
             if (Sanctuary.SEED_DATA.quran[surahNum]) {
-              return Sanctuary.SEED_DATA.quran[surahNum];
+              const seedEntry = Sanctuary.SEED_DATA.quran[surahNum];
+              if (editionId !== 'en.pickthall') {
+                return Object.assign({}, seedEntry, {
+                  sourceMeta: `${seedEntry.sourceMeta} · Offline Seed Fallback`
+                });
+              }
+              return seedEntry;
             }
             return {
               sourceMeta: 'Offline fallback (API unavailable)',
@@ -6570,7 +6580,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 class="font-display text-2xl sm:text-3xl font-bold leading-none">${isHifz ? 'Hafiz Memorization Studio' : 'Al-Qur\'an Al-Karim'}</h2>
-                  <p class="edition-folio-line mt-1">${isHifz ? 'Active recall · First-letter hints · Range loop · Streak &amp; mastery' : 'Uthmani Script · Live Morphology &amp; Audio Sync'}</p>
+                  <p id="quranSourceMetaLabel" class="edition-folio-line mt-1">${isHifz ? 'Active recall · First-letter hints · Range loop · Streak &amp; mastery' : `Uthmani · ${Sanctuary.Utils.escapeHtml((Sanctuary.Config.quranEditions.find(e => e.id === st.edition) || {}).label || st.edition)} · Live Morphology &amp; Audio Sync`}</p>
                 </div>
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs">
@@ -6659,6 +6669,7 @@
           });
           document.getElementById('qEditionSelect').addEventListener('change', (e) => {
             st.edition = e.target.value;
+            try { localStorage.setItem('sanctuary_quran_edition', st.edition); } catch (err) {}
             this.renderQuran();
           });
           document.getElementById('qJuzSelect').addEventListener('change', (e) => {
@@ -6779,6 +6790,10 @@
           try {
             const data = await Sanctuary.DataRegistry.loadQuranSurah(st.surah, st.edition);
             st.data = data;
+            const metaLbl = document.getElementById('quranSourceMetaLabel');
+            if (metaLbl && !isHifz && data && data.sourceMeta) {
+              metaLbl.textContent = `${data.sourceMeta} · Live Morphology & Audio Sync`;
+            }
             const vBox = document.getElementById('quranVersesContainer');
             if (vBox) {
               if (data.offlineNotice && (!data.verses || !data.verses.length)) {
