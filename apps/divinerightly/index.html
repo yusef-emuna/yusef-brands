@@ -311,60 +311,141 @@
       box-shadow: 0 8px 24px rgba(110, 24, 25, 0.32);
     }
 
-    /* Live Morphology Dock (consolidated single rule set; Phase 3 upgrades to 3-state workbench dock) */
+    /* Phase 3: 3-State Live Morphology Dock (< 1280px) & Desktop Codex Inspector (>= 1280px) */
     .live-morph-dock {
       position: fixed;
-      bottom: 132px;
-      inset-inline-start: 50%;
-      transform: translateX(-50%);
-      width: min(94vw, 980px);
-      z-index: 39;
-      background: rgba(250, 245, 237, 0.96);
-      backdrop-filter: blur(10px);
+      inset-block-end: var(--morph-dock-bottom, 68px);
+      inset-inline: 0;
+      margin-inline: auto;
+      width: min(94vw, 760px);
+      z-index: 41;
+      background: rgba(250, 245, 237, 0.97);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border-hairline);
       border-radius: 14px;
-      box-shadow: 0 8px 26px rgba(36, 28, 23, 0.14);
-      transition: opacity 0.22s ease, transform 0.22s ease, bottom 0.2s ease;
+      box-shadow: 0 10px 30px rgba(36, 28, 23, 0.16);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: opacity 0.2s ease, inset-block-end 0.2s ease, max-height 0.22s ease;
     }
     [data-theme="dark"] .live-morph-dock {
-      background: rgba(28, 24, 21, 0.94);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      background: rgba(28, 24, 21, 0.96);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
     }
     .live-morph-dock.hidden {
-      display: none;
+      display: none !important;
+    }
+    .live-morph-dock[data-state="minimized"] {
+      max-height: 58px;
+      cursor: pointer;
+    }
+    .live-morph-dock[data-state="minimized"]:hover {
+      border-color: var(--accent-crimson);
+    }
+    .live-morph-dock[data-state="expanded"] {
+      max-height: min(44vh, 300px);
+    }
+    .live-morph-dock[data-state="full"] {
+      max-height: min(64vh, 520px);
     }
     .live-morph-dock .letter-tile {
       min-width: 1.9rem;
       padding: 0.22rem 0.38rem;
       border-radius: 8px;
     }
+    .morph-scroll-area {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-gutter: stable;
+    }
+    .desktop-morph-sidebar {
+      max-height: calc(100vh - 15rem);
+      overflow: hidden;
+    }
+    .study-toolbar-btn.hidden {
+      display: none !important;
+    }
+    @media (max-width: 1279px) {
+      #stickyMorphRestoreBtn {
+        display: none !important;
+      }
+    }
+    .desktop-morph-sidebar[data-state="minimized"] {
+      max-height: none;
+    }
+    .morph-ctrl-btn {
+      min-height: 28px;
+      padding: 0.15rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .morph-ctrl-btn:hover {
+      background-color: var(--bg-panel);
+      border-color: var(--accent-crimson);
+    }
+    .morph-ctrl-btn.is-primary {
+      background-color: var(--accent-crimson);
+      color: var(--accent-contrast);
+      border-color: var(--accent-crimson);
+    }
     html {
       scroll-padding-top: 9.5rem;
     }
     @media (max-width: 1023px) {
       .audio-bar {
-        bottom: 68px;
-      }
-      .live-morph-dock {
-        bottom: 68px;
-      }
-      body.audio-bar-open .live-morph-dock {
-        bottom: 168px;
+        inset-block-end: 64px;
       }
       .audio-fab {
         display: none !important;
       }
       body {
-        padding-bottom: 5.5rem;
+        padding-block-end: 5.5rem;
       }
-      body.dock-open,
+      body.morph-minimized,
       body.audio-bar-open {
-        padding-bottom: 14rem;
+        padding-block-end: 10.5rem;
+      }
+      body.morph-minimized.audio-bar-open {
+        padding-block-end: 15.5rem;
+      }
+      body.morph-expanded {
+        padding-block-end: 20rem;
+      }
+      body.morph-full {
+        padding-block-end: 26rem;
       }
     }
-    @media (min-width: 1024px) {
-      body.dock-open {
-        padding-bottom: 13.5rem;
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      body.morph-minimized {
+        padding-block-end: 11rem;
+      }
+      body.morph-expanded {
+        padding-block-end: 20rem;
+      }
+      body.morph-full {
+        padding-block-end: 26rem;
+      }
+    }
+    @media (min-width: 1280px) {
+      /* Direction C Codex Workbench: desktop uses docked right-hand #morphSidebar, never floating bottom dock */
+      .live-morph-dock {
+        display: none !important;
+      }
+      body {
+        padding-block-end: 6.5rem;
       }
     }
 
@@ -731,6 +812,10 @@
             <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="en">EN</button>
           </div>
           <button type="button" id="stickyDisplayMobileBtn" class="study-toolbar-btn md:hidden px-2 text-xs font-serif-body font-bold" title="Text display options" aria-label="Text display options" aria-expanded="false">Aa</button>
+          <button type="button" id="stickyMorphRestoreBtn" class="hidden study-toolbar-btn px-2.5 gap-1.5 text-xs font-medium" title="Show Live Morphology inspector" aria-label="Show Live Morphology inspector">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Morph</span>
+          </button>
           <button type="button" id="stickySearchToggleBtn" class="study-toolbar-btn px-2.5 gap-1.5 text-xs font-medium" title="Search scripture" aria-label="Search scripture" aria-expanded="false">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <span class="hidden sm:inline">Search</span>
@@ -767,28 +852,30 @@
 
   <!-- Main Workspace -->
   <main class="relative z-10 mx-auto max-w-7xl px-3 sm:px-6 py-5">
-    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+    <div id="codexWorkspaceGrid" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
       <!-- Primary Reading Pane -->
       <section id="mainViewport" class="xl:col-span-7 space-y-4">
         <!-- Populated by Window.Sanctuary.Views -->
       </section>
 
-      <!-- Docked / Collapsible Live Morphology Sidebar -->
-      <aside id="morphSidebar" class="xl:col-span-5 xl:sticky xl:top-32 surface-card p-5 space-y-4">
-        <div class="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
-          <div>
-            <h2 class="font-display text-2xl font-bold text-[var(--ink-primary)] leading-tight">Live Morphology</h2>
-            <p class="text-xs text-[var(--ink-secondary)] mt-0.5">Root, grammar, etymology &amp; letter-by-letter breakdown</p>
+      <!-- Direction C: 3-State Desktop Live Morphology Inspector (>= 1280px; < 1280px uses #liveMorphDock) -->
+      <aside id="morphSidebar" data-state="full" class="hidden xl:flex xl:flex-col xl:col-span-5 xl:sticky xl:top-32 surface-card desktop-morph-sidebar" aria-label="Live Morphology Inspector">
+        <div id="morphSidebarHeader" class="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4 py-3 shrink-0">
+          <div class="min-w-0">
+            <h2 class="font-display text-xl font-bold text-[var(--ink-primary)] leading-tight truncate">Live Morphology</h2>
+            <p id="morphSidebarSubtitle" class="text-[11px] text-[var(--ink-secondary)] mt-0.5 truncate">Root, grammar, etymology &amp; letter breakdown</p>
           </div>
-          <div class="flex items-center gap-2">
-            <label class="flex items-center gap-1 text-xs text-[var(--ink-secondary)] cursor-pointer select-none">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <label class="flex items-center gap-1 text-[11px] text-[var(--ink-secondary)] cursor-pointer select-none me-1">
               <input type="checkbox" id="followAudioToggle" checked class="accent-[var(--accent-crimson)]" />
               Follow
             </label>
-            <button type="button" id="toggleMorphBodyBtn" class="btn-outline px-2.5 py-1 text-xs">Hide</button>
+            <button type="button" id="sidebarStateCycleBtn" class="morph-ctrl-btn" title="Switch between Summary and Full context">Summary</button>
+            <button type="button" id="sidebarMinimizeBtn" class="morph-ctrl-btn" title="Minimize inspector to slim bar">Min</button>
+            <button type="button" id="toggleMorphBodyBtn" class="morph-ctrl-btn" title="Hide Live Morphology inspector" aria-label="Hide Live Morphology inspector">✕</button>
           </div>
         </div>
-        <div id="morphContent" class="space-y-4">
+        <div id="morphContent" class="morph-scroll-area p-4 space-y-4">
           <p class="text-sm text-[var(--ink-secondary)] italic">Select a word in the text to inspect its root, grammar, transliteration, etymology, and letter-by-letter breakdown.</p>
         </div>
       </aside>
@@ -840,10 +927,10 @@
     </div>
   </div>
 
-  <!-- Seamless Inline Live Morphology Dock (keeps word & letter breakdown in view with the ayah) -->
-  <div id="liveMorphDock" class="live-morph-dock px-4 sm:px-5 py-3" aria-live="polite">
-    <div id="liveMorphDockBody" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
-      <div class="text-[var(--ink-secondary)] italic">Tap or play any word to follow live morphology &amp; etymology alongside the ayah…</div>
+  <!-- Phase 3: 3-State Live Morphology Dock (< 1280px; hidden / minimized / expanded / full) -->
+  <div id="liveMorphDock" data-state="minimized" class="live-morph-dock" role="region" aria-label="Live Morphology Dock" aria-live="polite">
+    <div id="liveMorphDockBody" class="flex flex-col min-h-0 flex-1 text-sm">
+      <div class="px-3.5 py-2.5 text-xs text-[var(--ink-secondary)] italic">Tap any word to follow live morphology &amp; etymology…</div>
     </div>
   </div>
 
@@ -4645,6 +4732,7 @@
         activeAsmaNum: 1,
         followAudio: true,
         showLiveDock: true,
+        morphState: 'minimized', // 'hidden' | 'minimized' | 'expanded' | 'full'
         audio: {
           playing: false,
           mode: 'bilingual',
@@ -4924,24 +5012,223 @@
         currentChars: [],
         currentScript: 'ar',
         currentLetterIdx: 0,
+        currentMeta: null,
 
-        inspectWord(wordObj, scriptType, activeLetterIdx) {
-          const container = document.getElementById('morphContent');
-          if (!container || !wordObj) return;
+        getTraditionPrompt(tab) {
+          if (tab === 'torah') {
+            return {
+              label: 'Hebrew Torah Morphology',
+              short: 'Tap any Hebrew word to inspect shoresh & etymology',
+              full: 'Tap any Hebrew word in the Torah to inspect its shoresh (root), transliteration, gloss, grammar, and letter breakdown.'
+            };
+          }
+          if (tab === 'gospels') {
+            return {
+              label: 'Koine Greek Morphology',
+              short: 'Tap any Greek word to inspect lemma & etymology',
+              full: 'Tap any Koine Greek word in the Gospels to inspect its lemma, transliteration, gloss, grammar, and letter breakdown.'
+            };
+          }
+          if (tab === 'asma') {
+            return {
+              label: 'Arabic Divine Names',
+              short: 'Tap any Name of Allah to inspect root & letters',
+              full: 'Select any of the 99 Names of Allah to inspect its Arabic triliteral root, semantic field, and letter-by-letter breakdown.'
+            };
+          }
+          return {
+            label: 'Arabic Qur’an Morphology',
+            short: 'Tap any Arabic word to inspect root & etymology',
+            full: 'Select a word in the text to inspect its root, grammar, transliteration, etymology, and letter-by-letter breakdown.'
+          };
+        },
+
+        computeWordMeta(wordObj, scriptType) {
+          const arAssoc = scriptType === 'ar' ? Sanctuary.Utils.buildArabicLiteralAssoc(wordObj) : null;
+          const greekInfo = scriptType === 'el' ? Sanctuary.Utils.analyzeGreekWord(wordObj.t) : null;
+          const hebrewInfo = scriptType === 'he' ? Sanctuary.Utils.analyzeHebrewWord(wordObj.t) : null;
+          const effectiveRoot = arAssoc
+            ? arAssoc.rootKey
+            : ((wordObj.root && wordObj.root !== '—')
+                ? wordObj.root
+                : (greekInfo ? greekInfo.root : (hebrewInfo ? hebrewInfo.root : '—')));
+          const displayTranslit = wordObj.tr || (greekInfo ? greekInfo.tr : (hebrewInfo ? hebrewInfo.tr : ''));
+          const displayGloss = wordObj.g || (greekInfo ? greekInfo.g : (hebrewInfo ? hebrewInfo.g : ''));
+          const displayPos = wordObj.pos || (arAssoc ? arAssoc.pos : (greekInfo ? greekInfo.pos : (hebrewInfo ? hebrewInfo.pos : '—')));
+          const displayNote = arAssoc
+            ? `Literal: ${arAssoc.literal}`
+            : (wordObj.autoNote || (hebrewInfo ? hebrewInfo.etym : (greekInfo ? greekInfo.etym : '')));
+          return { arAssoc, greekInfo, hebrewInfo, effectiveRoot, displayTranslit, displayGloss, displayPos, displayNote };
+        },
+
+        buildRootDetailsHtml(wordObj, meta) {
+          const { arAssoc, greekInfo, hebrewInfo } = meta;
+          if (arAssoc) {
+            const arBorderCls = arAssoc.sourceType === 'lexicon'
+              ? 'border-s-[var(--accent-crimson)]'
+              : (arAssoc.sourceType === 'particle' ? 'border-s-[var(--accent-brass)]' : 'border-s-[var(--ink-secondary)]');
+            const arBadgeCls = arAssoc.sourceType === 'lexicon'
+              ? 'bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30'
+              : (arAssoc.sourceType === 'particle'
+                ? 'bg-[var(--accent-brass)]/15 text-[var(--accent-brass)] border-[var(--accent-brass)]/35'
+                : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-hairline)]');
+            const arAssocChipsHtml = (arAssoc.assoc && arAssoc.assoc.length) ? `
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                ${arAssoc.assoc.map(tag =>
+                  `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(tag)}</span>`
+                ).join('')}
+              </div>
+            ` : '';
+            const arChainHtml = (arAssoc.chain && arAssoc.chain.length > 1) ? `
+              <div class="pt-2 border-t border-[var(--border-hairline)]/60 space-y-1">
+                <div class="text-[10px] uppercase tracking-wider font-semibold text-[var(--ink-secondary)]">Literal Morpheme Chain</div>
+                <div class="flex flex-wrap items-center gap-1 text-[11px]">
+                  ${arAssoc.chain.map((seg, i) => `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border ${seg.role === 'root' ? 'bg-[var(--accent-crimson)]/10 border-[var(--accent-crimson)]/30 font-semibold text-[var(--ink-primary)]' : 'bg-[var(--bg-surface)] border-[var(--border-hairline)] text-[var(--ink-secondary)]'}">
+                      <span class="${seg.role === 'root' ? 'font-ar text-sm text-[var(--accent-crimson)]' : 'font-mono text-[10px]'}">${Sanctuary.Utils.escapeHtml(seg.form)}</span>
+                      <span>“${Sanctuary.Utils.escapeHtml(seg.label)}”</span>
+                    </span>
+                    ${i < arAssoc.chain.length - 1 ? '<span class="text-[var(--ink-secondary)] opacity-60">+</span>' : ''}
+                  `).join('')}
+                </div>
+              </div>
+            ` : '';
+            return `
+              <div class="panel-card p-3.5 text-sm space-y-2.5 border-s-4 ${arBorderCls}">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] uppercase tracking-wider font-semibold ${arBadgeCls}">${Sanctuary.Utils.escapeHtml(arAssoc.sourceLabel)}</span>
+                  <span class="font-ar text-lg font-bold text-[var(--ink-primary)]" dir="rtl">${Sanctuary.Utils.escapeHtml(arAssoc.rootKey)}</span>
+                </div>
+                <div class="space-y-1">
+                  <div class="text-[10px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">Literal Associative Root Image</div>
+                  <p class="font-serif-body text-sm leading-relaxed text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(arAssoc.literal)}</p>
+                </div>
+                ${arAssocChipsHtml}
+                ${arChainHtml}
+                <div class="grid grid-cols-1 gap-1.5 text-xs text-[var(--ink-secondary)] pt-1.5 border-t border-[var(--border-hairline)]/60">
+                  <div><strong class="text-[var(--ink-primary)]">Core Meaning:</strong> ${Sanctuary.Utils.escapeHtml(arAssoc.core)}</div>
+                  <div><strong class="text-[var(--ink-primary)]">Semantic Field:</strong> ${Sanctuary.Utils.escapeHtml(arAssoc.field)}</div>
+                  <div><strong class="text-[var(--ink-primary)]">Pattern (Wazn):</strong> ${Sanctuary.Utils.escapeHtml(arAssoc.wazn)}${arAssoc.waznForce ? ` — <span class="italic">${Sanctuary.Utils.escapeHtml(arAssoc.waznForce)}</span>` : ''}</div>
+                  ${arAssoc.related ? `<div><strong class="text-[var(--ink-primary)]">Related Words:</strong> <span class="font-ar text-sm text-[var(--ink-primary)]" dir="rtl">${Sanctuary.Utils.escapeHtml(arAssoc.related)}</span></div>` : ''}
+                </div>
+                ${arAssoc.note ? `<div class="pt-2 border-t border-[var(--border-hairline)]/70 text-xs italic text-[var(--ink-secondary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(arAssoc.note)}</div>` : ''}
+              </div>
+            `;
+          }
+          if (greekInfo) {
+            return `
+              <div class="panel-card p-3.5 text-sm space-y-2 border-s-4 border-s-[var(--accent-crimson)]">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-[11px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">Koine Greek Morphology &amp; Etymology</div>
+                  <span class="font-el text-base font-bold text-[var(--ink-primary)]" dir="ltr">${Sanctuary.Utils.escapeHtml(greekInfo.root)}</span>
+                </div>
+                ${(wordObj.g || greekInfo.g) ? `<div class="font-serif-body text-sm leading-relaxed text-[var(--ink-primary)]"><strong>English Gloss:</strong> “${Sanctuary.Utils.escapeHtml(wordObj.g || greekInfo.g)}”</div>` : ''}
+                <div class="text-xs text-[var(--ink-secondary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(wordObj.autoNote || greekInfo.etym)}</div>
+              </div>
+            `;
+          }
+          if (hebrewInfo) {
+            return `
+              <div class="panel-card p-3.5 text-sm space-y-2 border-s-4 border-s-[var(--accent-crimson)]">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-[11px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">Hebrew Shoresh &amp; Etymology</div>
+                  <span class="font-he text-lg font-bold text-[var(--ink-primary)]" dir="rtl">${Sanctuary.Utils.escapeHtml(hebrewInfo.root)}</span>
+                </div>
+                ${(wordObj.g || hebrewInfo.g) ? `<div class="font-serif-body text-sm leading-relaxed text-[var(--ink-primary)]"><strong>English Gloss:</strong> “${Sanctuary.Utils.escapeHtml(wordObj.g || hebrewInfo.g)}”</div>` : ''}
+                <div class="text-xs text-[var(--ink-secondary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(wordObj.autoNote || hebrewInfo.etym)}</div>
+              </div>
+            `;
+          }
+          return '';
+        },
+
+        clearForTradition(tab) {
+          this.currentWord = null;
+          this.currentChars = [];
+          this.currentMeta = null;
+          this.currentLetterIdx = 0;
+          this.currentScript = tab === 'torah' ? 'he' : (tab === 'gospels' ? 'el' : 'ar');
+          Sanctuary.SyncEngine.clearHighlights();
+          this.renderCurrent();
+        },
+
+        inspectWord(wordObj, scriptType, activeLetterIdx, opts) {
+          if (!wordObj) return;
           const locale = scriptType === 'ar' ? 'ar' : (scriptType === 'he' ? 'he' : 'el');
           const chars = Sanctuary.Utils.segmentGraphemes(wordObj.t, locale);
           this.currentWord = wordObj;
           this.currentChars = chars;
           this.currentScript = scriptType;
           this.currentLetterIdx = typeof activeLetterIdx === 'number' ? activeLetterIdx : 0;
+          this.currentMeta = this.computeWordMeta(wordObj, scriptType);
 
-          const fontCls = scriptType === 'ar' ? 'font-ar text-4xl sm:text-5xl' : (scriptType === 'he' ? 'font-he text-4xl sm:text-5xl' : 'font-el text-3xl sm:text-4xl');
+          if (opts && opts.fromClick) {
+            const st = Sanctuary.AppState.morphState;
+            if (st === 'hidden' || st === 'minimized') {
+              const target = window.innerWidth >= 1280 ? 'full' : 'expanded';
+              Sanctuary.UI.setMorphState(target, true);
+              return;
+            }
+          }
+          this.renderCurrent();
+        },
 
-          const rootKey = (wordObj.root || '').trim();
-          const arAssoc = scriptType === 'ar' ? Sanctuary.Utils.buildArabicLiteralAssoc(wordObj) : null;
-          const greekInfo = (scriptType === 'el') ? Sanctuary.Utils.analyzeGreekWord(wordObj.t) : null;
-          const hebrewInfo = (scriptType === 'he') ? Sanctuary.Utils.analyzeHebrewWord(wordObj.t) : null;
-          const effectiveRoot = arAssoc ? arAssoc.rootKey : ((wordObj.root && wordObj.root !== '—') ? wordObj.root : (greekInfo ? greekInfo.root : (hebrewInfo ? hebrewInfo.root : '—')));
+        renderCurrent() {
+          const state = Sanctuary.AppState.morphState || 'minimized';
+          this.renderDesktopSidebar(state);
+          this.renderLiveDock(state);
+        },
+
+        renderDesktopSidebar(state) {
+          const container = document.getElementById('morphContent');
+          if (!container) return;
+          const tab = Sanctuary.AppState.activeTab;
+          const prompt = this.getTraditionPrompt(tab);
+          const wordObj = this.currentWord;
+          const scriptType = this.currentScript;
+          const chars = this.currentChars || [];
+          const meta = this.currentMeta;
+
+          if (!wordObj || !meta) {
+            if (state === 'minimized') {
+              container.innerHTML = `
+                <button type="button" id="sidebarMinExpandBtn" class="w-full text-start flex items-center justify-between gap-2 text-xs text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition">
+                  <span class="truncate">${Sanctuary.Utils.escapeHtml(prompt.short)}</span>
+                  <span class="morph-ctrl-btn shrink-0">Expand</span>
+                </button>
+              `;
+              const btn = document.getElementById('sidebarMinExpandBtn');
+              if (btn) btn.onclick = () => Sanctuary.UI.setMorphState('expanded');
+              return;
+            }
+            container.innerHTML = `
+              <div class="panel-card p-4 space-y-1.5 border-s-4 border-s-[var(--accent-olive)]">
+                <div class="text-[11px] uppercase tracking-wider font-semibold text-[var(--accent-olive)]">${Sanctuary.Utils.escapeHtml(prompt.label)}</div>
+                <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(prompt.full)}</p>
+              </div>
+            `;
+            return;
+          }
+
+          const dir = scriptType === 'el' ? 'ltr' : 'rtl';
+          const fontSm = scriptType === 'ar' ? 'font-ar text-2xl' : (scriptType === 'he' ? 'font-he text-2xl' : 'font-el text-xl');
+          const fontLg = scriptType === 'ar' ? 'font-ar text-4xl sm:text-5xl' : (scriptType === 'he' ? 'font-he text-4xl sm:text-5xl' : 'font-el text-3xl sm:text-4xl');
+
+          if (state === 'minimized') {
+            container.innerHTML = `
+              <button type="button" id="sidebarMinExpandBtn" class="w-full text-start flex items-center justify-between gap-3 py-0.5 hover:opacity-90 transition" title="Expand summary">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="${fontSm} font-bold text-[var(--accent-crimson)] leading-none shrink-0" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</span>
+                  <span class="text-xs text-[var(--ink-primary)] font-medium truncate">${meta.displayTranslit ? Sanctuary.Utils.escapeHtml(meta.displayTranslit) + ' · ' : ''}${meta.displayGloss ? '“' + Sanctuary.Utils.escapeHtml(meta.displayGloss) + '”' : ''}</span>
+                </div>
+                <span class="morph-ctrl-btn is-primary shrink-0">Expand</span>
+              </button>
+            `;
+            const btn = document.getElementById('sidebarMinExpandBtn');
+            if (btn) btn.onclick = () => Sanctuary.UI.setMorphState('expanded');
+            return;
+          }
+
           const tilesHtml = chars.map((ch, idx) =>
             `<button type="button" class="letter-tile ${idx === this.currentLetterIdx ? 'active-letter' : ''}" data-lidx="${idx}" title="Tap for deeper letter morphology">
               <span class="${scriptType === 'ar' ? 'font-ar text-2xl' : (scriptType === 'he' ? 'font-he text-2xl' : 'font-el text-xl')} leading-none">${Sanctuary.Utils.escapeHtml(ch)}</span>
@@ -4949,108 +5236,62 @@
             </button>`
           ).join('');
 
-          const arBorderCls = arAssoc && arAssoc.sourceType === 'lexicon'
-            ? 'border-s-[var(--accent-crimson)]'
-            : (arAssoc && arAssoc.sourceType === 'particle' ? 'border-s-[var(--accent-brass)]' : 'border-s-[var(--ink-secondary)]');
-          const arBadgeCls = arAssoc && arAssoc.sourceType === 'lexicon'
-            ? 'bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30'
-            : (arAssoc && arAssoc.sourceType === 'particle'
-              ? 'bg-[var(--accent-brass)]/15 text-[var(--accent-brass)] border-[var(--accent-brass)]/35'
-              : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-hairline)]');
+          if (state === 'expanded') {
+            container.innerHTML = `
+              <div class="panel-card p-3.5 flex items-center gap-3">
+                <div class="${fontSm} text-[var(--accent-crimson)] font-bold leading-none shrink-0" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
+                <div class="min-w-0 flex-1 space-y-0.5">
+                  ${meta.displayTranslit ? `<div class="text-xs italic text-[var(--ink-secondary)] truncate">${Sanctuary.Utils.escapeHtml(meta.displayTranslit)}</div>` : ''}
+                  ${meta.displayGloss ? `<div class="font-serif-body text-sm font-semibold text-[var(--ink-primary)]">“${Sanctuary.Utils.escapeHtml(meta.displayGloss)}”</div>` : ''}
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="panel-card p-2.5">
+                  <div class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">Root / Lemma</div>
+                  <div class="font-semibold mt-0.5 text-[var(--ink-primary)]" dir="${dir}">${Sanctuary.Utils.escapeHtml(meta.effectiveRoot)}</div>
+                </div>
+                <div class="panel-card p-2.5">
+                  <div class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">Grammar / POS</div>
+                  <div class="font-semibold mt-0.5 text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(meta.displayPos)}</div>
+                </div>
+              </div>
+              ${meta.displayNote ? `<p class="text-xs text-[var(--ink-secondary)] leading-relaxed line-clamp-3">${Sanctuary.Utils.escapeHtml(meta.displayNote)}</p>` : ''}
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <button type="button" id="sidebarOpenFullBtn" class="morph-ctrl-btn is-primary">Full Context ↓</button>
+                <button type="button" id="inspectFirstLetterBtn" class="text-xs font-semibold text-[var(--accent-crimson)] hover:underline">Open Deep View</button>
+              </div>
+            `;
+            const fullBtn = document.getElementById('sidebarOpenFullBtn');
+            if (fullBtn) fullBtn.onclick = () => Sanctuary.UI.setMorphState('full');
+            const openBtn = document.getElementById('inspectFirstLetterBtn');
+            if (openBtn) openBtn.onclick = () => Sanctuary.Modals.openLetterMorph(wordObj, chars, this.currentLetterIdx, scriptType);
+            return;
+          }
 
-          const arAssocChipsHtml = (arAssoc && arAssoc.assoc && arAssoc.assoc.length) ? `
-            <div class="flex flex-wrap gap-1.5 pt-0.5">
-              ${arAssoc.assoc.map(tag =>
-                `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(tag)}</span>`
-              ).join('')}
-            </div>
-          ` : '';
-
-          const arChainHtml = (arAssoc && arAssoc.chain && arAssoc.chain.length > 1) ? `
-            <div class="pt-2 border-t border-[var(--border-hairline)]/60 space-y-1">
-              <div class="text-[10px] uppercase tracking-wider font-semibold text-[var(--ink-secondary)]">Literal Morpheme Chain</div>
-              <div class="flex flex-wrap items-center gap-1 text-[11px]">
-                ${arAssoc.chain.map((seg, i) => `
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border ${seg.role === 'root' ? 'bg-[var(--accent-crimson)]/10 border-[var(--accent-crimson)]/30 font-semibold text-[var(--ink-primary)]' : 'bg-[var(--bg-surface)] border-[var(--border-hairline)] text-[var(--ink-secondary)]'}">
-                    <span class="${seg.role === 'root' ? 'font-ar text-sm text-[var(--accent-crimson)]' : 'font-mono text-[10px]'}">${Sanctuary.Utils.escapeHtml(seg.form)}</span>
-                    <span>“${Sanctuary.Utils.escapeHtml(seg.label)}”</span>
-                  </span>
-                  ${i < arAssoc.chain.length - 1 ? '<span class="text-[var(--ink-secondary)] opacity-60">+</span>' : ''}
-                `).join('')}
-              </div>
-            </div>
-          ` : '';
-
-          const rootDetailsHtml = arAssoc ? `
-            <div class="panel-card p-4 text-sm space-y-2.5 border-s-4 ${arBorderCls}">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] uppercase tracking-wider font-semibold ${arBadgeCls}">${Sanctuary.Utils.escapeHtml(arAssoc.sourceLabel)}</span>
-                <span class="font-ar text-lg font-bold text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(arAssoc.rootKey)}</span>
-              </div>
-              <div class="space-y-1">
-                <div class="text-[10px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">Literal Associative Root Image</div>
-                <p class="font-serif-body text-sm leading-relaxed text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(arAssoc.literal)}</p>
-              </div>
-              ${arAssocChipsHtml}
-              ${arChainHtml}
-              <div class="grid grid-cols-1 gap-1.5 text-xs text-[var(--ink-secondary)] pt-1.5 border-t border-[var(--border-hairline)]/60">
-                <div><strong class="text-[var(--ink-primary)]">Core Meaning:</strong> ${Sanctuary.Utils.escapeHtml(arAssoc.core)}</div>
-                <div><strong class="text-[var(--ink-primary)]">Semantic Field:</strong> ${Sanctuary.Utils.escapeHtml(arAssoc.field)}</div>
-                <div><strong class="text-[var(--ink-primary)]">Pattern (Wazn):</strong> ${Sanctuary.Utils.escapeHtml(arAssoc.wazn)}${arAssoc.waznForce ? ` — <span class="italic">${Sanctuary.Utils.escapeHtml(arAssoc.waznForce)}</span>` : ''}</div>
-                ${arAssoc.related ? `<div><strong class="text-[var(--ink-primary)]">Related Words:</strong> <span class="font-ar text-sm text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(arAssoc.related)}</span></div>` : ''}
-              </div>
-              ${arAssoc.note ? `<div class="pt-2 border-t border-[var(--border-hairline)]/70 text-xs italic text-[var(--ink-secondary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(arAssoc.note)}</div>` : ''}
-            </div>
-          ` : (greekInfo ? `
-            <div class="panel-card p-4 text-sm space-y-2.5 border-s-4 border-s-[var(--accent-crimson)]">
-              <div class="flex items-center justify-between gap-2">
-                <div class="text-[11px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">Koine Greek Morphology &amp; Etymology</div>
-                <span class="font-el text-base font-bold text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(greekInfo.root)}</span>
-              </div>
-              ${(wordObj.g || greekInfo.g) ? `<div class="font-serif-body text-sm leading-relaxed text-[var(--ink-primary)]"><strong>English Gloss:</strong> “${Sanctuary.Utils.escapeHtml(wordObj.g || greekInfo.g)}”</div>` : ''}
-              <div class="text-xs text-[var(--ink-secondary)] leading-relaxed">
-                ${Sanctuary.Utils.escapeHtml(wordObj.autoNote || greekInfo.etym)}
-              </div>
-            </div>
-          ` : (hebrewInfo ? `
-            <div class="panel-card p-4 text-sm space-y-2.5 border-s-4 border-s-[var(--accent-crimson)]">
-              <div class="flex items-center justify-between gap-2">
-                <div class="text-[11px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">Hebrew Shoresh &amp; Etymology</div>
-                <span class="font-he text-lg font-bold text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(hebrewInfo.root)}</span>
-              </div>
-              ${(wordObj.g || hebrewInfo.g) ? `<div class="font-serif-body text-sm leading-relaxed text-[var(--ink-primary)]"><strong>English Gloss:</strong> “${Sanctuary.Utils.escapeHtml(wordObj.g || hebrewInfo.g)}”</div>` : ''}
-              <div class="text-xs text-[var(--ink-secondary)] leading-relaxed">
-                ${Sanctuary.Utils.escapeHtml(wordObj.autoNote || hebrewInfo.etym)}
-              </div>
-            </div>
-          ` : ''));
-
-          const displayTranslit = wordObj.tr || (greekInfo ? greekInfo.tr : (hebrewInfo ? hebrewInfo.tr : ''));
-          const displayGloss = wordObj.g || (greekInfo ? greekInfo.g : (hebrewInfo ? hebrewInfo.g : ''));
-
+          const rootDetailsHtml = this.buildRootDetailsHtml(wordObj, meta);
           container.innerHTML = `
             <div class="panel-card p-4 text-center space-y-1.5">
-              <div class="${fontCls} text-[var(--accent-crimson)] font-bold leading-relaxed" dir="${scriptType === 'el' ? 'ltr' : 'rtl'}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
-              ${displayTranslit ? `<div class="text-sm italic text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(displayTranslit)}</div>` : ''}
-              ${displayGloss ? `<div class="font-serif-body text-base font-semibold text-[var(--ink-primary)]">“${Sanctuary.Utils.escapeHtml(displayGloss)}”</div>` : ''}
+              <div class="${fontLg} text-[var(--accent-crimson)] font-bold leading-relaxed" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
+              ${meta.displayTranslit ? `<div class="text-sm italic text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(meta.displayTranslit)}</div>` : ''}
+              ${meta.displayGloss ? `<div class="font-serif-body text-base font-semibold text-[var(--ink-primary)]">“${Sanctuary.Utils.escapeHtml(meta.displayGloss)}”</div>` : ''}
             </div>
             <div class="grid grid-cols-2 gap-2.5 text-sm">
               <div class="panel-card p-3">
                 <div class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">Root / Lemma</div>
-                <div class="font-semibold mt-0.5 text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(effectiveRoot)}</div>
+                <div class="font-semibold mt-0.5 text-[var(--ink-primary)]" dir="${dir}">${Sanctuary.Utils.escapeHtml(meta.effectiveRoot)}</div>
               </div>
               <div class="panel-card p-3">
                 <div class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">Grammar / POS</div>
-                <div class="font-semibold mt-0.5 text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(wordObj.pos || (arAssoc ? arAssoc.pos : (greekInfo ? greekInfo.pos : (hebrewInfo ? hebrewInfo.pos : '—'))))}</div>
+                <div class="font-semibold mt-0.5 text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(meta.displayPos)}</div>
               </div>
             </div>
             ${rootDetailsHtml}
-            <div class="space-y-2">
+            <div class="space-y-2 pb-1">
               <div class="flex items-center justify-between">
                 <div class="text-[11px] uppercase tracking-wider text-[var(--ink-secondary)] font-medium">Tap a Letter Tile (${chars.length})</div>
                 <button type="button" id="inspectFirstLetterBtn" class="text-xs font-semibold text-[var(--accent-crimson)] hover:underline">Open Deep View</button>
               </div>
-              <div class="flex flex-wrap gap-2" dir="${scriptType === 'el' ? 'ltr' : 'rtl'}">${tilesHtml}</div>
+              <div class="flex flex-wrap gap-2" dir="${dir}">${tilesHtml}</div>
             </div>
           `;
 
@@ -5065,52 +5306,162 @@
           if (openBtn) {
             openBtn.onclick = () => Sanctuary.Modals.openLetterMorph(wordObj, chars, this.currentLetterIdx, scriptType);
           }
-
-          this.renderLiveDock(wordObj, chars, scriptType);
         },
 
-        renderLiveDock(wordObj, chars, scriptType) {
+        renderLiveDock(state) {
+          const dock = document.getElementById('liveMorphDock');
           const dockBody = document.getElementById('liveMorphDockBody');
-          if (!dockBody || !wordObj) return;
-          const fontCls = scriptType === 'ar' ? 'font-ar text-3xl' : (scriptType === 'he' ? 'font-he text-3xl' : 'font-el text-2xl');
-          const arAssoc = scriptType === 'ar' ? Sanctuary.Utils.buildArabicLiteralAssoc(wordObj) : null;
-          const hebrewInfo = (scriptType === 'he') ? Sanctuary.Utils.analyzeHebrewWord(wordObj.t) : null;
-          const greekInfo = (scriptType === 'el') ? Sanctuary.Utils.analyzeGreekWord(wordObj.t) : null;
-          const effectiveRoot = arAssoc ? arAssoc.rootKey : ((wordObj.root && wordObj.root !== '—') ? wordObj.root : (hebrewInfo ? hebrewInfo.root : (greekInfo ? greekInfo.root : '—')));
-          const displayTr = wordObj.tr || (hebrewInfo ? hebrewInfo.tr : (greekInfo ? greekInfo.tr : ''));
-          const displayGloss = wordObj.g || (hebrewInfo ? hebrewInfo.g : (greekInfo ? greekInfo.g : ''));
-          const displayPos = wordObj.pos || (arAssoc ? arAssoc.pos : (hebrewInfo ? hebrewInfo.pos : (greekInfo ? greekInfo.pos : '—')));
-          const displayNote = arAssoc
-            ? `Literal: ${arAssoc.literal}`
-            : (wordObj.autoNote || (hebrewInfo ? hebrewInfo.etym : (greekInfo ? greekInfo.etym : '')));
-          const dockBadge = arAssoc ? `<span class="inline-flex items-center px-1.5 py-0.2 rounded-full text-[9px] uppercase tracking-wider font-semibold border ${arAssoc.sourceType === 'lexicon' ? 'bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30' : 'bg-[var(--accent-brass)]/15 text-[var(--accent-brass)] border-[var(--accent-brass)]/35'}">${arAssoc.sourceType === 'lexicon' ? 'Root Lexicon' : (arAssoc.sourceType === 'particle' ? 'Particle' : 'Synthesis')}</span>` : '';
-          const dockChips = (arAssoc && arAssoc.assoc && arAssoc.assoc.length)
-            ? `<div class="hidden sm:flex flex-wrap gap-1 pt-0.5">${arAssoc.assoc.slice(0, 3).map(t => `<span class="px-1.5 py-0 rounded-full text-[9px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(t)}</span>`).join('')}</div>`
+          if (!dock || !dockBody) return;
+          dock.setAttribute('data-state', state);
+
+          const tab = Sanctuary.AppState.activeTab;
+          const prompt = this.getTraditionPrompt(tab);
+          const wordObj = this.currentWord;
+          const scriptType = this.currentScript;
+          const chars = this.currentChars || [];
+          const meta = this.currentMeta;
+
+          if (state === 'hidden') return;
+
+          const dir = scriptType === 'el' ? 'ltr' : 'rtl';
+          const fontMin = scriptType === 'ar' ? 'font-ar text-xl' : (scriptType === 'he' ? 'font-he text-xl' : 'font-el text-lg');
+          const fontMed = scriptType === 'ar' ? 'font-ar text-3xl' : (scriptType === 'he' ? 'font-he text-3xl' : 'font-el text-2xl');
+
+          // STATE 1: MINIMIZED (slim tappable bar freeing the page)
+          if (state === 'minimized') {
+            const leftHtml = (wordObj && meta)
+              ? `<div class="flex items-center gap-2.5 min-w-0 flex-1">
+                   <span class="${fontMin} font-bold text-[var(--accent-crimson)] leading-none shrink-0" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</span>
+                   <span class="text-xs font-semibold text-[var(--ink-primary)] truncate">${meta.displayTranslit ? Sanctuary.Utils.escapeHtml(meta.displayTranslit) : ''}${meta.displayGloss ? (meta.displayTranslit ? ' · ' : '') + '“' + Sanctuary.Utils.escapeHtml(meta.displayGloss) + '”' : ''}</span>
+                   ${meta.effectiveRoot && meta.effectiveRoot !== '—' ? `<span class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--bg-panel)] border border-[var(--border-hairline)] text-[var(--ink-secondary)] shrink-0" dir="${dir}">${Sanctuary.Utils.escapeHtml(meta.effectiveRoot)}</span>` : ''}
+                 </div>`
+              : `<div class="flex items-center gap-2 min-w-0 flex-1">
+                   <span class="inline-flex w-2 h-2 rounded-full bg-[var(--accent-olive)] shrink-0"></span>
+                   <span class="text-xs text-[var(--ink-secondary)] truncate">${Sanctuary.Utils.escapeHtml(prompt.short)}</span>
+                 </div>`;
+
+            dockBody.innerHTML = `
+              <div id="dockMinimizedBar" role="button" tabindex="0" class="flex items-center justify-between gap-2 px-3.5 py-2.5 select-none" aria-label="Expand Live Morphology summary">
+                ${leftHtml}
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="morph-ctrl-btn is-primary">Expand ↑</span>
+                  <button type="button" id="dockCloseBtn" class="morph-ctrl-btn" title="Hide Live Morphology Dock" aria-label="Hide Live Morphology Dock">✕</button>
+                </div>
+              </div>
+            `;
+            const minBar = document.getElementById('dockMinimizedBar');
+            const closeBtn = document.getElementById('dockCloseBtn');
+            if (closeBtn) {
+              closeBtn.onclick = (e) => {
+                e.stopPropagation();
+                Sanctuary.UI.setMorphState('hidden');
+              };
+            }
+            if (minBar) {
+              minBar.onclick = () => Sanctuary.UI.setMorphState('expanded');
+              minBar.onkeydown = (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  Sanctuary.UI.setMorphState('expanded');
+                }
+              };
+            }
+            return;
+          }
+
+          // Empty state for expanded / full when tradition switched and no word tapped yet
+          if (!wordObj || !meta) {
+            dockBody.innerHTML = `
+              <div class="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-[var(--border-hairline)] bg-[var(--bg-panel)]/60 shrink-0">
+                <span class="text-[11px] uppercase tracking-wider font-semibold text-[var(--accent-olive)] truncate">${Sanctuary.Utils.escapeHtml(prompt.label)}</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" id="dockMinBtn" class="morph-ctrl-btn" title="Minimize to slim bar">Min</button>
+                  <button type="button" id="dockCloseBtn" class="morph-ctrl-btn" title="Hide Live Morphology Dock" aria-label="Hide Live Morphology Dock">✕</button>
+                </div>
+              </div>
+              <div class="px-4 py-3 text-xs text-[var(--ink-secondary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(prompt.full)}</div>
+            `;
+            const minBtn = document.getElementById('dockMinBtn');
+            if (minBtn) minBtn.onclick = () => Sanctuary.UI.setMorphState('minimized');
+            const closeBtn = document.getElementById('dockCloseBtn');
+            if (closeBtn) closeBtn.onclick = () => Sanctuary.UI.setMorphState('hidden');
+            return;
+          }
+
+          const { arAssoc, effectiveRoot, displayTranslit, displayGloss, displayPos, displayNote } = meta;
+          const dockBadge = arAssoc
+            ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] uppercase tracking-wider font-semibold border ${arAssoc.sourceType === 'lexicon' ? 'bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30' : 'bg-[var(--accent-brass)]/15 text-[var(--accent-brass)] border-[var(--accent-brass)]/35'}">${arAssoc.sourceType === 'lexicon' ? 'Root Lexicon' : (arAssoc.sourceType === 'particle' ? 'Particle' : 'Synthesis')}</span>`
             : '';
+
           const tilesHtml = chars.map((ch, idx) =>
             `<button type="button" class="letter-tile ${idx === this.currentLetterIdx ? 'active-letter' : ''}" data-lidx="${idx}" title="Tap for deeper letter morphology">
               <span class="${scriptType === 'ar' ? 'font-ar text-xl' : (scriptType === 'he' ? 'font-he text-xl' : 'font-el text-lg')} leading-none">${Sanctuary.Utils.escapeHtml(ch)}</span>
             </button>`
           ).join('');
 
-          dockBody.innerHTML = `
-            <div class="flex items-start gap-3 min-w-0 flex-1">
-              <div class="${fontCls} text-[var(--accent-crimson)] font-bold shrink-0 leading-none pt-0.5" dir="${scriptType === 'el' ? 'ltr' : 'rtl'}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
-              <div class="min-w-0 space-y-0.5">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-sm font-semibold text-[var(--ink-primary)] truncate">${displayTr ? Sanctuary.Utils.escapeHtml(displayTr) + ' · ' : ''}${displayGloss ? '“' + Sanctuary.Utils.escapeHtml(displayGloss) + '”' : ''}</span>
+          // STATE 2: EXPANDED (Summary view + Expand to Full button)
+          if (state === 'expanded') {
+            dockBody.innerHTML = `
+              <div class="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-[var(--border-hairline)] bg-[var(--bg-panel)]/55 shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-[11px] uppercase tracking-wider font-semibold text-[var(--ink-secondary)]">Morphology</span>
                   ${dockBadge}
                 </div>
-                <div class="text-xs text-[var(--ink-secondary)]">Root: <span class="font-semibold text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(effectiveRoot)}</span>${arAssoc ? ' · ' + Sanctuary.Utils.escapeHtml(arAssoc.field) : ''} · ${Sanctuary.Utils.escapeHtml(displayPos)}</div>
-                ${displayNote ? `<div class="text-xs text-[var(--ink-primary)]/90 leading-snug line-clamp-2" title="${Sanctuary.Utils.escapeHtml(displayNote)}">${Sanctuary.Utils.escapeHtml(displayNote)}</div>` : ''}
-                ${dockChips}
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" id="dockFullBtn" class="morph-ctrl-btn is-primary" title="Expand to full context with scrolling">Full Context ↑</button>
+                  <button type="button" id="dockMinBtn" class="morph-ctrl-btn" title="Minimize to slim bar">Min</button>
+                  <button type="button" id="dockCloseBtn" class="morph-ctrl-btn" title="Hide Live Morphology Dock" aria-label="Hide Live Morphology Dock">✕</button>
+                </div>
               </div>
-            </div>
-            <div class="flex items-center gap-2 overflow-x-auto pb-0.5 sm:pb-0 shrink-0">
-              <div class="flex items-center gap-1.5" dir="${scriptType === 'el' ? 'ltr' : 'rtl'}">${tilesHtml}</div>
-              <button type="button" id="dockCloseBtn" class="btn-outline px-2 py-1 text-xs shrink-0" title="Hide Live Morph Dock">✕</button>
-            </div>
-          `;
+              <div class="morph-scroll-area px-3.5 py-2.5 space-y-2">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="${fontMed} text-[var(--accent-crimson)] font-bold shrink-0 leading-none pt-0.5" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
+                  <div class="min-w-0 flex-1 space-y-0.5">
+                    <div class="text-sm font-semibold text-[var(--ink-primary)] truncate">${displayTranslit ? Sanctuary.Utils.escapeHtml(displayTranslit) + ' · ' : ''}${displayGloss ? '“' + Sanctuary.Utils.escapeHtml(displayGloss) + '”' : ''}</div>
+                    <div class="text-xs text-[var(--ink-secondary)]">Root: <span class="font-semibold text-[var(--ink-primary)]" dir="${dir}">${Sanctuary.Utils.escapeHtml(effectiveRoot)}</span>${arAssoc ? ' · ' + Sanctuary.Utils.escapeHtml(arAssoc.field) : ''} · ${Sanctuary.Utils.escapeHtml(displayPos)}</div>
+                    ${displayNote ? `<div class="text-xs text-[var(--ink-primary)]/90 leading-snug line-clamp-2">${Sanctuary.Utils.escapeHtml(displayNote)}</div>` : ''}
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-0.5">
+                  <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" dir="${dir}">${tilesHtml}</div>
+                  <button type="button" id="dockDeepLetterBtn" class="text-[11px] font-semibold text-[var(--accent-crimson)] hover:underline shrink-0">Deep View</button>
+                </div>
+              </div>
+            `;
+          } else {
+            // STATE 3: FULL (Complete etymology & root context, internally scrollable)
+            const rootDetailsHtml = this.buildRootDetailsHtml(wordObj, meta);
+            dockBody.innerHTML = `
+              <div class="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-[var(--border-hairline)] bg-[var(--bg-panel)]/70 shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="${fontMin} font-bold text-[var(--accent-crimson)] leading-none shrink-0" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</span>
+                  <span class="text-xs font-semibold text-[var(--ink-primary)] truncate">${displayTranslit ? Sanctuary.Utils.escapeHtml(displayTranslit) : prompt.label}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" id="dockSummaryBtn" class="morph-ctrl-btn" title="Collapse to summary view">Summary ↓</button>
+                  <button type="button" id="dockMinBtn" class="morph-ctrl-btn" title="Minimize to slim bar">Min</button>
+                  <button type="button" id="dockCloseBtn" class="morph-ctrl-btn" title="Hide Live Morphology Dock" aria-label="Hide Live Morphology Dock">✕</button>
+                </div>
+              </div>
+              <div class="morph-scroll-area px-3.5 py-3 space-y-3">
+                <div class="panel-card p-3 flex items-center justify-between gap-3">
+                  <div class="min-w-0 space-y-0.5">
+                    ${displayGloss ? `<div class="font-serif-body text-base font-semibold text-[var(--ink-primary)]">“${Sanctuary.Utils.escapeHtml(displayGloss)}”</div>` : ''}
+                    <div class="text-xs text-[var(--ink-secondary)]">Root: <strong class="text-[var(--ink-primary)]" dir="${dir}">${Sanctuary.Utils.escapeHtml(effectiveRoot)}</strong> · ${Sanctuary.Utils.escapeHtml(displayPos)}</div>
+                  </div>
+                  <div class="${fontMed} text-[var(--accent-crimson)] font-bold shrink-0 leading-none" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
+                </div>
+                ${rootDetailsHtml}
+                <div class="space-y-1.5 pb-1">
+                  <div class="flex items-center justify-between">
+                    <div class="text-[11px] uppercase tracking-wider text-[var(--ink-secondary)] font-medium">Letter Breakdown (${chars.length})</div>
+                    <button type="button" id="dockDeepLetterBtn" class="text-xs font-semibold text-[var(--accent-crimson)] hover:underline">Open Deep View</button>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5" dir="${dir}">${tilesHtml}</div>
+                </div>
+              </div>
+            `;
+          }
 
           dockBody.querySelectorAll('.letter-tile').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -5119,10 +5470,16 @@
               Sanctuary.Modals.openLetterMorph(wordObj, chars, li, scriptType);
             });
           });
+          const fullBtn = document.getElementById('dockFullBtn');
+          if (fullBtn) fullBtn.onclick = () => Sanctuary.UI.setMorphState('full');
+          const sumBtn = document.getElementById('dockSummaryBtn');
+          if (sumBtn) sumBtn.onclick = () => Sanctuary.UI.setMorphState('expanded');
+          const minBtn = document.getElementById('dockMinBtn');
+          if (minBtn) minBtn.onclick = () => Sanctuary.UI.setMorphState('minimized');
           const closeBtn = document.getElementById('dockCloseBtn');
-          if (closeBtn) {
-            closeBtn.onclick = () => Sanctuary.UI.setLiveDockVisible(false);
-          }
+          if (closeBtn) closeBtn.onclick = () => Sanctuary.UI.setMorphState('hidden');
+          const deepBtn = document.getElementById('dockDeepLetterBtn');
+          if (deepBtn) deepBtn.onclick = () => Sanctuary.Modals.openLetterMorph(wordObj, chars, this.currentLetterIdx, scriptType);
         },
 
         inspectAsma(n) {
@@ -5136,7 +5493,7 @@
             pos: `Divine Name · ${n[4]} (#${n[0]})`,
             autoNote: auto.note
           };
-          this.inspectWord(wordObj, 'ar', 0);
+          this.inspectWord(wordObj, 'ar', 0, { fromClick: true });
         },
 
         highlightLetterTile(lidx) {
@@ -7404,28 +7761,126 @@
           this.setTextScale(cur + delta);
         },
 
-        setLiveDockVisible(visible, persist) {
-          Sanctuary.AppState.showLiveDock = !!visible;
-          const dock = document.getElementById('liveMorphDock');
-          const btn = document.getElementById('toggleLiveDockBtn');
-          const thumbMorph = document.getElementById('thumbMorphBtn');
-          const hideForTab = Sanctuary.AppState.activeTab === 'arabic' || Sanctuary.AppState.activeTab === 'library';
-          if (dock) dock.classList.toggle('hidden', !visible || hideForTab);
-          document.body.classList.toggle('dock-open', !!visible && !hideForTab);
-          if (btn) {
-            btn.classList.toggle('bg-[var(--accent-crimson)]', !!visible);
-            btn.classList.toggle('text-[var(--accent-contrast)]', !!visible);
-          }
-          if (thumbMorph) {
-            thumbMorph.classList.toggle('is-active', !!visible);
-            thumbMorph.setAttribute('aria-pressed', visible ? 'true' : 'false');
-          }
-          if (persist !== false) {
-            try { localStorage.setItem('sanctuary_show_live_dock', visible ? '1' : '0'); } catch (e) {}
-          }
+        getTraditionGroup(tab) {
+          if (tab === 'quran' || tab === 'asma') return 'islam';
+          if (tab === 'torah') return 'judaism';
+          if (tab === 'gospels') return 'gospels';
+          return 'utility';
         },
 
-        setAudioBarVisible(visible) {
+        updateDockOffset() {
+          const compute = () => {
+            const isMobileThumb = window.innerWidth < 1024;
+            const bar = document.getElementById('floatingAudioBar');
+            const audioOpen = bar && !bar.classList.contains('hidden');
+            let bottomPx = isMobileThumb ? 64 : 16;
+            if (audioOpen) {
+              const rectH = Math.ceil(bar.getBoundingClientRect().height || bar.offsetHeight || (isMobileThumb ? 124 : 58));
+              bottomPx = (isMobileThumb ? 64 : 16) + rectH + 12;
+            }
+            document.documentElement.style.setProperty('--morph-dock-bottom', `${bottomPx}px`);
+          };
+          compute();
+          requestAnimationFrame(compute);
+        },
+
+        setMorphState(state, persist, skipAudioCheck) {
+          const valid = ['hidden', 'minimized', 'expanded', 'full'];
+          const next = valid.includes(state) ? state : 'minimized';
+          Sanctuary.AppState.morphState = next;
+          const visible = next !== 'hidden';
+          Sanctuary.AppState.showLiveDock = visible;
+
+          const tab = Sanctuary.AppState.activeTab;
+          const hideForTab = tab === 'arabic' || tab === 'library';
+          const effectiveVisible = visible && !hideForTab;
+
+          // Prevent mobile/tablet double-sheet overlap: opening expanded/full Morph hides Audio Bar on < 1024px
+          if (!skipAudioCheck && window.innerWidth < 1024 && (next === 'expanded' || next === 'full') && !hideForTab) {
+            const bar = document.getElementById('floatingAudioBar');
+            if (bar && !bar.classList.contains('hidden')) {
+              this.setAudioBarVisible(false, true);
+            }
+          }
+
+          // Update < 1280px floating dock
+          const dock = document.getElementById('liveMorphDock');
+          if (dock) {
+            dock.setAttribute('data-state', next);
+            dock.classList.toggle('hidden', !effectiveVisible);
+          }
+
+          // Update >= 1280px Desktop Codex Inspector sidebar + reading pane span
+          const sidebar = document.getElementById('morphSidebar');
+          const viewport = document.getElementById('mainViewport');
+          const restoreBtn = document.getElementById('stickyMorphRestoreBtn');
+          const cycleBtn = document.getElementById('sidebarStateCycleBtn');
+          const minBtn = document.getElementById('sidebarMinimizeBtn');
+          const subLbl = document.getElementById('morphSidebarSubtitle');
+          if (sidebar && viewport) {
+            sidebar.setAttribute('data-state', next);
+            sidebar.classList.toggle('xl:flex', effectiveVisible);
+            sidebar.classList.toggle('xl:hidden', !effectiveVisible);
+            sidebar.classList.toggle('xl:col-span-5', effectiveVisible && next !== 'minimized');
+            sidebar.classList.toggle('xl:col-span-4', effectiveVisible && next === 'minimized');
+
+            viewport.classList.toggle('xl:col-span-7', effectiveVisible && next !== 'minimized');
+            viewport.classList.toggle('xl:col-span-8', effectiveVisible && next === 'minimized');
+            viewport.classList.toggle('xl:col-span-12', !effectiveVisible);
+            viewport.classList.toggle('max-w-4xl', !effectiveVisible && !hideForTab);
+            viewport.classList.toggle('mx-auto', !effectiveVisible && !hideForTab);
+            viewport.classList.toggle('w-full', !effectiveVisible && !hideForTab);
+          }
+          if (restoreBtn) {
+            const showRestore = !visible && !hideForTab;
+            restoreBtn.classList.toggle('hidden', !showRestore);
+            restoreBtn.classList.toggle('xl:inline-flex', showRestore);
+          }
+          if (cycleBtn) {
+            cycleBtn.textContent = next === 'full' ? 'Summary' : 'Full';
+            cycleBtn.classList.toggle('hidden', next === 'minimized');
+          }
+          if (minBtn) {
+            minBtn.textContent = next === 'minimized' ? 'Expand' : 'Min';
+          }
+          if (subLbl) {
+            subLbl.classList.toggle('hidden', next === 'minimized');
+          }
+
+          // Body padding classes to guarantee bottom verse never sits trapped beneath dock
+          document.body.classList.toggle('dock-open', effectiveVisible);
+          document.body.classList.toggle('morph-minimized', effectiveVisible && next === 'minimized');
+          document.body.classList.toggle('morph-expanded', effectiveVisible && next === 'expanded');
+          document.body.classList.toggle('morph-full', effectiveVisible && next === 'full');
+
+          // Audio bar Morph button + mobile thumb bar Morph button state
+          const btn = document.getElementById('toggleLiveDockBtn');
+          const thumbMorph = document.getElementById('thumbMorphBtn');
+          if (btn) {
+            btn.classList.toggle('bg-[var(--accent-crimson)]', visible);
+            btn.classList.toggle('text-[var(--accent-contrast)]', visible);
+          }
+          if (thumbMorph) {
+            thumbMorph.classList.toggle('is-active', effectiveVisible);
+            thumbMorph.setAttribute('aria-pressed', effectiveVisible ? 'true' : 'false');
+          }
+
+          if (persist !== false) {
+            try {
+              localStorage.setItem('sanctuary_morph_state', next);
+              localStorage.setItem('sanctuary_show_live_dock', visible ? '1' : '0');
+            } catch (e) {}
+          }
+
+          Sanctuary.MorphEngine.renderCurrent();
+          this.updateDockOffset();
+        },
+
+        setLiveDockVisible(visible, persist) {
+          this.setMorphState(visible ? (window.innerWidth >= 1280 ? 'full' : 'expanded') : 'hidden', persist);
+        },
+
+        setAudioBarVisible(visible, skipMorphCheck) {
           const bar = document.getElementById('floatingAudioBar');
           const fab = document.getElementById('audioCornerFab');
           const thumbAudio = document.getElementById('thumbAudioBtn');
@@ -7439,6 +7894,14 @@
             thumbAudio.classList.toggle('is-active', !!visible);
             thumbAudio.setAttribute('aria-pressed', visible ? 'true' : 'false');
           }
+          // On < 1024px, opening audio steps expanded/full Morph down to slim minimized bar so sheets never double-stack
+          if (!skipMorphCheck && visible && window.innerWidth < 1024) {
+            if (Sanctuary.AppState.morphState === 'expanded' || Sanctuary.AppState.morphState === 'full') {
+              this.setMorphState('minimized', false, true);
+              return;
+            }
+          }
+          this.updateDockOffset();
         },
 
         setMoreSheetOpen(open) {
@@ -7723,6 +8186,8 @@
         },
 
         switchTab(tab) {
+          const prevGroup = this.getTraditionGroup(Sanctuary.AppState.activeTab);
+          const nextGroup = this.getTraditionGroup(tab);
           const isIslamTab = tab === 'quran' || tab === 'asma' || tab === 'arabic' || tab === 'library';
           Sanctuary.AppState.activeTab = tab;
           document.querySelectorAll('.nav-tab').forEach(b => {
@@ -7731,13 +8196,13 @@
           });
           this.syncQuranDropdownState();
           this.closeAllDropdowns();
-          const dock = document.getElementById('liveMorphDock');
-          if (dock && Sanctuary.AppState.showLiveDock) {
-            dock.classList.toggle('hidden', tab === 'arabic' || tab === 'library');
-          }
           Sanctuary.AudioEngine.stop();
           this.setMoreSheetOpen(false);
           this.setStickySearchOpen(false);
+          if (prevGroup !== nextGroup) {
+            Sanctuary.MorphEngine.clearForTradition(tab);
+          }
+          this.setMorphState(Sanctuary.AppState.morphState, false, true);
           if (tab === 'quran') Sanctuary.Views.renderQuran();
           else if (tab === 'torah') Sanctuary.Views.renderTorah();
           else if (tab === 'gospels') Sanctuary.Views.renderGospels();
@@ -7839,7 +8304,10 @@
           }
 
           document.addEventListener('click', () => this.closeAllDropdowns());
-          window.addEventListener('resize', () => this.closeAllDropdowns());
+          window.addEventListener('resize', () => {
+            this.closeAllDropdowns();
+            this.updateDockOffset();
+          });
           window.addEventListener('scroll', () => this.closeAllDropdowns(), { passive: true });
 
           // Other main nav tabs
@@ -7918,7 +8386,7 @@
               if (v && v.words && v.words[widx]) {
                 Sanctuary.SyncEngine.clearHighlights();
                 wordEl.classList.add('active-word');
-                Sanctuary.MorphEngine.inspectWord(v.words[widx], script, 0);
+                Sanctuary.MorphEngine.inspectWord(v.words[widx], script, 0, { fromClick: true });
               }
               return;
             }
@@ -7933,17 +8401,37 @@
           document.getElementById('followAudioToggle').addEventListener('change', (e) => {
             Sanctuary.AppState.followAudio = e.target.checked;
           });
-          document.getElementById('toggleMorphBodyBtn').addEventListener('click', (e) => {
-            const body = document.getElementById('morphContent');
-            const hidden = body.classList.toggle('hidden');
-            e.target.textContent = hidden ? 'Show' : 'Hide';
-          });
+          const sbCycle = document.getElementById('sidebarStateCycleBtn');
+          if (sbCycle) {
+            sbCycle.addEventListener('click', () => {
+              const cur = Sanctuary.AppState.morphState;
+              this.setMorphState(cur === 'full' ? 'expanded' : 'full');
+            });
+          }
+          const sbMin = document.getElementById('sidebarMinimizeBtn');
+          if (sbMin) {
+            sbMin.addEventListener('click', () => {
+              const cur = Sanctuary.AppState.morphState;
+              this.setMorphState(cur === 'minimized' ? 'expanded' : 'minimized');
+            });
+          }
+          const sbHide = document.getElementById('toggleMorphBodyBtn');
+          if (sbHide) {
+            sbHide.addEventListener('click', () => this.setMorphState('hidden'));
+          }
+          const stMorphRestore = document.getElementById('stickyMorphRestoreBtn');
+          if (stMorphRestore) {
+            stMorphRestore.addEventListener('click', () => this.setMorphState('full'));
+          }
 
-          // Inline Live Morph Dock toggle
+          // Audio Bar Morph button toggle (cycles cleanly)
           const toggleDockBtn = document.getElementById('toggleLiveDockBtn');
           if (toggleDockBtn) {
             toggleDockBtn.addEventListener('click', () => {
-              this.setLiveDockVisible(!Sanctuary.AppState.showLiveDock);
+              const cur = Sanctuary.AppState.morphState;
+              if (cur === 'hidden') this.setMorphState(window.innerWidth >= 1280 ? 'full' : 'expanded');
+              else if (cur === 'minimized') this.setMorphState('expanded');
+              else this.setMorphState('hidden');
             });
           }
 
@@ -8062,7 +8550,12 @@
           });
           if (tMorph) tMorph.addEventListener('click', () => {
             this.setMoreSheetOpen(false);
-            this.setLiveDockVisible(!Sanctuary.AppState.showLiveDock);
+            const cur = Sanctuary.AppState.morphState;
+            if (cur === 'hidden' || cur === 'minimized') {
+              this.setMorphState('expanded');
+            } else {
+              this.setMorphState('hidden');
+            }
           });
           if (tMore) tMore.addEventListener('click', () => {
             const sheet = document.getElementById('mobileMoreSheet');
@@ -8221,19 +8714,24 @@
       Sanctuary.Bootstrap = function () {
         Sanctuary.UI.bindEvents();
         const isCompactViewport = window.innerWidth < 1024;
-        let dockPref = !isCompactViewport;
+        const isDesktopCodex = window.innerWidth >= 1280;
+        let morphPref = isDesktopCodex ? 'full' : 'minimized';
         try {
-          const savedDock = localStorage.getItem('sanctuary_show_live_dock');
-          if (savedDock === '0') dockPref = false;
-          else if (savedDock === '1') dockPref = true;
+          const savedState = localStorage.getItem('sanctuary_morph_state');
+          if (['hidden', 'minimized', 'expanded', 'full'].includes(savedState)) {
+            morphPref = savedState;
+          } else {
+            const savedDock = localStorage.getItem('sanctuary_show_live_dock');
+            if (savedDock === '0') morphPref = 'hidden';
+          }
         } catch (e) {}
-        Sanctuary.UI.setAudioBarVisible(!isCompactViewport);
-        Sanctuary.UI.setLiveDockVisible(dockPref, false);
+        Sanctuary.UI.setAudioBarVisible(!isCompactViewport, true);
         Sanctuary.Views.renderQuran();
         Sanctuary.UI.syncStudyToolbar();
         // Pre-populate Live Morphology with Bismi (Al-Fatiha 1:1)
         const firstWord = Sanctuary.SEED_DATA.quran[1].verses[0].words[0];
         Sanctuary.MorphEngine.inspectWord(firstWord, 'ar', 0);
+        Sanctuary.UI.setMorphState(morphPref, false, true);
       };
 
       if (document.readyState === 'loading') {
