@@ -275,27 +275,77 @@
       transform: translateY(-2px) scale(1.06);
     }
 
-    /* Persistent Floating Audio Bar (stays fixed as user scrolls) */
+    /* Persistent Floating Audio Bar (stays fixed as user scrolls; Phase 4 adds scrubber & word navigation) */
     .audio-bar {
       position: fixed;
-      bottom: 14px;
-      inset-inline-start: 50%;
-      transform: translateX(-50%);
+      inset-block-end: 14px;
+      inset-inline: 0;
+      margin-inline: auto;
       width: min(94vw, 980px);
       z-index: 40;
-      background: rgba(250, 245, 237, 0.96);
+      background: rgba(250, 245, 237, 0.97);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border-hairline);
       border-radius: 14px;
       box-shadow: 0 10px 30px rgba(36, 28, 23, 0.16);
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transition: opacity 0.22s ease;
     }
     [data-theme="dark"] .audio-bar {
-      background: rgba(28, 24, 21, 0.94);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48);
+      background: rgba(28, 24, 21, 0.96);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
     }
     .audio-bar.hidden {
-      display: none;
+      display: none !important;
+    }
+    .audio-scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(
+        to right,
+        var(--accent-crimson) 0%,
+        var(--accent-crimson) var(--scrub-pct, 0%),
+        color-mix(in srgb, var(--border-hairline) 85%, transparent) var(--scrub-pct, 0%),
+        color-mix(in srgb, var(--border-hairline) 85%, transparent) 100%
+      );
+      cursor: pointer;
+      outline-offset: 3px;
+    }
+    .audio-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: var(--accent-crimson);
+      border: 2px solid var(--bg-surface);
+      box-shadow: 0 1px 4px rgba(36, 28, 23, 0.3);
+      transition: transform 0.12s ease;
+    }
+    .audio-scrubber::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    .audio-scrubber::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: var(--accent-crimson);
+      border: 2px solid var(--bg-surface);
+      box-shadow: 0 1px 4px rgba(36, 28, 23, 0.3);
+    }
+    .sync-estimate-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.1rem 0.45rem;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: color-mix(in srgb, var(--accent-olive) 12%, var(--bg-canvas));
+      color: var(--accent-olive);
+      border: 1px solid color-mix(in srgb, var(--accent-olive) 32%, transparent);
+      white-space: nowrap;
     }
 
     /* Minimized Audio Corner FAB */
@@ -363,11 +413,16 @@
       scrollbar-gutter: stable;
     }
     .desktop-morph-sidebar {
-      max-height: calc(100vh - 15rem);
+      max-height: calc(100vh - 17rem);
       overflow: hidden;
     }
     .study-toolbar-btn.hidden {
       display: none !important;
+    }
+    @media (min-width: 768px) {
+      #stickyDisplayMobileBtn {
+        display: none !important;
+      }
     }
     @media (max-width: 1279px) {
       #stickyMorphRestoreBtn {
@@ -414,12 +469,11 @@
       body {
         padding-block-end: 5.5rem;
       }
-      body.morph-minimized,
-      body.audio-bar-open {
-        padding-block-end: 10.5rem;
+      body.morph-minimized {
+        padding-block-end: 9.5rem;
       }
-      body.morph-minimized.audio-bar-open {
-        padding-block-end: 15.5rem;
+      body.audio-bar-open {
+        padding-block-end: 14.5rem;
       }
       body.morph-expanded {
         padding-block-end: 20rem;
@@ -429,8 +483,9 @@
       }
     }
     @media (min-width: 1024px) and (max-width: 1279px) {
+      body.audio-bar-open,
       body.morph-minimized {
-        padding-block-end: 11rem;
+        padding-block-end: 10rem;
       }
       body.morph-expanded {
         padding-block-end: 20rem;
@@ -445,7 +500,7 @@
         display: none !important;
       }
       body {
-        padding-block-end: 6.5rem;
+        padding-block-end: 8.5rem;
       }
     }
 
@@ -889,40 +944,56 @@
     </div>
   </footer>
 
-  <!-- Persistent Floating Audio Player -->
-  <div id="floatingAudioBar" class="audio-bar px-3 sm:px-4 py-2.5">
+  <!-- Persistent Floating Audio Player (Phase 4: Scrubber + Verse/Word Skip + Estimated Sync Badge) -->
+  <div id="floatingAudioBar" class="audio-bar px-3 sm:px-4 py-2 space-y-2" role="region" aria-label="Scripture Audio Player">
+    <!-- Scrubber & Honest Sync Status Row -->
+    <div class="flex items-center gap-2">
+      <span id="audioTimeCur" class="text-[10px] font-mono tabular-nums text-[var(--ink-secondary)] min-w-[2.2rem] shrink-0">0:00</span>
+      <input type="range" id="audioScrubInput" class="audio-scrubber flex-1 min-w-0" min="0" max="1000" value="0" step="1" aria-label="Seek within active verse" />
+      <span id="audioTimeDur" class="text-[10px] font-mono tabular-nums text-[var(--ink-secondary)] min-w-[3.4rem] text-end shrink-0">Word 1/4</span>
+      <span id="audioSyncBadge" class="sync-estimate-badge shrink-0" title="Word highlight timing is estimated from grapheme length or speech progress until verified per-word timestamps land in Track 2.">Estimated sync</span>
+    </div>
+
+    <!-- Transport, Word Skip & Playback Settings Row -->
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
       <!-- Transport & Now Playing -->
-      <div class="flex items-center gap-2 min-w-0">
-        <button type="button" id="audioPrevBtn" class="btn-outline px-2.5 py-1.5 text-[11px] font-medium" title="Previous Verse">Prev</button>
-        <button type="button" id="audioPlayBtn" class="btn-crimson px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 min-w-[74px] justify-center">
+      <div class="flex items-center gap-1.5 min-w-0 flex-wrap sm:flex-nowrap">
+        <button type="button" id="audioPrevBtn" class="btn-outline px-2 py-1 text-[11px] font-medium shrink-0" title="Previous Verse" aria-label="Previous Verse">Prev</button>
+        <button type="button" id="audioPrevWordBtn" class="btn-outline px-2 py-1 text-[11px] font-medium shrink-0" title="Previous Word" aria-label="Previous Word">‹ W</button>
+        <button type="button" id="audioPlayBtn" class="btn-crimson px-3 py-1 text-xs font-semibold flex items-center gap-1.5 min-w-[66px] justify-center shrink-0">
           <span id="audioPlayLabel">Play</span>
         </button>
-        <button type="button" id="audioNextBtn" class="btn-outline px-2.5 py-1.5 text-[11px] font-medium" title="Next Verse">Next</button>
-        <button type="button" id="audioStopBtn" class="btn-outline px-2.5 py-1.5 text-[11px] font-medium" title="Stop">Stop</button>
-        <button type="button" id="audioJumpBtn" class="btn-outline px-2.5 py-1.5 text-[11px] font-medium hidden sm:inline-flex" title="Jump to Active Verse">Locate</button>
-        <div class="min-w-0 ms-1">
+        <button type="button" id="audioNextWordBtn" class="btn-outline px-2 py-1 text-[11px] font-medium shrink-0" title="Next Word" aria-label="Next Word">W ›</button>
+        <button type="button" id="audioNextBtn" class="btn-outline px-2 py-1 text-[11px] font-medium shrink-0" title="Next Verse" aria-label="Next Verse">Next</button>
+        <button type="button" id="audioStopBtn" class="btn-outline px-2 py-1 text-[11px] font-medium shrink-0" title="Stop" aria-label="Stop">Stop</button>
+        <button type="button" id="audioJumpBtn" class="btn-outline px-2 py-1 text-[11px] font-medium hidden sm:inline-flex shrink-0" title="Jump to Active Verse">Locate</button>
+        <div class="min-w-0 ms-1 hidden sm:block">
           <div id="audioNowTitle" class="text-xs font-semibold text-[var(--ink-primary)] truncate">Al-Fatiha 1:1</div>
           <div id="audioNowSub" class="text-[11px] text-[var(--ink-secondary)] truncate">Ready · Uthmani · Pickthall (1930)</div>
         </div>
       </div>
 
       <!-- Modes, Speed & Minimize -->
-      <div class="flex items-center gap-1.5 flex-wrap lg:flex-nowrap justify-end">
-        <button type="button" id="toggleLiveDockBtn" class="btn-outline px-2 py-1 text-[11px] bg-[var(--accent-crimson)] text-[var(--accent-contrast)]" title="Toggle Inline Live Morphology Dock">Morph</button>
-        <select id="audioModeSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-1 text-[11px] text-[var(--ink-primary)]" title="Playback Mode">
-          <option value="bilingual">Bilingual (Orig → EN)</option>
-          <option value="original">Original Only</option>
-          <option value="english">English Only</option>
-        </select>
-        <select id="audioSpeedSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1.5 py-1 text-[11px] text-[var(--ink-primary)]" title="Playback Speed">
-          <option value="0.75">0.75×</option>
-          <option value="1" selected>1×</option>
-          <option value="1.25">1.25×</option>
-          <option value="1.5">1.5×</option>
-        </select>
-        <button type="button" id="audioRepeatBtn" class="btn-outline px-2 py-1 text-[11px] font-medium" title="Repeat Verse">Repeat</button>
-        <button type="button" id="audioMinimizeBtn" class="btn-outline px-2 py-1 text-[11px]" title="Minimize to Corner">Hide</button>
+      <div class="flex items-center gap-1.5 flex-wrap lg:flex-nowrap justify-between sm:justify-end">
+        <div class="min-w-0 sm:hidden flex-1">
+          <div id="audioNowTitleMobile" class="text-[11px] font-semibold text-[var(--ink-primary)] truncate">Al-Fatiha 1:1</div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="toggleLiveDockBtn" class="hidden sm:inline-flex btn-outline px-2 py-1 text-[11px] bg-[var(--accent-crimson)] text-[var(--accent-contrast)]" title="Toggle Live Morphology">Morph</button>
+          <select id="audioModeSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1.5 py-1 text-[11px] text-[var(--ink-primary)]" title="Playback Mode" aria-label="Playback Mode">
+            <option value="bilingual">Bilingual</option>
+            <option value="original">Orig Only</option>
+            <option value="english">EN Only</option>
+          </select>
+          <select id="audioSpeedSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1.5 py-1 text-[11px] text-[var(--ink-primary)]" title="Playback Speed" aria-label="Playback Speed">
+            <option value="0.75">0.75×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+          </select>
+          <button type="button" id="audioRepeatBtn" class="btn-outline px-2 py-1 text-[11px] font-medium" title="Repeat Verse">Repeat</button>
+          <button type="button" id="audioMinimizeBtn" class="btn-outline px-2 py-1 text-[11px]" title="Hide Audio Player">Hide</button>
+        </div>
       </div>
     </div>
   </div>
@@ -5511,6 +5582,85 @@
         rafId: null,
         lastWordIdx: -1,
         lastLetterIdx: -1,
+        activeWordIdx: 0,
+        _shortFuncWords: new Set(['a','an','the','of','in','to','on','at','by','or','and','nor','but','for','was','is','be','he','it']),
+
+        _escapeRegExp(str) {
+          return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        },
+
+        // Explicit word-to-gloss alignment ONLY: matches literal whole-word gloss phrases inside v.en
+        // within a clause-scoped window. Never falls back to naive index matching.
+        computeExplicitAlignedSpans(enText, words) {
+          if (!enText || !Array.isArray(words) || !words.length) return [];
+          const claimed = [];
+          const overlaps = (s, e) => claimed.some(c => s < c.end && e > c.start);
+          let cursor = 0;
+          const totalLen = Math.max(1, enText.length);
+
+          words.forEach((w, widx) => {
+            const rawGloss = String((w && w.g) || '').trim();
+            if (!rawGloss || rawGloss.startsWith('(')) return;
+            const candidates = rawGloss
+              .split('/')
+              .map(p => p.replace(/\([^)]*\)/g, '').trim())
+              .filter(p => p.length >= 2 || /^[aI]$/i.test(p));
+            if (!candidates.length) return;
+
+            const expectedPos = words.length > 1 ? (widx / (words.length - 1)) * totalLen : 0;
+            let best = null;
+            for (const cand of candidates) {
+              const isTinyFunc = this._shortFuncWords.has(cand.toLowerCase());
+              const rx = new RegExp(`(?<![A-Za-z0-9'’])${this._escapeRegExp(cand)}(?![A-Za-z0-9'’])`, 'gi');
+              let match;
+              while ((match = rx.exec(enText)) !== null) {
+                const start = match.index;
+                const end = start + match[0].length;
+                if (overlaps(start, end)) continue;
+                if (isTinyFunc) {
+                  if (start < cursor - 2 || start > cursor + 8) continue;
+                } else {
+                  const clauseWindow = Math.max(32, totalLen * 0.34);
+                  if (Math.abs(start - expectedPos) > clauseWindow && Math.abs(start - cursor) > 32) continue;
+                }
+                const dist = start >= cursor ? (start - cursor) : (cursor - start) + 14;
+                if (!best || dist < best.dist || (dist === best.dist && (end - start) > (best.end - best.start))) {
+                  best = { start, end, widx, dist };
+                }
+              }
+            }
+            if (best) {
+              claimed.push({ start: best.start, end: best.end, widx: best.widx });
+              if (best.end > cursor) cursor = best.end;
+            }
+          });
+
+          claimed.sort((a, b) => a.start - b.start);
+          return claimed;
+        },
+
+        renderAlignedTranslation(v, vidx) {
+          const enText = String((v && v.en) || '');
+          const words = (v && Array.isArray(v.words)) ? v.words : [];
+          const spans = this.computeExplicitAlignedSpans(enText, words);
+          if (!spans.length) {
+            return Sanctuary.Utils.escapeHtml(enText);
+          }
+          let out = '';
+          let pos = 0;
+          for (const sp of spans) {
+            if (sp.start > pos) {
+              out += Sanctuary.Utils.escapeHtml(enText.slice(pos, sp.start));
+            }
+            const seg = enText.slice(sp.start, sp.end);
+            out += `<span class="en-token" data-vidx="${vidx}" data-widx="${sp.widx}" title="Linked translation phrase — tap to inspect original word">${Sanctuary.Utils.escapeHtml(seg)}</span>`;
+            pos = sp.end;
+          }
+          if (pos < enText.length) {
+            out += Sanctuary.Utils.escapeHtml(enText.slice(pos));
+          }
+          return out;
+        },
 
         clearHighlights() {
           document.querySelectorAll('.word-token.active-word').forEach(el => el.classList.remove('active-word'));
@@ -5518,6 +5668,7 @@
         },
         highlightVerse(idx) {
           Sanctuary.AppState.activeVerseIdx = idx;
+          this.activeWordIdx = 0;
           document.querySelectorAll('.verse-card').forEach(card => {
             const isActive = Number(card.dataset.verseIdx) === idx;
             card.classList.toggle('active-verse', isActive);
@@ -5526,16 +5677,27 @@
             }
           });
         },
-        highlightWord(vidx, widx) {
+        highlightWord(vidx, widx, opts) {
           const verses = Sanctuary.AudioEngine.getCurrentVerses();
           const v = verses[vidx];
           if (!v || !v.words || !v.words[widx]) return;
+          Sanctuary.AppState.activeVerseIdx = vidx;
+          this.activeWordIdx = widx;
           this.clearHighlights();
+          document.querySelectorAll('.verse-card').forEach(card => {
+            card.classList.toggle('active-verse', Number(card.dataset.verseIdx) === vidx);
+          });
           const wordEl = document.querySelector(`.word-token[data-vidx="${vidx}"][data-widx="${widx}"]`);
           if (wordEl) wordEl.classList.add('active-word');
+          // Dual-script highlight: highlight English translation span ONLY where explicit word-to-gloss alignment exists
+          const enEl = document.querySelector(`.en-token[data-vidx="${vidx}"][data-widx="${widx}"]`);
+          if (enEl) enEl.classList.add('active-en');
           const script = Sanctuary.AppState.activeTab === 'quran' ? 'ar' : (Sanctuary.AppState.activeTab === 'torah' ? 'he' : 'el');
-          if (Sanctuary.AppState.followAudio) {
-            Sanctuary.MorphEngine.inspectWord(v.words[widx], script, 0);
+          if ((opts && opts.fromClick) || Sanctuary.AppState.followAudio) {
+            Sanctuary.MorphEngine.inspectWord(v.words[widx], script, 0, opts);
+          }
+          if (!opts || !opts.fromAudioLoop) {
+            Sanctuary.AudioEngine.updateScrubberForWord(vidx, widx);
           }
         },
         startAudioSyncLoop(vidx, script) {
@@ -5548,7 +5710,7 @@
           const audioEl = Sanctuary.AudioEngine.audioEl;
           const locale = script === 'ar' ? 'ar' : (script === 'he' ? 'he' : 'el');
 
-          // Pre-compute weighted grapheme ranges per word
+          // Pre-compute weighted grapheme ranges per word (estimated sync until Track 2 timestamps land)
           let totalChars = 0;
           const ranges = v.words.map(w => {
             const gs = Sanctuary.Utils.segmentGraphemes(w.t, locale);
@@ -5562,7 +5724,14 @@
             const dur = audioEl.duration;
             const cur = audioEl.currentTime;
             if (dur && isFinite(dur) && dur > 0) {
-              const progress = Math.min(0.999, cur / dur);
+              const progress = Math.min(0.999, Math.max(0, cur / dur));
+              if (!Sanctuary.AudioEngine._isScrubbing) {
+                Sanctuary.AudioEngine.setScrubberVisual(
+                  progress,
+                  Sanctuary.AudioEngine.formatTime(cur),
+                  Sanctuary.AudioEngine.formatTime(dur)
+                );
+              }
               const targetPos = progress * totalChars;
               let widx = ranges.findIndex(r => targetPos >= r.start && targetPos < r.end);
               if (widx < 0) widx = ranges.length - 1;
@@ -5572,7 +5741,7 @@
 
               if (widx !== this.lastWordIdx) {
                 this.lastWordIdx = widx;
-                this.highlightWord(vidx, widx);
+                this.highlightWord(vidx, widx, { fromAudioLoop: true });
               }
               if (lidx !== this.lastLetterIdx) {
                 this.lastLetterIdx = lidx;
@@ -5611,6 +5780,124 @@
         _sleepResolve: null,
         _audioResolve: null,
         _speechResolve: null,
+        _isScrubbing: false,
+
+        formatTime(sec) {
+          if (!isFinite(sec) || sec < 0) return '0:00';
+          const m = Math.floor(sec / 60);
+          const s = Math.floor(sec % 60);
+          return `${m}:${String(s).padStart(2, '0')}`;
+        },
+
+        setScrubberVisual(pct, curText, durText) {
+          const clamped = Math.max(0, Math.min(1, Number(pct) || 0));
+          const inp = document.getElementById('audioScrubInput');
+          const curEl = document.getElementById('audioTimeCur');
+          const durEl = document.getElementById('audioTimeDur');
+          if (inp) {
+            inp.value = String(Math.round(clamped * 1000));
+            inp.style.setProperty('--scrub-pct', `${(clamped * 100).toFixed(1)}%`);
+          }
+          if (curEl && typeof curText === 'string') curEl.textContent = curText;
+          if (durEl && typeof durText === 'string') durEl.textContent = durText;
+        },
+
+        updateScrubberForWord(vidx, widx) {
+          const verses = this.getCurrentVerses();
+          const v = verses[vidx];
+          const total = (v && v.words && v.words.length) ? v.words.length : 0;
+          if (!total) {
+            this.setScrubberVisual(0, '0:00', '0:00');
+            return;
+          }
+          const safeW = Math.max(0, Math.min(total - 1, Number(widx) || 0));
+          const pct = total > 1 ? safeW / (total - 1) : 0;
+          const dur = this.audioEl && this.audioEl.duration;
+          if (Sanctuary.AppState.audio.playing && dur && isFinite(dur) && dur > 0) {
+            this.setScrubberVisual(this.audioEl.currentTime / dur, this.formatTime(this.audioEl.currentTime), this.formatTime(dur));
+          } else {
+            this.setScrubberVisual(pct, `W${safeW + 1}`, `Word ${safeW + 1}/${total}`);
+          }
+        },
+
+        seekToFraction(pct) {
+          const clamped = Math.max(0, Math.min(1, Number(pct) || 0));
+          const verses = this.getCurrentVerses();
+          const vidx = Sanctuary.AppState.activeVerseIdx || 0;
+          const v = verses[vidx];
+          const words = (v && v.words) || [];
+
+          const dur = this.audioEl && this.audioEl.duration;
+          if (Sanctuary.AppState.audio.playing && dur && isFinite(dur) && dur > 0) {
+            const targetTime = clamped * dur;
+            try { this.audioEl.currentTime = targetTime; } catch (e) {}
+            this.setScrubberVisual(clamped, this.formatTime(targetTime), this.formatTime(dur));
+            if (words.length) {
+              const widx = Math.min(words.length - 1, Math.floor(clamped * words.length));
+              Sanctuary.SyncEngine.lastWordIdx = widx;
+              Sanctuary.SyncEngine.highlightWord(vidx, widx, { fromAudioLoop: true });
+            }
+            return;
+          }
+
+          if (words.length) {
+            const widx = Math.min(words.length - 1, Math.round(clamped * Math.max(0, words.length - 1)));
+            Sanctuary.SyncEngine.highlightWord(vidx, widx);
+            this.setScrubberVisual(clamped, `W${widx + 1}`, `Word ${widx + 1}/${words.length}`);
+          } else {
+            this.setScrubberVisual(clamped, '0:00', '0:00');
+          }
+        },
+
+        stepWord(delta) {
+          const verses = this.getCurrentVerses();
+          if (!verses.length) return;
+          let vidx = Sanctuary.AppState.activeVerseIdx || 0;
+          let v = verses[vidx];
+          let words = (v && v.words) || [];
+          if (!words.length) {
+            this.step(delta);
+            return;
+          }
+          let nextW = (Sanctuary.SyncEngine.activeWordIdx || 0) + delta;
+          if (nextW < 0) {
+            if (vidx > 0) {
+              vidx--;
+              v = verses[vidx];
+              words = (v && v.words) || [];
+              nextW = Math.max(0, words.length - 1);
+              Sanctuary.SyncEngine.highlightVerse(vidx);
+              if (Sanctuary.AppState.audio.playing) {
+                this.playFrom(vidx);
+                return;
+              }
+            } else {
+              nextW = 0;
+            }
+          } else if (nextW >= words.length) {
+            if (vidx < verses.length - 1) {
+              vidx++;
+              v = verses[vidx];
+              words = (v && v.words) || [];
+              nextW = 0;
+              Sanctuary.SyncEngine.highlightVerse(vidx);
+              if (Sanctuary.AppState.audio.playing) {
+                this.playFrom(vidx);
+                return;
+              }
+            } else {
+              nextW = words.length - 1;
+            }
+          }
+          Sanctuary.SyncEngine.highlightWord(vidx, nextW);
+          this.updateBarUI();
+          const dur = this.audioEl && this.audioEl.duration;
+          if (Sanctuary.AppState.audio.playing && dur && isFinite(dur) && dur > 0 && words.length > 0) {
+            const frac = nextW / words.length;
+            try { this.audioEl.currentTime = frac * dur; } catch (e) {}
+            this.setScrubberVisual(frac, this.formatTime(frac * dur), this.formatTime(dur));
+          }
+        },
 
         reciterSources: {
           'ar.alafasy': [
@@ -5682,6 +5969,11 @@
           } else {
             titleEl.textContent = 'Asma-ul-Husna Sanctuary';
             subEl.textContent = 'Select a scripture tab to play recitation';
+          }
+          const mobTitle = document.getElementById('audioNowTitleMobile');
+          if (mobTitle && titleEl) mobTitle.textContent = titleEl.textContent;
+          if (!playing && !this._isScrubbing) {
+            this.updateScrubberForWord(Sanctuary.AppState.activeVerseIdx || 0, Sanctuary.SyncEngine.activeWordIdx || 0);
           }
           this.updateHifzLoopBadge();
         },
@@ -6226,7 +6518,7 @@
               </div>
               ${showOrig ? `<div class="${textCls} text-[var(--ink-primary)] text-end ${scriptType === 'el' ? '!text-start' : ''}" dir="${dir}">${origWords}</div>` : ''}
               ${showTranslit ? `<div class="verse-translit ${displayMode === 'translit' ? 'verse-translit-focus font-medium text-[var(--ink-primary)] leading-relaxed' : 'italic text-[var(--ink-secondary)]'}">${Sanctuary.Utils.escapeHtml(v.translit)}</div>` : ''}
-              ${showEn ? `<p class="font-serif-body text-[var(--ink-primary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(v.en)}</p>` : ''}
+              ${showEn ? `<p class="font-serif-body text-[var(--ink-primary)] leading-relaxed">${Sanctuary.SyncEngine.renderAlignedTranslation(v, idx)}</p>` : ''}
               ${isHifz && hideEn ? `<p class="text-[11px] italic text-[var(--ink-secondary)]">Translation hidden for recall mode.</p>` : ''}
               ${v.commentary ? `<div class="panel-card p-3 text-xs text-[var(--ink-secondary)] border-s-4 border-s-[var(--accent-brass)]">${Sanctuary.Utils.escapeHtml(v.commentary)}</div>` : ''}
             </article>
@@ -7795,8 +8087,8 @@
           const hideForTab = tab === 'arabic' || tab === 'library';
           const effectiveVisible = visible && !hideForTab;
 
-          // Prevent mobile/tablet double-sheet overlap: opening expanded/full Morph hides Audio Bar on < 1024px
-          if (!skipAudioCheck && window.innerWidth < 1024 && (next === 'expanded' || next === 'full') && !hideForTab) {
+          // Phase 4 zero double-stacking: on < 1280px, any visible Morph dock cleanly hides Audio Bar
+          if (!skipAudioCheck && window.innerWidth < 1280 && effectiveVisible) {
             const bar = document.getElementById('floatingAudioBar');
             if (bar && !bar.classList.contains('hidden')) {
               this.setAudioBarVisible(false, true);
@@ -7894,10 +8186,10 @@
             thumbAudio.classList.toggle('is-active', !!visible);
             thumbAudio.setAttribute('aria-pressed', visible ? 'true' : 'false');
           }
-          // On < 1024px, opening audio steps expanded/full Morph down to slim minimized bar so sheets never double-stack
-          if (!skipMorphCheck && visible && window.innerWidth < 1024) {
-            if (Sanctuary.AppState.morphState === 'expanded' || Sanctuary.AppState.morphState === 'full') {
-              this.setMorphState('minimized', false, true);
+          // Phase 4 zero double-stacking: on < 1280px, opening Audio Bar cleanly hides floating Morph dock
+          if (!skipMorphCheck && visible && window.innerWidth < 1280) {
+            if (Sanctuary.AppState.morphState !== 'hidden') {
+              this.setMorphState('hidden', false, true);
               return;
             }
           }
@@ -8384,10 +8676,15 @@
               const verses = Sanctuary.AudioEngine.getCurrentVerses();
               const v = verses[vidx];
               if (v && v.words && v.words[widx]) {
-                Sanctuary.SyncEngine.clearHighlights();
-                wordEl.classList.add('active-word');
-                Sanctuary.MorphEngine.inspectWord(v.words[widx], script, 0, { fromClick: true });
+                Sanctuary.SyncEngine.highlightWord(vidx, widx, { fromClick: true });
               }
+              return;
+            }
+            const enEl = e.target.closest('.en-token');
+            if (enEl) {
+              const vidx = Number(enEl.dataset.vidx);
+              const widx = Number(enEl.dataset.widx);
+              Sanctuary.SyncEngine.highlightWord(vidx, widx, { fromClick: true });
               return;
             }
             const playBtn = e.target.closest('.play-verse-btn');
@@ -8435,11 +8732,30 @@
             });
           }
 
-          // Audio Bar Controls
+          // Audio Bar Controls (Phase 4: Verse/Word Skip + Scrubber)
           document.getElementById('audioPlayBtn').addEventListener('click', () => Sanctuary.AudioEngine.togglePlay());
           document.getElementById('audioStopBtn').addEventListener('click', () => Sanctuary.AudioEngine.stop());
           document.getElementById('audioPrevBtn').addEventListener('click', () => Sanctuary.AudioEngine.step(-1));
           document.getElementById('audioNextBtn').addEventListener('click', () => Sanctuary.AudioEngine.step(1));
+          const prevWordBtn = document.getElementById('audioPrevWordBtn');
+          const nextWordBtn = document.getElementById('audioNextWordBtn');
+          if (prevWordBtn) prevWordBtn.addEventListener('click', () => Sanctuary.AudioEngine.stepWord(-1));
+          if (nextWordBtn) nextWordBtn.addEventListener('click', () => Sanctuary.AudioEngine.stepWord(1));
+          const scrubInp = document.getElementById('audioScrubInput');
+          if (scrubInp) {
+            scrubInp.addEventListener('pointerdown', () => { Sanctuary.AudioEngine._isScrubbing = true; });
+            scrubInp.addEventListener('pointerup', () => { Sanctuary.AudioEngine._isScrubbing = false; });
+            scrubInp.addEventListener('pointercancel', () => { Sanctuary.AudioEngine._isScrubbing = false; });
+            scrubInp.addEventListener('input', (e) => {
+              const frac = Number(e.target.value) / 1000;
+              Sanctuary.AudioEngine.seekToFraction(frac);
+            });
+            scrubInp.addEventListener('change', (e) => {
+              Sanctuary.AudioEngine._isScrubbing = false;
+              const frac = Number(e.target.value) / 1000;
+              Sanctuary.AudioEngine.seekToFraction(frac);
+            });
+          }
           document.getElementById('audioJumpBtn').addEventListener('click', () => {
             const el = document.querySelector(`.verse-card[data-verse-idx="${Sanctuary.AppState.activeVerseIdx}"]`);
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -8725,7 +9041,7 @@
             if (savedDock === '0') morphPref = 'hidden';
           }
         } catch (e) {}
-        Sanctuary.UI.setAudioBarVisible(!isCompactViewport, true);
+        Sanctuary.UI.setAudioBarVisible(isDesktopCodex, true);
         Sanctuary.Views.renderQuran();
         Sanctuary.UI.syncStudyToolbar();
         // Pre-populate Live Morphology with Bismi (Al-Fatiha 1:1)
