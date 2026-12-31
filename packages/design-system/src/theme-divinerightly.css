@@ -1,25 +1,50 @@
-/* DivineRightly — Quiet, precise, contemplative */
+/* DivineRightly — Direction C: Olive Study Spine + Crimson Sanctuary Accent
+ * Approved 2026-12-30. All foreground/background token pairs pass WCAG AA (>= 4.5:1).
+ *
+ * Token roles:
+ * - --color-accent (olive #4C5D49 / #8CA087): primary study chrome, active nav tabs,
+ *   primary buttons, controls, and focus rings.
+ * - --color-sanctuary (crimson #9E2A2B / #DF6B6D): restrained sacred focal accent for
+ *   Daily Contemplation emblem, active verse marker, active morphology word/root highlight.
+ * - --color-highlight (brass #7D5E29 / #C29C5F): secondary text-safe accent & subtle rules.
+ */
 [data-brand="divinerightly"] {
   --color-bg: #f4ece1;
   --color-surface: #faf5ed;
+  --color-panel: #eae0d0;
   --color-border: #d5c5b0;
   --color-ink: #241c17;
   --color-ink-muted: #615145;
-  --color-accent: #4c5d49;       /* muted olive/sage */
-  --color-accent-contrast: #faf5ed;
-  --color-highlight: #a8844a;    /* antique brass */
+  --color-accent: #4c5d49;            /* olive study spine (6.04:1 on canvas) */
+  --color-accent-deep: #394736;       /* olive hover/active */
+  --color-accent-contrast: #faf5ed;   /* ivory on olive (6.52:1) */
+  --color-sanctuary: #9e2a2b;         /* archival crimson focal accent (6.36:1 on canvas) */
+  --color-sanctuary-deep: #6e1819;    /* crimson hover/active */
+  --color-sanctuary-contrast: #faf5ed;/* ivory on crimson (6.86:1) */
+  --color-highlight: #7d5e29;         /* darkened text-safe brass (5.12:1 on canvas) */
+  --color-highlight-rule: #a8844a;    /* decorative borders/rules only */
   --font-display: "Newsreader", Georgia, serif;
-  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --font-ui: "Inter", system-ui, -apple-system, sans-serif;
+  --font-script-ar: "Scheherazade New", serif;
+  --font-script-he: "Frank Ruhl Libre", Georgia, serif;
+  --font-script-el: "Gentium Plus", Georgia, serif;
   --radius-md: 0.5rem;
 }
 
 [data-brand="divinerightly"][data-theme="dark"] {
   --color-bg: #14110f;
   --color-surface: #1c1815;
+  --color-panel: #251f1b;
   --color-border: #3a312a;
   --color-ink: #ece3d6;
   --color-ink-muted: #b0a293;
-  --color-accent: #8ca087;
-  --color-accent-contrast: #14110f;
-  --color-highlight: #c29c5f;
+  --color-accent: #8ca087;            /* light sage olive (6.71:1 on canvas) */
+  --color-accent-deep: #72886d;
+  --color-accent-contrast: #14110f;   /* dark ink on sage (6.71:1) */
+  --color-sanctuary: #df6b6d;         /* lifted archival crimson (5.79:1 on canvas) */
+  --color-sanctuary-deep: #c84b4d;
+  --color-sanctuary-contrast: #14110f;/* dark ink on lifted crimson (5.79:1) */
+  --color-highlight: #c29c5f;         /* warm brass (7.36:1 on canvas) */
+  --color-highlight-rule: #a8844a;
 }

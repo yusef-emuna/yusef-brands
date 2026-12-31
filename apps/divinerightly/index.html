@@ -1,47 +1,35 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-brand="divinerightly">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Divine Rightly — Al-Fatiha, Quran, Torah, Gospels &amp; Asma-ul-Husna</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239E2A2B'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23FAF5ED' stroke-width='2'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23FAF5ED' stroke-width='1.8'/%3E%3C/svg%3E" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Frank+Ruhl+Libre:wght@400;500;700&family=Gentium+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
   <style>
+    /* Direction C aliases backed by @yusef-brands/design-system (theme-divinerightly.css) */
     :root {
-      --bg-canvas: #F4ECE1;
-      --bg-surface: #FAF5ED;
-      --bg-panel: #EAE0D0;
-      --border-hairline: #D5C5B0;
-      --accent-crimson: #9E2A2B;
-      --accent-glow: #C13638;
-      --accent-deep: #6E1819;
-      --ink-primary: #241C17;
-      --ink-secondary: #6B5A4D;
-      --accent-brass: #A8844A;
-      --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
-      --font-display: 'Cormorant Garamond', Georgia, serif;
-      --font-body: 'Source Serif 4', Georgia, serif;
-      --font-ar: 'Amiri', 'Scheherazade New', serif;
-      --font-he: 'Frank Ruhl Libre', Georgia, serif;
-      --font-el: 'Gentium Plus', 'EB Garamond', Georgia, serif;
+      --bg-canvas: var(--color-bg);
+      --bg-surface: var(--color-surface);
+      --bg-panel: var(--color-panel);
+      --border-hairline: var(--color-border);
+      /* Olive study spine drives primary chrome, active nav, buttons & controls */
+      --accent-crimson: var(--color-accent);
+      --accent-glow: var(--color-accent);
+      --accent-deep: var(--color-accent-deep);
+      --accent-contrast: var(--color-accent-contrast);
+      /* Restrained archival crimson reserved for sacred focal markers */
+      --accent-sanctuary: var(--color-sanctuary);
+      --accent-sanctuary-deep: var(--color-sanctuary-deep);
+      --accent-sanctuary-contrast: var(--color-sanctuary-contrast);
+      --ink-primary: var(--color-ink);
+      --ink-secondary: var(--color-ink-muted);
+      --accent-brass: var(--color-highlight);
+      --accent-brass-rule: var(--color-highlight-rule);
+      --font-ar: var(--font-script-ar);
+      --font-he: var(--font-script-he);
+      --font-el: var(--font-script-el);
       --text-scale: 1;
-    }
-
-    /* Warm Night Mode — preserves archival crimson & brass hue family */
-    [data-theme="dark"] {
-      --bg-canvas: #14110F;
-      --bg-surface: #1C1815;
-      --bg-panel: #251F1B;
-      --border-hairline: #3A312A;
-      --accent-crimson: #C84B4D;
-      --accent-glow: #DE686A;
-      --accent-deep: #9E2A2B;
-      --ink-primary: #ECE3D6;
-      --ink-secondary: #A99B8C;
-      --accent-brass: #C29C5F;
     }
 
     * { box-sizing: border-box; }
@@ -68,7 +56,7 @@
 
     .rosette-bg {
       position: fixed;
-      right: -120px;
+      inset-inline-end: -120px;
       top: -120px;
       width: 520px;
       height: 520px;
@@ -177,7 +165,7 @@
       font-family: var(--font-ui);
       font-size: 0.68rem;
       color: var(--accent-brass);
-      margin-left: 0.45rem;
+      margin-inline-start: 0.45rem;
       opacity: 0;
       transition: opacity 0.2s ease;
       font-style: normal;
@@ -194,7 +182,7 @@
       transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
     .verse-card.active-verse {
-      border-color: var(--accent-crimson);
+      border-color: var(--accent-sanctuary);
       box-shadow: 0 0 0 2px rgba(158, 42, 43, 0.14), 0 6px 20px rgba(110, 24, 25, 0.08);
       background-color: #FDF9F3;
     }
@@ -219,7 +207,7 @@
 
     /* Cursive-preserving crimson gradient sweep for Arabic words */
     .word-token.ar-word.active-word {
-      background: linear-gradient(90deg, var(--accent-deep) 0%, var(--accent-glow) 50%, var(--accent-crimson) 100%);
+      background: linear-gradient(90deg, var(--accent-sanctuary-deep) 0%, var(--accent-sanctuary) 50%, var(--accent-sanctuary) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -229,9 +217,14 @@
     }
     /* Non-cursive Hebrew/Greek active word glow */
     .word-token.active-word:not(.ar-word) {
-      background-color: rgba(158, 42, 43, 0.13);
-      color: var(--accent-deep);
-      box-shadow: 0 0 0 1px rgba(158, 42, 43, 0.25);
+      background-color: color-mix(in srgb, var(--accent-sanctuary) 14%, transparent);
+      color: var(--accent-sanctuary);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-sanctuary) 35%, transparent);
+    }
+    [data-theme="dark"] .word-token.active-word:not(.ar-word) {
+      background-color: color-mix(in srgb, var(--accent-sanctuary) 18%, transparent);
+      color: var(--ink-primary);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-sanctuary) 55%, transparent);
     }
 
     /* Correlated English token highlight */
@@ -264,9 +257,9 @@
       transition: all 0.2s ease;
     }
     .letter-tile.active-letter {
-      background-color: var(--accent-crimson);
-      color: #FAF5ED;
-      border-color: var(--accent-deep);
+      background-color: var(--accent-sanctuary);
+      color: var(--accent-sanctuary-contrast);
+      border-color: var(--accent-sanctuary-deep);
       box-shadow: 0 0 12px rgba(193, 54, 56, 0.45);
       transform: translateY(-2px) scale(1.06);
     }
@@ -279,7 +272,7 @@
     .audio-bar {
       position: fixed;
       bottom: 14px;
-      left: 50%;
+      inset-inline-start: 50%;
       transform: translateX(-50%);
       width: min(94vw, 980px);
       z-index: 40;
@@ -302,10 +295,10 @@
     .audio-fab {
       position: fixed;
       bottom: 20px;
-      right: 20px;
+      inset-inline-end: 20px;
       z-index: 45;
       background-color: var(--accent-crimson);
-      color: #FAF5ED;
+      color: var(--accent-contrast);
       border: 1px solid var(--accent-deep);
       border-radius: 9999px;
       box-shadow: 0 8px 24px rgba(110, 24, 25, 0.32);
@@ -315,7 +308,7 @@
     .live-morph-dock {
       position: fixed;
       bottom: 86px;
-      left: 50%;
+      inset-inline-start: 50%;
       transform: translateX(-50%);
       width: min(96vw, 1080px);
       z-index: 39;
@@ -337,7 +330,7 @@
     .live-morph-dock {
       position: fixed;
       bottom: 92px;
-      left: 50%;
+      inset-inline-start: 50%;
       transform: translateX(-50%);
       width: min(96vw, 1080px);
       z-index: 39;
@@ -373,7 +366,7 @@
     .live-morph-dock {
       position: fixed;
       bottom: 132px;
-      left: 50%;
+      inset-inline-start: 50%;
       transform: translateX(-50%);
       width: min(94vw, 980px);
       z-index: 39;
@@ -432,7 +425,7 @@
     /* Custom subtle button styles */
     .btn-crimson {
       background-color: var(--accent-crimson);
-      color: #FAF5ED;
+      color: var(--accent-contrast);
       border-radius: 10px;
       transition: all 0.2s ease;
     }
@@ -458,7 +451,7 @@
     .nav-dropdown-menu {
       position: fixed;
       top: 0;
-      left: 0;
+      inset-inline-start: 0;
       min-width: 240px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
@@ -477,7 +470,7 @@
     }
     .nav-dropdown-item {
       width: 100%;
-      text-align: left;
+      text-align: start;
       padding: 0.5rem 0.7rem;
       border-radius: 8px;
       font-size: 0.8rem;
@@ -532,14 +525,14 @@
   </svg>
 
   <!-- Toast Notification -->
-  <div id="toastBox" class="fixed top-4 right-4 z-[80] hidden max-w-sm rounded-xl border border-[#A8844A] bg-[#241C17] px-4 py-2.5 text-sm text-[#FAF5ED] shadow-lg"></div>
+  <div id="toastBox" class="fixed top-4 end-4 z-[80] hidden max-w-sm rounded-xl border border-[#A8844A] bg-[#241C17] px-4 py-2.5 text-sm text-[#FAF5ED] shadow-lg"></div>
 
   <!-- Top Header -->
   <header class="relative z-20 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur sticky top-0">
     <div class="mx-auto max-w-7xl px-3 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <button type="button" data-open-modal="contemplationModal" class="h-10 w-10 rounded-xl bg-[var(--accent-crimson)] hover:bg-[var(--accent-deep)] active:scale-95 transition flex items-center justify-center text-[#FAF5ED] shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--accent-brass)]" title="Daily Contemplation" aria-label="Daily Contemplation">
+          <button type="button" data-open-modal="contemplationModal" class="h-10 w-10 rounded-xl bg-[var(--accent-sanctuary)] hover:bg-[var(--accent-sanctuary-deep)] active:scale-95 transition flex items-center justify-center text-[var(--accent-sanctuary-contrast)] shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--accent-brass)]" title="Daily Contemplation" aria-label="Daily Contemplation">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
               <polygon points="12,4 14.8,9.2 20,12 14.8,14.8 12,20 9.2,14.8 4,12 9.2,9.2" />
@@ -618,7 +611,7 @@
 
       <!-- Desktop Utility Buttons -->
       <div class="hidden lg:flex items-center gap-1.5">
-        <div class="flex items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] overflow-hidden mr-1" role="group" aria-label="Reading Text Size">
+        <div class="flex items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] overflow-hidden me-1" role="group" aria-label="Reading Text Size">
           <button type="button" id="hdrTextDecDesktop" class="px-2.5 py-1.5 text-xs font-bold hover:bg-[var(--bg-panel)] transition" title="Decrease text size" aria-label="Decrease text size">A−</button>
           <span id="hdrTextValDesktop" class="px-1.5 text-[11px] font-semibold text-[var(--accent-crimson)] min-w-[38px] text-center select-none">100%</span>
           <button type="button" id="hdrTextIncDesktop" class="px-2.5 py-1.5 text-xs font-bold hover:bg-[var(--bg-panel)] transition" title="Increase text size" aria-label="Increase text size">A+</button>
@@ -685,7 +678,7 @@
         <button type="button" id="audioNextBtn" class="btn-outline px-2.5 py-1.5 text-[11px] font-medium" title="Next Verse">Next</button>
         <button type="button" id="audioStopBtn" class="btn-outline px-2.5 py-1.5 text-[11px] font-medium" title="Stop">Stop</button>
         <button type="button" id="audioJumpBtn" class="btn-outline px-2.5 py-1.5 text-[11px] font-medium hidden sm:inline-flex" title="Jump to Active Verse">Locate</button>
-        <div class="min-w-0 ml-1">
+        <div class="min-w-0 ms-1">
           <div id="audioNowTitle" class="text-xs font-semibold text-[var(--ink-primary)] truncate">Al-Fatiha 1:1</div>
           <div id="audioNowSub" class="text-[11px] text-[var(--ink-secondary)] truncate">Ready · Uthmani · Pickthall (1930)</div>
         </div>
@@ -693,7 +686,7 @@
 
       <!-- Modes, Speed & Minimize -->
       <div class="flex items-center gap-1.5 flex-wrap lg:flex-nowrap justify-end">
-        <button type="button" id="toggleLiveDockBtn" class="btn-outline px-2 py-1 text-[11px] bg-[var(--accent-crimson)] text-[#FAF5ED]" title="Toggle Inline Live Morphology Dock">Morph</button>
+        <button type="button" id="toggleLiveDockBtn" class="btn-outline px-2 py-1 text-[11px] bg-[var(--accent-crimson)] text-[var(--accent-contrast)]" title="Toggle Inline Live Morphology Dock">Morph</button>
         <select id="audioModeSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-1 text-[11px] text-[var(--ink-primary)]" title="Playback Mode">
           <option value="bilingual">Bilingual (Orig → EN)</option>
           <option value="original">Original Only</option>
@@ -734,10 +727,10 @@
         <div class="relative w-52 h-52 rounded-full border-2 border-[var(--accent-brass)] bg-[var(--bg-canvas)] flex items-center justify-center shadow-inner">
           <span class="absolute top-2 text-[11px] font-bold text-[var(--ink-secondary)]">N</span>
           <span class="absolute bottom-2 text-[11px] font-bold text-[var(--ink-secondary)]">S</span>
-          <span class="absolute left-2.5 text-[11px] font-bold text-[var(--ink-secondary)]">W</span>
-          <span class="absolute right-2.5 text-[11px] font-bold text-[var(--ink-secondary)]">E</span>
+          <span class="absolute start-2.5 text-[11px] font-bold text-[var(--ink-secondary)]">W</span>
+          <span class="absolute end-2.5 text-[11px] font-bold text-[var(--ink-secondary)]">E</span>
           <div id="qiblaNeedle" class="w-1.5 h-36 flex flex-col items-center justify-between transition-transform duration-700 ease-out">
-            <div class="w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-b-[24px] border-b-[var(--accent-crimson)]"></div>
+            <div class="w-0 h-0 border-s-[10px] border-s-transparent border-e-[10px] border-e-transparent border-b-[24px] border-b-[var(--accent-crimson)]"></div>
             <div class="w-3 h-3 rounded-full bg-[var(--accent-brass)]"></div>
             <div class="w-1.5 h-12 bg-[var(--border-hairline)] rounded-full"></div>
           </div>
@@ -856,7 +849,7 @@
     <div class="modal-dialog letter-sheet w-full max-w-xl p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-2.5">
         <div class="flex items-center gap-3">
-          <div id="lmGlyphBadge" class="h-12 w-12 rounded-xl bg-[var(--accent-crimson)] text-[#FAF5ED] font-ar text-3xl flex items-center justify-center shadow-md"></div>
+          <div id="lmGlyphBadge" class="h-12 w-12 rounded-xl bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-ar text-3xl flex items-center justify-center shadow-md"></div>
           <div>
             <h3 id="letterMorphTitle" class="font-display text-2xl font-bold leading-none">Letter Morphology</h3>
             <p id="lmSubMeta" class="text-[11px] text-[var(--ink-secondary)] mt-1"></p>
@@ -944,7 +937,7 @@
       </div>
 
       <!-- Quranic Logic -->
-      <div class="panel-card p-4 space-y-2 border-l-4 border-l-[var(--accent-crimson)]">
+      <div class="panel-card p-4 space-y-2 border-s-4 border-s-[var(--accent-crimson)]">
         <div class="text-[10px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">Quranic Logic of Zakat</div>
         <p class="text-xs text-[var(--ink-primary)] leading-relaxed">
           Derived from the Arabic root <strong>ز ك و (z-k-w)</strong> meaning <em>purification, growth, and renewal</em>, Zakat is not merely charity—it is a sacred right placed within surplus wealth so it circulates with justice rather than stagnating. As the Quran commands: <em>“Take from their wealth a charity by which you purify them and cause them increase”</em> (9:103), and reminds believers that <em>“in their wealth was a known right for the petitioner and the deprived”</em> (51:19; 70:24–25).
@@ -1025,7 +1018,7 @@
       </div>
 
       <!-- Live Countdown -->
-      <div class="surface-card p-4 text-center space-y-2.5 border-l-4 border-l-[var(--accent-crimson)]">
+      <div class="surface-card p-4 text-center space-y-2.5 border-s-4 border-s-[var(--accent-crimson)]">
         <div class="text-[10px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">Countdown to Next Ramadan (Est. Feb 8, 2027)*</div>
         <div id="ramadanCountdownGrid" class="grid grid-cols-4 gap-2 max-w-md mx-auto">
           <div class="panel-card p-2.5">
@@ -4776,8 +4769,8 @@
           ).join('');
 
           const arBorderCls = arAssoc && arAssoc.sourceType === 'lexicon'
-            ? 'border-l-[var(--accent-crimson)]'
-            : (arAssoc && arAssoc.sourceType === 'particle' ? 'border-l-[var(--accent-brass)]' : 'border-l-[var(--ink-secondary)]');
+            ? 'border-s-[var(--accent-crimson)]'
+            : (arAssoc && arAssoc.sourceType === 'particle' ? 'border-s-[var(--accent-brass)]' : 'border-s-[var(--ink-secondary)]');
           const arBadgeCls = arAssoc && arAssoc.sourceType === 'lexicon'
             ? 'bg-[var(--accent-crimson)]/10 text-[var(--accent-crimson)] border-[var(--accent-crimson)]/25'
             : (arAssoc && arAssoc.sourceType === 'particle'
@@ -4808,7 +4801,7 @@
           ` : '';
 
           const rootDetailsHtml = arAssoc ? `
-            <div class="panel-card p-4 text-sm space-y-2.5 border-l-4 ${arBorderCls}">
+            <div class="panel-card p-4 text-sm space-y-2.5 border-s-4 ${arBorderCls}">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] uppercase tracking-wider font-semibold ${arBadgeCls}">${Sanctuary.Utils.escapeHtml(arAssoc.sourceLabel)}</span>
                 <span class="font-ar text-lg font-bold text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(arAssoc.rootKey)}</span>
@@ -4828,7 +4821,7 @@
               ${arAssoc.note ? `<div class="pt-2 border-t border-[var(--border-hairline)]/70 text-xs italic text-[var(--ink-secondary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(arAssoc.note)}</div>` : ''}
             </div>
           ` : (greekInfo ? `
-            <div class="panel-card p-4 text-sm space-y-2.5 border-l-4 border-l-[var(--accent-crimson)]">
+            <div class="panel-card p-4 text-sm space-y-2.5 border-s-4 border-s-[var(--accent-crimson)]">
               <div class="flex items-center justify-between gap-2">
                 <div class="text-[11px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">Koine Greek Morphology &amp; Etymology</div>
                 <span class="font-el text-base font-bold text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(greekInfo.root)}</span>
@@ -4839,7 +4832,7 @@
               </div>
             </div>
           ` : (hebrewInfo ? `
-            <div class="panel-card p-4 text-sm space-y-2.5 border-l-4 border-l-[var(--accent-crimson)]">
+            <div class="panel-card p-4 text-sm space-y-2.5 border-s-4 border-s-[var(--accent-crimson)]">
               <div class="flex items-center justify-between gap-2">
                 <div class="text-[11px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">Hebrew Shoresh &amp; Etymology</div>
                 <span class="font-he text-lg font-bold text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(hebrewInfo.root)}</span>
@@ -5671,7 +5664,7 @@
               ? 'bg-[#2E6F40] text-white border-[#2E6F40]'
               : lvl === 'practicing'
                 ? 'bg-[var(--accent-brass)] text-white border-[var(--accent-brass)]'
-                : 'bg-[var(--accent-crimson)] text-white border-[var(--accent-crimson)]')
+                : 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)] border-[var(--accent-crimson)]')
             : 'bg-[var(--bg-canvas)] text-[var(--ink-secondary)] border-[var(--border-hairline)] hover:border-[var(--accent-brass)]';
 
           return `
@@ -5683,7 +5676,7 @@
                 </div>
                 <div class="flex items-center gap-1.5 flex-wrap">
                   ${isHifz ? `
-                    <div class="inline-flex items-center gap-1 mr-1" role="group" aria-label="Memorization mastery">
+                    <div class="inline-flex items-center gap-1 me-1" role="group" aria-label="Memorization mastery">
                       <button type="button" class="hifz-mastery-btn px-2 py-0.5 rounded-full border text-[10px] font-medium transition ${masteryBtnCls('learning')}" data-mkey="${Sanctuary.Utils.escapeHtml(masteryKey)}" data-lvl="learning">Learning</button>
                       <button type="button" class="hifz-mastery-btn px-2 py-0.5 rounded-full border text-[10px] font-medium transition ${masteryBtnCls('practicing')}" data-mkey="${Sanctuary.Utils.escapeHtml(masteryKey)}" data-lvl="practicing">Practicing</button>
                       <button type="button" class="hifz-mastery-btn px-2 py-0.5 rounded-full border text-[10px] font-medium transition ${masteryBtnCls('memorized')}" data-mkey="${Sanctuary.Utils.escapeHtml(masteryKey)}" data-lvl="memorized">Memorized</button>
@@ -5693,11 +5686,11 @@
                   <button type="button" class="btn-outline px-2.5 py-1 text-[11px] play-verse-btn" data-vidx="${idx}">Play Verse</button>
                 </div>
               </div>
-              ${showOrig ? `<div class="${textCls} text-[var(--ink-primary)] text-right ${scriptType === 'el' ? '!text-left' : ''}" dir="${dir}">${origWords}</div>` : ''}
+              ${showOrig ? `<div class="${textCls} text-[var(--ink-primary)] text-end ${scriptType === 'el' ? '!text-start' : ''}" dir="${dir}">${origWords}</div>` : ''}
               ${showTranslit ? `<div class="verse-translit ${displayMode === 'translit' ? 'verse-translit-focus font-medium text-[var(--ink-primary)] leading-relaxed' : 'italic text-[var(--ink-secondary)]'}">${Sanctuary.Utils.escapeHtml(v.translit)}</div>` : ''}
               ${showEn ? `<p class="font-serif-body text-[var(--ink-primary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(v.en)}</p>` : ''}
               ${isHifz && hideEn ? `<p class="text-[11px] italic text-[var(--ink-secondary)]">Translation hidden for recall mode.</p>` : ''}
-              ${v.commentary ? `<div class="panel-card p-3 text-xs text-[var(--ink-secondary)] border-l-4 border-l-[var(--accent-brass)]">${Sanctuary.Utils.escapeHtml(v.commentary)}</div>` : ''}
+              ${v.commentary ? `<div class="panel-card p-3 text-xs text-[var(--ink-secondary)] border-s-4 border-s-[var(--accent-brass)]">${Sanctuary.Utils.escapeHtml(v.commentary)}</div>` : ''}
             </article>
           `;
         },
@@ -5732,14 +5725,14 @@
                 </div>
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs">
-                    <button type="button" class="px-2.5 py-1.5 q-submode-btn ${!isHifz ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-submode="explore">Explorer</button>
-                    <button type="button" class="px-2.5 py-1.5 q-submode-btn ${isHifz ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-submode="memorize">Memorize</button>
+                    <button type="button" class="px-2.5 py-1.5 q-submode-btn ${!isHifz ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-submode="explore">Explorer</button>
+                    <button type="button" class="px-2.5 py-1.5 q-submode-btn ${isHifz ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-submode="memorize">Memorize</button>
                   </div>
                   <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs">
-                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'both' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-mode="both">Both</button>
-                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'orig' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-mode="orig">Arabic</button>
-                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'translit' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-mode="translit">Translit</button>
-                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'en' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-mode="en">English</button>
+                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'both' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="both">Both</button>
+                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'orig' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="orig">Arabic</button>
+                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'translit' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="translit">Translit</button>
+                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'en' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="en">English</button>
                   </div>
                 </div>
               </div>
@@ -5752,11 +5745,11 @@
                 <button type="button" id="qLiTaarafuBtn" class="sm:col-span-2 btn-outline px-2.5 py-2 text-xs font-medium" title="Open Al-Hujurat 49:13">49:13 Seed</button>
               </div>
               ${isHifz ? `
-              <div class="panel-card p-3 space-y-2.5 border-l-4 border-l-[var(--accent-crimson)]">
+              <div class="panel-card p-3 space-y-2.5 border-s-4 border-s-[var(--accent-crimson)]">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="text-xs font-semibold text-[var(--ink-primary)]">
                     Hafiz Recall Controls <span class="font-normal text-[var(--ink-secondary)]">· ${curSurah[1]} (${maxAyahs} verses)</span>
-                    <span id="hifzLoopStatusBadge" class="hidden ml-1.5 inline-flex items-center px-2 py-0.5 rounded-full bg-[var(--accent-crimson)] text-[#FAF5ED] text-[10px] font-semibold"></span>
+                    <span id="hifzLoopStatusBadge" class="hidden ms-1.5 inline-flex items-center px-2 py-0.5 rounded-full bg-[var(--accent-crimson)] text-[var(--accent-contrast)] text-[10px] font-semibold"></span>
                   </div>
                   <div class="flex items-center gap-2 text-[11px]">
                     <span class="px-2 py-0.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] font-medium text-[var(--accent-brass)]" id="hifzStreakBadge">${st.hifzStreak}★ Streak</span>
@@ -5768,19 +5761,19 @@
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
                   <span class="text-[var(--ink-secondary)] font-medium">Masking:</span>
-                  <button type="button" class="btn-outline px-2 py-1 hifz-mask-btn ${st.hifzMask === 'none' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : ''}" data-mask="none">Show All</button>
-                  <button type="button" class="btn-outline px-2 py-1 hifz-mask-btn ${st.hifzMask === 'partial' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : ''}" data-mask="partial">Every 2nd</button>
-                  <button type="button" class="btn-outline px-2 py-1 hifz-mask-btn ${st.hifzMask === 'first-letter' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : ''}" data-mask="first-letter">First-Letter Hint</button>
-                  <button type="button" class="btn-outline px-2 py-1 hifz-mask-btn ${st.hifzMask === 'all' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : ''}" data-mask="all">Hide All</button>
+                  <button type="button" class="btn-outline px-2 py-1 hifz-mask-btn ${st.hifzMask === 'none' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : ''}" data-mask="none">Show All</button>
+                  <button type="button" class="btn-outline px-2 py-1 hifz-mask-btn ${st.hifzMask === 'partial' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : ''}" data-mask="partial">Every 2nd</button>
+                  <button type="button" class="btn-outline px-2 py-1 hifz-mask-btn ${st.hifzMask === 'first-letter' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : ''}" data-mask="first-letter">First-Letter Hint</button>
+                  <button type="button" class="btn-outline px-2 py-1 hifz-mask-btn ${st.hifzMask === 'all' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : ''}" data-mask="all">Hide All</button>
                   <button type="button" id="hifzToggleEnBtn" class="btn-outline px-2 py-1 ${st.hifzHideEn ? 'bg-[var(--accent-brass)] text-[#FAF5ED]' : ''}">${st.hifzHideEn ? 'Show EN' : 'Hide EN'}</button>
                   <button type="button" id="hifzResetRevealBtn" class="btn-outline px-2 py-1">Re-Mask</button>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--border-hairline)]/60 text-[11px]">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="text-[var(--ink-secondary)] font-medium">Loop:</span>
-                    ${[1,3,5,7,'inf'].map(c => `<button type="button" class="btn-outline px-2 py-0.5 hifz-loop-count-btn ${st.hifzLoop === c ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : ''}" data-count="${c}" title="${c === 'inf' ? 'Repeat continuously until Stop' : `Repeat ${c} times`}">${c === 'inf' ? '∞' : `${c}×`}</button>`).join('')}
+                    ${[1,3,5,7,'inf'].map(c => `<button type="button" class="btn-outline px-2 py-0.5 hifz-loop-count-btn ${st.hifzLoop === c ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : ''}" data-count="${c}" title="${c === 'inf' ? 'Repeat continuously until Stop' : `Repeat ${c} times`}">${c === 'inf' ? '∞' : `${c}×`}</button>`).join('')}
                     <button type="button" id="hifzLoopSurahBtn" class="btn-outline px-2.5 py-0.5 font-medium" title="Loop the entire Surah">Loop Surah</button>
-                    <span class="text-[var(--ink-secondary)] ml-1">Range:</span>
+                    <span class="text-[var(--ink-secondary)] ms-1">Range:</span>
                     <input id="hifzRangeFrom" type="number" min="1" max="${maxAyahs}" value="${rangeFrom}" class="w-12 rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-center" />
                     <span>–</span>
                     <input id="hifzRangeTo" type="number" min="1" max="${maxAyahs}" value="${rangeTo}" class="w-12 rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-center" />
@@ -6005,7 +5998,7 @@
               return;
             }
             resBox.innerHTML = matches.map(m => `
-              <button type="button" class="w-full text-left panel-card p-2 hover:border-[var(--accent-crimson)] qres-btn" data-surah="${Sanctuary.Utils.escapeHtml(String(m.surah.number))}" data-ayah="${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}" data-global="${Sanctuary.Utils.escapeHtml(String(m.number || ''))}">
+              <button type="button" class="w-full text-start panel-card p-2 hover:border-[var(--accent-crimson)] qres-btn" data-surah="${Sanctuary.Utils.escapeHtml(String(m.surah.number))}" data-ayah="${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}" data-global="${Sanctuary.Utils.escapeHtml(String(m.number || ''))}">
                 <div class="text-[11px] font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(String(m.surah.englishName))} ${Sanctuary.Utils.escapeHtml(String(m.surah.number))}:${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}</div>
                 <div class="qres-translit italic text-[var(--ink-secondary)] mt-0.5 line-clamp-1 qres-translit-slot"></div>
                 <div class="text-xs text-[var(--ink-primary)] line-clamp-2">${Sanctuary.Utils.escapeHtml(m.text)}</div>
@@ -6069,10 +6062,10 @@
                   <p class="edition-folio-line mt-1">All 39 Books · Masoretic Text · JPS 1917 &amp; Sefaria</p>
                 </div>
                 <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs">
-                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'both' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-mode="both">Both</button>
-                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'orig' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-mode="orig">Hebrew</button>
-                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'translit' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-mode="translit">Translit</button>
-                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'en' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-mode="en">English</button>
+                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'both' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="both">Both</button>
+                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'orig' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="orig">Hebrew</button>
+                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'translit' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="translit">Translit</button>
+                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'en' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="en">English</button>
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2">
@@ -6137,10 +6130,10 @@
                   <p class="edition-folio-line mt-1">All 27 Books · Textus Receptus · World English Bible</p>
                 </div>
                 <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs">
-                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'both' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-mode="both">Both</button>
-                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'orig' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-mode="orig">Greek</button>
-                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'translit' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-mode="translit">Translit</button>
-                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'en' ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-mode="en">English</button>
+                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'both' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="both">Both</button>
+                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'orig' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="orig">Greek</button>
+                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'translit' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="translit">Translit</button>
+                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'en' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="en">English</button>
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2">
@@ -6211,14 +6204,14 @@
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 ${['All','Jamal','Jalal','Kamal'].map(p =>
-                  `<button type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-hairline)] asma-pol-btn ${st.polarity === p ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-pol="${p}">${p}</button>`
+                  `<button type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border-hairline)] asma-pol-btn ${st.polarity === p ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-pol="${p}">${p}</button>`
                 ).join('')}
                 <input id="asmaSearchInput" type="search" value="${Sanctuary.Utils.escapeHtml(st.search)}" placeholder="Filter names or meanings..." class="flex-1 min-w-[160px] rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs" />
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               ${filtered.map(n => `
-                <div class="asma-card surface-card p-3.5 text-left hover:border-[var(--accent-crimson)] transition flex flex-col gap-1.5 ${n[0] === Sanctuary.AppState.activeAsmaNum ? 'ring-2 ring-[var(--accent-crimson)]' : ''}" data-asma-num="${n[0]}">
+                <div class="asma-card surface-card p-3.5 text-start hover:border-[var(--accent-crimson)] transition flex flex-col gap-1.5 ${n[0] === Sanctuary.AppState.activeAsmaNum ? 'ring-2 ring-[var(--accent-crimson)]' : ''}" data-asma-num="${n[0]}">
                   <div class="w-full flex items-center justify-between text-[11px]">
                     <span class="font-semibold text-[var(--accent-crimson)]">#${n[0]}</span>
                     <span class="rounded-full bg-[var(--bg-panel)] border border-[var(--border-hairline)] px-2 py-0.5 text-[10px] text-[var(--accent-brass)]">${n[4]}</span>
@@ -6379,12 +6372,12 @@
                   </div>
                   <button type="button" id="arPlayComboBtn" class="btn-crimson px-4 py-2 text-xs font-semibold">▶ Hear Syllable</button>
                 </div>
-                <div class="panel-card p-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-l-4 border-l-[var(--accent-crimson)]">
-                  <div class="text-center sm:text-left space-y-1">
+                <div class="panel-card p-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-s-4 border-s-[var(--accent-crimson)]">
+                  <div class="text-center sm:text-start space-y-1">
                     <div class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">Built Syllable</div>
                     <div class="font-ar text-6xl text-[var(--accent-crimson)] leading-none" dir="rtl">${combo}</div>
                   </div>
-                  <div class="space-y-1 text-xs text-center sm:text-right">
+                  <div class="space-y-1 text-xs text-center sm:text-end">
                     <div class="font-bold text-sm text-[var(--ink-primary)]">${lInfo.name || st.consonant} + ${vInfo.name}</div>
                     <div class="text-[var(--ink-secondary)]">Sound: <span class="font-mono text-[var(--ink-primary)]">${vInfo.ipa}</span> · ${lInfo.makhraj || ''}</div>
                     <div class="text-[var(--ink-secondary)]">${lInfo.sound || ''}</div>
@@ -6394,7 +6387,7 @@
                   <div class="text-[11px] font-semibold text-[var(--ink-secondary)]">1. Choose a Vowel / Haraka:</div>
                   <div class="flex flex-wrap gap-1.5">
                     ${Object.entries(vowelMap).map(([k, val]) =>
-                      `<button type="button" class="btn-outline px-3 py-1.5 text-xs ar-vowel-btn ${st.vowel === k ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : ''}" data-vowel="${k}">${val.name}</button>`
+                      `<button type="button" class="btn-outline px-3 py-1.5 text-xs ar-vowel-btn ${st.vowel === k ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : ''}" data-vowel="${k}">${val.name}</button>`
                     ).join('')}
                   </div>
                 </div>
@@ -6402,7 +6395,7 @@
                   <div class="text-[11px] font-semibold text-[var(--ink-secondary)]">2. Choose a Consonant:</div>
                   <div class="flex flex-wrap gap-1.5" dir="rtl">
                     ${basicLetters.map(ch =>
-                      `<button type="button" class="btn-outline h-10 w-10 font-ar text-xl flex items-center justify-center ar-cons-btn ${st.consonant === ch ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : ''}" data-cons="${ch}">${ch}</button>`
+                      `<button type="button" class="btn-outline h-10 w-10 font-ar text-xl flex items-center justify-center ar-cons-btn ${st.consonant === ch ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : ''}" data-cons="${ch}">${ch}</button>`
                     ).join('')}
                   </div>
                 </div>
@@ -6451,10 +6444,10 @@
                 </div>
                 <div class="flex flex-wrap gap-1.5" dir="rtl">
                   ${Object.keys(rootFamilies).map(rk =>
-                    `<button type="button" class="btn-outline px-3 py-1.5 font-ar text-lg ar-root-btn ${st.root === rk ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : ''}" data-root="${rk}">${rk}</button>`
+                    `<button type="button" class="btn-outline px-3 py-1.5 font-ar text-lg ar-root-btn ${st.root === rk ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : ''}" data-root="${rk}">${rk}</button>`
                   ).join('')}
                 </div>
-                <div class="panel-card p-3.5 border-l-4 border-l-[var(--accent-brass)]">
+                <div class="panel-card p-3.5 border-s-4 border-s-[var(--accent-brass)]">
                   <div class="text-[10px] uppercase tracking-wider font-semibold text-[var(--accent-brass)]">Core Concept of <span class="font-ar text-sm">${st.root}</span></div>
                   <div class="text-sm font-semibold text-[var(--ink-primary)] mt-0.5">${rf.meaning}</div>
                 </div>
@@ -6559,7 +6552,7 @@
               </div>
               <div class="flex flex-wrap gap-1.5">
                 ${units.map(([k, lbl]) =>
-                  `<button type="button" class="btn-outline px-3 py-1.5 text-xs font-medium ar-unit-btn ${st.unit === k ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : ''}" data-unit="${k}">${lbl}</button>`
+                  `<button type="button" class="btn-outline px-3 py-1.5 text-xs font-medium ar-unit-btn ${st.unit === k ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : ''}" data-unit="${k}">${lbl}</button>`
                 ).join('')}
               </div>
             </div>
@@ -6672,9 +6665,9 @@
                 </div>
                 <div class="space-y-3">
                   ${list.map(([yr, title, desc]) => `
-                    <div class="panel-card p-3.5 border-l-4 border-l-[var(--accent-crimson)] space-y-1">
+                    <div class="panel-card p-3.5 border-s-4 border-s-[var(--accent-crimson)] space-y-1">
                       <div class="flex items-center gap-2 flex-wrap">
-                        <span class="rounded-full bg-[var(--accent-crimson)] text-[#FAF5ED] px-2.5 py-0.5 text-[10px] font-bold">${yr}</span>
+                        <span class="rounded-full bg-[var(--accent-crimson)] text-[var(--accent-contrast)] px-2.5 py-0.5 text-[10px] font-bold">${yr}</span>
                         <span class="font-bold text-sm text-[var(--ink-primary)]">${title}</span>
                       </div>
                       <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">${desc}</p>
@@ -6699,12 +6692,12 @@
                 </div>
                 <div class="flex flex-wrap gap-1.5">
                   ${books.map(([k, lbl]) =>
-                    `<button type="button" class="btn-outline px-3 py-1 text-xs lib-hbook-btn ${st.hadithBook === k ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : ''}" data-hbook="${k}">${lbl}</button>`
+                    `<button type="button" class="btn-outline px-3 py-1 text-xs lib-hbook-btn ${st.hadithBook === k ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : ''}" data-hbook="${k}">${lbl}</button>`
                   ).join('')}
                 </div>
                 <div class="space-y-2.5">
                   ${items.map(([ref, topic, txt]) => `
-                    <div class="panel-card p-4 space-y-1.5 border-l-4 border-l-[var(--accent-brass)]">
+                    <div class="panel-card p-4 space-y-1.5 border-s-4 border-s-[var(--accent-brass)]">
                       <div class="flex items-center justify-between gap-2 text-[11px]">
                         <span class="font-bold text-[var(--accent-crimson)]">${ref}</span>
                         <span class="rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]">${topic}</span>
@@ -6743,7 +6736,7 @@
                       <div class="panel-card p-3.5 space-y-1 border-t-2 border-t-[var(--accent-crimson)] ${modalId ? 'cursor-pointer hover:border-[var(--accent-crimson)] hover:shadow-md transition-all' : ''}" ${modalId ? `data-open-modal="${modalId}" role="button" tabindex="0"` : ''}>
                         <div class="flex items-center justify-between gap-1.5">
                           <span class="font-bold text-sm text-[var(--ink-primary)]">${idx + 1}. ${name}</span>
-                          ${modalId ? `<span class="text-[10px] rounded-full bg-[var(--accent-crimson)] text-[#FAF5ED] px-2 py-0.5 font-medium">${modalId === 'shahadahModal' ? '▶ Recite' : (modalId === 'zakatModal' ? 'Guide &amp; Calc' : (modalId === 'sawmModal' ? 'Countdown' : 'Visual Guide'))}</span>` : ''}
+                          ${modalId ? `<span class="text-[10px] rounded-full bg-[var(--accent-crimson)] text-[var(--accent-contrast)] px-2 py-0.5 font-medium">${modalId === 'shahadahModal' ? '▶ Recite' : (modalId === 'zakatModal' ? 'Guide &amp; Calc' : (modalId === 'sawmModal' ? 'Countdown' : 'Visual Guide'))}</span>` : ''}
                         </div>
                         <div class="text-[11px] font-semibold text-[var(--accent-brass)]">${sub}</div>
                         <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">${desc}</p>
@@ -6777,7 +6770,7 @@
               </div>
               <div class="flex flex-wrap gap-1.5">
                 ${sections.map(([k, lbl]) =>
-                  `<button type="button" class="btn-outline px-3 py-1.5 text-xs font-medium lib-sec-btn ${st.section === k ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : ''}" data-sec="${k}">${lbl}</button>`
+                  `<button type="button" class="btn-outline px-3 py-1.5 text-xs font-medium lib-sec-btn ${st.section === k ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : ''}" data-sec="${k}">${lbl}</button>`
                 ).join('')}
               </div>
             </div>
@@ -6907,7 +6900,7 @@
           const counter = document.getElementById('salahCounter');
           if (tabs) {
             tabs.innerHTML = this.salahSteps.map((s, i) =>
-              `<button type="button" class="px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${i === this.salahStepIdx ? 'bg-[var(--accent-crimson)] text-[#FAF5ED] border-[var(--accent-crimson)]' : 'bg-[var(--bg-canvas)] text-[var(--ink-secondary)] border-[var(--border-hairline)] hover:border-[var(--accent-brass)]'}" data-salah-idx="${i}">${i + 1}. ${s.title.replace(/^\d+\.\s*/, '').split(' ')[0]}</button>`
+              `<button type="button" class="px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${i === this.salahStepIdx ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)] border-[var(--accent-crimson)]' : 'bg-[var(--bg-canvas)] text-[var(--ink-secondary)] border-[var(--border-hairline)] hover:border-[var(--accent-brass)]'}" data-salah-idx="${i}">${i + 1}. ${s.title.replace(/^\d+\.\s*/, '').split(' ')[0]}</button>`
             ).join('');
             tabs.querySelectorAll('[data-salah-idx]').forEach(btn => {
               btn.onclick = () => this.renderSalahStep(Number(btn.dataset.salahIdx));
@@ -6926,7 +6919,7 @@
                     <p class="text-xs text-[var(--ink-secondary)] leading-relaxed mt-1">${step.desc}</p>
                   </div>
                   <div class="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3 space-y-1.5">
-                    <div class="font-ar text-xl sm:text-2xl text-[var(--accent-crimson)] leading-relaxed text-right" dir="rtl">${step.reciteAr}</div>
+                    <div class="font-ar text-xl sm:text-2xl text-[var(--accent-crimson)] leading-relaxed text-end" dir="rtl">${step.reciteAr}</div>
                     <div class="text-xs italic text-[var(--ink-secondary)]">${step.reciteTr}</div>
                     <div class="text-xs font-medium text-[var(--ink-primary)]">“${step.reciteEn}”</div>
                   </div>
@@ -7020,7 +7013,7 @@
           const body = document.getElementById('letterMorphBody');
 
           if (badge) {
-            badge.className = `h-12 w-12 rounded-xl bg-[var(--accent-crimson)] text-[#FAF5ED] ${isAr ? 'font-ar text-3xl' : (isHe ? 'font-he text-3xl' : 'font-el text-2xl')} flex items-center justify-center shadow-md`;
+            badge.className = `h-12 w-12 rounded-xl bg-[var(--accent-crimson)] text-[var(--accent-contrast)] ${isAr ? 'font-ar text-3xl' : (isHe ? 'font-he text-3xl' : 'font-el text-2xl')} flex items-center justify-center shadow-md`;
             badge.textContent = cluster;
           }
           if (title) {
@@ -7059,7 +7052,7 @@
                     ).join('')}
                   </div>
                 </div>
-                <div class="panel-card p-3 border-l-4 border-l-[var(--accent-brass)] text-xs leading-relaxed">
+                <div class="panel-card p-3 border-s-4 border-s-[var(--accent-brass)] text-xs leading-relaxed">
                   <strong class="text-[var(--accent-crimson)]">Contemplative &amp; Classical Resonance:</strong> ${Sanctuary.Utils.escapeHtml(arInfo.meaning)}
                 </div>
               `;
@@ -7082,7 +7075,7 @@
                     <div class="panel-card py-2"><div class="leading-none">${Sanctuary.Utils.escapeHtml(heInfo.forms[3])}</div><div class="font-sans text-[10px] text-[var(--ink-secondary)] mt-1">Word-Final (Sofit)</div></div>
                   </div>
                 </div>
-                <div class="panel-card p-3 border-l-4 border-l-[var(--accent-brass)] text-xs leading-relaxed">
+                <div class="panel-card p-3 border-s-4 border-s-[var(--accent-brass)] text-xs leading-relaxed">
                   <strong class="text-[var(--accent-crimson)]">Classical Hebrew Meaning &amp; Root Note:</strong> ${Sanctuary.Utils.escapeHtml(heInfo.meaning)}
                 </div>
               `;
@@ -7106,7 +7099,7 @@
                     <div class="panel-card py-2"><div class="leading-none">${Sanctuary.Utils.escapeHtml(elInfo.forms[3])}</div><div class="font-sans text-[10px] text-[var(--ink-secondary)] mt-1">Final</div></div>
                   </div>
                 </div>
-                <div class="panel-card p-3 border-l-4 border-l-[var(--accent-brass)] text-xs leading-relaxed">
+                <div class="panel-card p-3 border-s-4 border-s-[var(--accent-brass)] text-xs leading-relaxed">
                   <strong class="text-[var(--accent-crimson)]">Koine Greek Meaning &amp; Key Terms:</strong> ${Sanctuary.Utils.escapeHtml(elInfo.meaning)}
                 </div>
               `;
@@ -7168,7 +7161,7 @@
           const bodyEl = document.getElementById('asmaModalBody');
           const renderTab = (idx) => {
             tabsEl.innerHTML = tabs.map((t, i) =>
-              `<button type="button" class="px-3 py-1 rounded-lg text-xs border border-[var(--border-hairline)] ${i === idx ? 'bg-[var(--accent-crimson)] text-[#FAF5ED]' : 'bg-[var(--bg-canvas)]'}" data-tidx="${i}">${t}</button>`
+              `<button type="button" class="px-3 py-1 rounded-lg text-xs border border-[var(--border-hairline)] ${i === idx ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-tidx="${i}">${t}</button>`
             ).join('');
             const texts = [
               `<strong>${n[2]}</strong> (${n[3]}) manifests the attribute category of <strong>${n[4]}</strong>. Reflect on how this divine quality sustains creation in every breath.`,
