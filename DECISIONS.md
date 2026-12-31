@@ -89,6 +89,22 @@ Recorded architectural, brand, licensing, and workflow decisions for `yusef-bran
    - Zero feature changes, zero scripture text changes (all 18 seed verses re-verified token-for-token).
 3. **Library Hadith license gap closed in log:** Added `40 Hadith Nawawi` (#15, #16, #32) and `Riyad as-Salihin` (46, 222) alongside Bukhari/Muslim as `"To verify before public launch"`.
 
+## 2026-12-31 — UX Overhaul Direction C Approved (Modern Codex Workbench)
+
+1. **Approved layout & palette revision (branch `ux-overhaul`, review via preview deploy before merge to `main`):**
+   - **Layout model:** Direction C — **Modern Codex Workbench** (desktop `>= 1280px`: 3-zone academic codex with collapsible chapter/tradition rail, centered verse stream, dockable scrollable right Morphology Inspector, and in-flow bottom audio bar; mobile/tablet `< 1280px`: one-thumb sticky top rail, bottom thumb bar, and 3-state peekable Morphology sheet).
+   - **Palette swap (crimson primary + olive quiet support, all pairs verified WCAG AA `>= 5.12:1`):**
+     - **Primary spine (`--color-accent` — Archival Crimson):** `#9E2A2B` (`#FAF5ED` contrast text, `6.86:1`) in light mode; lifted `#DF6B6D` (`#14110F` contrast text, `5.79:1`) in dark mode — drives active nav tabs, primary buttons, active verse border/glow, Daily Contemplation emblem, and active word highlights.
+     - **Quiet support (`--color-support` — Muted Olive):** `#4C5D49` (`#FAF5ED` text, `6.52:1`) in light mode; `#8CA087` (`#14110F` text, `6.71:1`) in dark mode — drives secondary lexical/root badges, mastery/status indicators, and quiet filter pills.
+     - **Highlight (`--color-highlight` — Brass):** `#7D5E29` (`5.12:1` text-safe light) / `#C29C5F` (`7.36:1` dark); `#A8844A` decorative rules only.
+     - **Grounds & fonts unchanged:** Warm parchment `#F4ECE1` / `#FAF5ED` / `#EAE0D0` (light) and `#14110F` / `#1C1815` / `#251F1B` (dark); self-hosted SIL OFL `Newsreader`, `Source Serif 4`, `Inter`, `Scheherazade New`, `Frank Ruhl Libre`, `Gentium Plus`.
+2. **Track 1 phased execution (report and wait after each phase):**
+   - **Phase 1:** Palette token swap + duplicate CSS consolidation (3 `.live-morph-dock` blocks + duplicate `.letter-tile`).
+   - **Phase 2:** Persistent navigation (sticky toolbar, Prev/Next chapter, selector, search, display controls; mobile bottom thumb bar).
+   - **Phase 3:** 3-state Live Morphology dock (`hidden`/`minimized`/`expanded`/`full`, internal scroll, persisted, cleared on tradition switch, zero overlap).
+   - **Phase 4:** Audio scrubber + dual-script highlight plumbing with honest `"Estimated sync"` badge (highlighting only where explicit word-to-gloss alignment exists).
+3. **Track 2 gate:** Word-corpus and timestamp depth work does not start until Track 1 is merged and license verification results are explicitly approved.
+
 ---
 
 ## Scripture, Translation, Tafsir & Audio License Log
