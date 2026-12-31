@@ -1,7 +1,7 @@
 # Yusef Emuna Brands — Master Architecture & Action Plan
 
-> **Status:** Active — Foundation complete (`99639fc`); `DivineRightly` Stage 1 deploy-ready (Netlify deploy on owner's side from `origin/main`).
-> **Last updated:** 2026-12-29
+> **Status:** Active — Foundation complete (`99639fc`); `DivineRightly` Stage 2 cleanup + Track 1 UX overhaul (Direction C — Modern Codex Workbench) merged to `main` and deploying to production via Netlify.
+> **Last updated:** 2026-12-31
 > **Scope:** Four brands in one staged monorepo: `DivineRightly`, `Collective.Remembering`, `Emuna.Institute`, and `PanAfricaConnect`.
 
 ---
@@ -259,7 +259,7 @@ Will capture verbatim:
 
 ### Open Decisions
 - **Hosting consolidation:** Keep remaining brands (`Collective.Remembering`, `Emuna.Institute`, `PanAfricaConnect`) on Cloudflare Pages (`*.pages.dev`) or consolidate all four on Netlify alongside `DivineRightly`.
-- **`DivineRightly` palette reconciliation:** Keep archival crimson (`#9E2A2B` from the Canvas prototype) or switch to the muted olive (`#4c5d49`) in `packages/design-system/src/theme-divinerightly.css` during Stage 2 cleanup.
+- **`DivineRightly` palette reconciliation (Resolved 2026-12-31):** Direction C — Modern Codex Workbench locked in (`DECISIONS.md`): archival crimson primary (`#9E2A2B` light / `#DF6B6D` dark), muted olive quiet support (`#4C5D49` light / `#8CA087` dark), parchment canvas, self-hosted SIL OFL fonts.
 - **Domains (deferred):** Buy nothing in Stage 1; decide later between `emuna.institute` and `.com` alternatives (`collectiveremembering.com`, `divinerightly.com`, `panafricaconnect.com`).
 - **Pending inputs for `Collective.Remembering`:** Selected repository-uploaded photos (no Google Drive), one-line essence statement, and Stage 1 offerings/focus areas list.
 
@@ -269,7 +269,7 @@ Will capture verbatim:
 
 Before any site (or foundation) is marked "done":
 1. **Build & Schema Check:** `pnpm check` and `pnpm build` pass with zero TypeScript, Astro, or Zod errors.
-2. **Performance Budget:** Editorial sites: initial JS `< 50 KB` gzipped, initial page weight `< 500 KB` (excluding lazy gallery plates), LCP `< 2.0 s` on simulated 4G, CLS `< 0.05`. `DivineRightly` shell: `< 120 KB` gzipped (Tailwind Play CDN runtime debt logged separately for Stage 1).
+2. **Performance Budget:** Editorial sites: initial JS `< 50 KB` gzipped, initial page weight `< 500 KB` (excluding lazy gallery plates), LCP `< 2.0 s` on simulated 4G, CLS `< 0.05`. `DivineRightly` shell: compiled Tailwind v4 (`~8.6 KB` gzipped CSS) + self-hosted SIL OFL WOFF2 fonts (`0` external CDN dependencies).
 3. **Accessibility & RTL Check:** WCAG AA contrast, keyboard navigation, visible focus states, semantic landmarks, `alt` text, and verified `dir="rtl"` / diacritic glyph rendering.
 4. **Automated Audits:** Lighthouse `>= 95` (Performance, Accessibility, Best Practices, SEO) on mobile and desktop.
 5. **Browser-Agent Screenshot Walkthroughs:** Mobile (`390px`), tablet (`768px`), and desktop (`1440px`) visually inspected.
@@ -279,6 +279,15 @@ Before any site (or foundation) is marked "done":
 
 ## Summary & Single Next Step
 
-**Current state (2026-12-29):** The monorepo foundation is complete and verified, and `DivineRightly` Stage 1 (`apps/divinerightly/index.html`) is deploy-ready for personal use — all 18 offline seed verses verified word-for-word, missing Hebrew morphology helpers implemented, timeout-guarded API fallbacks added, `innerHTML` sinks audited and escaped, Sahih International (`en.sahih` / `en.walk`) removed, and browser-verified with zero app/API/favicon console errors. Static deployment to Netlify happens on the owner's side from GitHub (`origin/main`, publish directory `apps/divinerightly`, build command empty).
+**Current state (2026-12-31):**
+- **Monorepo foundation** complete (`99639fc`).
+- **`DivineRightly` Stage 2 cleanup** (`c724dab`: compiled Tailwind v4, self-hosted SIL OFL fonts, logical CSS/RTL) and **Track 1 UX overhaul** (`ux-overhaul` merged to `main` at `ff0b622` + pre-merge mobile/desktop polish pass) are **merged into `main` and deploying to production via Netlify**:
+  - **Build command:** `pnpm --filter @yusef-brands/divinerightly build`
+  - **Publish directory:** `apps/divinerightly/dist`
+  - **Production branch:** `main`
+  - **Integrity:** `SEED_DATA` byte-for-byte unchanged (`18/18` seed verses verified), `FEATURES.md` parity preserved, `0` external CDNs, `$0/mo`.
 
-**Exact next step when returning:** Build **`Collective.Remembering`** as the first Astro quiet-presence editorial site — pending the owner's answers on selected photos (uploaded to the repo), one-line essence statement, and Stage 1 focus areas/offerings.
+**Exact next steps:**
+1. **Live production verification** of the Netlify deploy on `main` (mobile `390px`, tablet `768px`, desktop `1440px`, light & dark, audio playback, RTL/LTR).
+2. **Track 2 license verification** (verify public-domain / compatible licenses for Arabic, Hebrew, and Koine Greek morphological lexicons and word-level audio timestamps, logged in `DECISIONS.md`) **before** starting Track 2 word-corpus depth work.
+3. **Quiet-presence editorial build (`Collective.Remembering`)** whenever ready, pending owner's selected repo-uploaded photos, one-line essence statement, and Stage 1 offerings/focus areas.
