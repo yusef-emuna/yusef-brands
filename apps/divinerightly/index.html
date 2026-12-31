@@ -457,7 +457,15 @@
       border-color: var(--accent-crimson);
     }
     html {
-      scroll-padding-top: 9.5rem;
+      scroll-padding-top: 5rem;
+    }
+    @media (min-width: 1024px) {
+      html {
+        scroll-padding-top: 9.5rem;
+      }
+      #studyToolbar {
+        top: var(--desktop-header-h, 73px);
+      }
     }
     @media (max-width: 1023px) {
       .audio-bar {
@@ -525,7 +533,7 @@
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       cursor: pointer;
     }
-    .study-toolbar-btn:hover:not(:disabled) {
+    .study-toolbar-btn:hover:not(:disabled):not(.is-active) {
       background-color: var(--bg-panel);
       border-color: var(--accent-brass);
     }
@@ -533,7 +541,8 @@
       opacity: 0.4;
       cursor: not-allowed;
     }
-    .study-toolbar-btn.is-active {
+    .study-toolbar-btn.is-active,
+    .study-toolbar-btn.is-active:hover {
       background-color: var(--accent-crimson);
       color: var(--accent-contrast);
       border-color: var(--accent-crimson);
@@ -737,8 +746,8 @@
   <!-- Toast Notification -->
   <div id="toastBox" class="fixed top-4 end-4 z-[80] hidden max-w-sm rounded-xl border border-[#A8844A] bg-[#241C17] px-4 py-2.5 text-sm text-[#FAF5ED] shadow-lg"></div>
 
-  <!-- Top Header -->
-  <header class="relative z-20 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur sticky top-0">
+  <!-- Top Header (scrolls away cleanly on mobile < 1024px so only slim #studyToolbar stays pinned) -->
+  <header id="siteTopHeader" class="relative z-20 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur lg:sticky lg:top-0">
     <div class="mx-auto max-w-7xl px-3 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -837,16 +846,18 @@
         </button>
       </div>
     </div>
-    <!-- Phase 2: Persistent Sticky Study Toolbar (always reachable mid-scroll) -->
-    <div id="studyToolbar" class="study-toolbar">
+  </header>
+
+  <!-- Phase 2: Persistent Sticky Study Toolbar (pins cleanly at top: 0 on mobile, under header on desktop) -->
+  <div id="studyToolbar" class="study-toolbar sticky top-0 z-20 border-b border-[var(--border-hairline)] backdrop-blur">
       <div class="mx-auto max-w-7xl px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
         <!-- Chapter Prev / Selectors / Next -->
         <div id="stickyReaderNavGroup" class="flex items-center gap-1.5 min-w-0 flex-1">
           <button type="button" id="stickyPrevChapterBtn" class="study-toolbar-btn shrink-0" title="Previous chapter" aria-label="Previous chapter">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
-          <select id="stickyBookSelect" class="hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-1.5 text-xs text-[var(--ink-primary)] max-w-[130px] sm:max-w-[175px] truncate" aria-label="Select book"></select>
-          <select id="stickyChapterSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-1.5 text-xs text-[var(--ink-primary)] min-w-0 flex-1 sm:flex-none sm:max-w-[210px] truncate" aria-label="Select surah or chapter"></select>
+          <select id="stickyBookSelect" class="hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-1.5 text-xs text-[var(--ink-primary)] min-w-0 flex-1 sm:flex-none max-w-[125px] sm:max-w-[175px] truncate" aria-label="Select book"></select>
+          <select id="stickyChapterSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-1.5 text-xs text-[var(--ink-primary)] min-w-[68px] flex-1 sm:flex-none sm:max-w-[210px] truncate" aria-label="Select surah or chapter"></select>
           <button type="button" id="stickyNextChapterBtn" class="study-toolbar-btn shrink-0" title="Next chapter" aria-label="Next chapter">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
@@ -903,7 +914,7 @@
         </div>
       </div>
     </div>
-  </header>
+  </div>
 
   <!-- Main Workspace -->
   <main class="relative z-10 mx-auto max-w-7xl px-3 sm:px-6 py-5">
@@ -1997,7 +2008,7 @@
           g: '',
           root: root || clean || '—',
           pos,
-          etym: 'Masoretic Hebrew token with estimated shoresh (root) and transliteration. Tap any letter tile below for gematria and classical meaning.'
+          etym: 'Masoretic Hebrew token with estimated shoresh (root) and transliteration. Inspect individual letter tiles in Full Context for gematria and classical meaning.'
         };
       };
 
@@ -2200,7 +2211,7 @@
           g: '',
           root: clean,
           pos,
-          etym: 'Estimated Koine transliteration and inflectional ending. Tap any letter tile below for phonetic and classical definition.'
+          etym: 'Estimated Koine transliteration and inflectional ending. Inspect individual letter tiles in Full Context for phonetic and classical definition.'
         };
       };
 
@@ -5226,7 +5237,9 @@
         inspectWord(wordObj, scriptType, activeLetterIdx, opts) {
           if (!wordObj) return;
           const locale = scriptType === 'ar' ? 'ar' : (scriptType === 'he' ? 'he' : 'el');
-          const chars = Sanctuary.Utils.segmentGraphemes(wordObj.t, locale);
+          const rawChars = Sanctuary.Utils.segmentGraphemes(wordObj.t, locale);
+          const letterChars = rawChars.filter(ch => !/^[\s.,;:!?·«»"“”()\[\]־׃\-،؛؟]+$/.test(ch));
+          const chars = letterChars.length ? letterChars : rawChars;
           this.currentWord = wordObj;
           this.currentChars = chars;
           this.currentScript = scriptType;
@@ -8060,6 +8073,26 @@
           return 'utility';
         },
 
+        syncHeaderStickyOffset() {
+          const hdr = document.getElementById('siteTopHeader');
+          if (!hdr) return;
+          const h = Math.round(hdr.getBoundingClientRect().height || 73);
+          document.documentElement.style.setProperty('--desktop-header-h', `${h}px`);
+        },
+
+        enforceResponsiveSheetRules() {
+          if (window.innerWidth < 1280) {
+            const bar = document.getElementById('floatingAudioBar');
+            const audioOpen = bar && !bar.classList.contains('hidden');
+            const morphOpen = Sanctuary.AppState.morphState !== 'hidden' &&
+              Sanctuary.AppState.activeTab !== 'arabic' &&
+              Sanctuary.AppState.activeTab !== 'library';
+            if (audioOpen && morphOpen) {
+              this.setAudioBarVisible(false, true);
+            }
+          }
+        },
+
         updateDockOffset() {
           const compute = () => {
             const isMobileThumb = window.innerWidth < 1024;
@@ -8197,6 +8230,15 @@
         },
 
         setMoreSheetOpen(open) {
+          if (open && window.innerWidth < 1024) {
+            const bar = document.getElementById('floatingAudioBar');
+            if (bar && !bar.classList.contains('hidden')) {
+              this.setAudioBarVisible(false, true);
+            }
+            if (Sanctuary.AppState.morphState !== 'hidden') {
+              this.setMorphState('hidden', false, true);
+            }
+          }
           const sheet = document.getElementById('mobileMoreSheet');
           const btn = document.getElementById('thumbMoreBtn');
           if (sheet) sheet.classList.toggle('hidden', !open);
@@ -8260,6 +8302,8 @@
             activeMode = st.displayMode;
             if (bookSel) bookSel.classList.add('hidden');
             if (chSel) {
+              chSel.classList.add('flex-1', 'min-w-0');
+              chSel.classList.remove('shrink-0', 'min-w-[68px]');
               chSel.innerHTML = Sanctuary.Config.surahList.map(s =>
                 `<option value="${s[0]}" ${s[0] === st.surah ? 'selected' : ''}>${s[0]}. ${Sanctuary.Utils.escapeHtml(s[1])}</option>`
               ).join('');
@@ -8280,6 +8324,8 @@
               ).join('');
             }
             if (chSel) {
+              chSel.classList.remove('flex-1', 'min-w-0');
+              chSel.classList.add('shrink-0', 'min-w-[68px]');
               chSel.innerHTML = Array.from({ length: bookInfo.chapters }, (_, i) =>
                 `<option value="${i + 1}" ${i + 1 === st.chapter ? 'selected' : ''}>Ch. ${i + 1}</option>`
               ).join('');
@@ -8300,6 +8346,8 @@
               ).join('');
             }
             if (chSel) {
+              chSel.classList.remove('flex-1', 'min-w-0');
+              chSel.classList.add('shrink-0', 'min-w-[68px]');
               chSel.innerHTML = Array.from({ length: bookInfo.chapters }, (_, i) =>
                 `<option value="${i + 1}" ${i + 1 === st.chapter ? 'selected' : ''}>Ch. ${i + 1}</option>`
               ).join('');
@@ -8495,6 +8543,7 @@
             Sanctuary.MorphEngine.clearForTradition(tab);
           }
           this.setMorphState(Sanctuary.AppState.morphState, false, true);
+          this.enforceResponsiveSheetRules();
           if (tab === 'quran') Sanctuary.Views.renderQuran();
           else if (tab === 'torah') Sanctuary.Views.renderTorah();
           else if (tab === 'gospels') Sanctuary.Views.renderGospels();
@@ -8598,6 +8647,8 @@
           document.addEventListener('click', () => this.closeAllDropdowns());
           window.addEventListener('resize', () => {
             this.closeAllDropdowns();
+            this.syncHeaderStickyOffset();
+            this.enforceResponsiveSheetRules();
             this.updateDockOffset();
           });
           window.addEventListener('scroll', () => this.closeAllDropdowns(), { passive: true });
@@ -9048,6 +9099,7 @@
         const firstWord = Sanctuary.SEED_DATA.quran[1].verses[0].words[0];
         Sanctuary.MorphEngine.inspectWord(firstWord, 'ar', 0);
         Sanctuary.UI.setMorphState(morphPref, false, true);
+        Sanctuary.UI.syncHeaderStickyOffset();
       };
 
       if (document.readyState === 'loading') {
