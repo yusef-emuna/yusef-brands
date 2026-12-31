@@ -677,8 +677,11 @@
       border-radius: 12px;
       box-shadow: 0 12px 30px rgba(36, 28, 23, 0.22);
       padding: 0.4rem;
-      z-index: 100;
+      z-index: 55;
       display: none;
+    }
+    [data-theme="dark"] .nav-dropdown-menu {
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
     .nav-dropdown-menu.open {
       display: block;
@@ -747,7 +750,7 @@
   <div id="toastBox" class="fixed top-4 end-4 z-[80] hidden max-w-sm rounded-xl border border-[#A8844A] bg-[#241C17] px-4 py-2.5 text-sm text-[#FAF5ED] shadow-lg"></div>
 
   <!-- Top Header (scrolls away cleanly on mobile < 1024px so only slim #studyToolbar stays pinned) -->
-  <header id="siteTopHeader" class="relative z-20 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur lg:sticky lg:top-0">
+  <header id="siteTopHeader" class="relative z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur lg:sticky lg:top-0">
     <div class="mx-auto max-w-7xl px-3 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -791,39 +794,11 @@
           <button type="button" class="nav-tab active flex items-center justify-center" data-tab="quran" id="quranTabBtn" aria-haspopup="true" aria-expanded="false">
             <span>Islam</span>
           </button>
-          <div id="quranDropdownMenu" class="nav-dropdown-menu" role="menu" aria-label="Islam Menu">
-            <button type="button" class="nav-dropdown-item active" data-qmode="explore" role="menuitem">
-              <span>Quran Explorer</span>
-              <span class="text-[10px] text-[var(--ink-secondary)] font-normal">Default home · Surah view, translation &amp; morphology</span>
-            </button>
-            <button type="button" class="nav-dropdown-item" data-qmode="memorize" role="menuitem">
-              <span>Hafiz Memorization Studio</span>
-              <span class="text-[10px] text-[var(--ink-secondary)] font-normal">Hints, range loop, filters &amp; recall streak</span>
-            </button>
-            <button type="button" class="nav-dropdown-item" data-qmode="asma" role="menuitem">
-              <span>Asma-ul-Husna (99 Names)</span>
-              <span class="text-[10px] text-[var(--ink-secondary)] font-normal">Divine names, polarity filter &amp; Tasbih</span>
-            </button>
-            <button type="button" class="nav-dropdown-item" data-qmode="arabic" role="menuitem">
-              <span>Arabic Learning</span>
-              <span class="text-[10px] text-[var(--ink-secondary)] font-normal">Sounds, roots, grammar &amp; speaking from zero</span>
-            </button>
-            <button type="button" class="nav-dropdown-item" data-qmode="library" role="menuitem">
-              <span>Library</span>
-              <span class="text-[10px] text-[var(--ink-secondary)] font-normal">Seerah, Hadith, Fiqh &amp; Tenets of Islam</span>
-            </button>
-          </div>
         </div>
         <div class="nav-dropdown-wrap">
           <button type="button" class="nav-tab flex items-center justify-center" data-tab="torah" id="judaismTabBtn" aria-haspopup="true" aria-expanded="false">
             <span>Judaism</span>
           </button>
-          <div id="judaismDropdownMenu" class="nav-dropdown-menu" role="menu" aria-label="Judaism Menu">
-            <button type="button" class="nav-dropdown-item active" data-jmode="torah" role="menuitem">
-              <span>Hebrew Torah</span>
-              <span class="text-[10px] text-[var(--ink-secondary)] font-normal">Default home · Masoretic text &amp; JPS 1917</span>
-            </button>
-          </div>
         </div>
         <button type="button" class="nav-tab flex items-center justify-center" data-tab="gospels">Gospels</button>
       </nav>
@@ -847,6 +822,36 @@
       </div>
     </div>
   </header>
+
+  <!-- Tradition Dropdown Menus (body-root portal at z-55, immune to header/toolbar backdrop-filter stacking contexts) -->
+  <div id="quranDropdownMenu" class="nav-dropdown-menu" role="menu" aria-label="Islam Menu">
+    <button type="button" class="nav-dropdown-item active" data-qmode="explore" role="menuitem">
+      <span>Quran Explorer</span>
+      <span class="text-[10px] text-[var(--ink-secondary)] font-normal">Default home · Surah view, translation &amp; morphology</span>
+    </button>
+    <button type="button" class="nav-dropdown-item" data-qmode="memorize" role="menuitem">
+      <span>Hafiz Memorization Studio</span>
+      <span class="text-[10px] text-[var(--ink-secondary)] font-normal">Hints, range loop, filters &amp; recall streak</span>
+    </button>
+    <button type="button" class="nav-dropdown-item" data-qmode="asma" role="menuitem">
+      <span>Asma-ul-Husna (99 Names)</span>
+      <span class="text-[10px] text-[var(--ink-secondary)] font-normal">Divine names, polarity filter &amp; Tasbih</span>
+    </button>
+    <button type="button" class="nav-dropdown-item" data-qmode="arabic" role="menuitem">
+      <span>Arabic Learning</span>
+      <span class="text-[10px] text-[var(--ink-secondary)] font-normal">Sounds, roots, grammar &amp; speaking from zero</span>
+    </button>
+    <button type="button" class="nav-dropdown-item" data-qmode="library" role="menuitem">
+      <span>Library</span>
+      <span class="text-[10px] text-[var(--ink-secondary)] font-normal">Seerah, Hadith, Fiqh &amp; Tenets of Islam</span>
+    </button>
+  </div>
+  <div id="judaismDropdownMenu" class="nav-dropdown-menu" role="menu" aria-label="Judaism Menu">
+    <button type="button" class="nav-dropdown-item active" data-jmode="torah" role="menuitem">
+      <span>Hebrew Torah</span>
+      <span class="text-[10px] text-[var(--ink-secondary)] font-normal">Default home · Masoretic text &amp; JPS 1917</span>
+    </button>
+  </div>
 
   <!-- Phase 2: Persistent Sticky Study Toolbar (pins cleanly at top: 0 on mobile, under header on desktop) -->
   <div id="studyToolbar" class="study-toolbar sticky top-0 z-20 border-b border-[var(--border-hairline)] backdrop-blur">
@@ -8491,13 +8496,13 @@
         positionDropdown(menu, anchorBtn) {
           if (!menu || !anchorBtn) return;
           const rect = anchorBtn.getBoundingClientRect();
-          const menuW = 248;
-          let left = rect.left;
-          if (left + menuW > window.innerWidth - 12) {
-            left = Math.max(12, window.innerWidth - menuW - 12);
+          const menuW = 252;
+          let startX = rect.left;
+          if (startX + menuW > window.innerWidth - 12) {
+            startX = Math.max(12, window.innerWidth - menuW - 12);
           }
-          menu.style.top = `${Math.round(rect.bottom + 8)}px`;
-          menu.style.left = `${Math.round(left)}px`;
+          menu.style.top = `${Math.round(rect.bottom + 6)}px`;
+          menu.style.insetInlineStart = `${Math.round(startX)}px`;
         },
 
         closeAllDropdowns() {
@@ -9100,6 +9105,13 @@
         Sanctuary.MorphEngine.inspectWord(firstWord, 'ar', 0);
         Sanctuary.UI.setMorphState(morphPref, false, true);
         Sanctuary.UI.syncHeaderStickyOffset();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => Sanctuary.UI.syncHeaderStickyOffset()).catch(() => {});
+        }
+        const topHdrEl = document.getElementById('siteTopHeader');
+        if (topHdrEl && typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(() => Sanctuary.UI.syncHeaderStickyOffset()).observe(topHdrEl);
+        }
       };
 
       if (document.readyState === 'loading') {
