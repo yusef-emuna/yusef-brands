@@ -1140,6 +1140,28 @@
     </div>
   </div>
 
+  <!-- Quiet 49:13 Easter Egg Panel (triggered via searching "49:13" or triple-tapping the DivineRightly wordmark; unlisted) -->
+  <div id="easterEgg4913Modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="easterEgg4913Title">
+    <div class="modal-dialog w-full max-w-xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-2.5">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.14em] text-[var(--accent-olive)] font-semibold">Al-Hujurat · 49:13</p>
+          <h3 id="easterEgg4913Title" class="font-display text-2xl font-bold text-[var(--ink-primary)] leading-tight mt-0.5">Li-Taʿārafū</h3>
+        </div>
+        <button type="button" data-close-modal="easterEgg4913Modal" class="btn-outline px-2.5 py-1 text-xs" aria-label="Close panel">✕</button>
+      </div>
+      <div class="panel-card p-4 sm:p-5 space-y-3.5 text-center">
+        <p id="easterEgg4913Ar" class="font-ar text-2xl sm:text-3xl leading-[2.05] text-[var(--ink-primary)]" dir="rtl">يَٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقْنَٰكُم مِّن ذَكَرٍۢ وَأُنثَىٰ وَجَعَلْنَٰكُمْ شُعُوبًۭا وَقَبَآئِلَ لِتَعَارَفُوٓا۟ ۚ إِنَّ أَكْرَمَكُمْ عِندَ ٱللَّهِ أَتْقَىٰكُمْ ۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٌۭ</p>
+        <p id="easterEgg4913Tr" class="text-xs sm:text-sm italic text-[var(--ink-secondary)] leading-relaxed">Yaaa ayyuhan naasu innaa khalaqnaakum min zakarinw wa unsaa wa ja'alnaakum shu'oobanw wa qabaaa'ila lita'aarafoo inna akramakum 'indal laahi atqaakum innal laaha 'Aleemun khabeer</p>
+        <p id="easterEgg4913En" class="font-serif-body text-sm sm:text-base text-[var(--ink-primary)] leading-relaxed">O mankind! We created you from a single (pair) of a male and a female, and made you into nations and tribes, that ye may know each other (not that ye may despise (each other). Verily the most honoured of you in the sight of Allah is (he who is) the most righteous of you. And Allah has full knowledge and is well acquainted (with all things).</p>
+        <p class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">Uthmani · Yusuf Ali (1934)</p>
+      </div>
+      <div id="easterEgg4913Intention" class="panel-card p-3.5 border-s-4 border-s-[var(--accent-brass)] text-xs sm:text-sm italic font-serif-body text-[var(--ink-secondary)] leading-relaxed">
+        [PLACEHOLDER: founder intention line]
+      </div>
+    </div>
+  </div>
+
   <!-- Voices & Audio Settings Modal -->
   <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal-dialog w-full max-w-xl p-5 space-y-4">
@@ -1194,7 +1216,7 @@
         <div id="voiceDiagnostics" class="text-[var(--ink-secondary)] leading-relaxed">Scanning browser speech synthesis...</div>
       </div>
       <div class="text-[11px] text-[var(--ink-secondary)] leading-relaxed border-t border-[var(--border-hairline)] pt-2.5">
-        <strong>Data Sources:</strong> Quran via <code>api.alquran.cloud</code> &amp; <code>api.quran.com/api/v4</code> (offline verified seed for Al-Fatiha 1:1–7 &amp; Al-Hujurat 49:13). Hebrew Torah via Sefaria / Bolls.life WLC (offline seed Gen 1:1–5). Koine Gospels via Bolls.life TR / WEB (offline seed John 1:1–5). Ethiopian Orthodox Bible, Ge'ez, and Amharic content is planned for a deliberate later stage.
+        <strong>Data Sources:</strong> Quran via <code>api.alquran.cloud</code> &amp; <code>api.quran.com/api/v4</code> (offline verified seed for Al-Fatiha 1:1–7). Hebrew Torah via Sefaria / Bolls.life WLC (offline seed Gen 1:1–5). Koine Gospels via Bolls.life TR / WEB (offline seed John 1:1–5). Ethiopian Orthodox Bible, Ge'ez, and Amharic content is planned for a deliberate later stage.
       </div>
     </div>
   </div>
@@ -4528,40 +4550,6 @@
                 ]
               }
             ]
-          },
-          49: {
-            sourceMeta: 'Uthmani · Pickthall (1930) · Li-Ta\'arafu Highlight',
-            verses: [
-              {
-                num: 13, globalNum: 4625,
-                orig: 'يَٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقْنَٰكُم مِّن ذَكَرٍ وَأُنثَىٰ وَجَعَلْنَٰكُمْ شُعُوبًا وَقَبَآئِلَ لِتَعَارَفُوٓا۟ ۚ إِنَّ أَكْرَمَكُمْ عِندَ ٱللَّهِ أَتْقَىٰكُمْ ۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٌ',
-                translit: 'Yā ayyuhā n-nāsu innā khalaqnākum min dhakarin wa-unthā wa-jaʿalnākum shuʿūban wa-qabāʾila li-taʿārafū; inna akramakum ʿinda llāhi atqākum; inna llāha ʿalīmun khabīr',
-                en: 'O mankind! Lo! We have created you male and female, and have made you nations and tribes that ye may know one another. Lo! the noblest of you, in the sight of Allah, is the best in conduct. Lo! Allah is Knower, Aware.',
-                commentary: 'Multi-Lens Note (Li-Ta\'arafu): Root ع ر ف (ʿ-r-f) — mutual knowing, recognition, and dignity across nations and tribes, echoed in ethical universalism.',
-                words: [
-                  { t: 'يَٰٓأَيُّهَا', tr: 'Yā ayyuhā', g: 'O you', root: '—', pos: 'Vocative Particle' },
-                  { t: 'ٱلنَّاسُ', tr: 'an-nāsu', g: 'mankind', root: 'أ ن س', pos: 'Definite Noun (Nom)' },
-                  { t: 'إِنَّا', tr: 'innā', g: 'indeed We', root: '—', pos: 'Emphatic Particle + 1p Pl' },
-                  { t: 'خَلَقْنَٰكُم', tr: 'khalaqnākum', g: 'created you', root: 'خ ل ق', pos: 'Verb Form I (Perf, 1p Pl)' },
-                  { t: 'مِّن', tr: 'min', g: 'from', root: '—', pos: 'Preposition' },
-                  { t: 'ذَكَرٍ', tr: 'dhakarin', g: 'a male', root: 'ذ ك ر', pos: 'Noun (Gen)' },
-                  { t: 'وَأُنثَىٰ', tr: 'wa-unthā', g: 'and a female', root: 'أ ن ث', pos: 'Conj + Noun (Gen)' },
-                  { t: 'وَجَعَلْنَٰكُمْ', tr: 'wa-jaʿalnākum', g: 'and made you', root: 'ج ع ل', pos: 'Verb Form I (Perf, 1p Pl)' },
-                  { t: 'شُعُوبًا', tr: 'shuʿūban', g: 'nations / peoples', root: 'ش ع ب', pos: 'Plural Noun (Acc)' },
-                  { t: 'وَقَبَآئِلَ', tr: 'wa-qabāʾila', g: 'and tribes', root: 'ق ب ل', pos: 'Conj + Plural Noun (Acc)' },
-                  { t: 'لِتَعَارَفُوٓا۟', tr: 'li-taʿārafū', g: 'that you may know one another', root: 'ع ر ف', pos: 'Verb Form VI (Subj, 2p Pl)' },
-                  { t: 'إِنَّ', tr: 'inna', g: 'indeed', root: '—', pos: 'Emphatic Particle' },
-                  { t: 'أَكْرَمَكُمْ', tr: 'akramakum', g: 'the noblest of you', root: 'ك ر م', pos: 'Elative Noun + Obj Pron' },
-                  { t: 'عِندَ', tr: 'ʿinda', g: 'in the sight of', root: 'ع ن د', pos: 'Preposition / Place' },
-                  { t: 'ٱللَّهِ', tr: 'Allāhi', g: 'Allah', root: 'أ ل ه', pos: 'Proper Noun (Gen)' },
-                  { t: 'أَتْقَىٰكُمْ', tr: 'atqākum', g: 'the most righteous of you', root: 'و ق ي', pos: 'Elative Noun + Obj Pron' },
-                  { t: 'إِنَّ', tr: 'inna', g: 'indeed', root: '—', pos: 'Emphatic Particle' },
-                  { t: 'ٱللَّهَ', tr: 'Allāha', g: 'Allah', root: 'أ ل ه', pos: 'Proper Noun (Acc)' },
-                  { t: 'عَلِيمٌ', tr: 'ʿalīmun', g: 'All-Knowing', root: 'ع ل م', pos: 'Intensive Adj (Nom)' },
-                  { t: 'خَبِيرٌ', tr: 'khabīr', g: 'All-Aware', root: 'خ ب ر', pos: 'Intensive Adj (Nom)' }
-                ]
-              }
-            ]
           }
         },
         torah: {
@@ -4958,7 +4946,7 @@
             }
             return {
               sourceMeta: 'Offline fallback (API unavailable)',
-              offlineNotice: 'We could not reach the Quran text service right now. Al-Fatiha (Surah 1) and Al-Hujurat (49:13) remain available offline.',
+              offlineNotice: 'We could not reach the Quran text service right now. Al-Fatiha (Surah 1) remains available offline.',
               fallbackAction: { label: 'Open Al-Fatiha (Offline)', tab: 'quran', surah: 1 },
               verses: []
             };
@@ -6611,12 +6599,11 @@
                 </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <select id="qSurahSelect" class="sm:col-span-5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${surahOpts}</select>
-                <select id="qEditionSelect" class="sm:col-span-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${edOpts}</select>
+                <select id="qSurahSelect" class="sm:col-span-6 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${surahOpts}</select>
+                <select id="qEditionSelect" class="sm:col-span-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${edOpts}</select>
                 <select id="qJuzSelect" class="sm:col-span-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-2 text-xs">
                   <option value="">Juz...</option>${juzOpts}
                 </select>
-                <button type="button" id="qLiTaarafuBtn" class="sm:col-span-2 btn-outline px-2.5 py-2 text-xs font-medium" title="Open Al-Hujurat 49:13">49:13 Seed</button>
               </div>
               ${isHifz ? `
               <div class="panel-card p-3 space-y-2.5 border-s-4 border-s-[var(--accent-crimson)]">
@@ -6695,11 +6682,6 @@
               Sanctuary.AppState.activeVerseIdx = Math.max(0, target[1] - 1);
               this.renderQuran();
             }
-          });
-          document.getElementById('qLiTaarafuBtn').addEventListener('click', () => {
-            st.surah = 49;
-            Sanctuary.AppState.activeVerseIdx = 0;
-            this.renderQuran();
           });
           vp.querySelectorAll('.q-mode-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -6865,6 +6847,11 @@
           const q = (input.value || '').trim();
           Sanctuary.AppState.quran.search = q;
           if (!q) { resBox.classList.add('hidden'); return; }
+          if (/^(?:surah\s+)?(?:al[- ]?hujur(?:at|aat)\s+)?49\s*:\s*13$/i.test(q)) {
+            resBox.classList.add('hidden');
+            Sanctuary.Modals.open('easterEgg4913Modal');
+            return;
+          }
           resBox.classList.remove('hidden');
           resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Searching Al-Quran Cloud...</div>`;
           try {
@@ -8007,7 +7994,6 @@
         drawContemplation() {
           const pool = [
             { tab: 'quran', surah: 1, verseIdx: 0, verseNum: 1, label: 'Al-Fatiha 1:1', orig: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', en: 'In the name of Allah, the Beneficent, the Merciful.' },
-            { tab: 'quran', surah: 49, verseIdx: 0, verseNum: 13, label: 'Al-Hujurat 49:13 (excerpt)', orig: 'وَجَعَلْنَٰكُمْ شُعُوبًا وَقَبَآئِلَ لِتَعَارَفُوٓا۟', en: 'And have made you nations and tribes that ye may know one another.' },
             { tab: 'torah', book: 'Genesis', chapter: 1, verseIdx: 2, verseNum: 3, label: 'Genesis 1:3', orig: 'וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי־אוֹר׃', en: 'And God said: "Let there be light." And there was light.' },
             { tab: 'gospels', book: 'John', chapter: 1, verseIdx: 4, verseNum: 5, label: 'John 1:5', orig: 'καὶ τὸ φῶς ἐν τῇ σκοτίᾳ φαίνει, καὶ ἡ σκοτία αὐτὸ οὐ κατέλαβεν.', en: 'The light shines in the darkness, and the darkness hasn’t overcome it.' }
           ];
@@ -8445,6 +8431,11 @@
           if (!q) {
             resBox.classList.add('hidden');
             resBox.innerHTML = '';
+            return;
+          }
+          if (/^(?:surah\s+)?(?:al[- ]?hujur(?:at|aat)\s+)?49\s*:\s*13$/i.test(q)) {
+            this.setStickySearchOpen(false);
+            Sanctuary.Modals.open('easterEgg4913Modal');
             return;
           }
           if (tab === 'asma') {
@@ -9009,8 +9000,33 @@
           if (lmPrev) lmPrev.addEventListener('click', () => Sanctuary.Modals.stepLetter(-1));
           if (lmNext) lmNext.addEventListener('click', () => Sanctuary.Modals.stepLetter(1));
 
-          // Keyboard Left/Right arrows while inspecting letters
+          // Triple-tap / triple-click on DivineRightly wordmark opens quiet 49:13 Easter egg
+          const wmEl = document.getElementById('brandWordmark');
+          if (wmEl) {
+            let wmTaps = 0;
+            let wmTimer = null;
+            wmEl.addEventListener('click', () => {
+              wmTaps++;
+              if (wmTimer) clearTimeout(wmTimer);
+              if (wmTaps >= 3) {
+                wmTaps = 0;
+                wmTimer = null;
+                Sanctuary.Modals.open('easterEgg4913Modal');
+                return;
+              }
+              wmTimer = setTimeout(() => { wmTaps = 0; wmTimer = null; }, 900);
+            });
+          }
+
+          // Keyboard Left/Right arrows while inspecting letters & Escape to close quiet 49:13 panel
           document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              const ee = document.getElementById('easterEgg4913Modal');
+              if (ee && ee.classList.contains('open')) {
+                Sanctuary.Modals.close('easterEgg4913Modal');
+                return;
+              }
+            }
             const lm = document.getElementById('letterMorphModal');
             if (!lm || !lm.classList.contains('open')) return;
             if (e.key === 'ArrowRight') Sanctuary.Modals.stepLetter(1);

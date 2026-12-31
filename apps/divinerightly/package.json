@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4174",
-    "check": "node -e \"const fs=require('fs'); const html=fs.readFileSync('index.html','utf8'); if(html.includes('cdn.tailwindcss.com')) throw new Error('Play CDN still present'); if(html.includes('fonts.googleapis.com')) throw new Error('Google Fonts CDN still present'); console.log('divinerightly static checks passed');\""
+    "check": "node scripts/verify-seeds.mjs"
   },
   "dependencies": {
     "@fontsource/frank-ruhl-libre": "^5.2.5",

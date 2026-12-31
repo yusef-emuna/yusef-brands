@@ -285,7 +285,7 @@ Before any site (or foundation) is marked "done":
   - **Build command:** `pnpm --filter @yusef-brands/divinerightly build`
   - **Publish directory:** `apps/divinerightly/dist`
   - **Production branch:** `main`
-  - **Integrity:** `SEED_DATA` byte-for-byte unchanged (`18/18` seed verses verified), `FEATURES.md` parity preserved, `0` external CDNs, `$0/mo`.
+  - **Integrity:** `17/17` verified offline seed verses (Al-Fatiha `1:1–7`, Genesis `1:1–5`, John `1:1–5`; `SEED_DATA` SHA-256 `e4cb544420b3dbd3ee9776bb425d336d26ebb75a978c1bcfeda2e4e3fb2973fb`; enforced by `apps/divinerightly/scripts/verify-seeds.mjs`). Al-Hujurat `49:13` removed from `SEED_DATA` and Daily Contemplation fixtures and preserved as an unlisted Easter egg (triggered by searching `"49:13"` or triple-tapping the `Divine Rightly` wordmark). `FEATURES.md` parity preserved, `0` external CDNs, `$0/mo`.
 
 **Exact next steps:**
 1. **Live production verification** of the Netlify deploy on `main` (mobile `390px`, tablet `768px`, desktop `1440px`, light & dark, audio playback, RTL/LTR).
