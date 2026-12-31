@@ -43,7 +43,7 @@
       background-color: var(--bg-canvas);
       color: var(--ink-primary);
       font-family: var(--font-ui);
-      overflow-x: hidden;
+      overflow-x: clip;
       min-height: 100vh;
     }
 
@@ -338,13 +338,132 @@
       padding: 0.22rem 0.38rem;
       border-radius: 8px;
     }
-    body.dock-open {
-      padding-bottom: 12.5rem;
+    html {
+      scroll-padding-top: 9.5rem;
     }
-    @media (min-width: 640px) {
-      body.dock-open {
-        padding-bottom: 11.5rem;
+    @media (max-width: 1023px) {
+      .audio-bar {
+        bottom: 68px;
       }
+      .live-morph-dock {
+        bottom: 68px;
+      }
+      body.audio-bar-open .live-morph-dock {
+        bottom: 168px;
+      }
+      .audio-fab {
+        display: none !important;
+      }
+      body {
+        padding-bottom: 5.5rem;
+      }
+      body.dock-open,
+      body.audio-bar-open {
+        padding-bottom: 14rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      body.dock-open {
+        padding-bottom: 13.5rem;
+      }
+    }
+
+    /* Phase 2: Persistent Sticky Study Toolbar */
+    .study-toolbar {
+      border-top: 1px solid var(--border-hairline);
+      background-color: color-mix(in srgb, var(--bg-surface) 96%, transparent);
+    }
+    [data-theme="dark"] .study-toolbar {
+      background-color: color-mix(in srgb, var(--bg-surface) 96%, transparent);
+    }
+    .study-toolbar-btn {
+      min-height: 36px;
+      min-width: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      cursor: pointer;
+    }
+    .study-toolbar-btn:hover:not(:disabled) {
+      background-color: var(--bg-panel);
+      border-color: var(--accent-brass);
+    }
+    .study-toolbar-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .study-toolbar-btn.is-active {
+      background-color: var(--accent-crimson);
+      color: var(--accent-contrast);
+      border-color: var(--accent-crimson);
+    }
+
+    /* Phase 2: Mobile Bottom Thumb Bar (< 1024px) */
+    .mobile-thumb-bar {
+      position: fixed;
+      inset-block-end: 0;
+      inset-inline: 0;
+      z-index: 46;
+      background: rgba(250, 245, 237, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-hairline);
+      box-shadow: 0 -6px 20px rgba(36, 28, 23, 0.08);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    [data-theme="dark"] .mobile-thumb-bar {
+      background: rgba(28, 24, 21, 0.96);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.42);
+    }
+    .thumb-nav-btn {
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: color 0.15s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .thumb-nav-btn.is-active {
+      color: var(--accent-crimson);
+      font-weight: 600;
+    }
+    .thumb-nav-btn.is-active::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: var(--accent-crimson);
+    }
+
+    /* Mobile More Sheet */
+    .mobile-more-sheet {
+      position: fixed;
+      inset-block-end: 66px;
+      inset-inline: 12px;
+      z-index: 47;
+      max-width: 440px;
+      margin-inline: auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(36, 28, 23, 0.24);
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    [data-theme="dark"] .mobile-more-sheet {
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.6);
     }
 
     /* Modal Backdrop */
@@ -582,6 +701,68 @@
         </button>
       </div>
     </div>
+    <!-- Phase 2: Persistent Sticky Study Toolbar (always reachable mid-scroll) -->
+    <div id="studyToolbar" class="study-toolbar">
+      <div class="mx-auto max-w-7xl px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
+        <!-- Chapter Prev / Selectors / Next -->
+        <div id="stickyReaderNavGroup" class="flex items-center gap-1.5 min-w-0 flex-1">
+          <button type="button" id="stickyPrevChapterBtn" class="study-toolbar-btn shrink-0" title="Previous chapter" aria-label="Previous chapter">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <select id="stickyBookSelect" class="hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-1.5 text-xs text-[var(--ink-primary)] max-w-[130px] sm:max-w-[175px] truncate" aria-label="Select book"></select>
+          <select id="stickyChapterSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-1.5 text-xs text-[var(--ink-primary)] min-w-0 flex-1 sm:flex-none sm:max-w-[210px] truncate" aria-label="Select surah or chapter"></select>
+          <button type="button" id="stickyNextChapterBtn" class="study-toolbar-btn shrink-0" title="Next chapter" aria-label="Next chapter">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <!-- Non-reader contextual bar (Asma / Arabic Lab / Library) -->
+        <div id="stickyUtilityContext" class="hidden items-center gap-2 min-w-0 flex-1">
+          <span id="stickyContextLabel" class="text-xs font-semibold text-[var(--ink-primary)] truncate"></span>
+          <button type="button" id="stickyBackToReaderBtn" class="btn-outline px-2.5 py-1 text-[11px] font-medium shrink-0">Qur'an Reader</button>
+        </div>
+
+        <!-- Display Mode Controls + Always-Reachable Search -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div id="stickyDisplayGroup" class="hidden md:inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-[11px]" role="group" aria-label="Text display mode">
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-medium" data-mode="both">Both</button>
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="orig">Orig</button>
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="translit">Translit</button>
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="en">EN</button>
+          </div>
+          <button type="button" id="stickyDisplayMobileBtn" class="study-toolbar-btn md:hidden px-2 text-xs font-serif-body font-bold" title="Text display options" aria-label="Text display options" aria-expanded="false">Aa</button>
+          <button type="button" id="stickySearchToggleBtn" class="study-toolbar-btn px-2.5 gap-1.5 text-xs font-medium" title="Search scripture" aria-label="Search scripture" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span class="hidden sm:inline">Search</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Display Mode Strip (toggled by Aa on < 768px) -->
+      <div id="stickyDisplayMobileBar" class="hidden md:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-panel)]/70 px-3 py-2">
+        <div class="mx-auto max-w-7xl flex items-center justify-between gap-2">
+          <span class="text-[11px] font-medium text-[var(--ink-secondary)]">Display:</span>
+          <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-[11px]" role="group" aria-label="Mobile text display mode">
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-medium" data-mode="both">Both</button>
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="orig">Orig</button>
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="translit">Translit</button>
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="en">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Persistent Collapsible Search Drawer -->
+      <div id="stickySearchPanel" class="hidden border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 sm:px-6 py-2.5">
+        <div class="mx-auto max-w-7xl space-y-2">
+          <div class="flex items-center gap-2">
+            <input id="stickySearchInput" type="search" placeholder="Search verses, words, or translations…" class="flex-1 min-w-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs text-[var(--ink-primary)]" />
+            <button type="button" id="stickySearchRunBtn" class="btn-crimson px-3.5 py-1.5 text-xs font-semibold shrink-0">Find</button>
+            <button type="button" id="stickySearchCloseBtn" class="btn-outline px-2.5 py-1.5 text-xs shrink-0" aria-label="Close search">✕</button>
+          </div>
+          <div id="stickySearchResults" class="hidden max-h-60 overflow-y-auto space-y-1.5"></div>
+        </div>
+      </div>
+    </div>
   </header>
 
   <!-- Main Workspace -->
@@ -593,7 +774,7 @@
       </section>
 
       <!-- Docked / Collapsible Live Morphology Sidebar -->
-      <aside id="morphSidebar" class="xl:col-span-5 xl:sticky xl:top-24 surface-card p-5 space-y-4">
+      <aside id="morphSidebar" class="xl:col-span-5 xl:sticky xl:top-32 surface-card p-5 space-y-4">
         <div class="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
           <div>
             <h2 class="font-display text-2xl font-bold text-[var(--ink-primary)] leading-tight">Live Morphology</h2>
@@ -670,6 +851,51 @@
   <button type="button" id="audioCornerFab" class="audio-fab hidden px-4 py-2 text-xs font-semibold items-center gap-2">
     <span id="audioFabLabel">Audio Player</span>
   </button>
+
+  <!-- Phase 2: Mobile More Sheet (< 1024px) -->
+  <div id="mobileMoreSheet" class="mobile-more-sheet hidden p-4 space-y-3 lg:hidden" role="dialog" aria-label="Navigation and study tools">
+    <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-2">
+      <span class="font-display text-lg font-bold text-[var(--ink-primary)]">Study &amp; Tools</span>
+      <button type="button" id="mobileMoreCloseBtn" class="btn-outline px-2 py-1 text-xs" aria-label="Close menu">✕</button>
+    </div>
+    <div class="grid grid-cols-2 gap-1.5 text-xs">
+      <button type="button" class="btn-outline px-3 py-2 text-start font-medium mobile-jump-btn" data-jump="quran:explore">Qur'an Explorer</button>
+      <button type="button" class="btn-outline px-3 py-2 text-start font-medium mobile-jump-btn" data-jump="quran:memorize">Hafiz Memorize</button>
+      <button type="button" class="btn-outline px-3 py-2 text-start font-medium mobile-jump-btn" data-jump="asma">Asma-ul-Husna</button>
+      <button type="button" class="btn-outline px-3 py-2 text-start font-medium mobile-jump-btn" data-jump="arabic">Arabic Lab</button>
+      <button type="button" class="btn-outline px-3 py-2 text-start font-medium mobile-jump-btn" data-jump="library">Library</button>
+      <button type="button" class="btn-outline px-3 py-2 text-start font-medium mobile-jump-btn" data-jump="torah">Hebrew Torah</button>
+      <button type="button" class="btn-outline px-3 py-2 text-start font-medium mobile-jump-btn" data-jump="gospels">Koine Gospels</button>
+      <button type="button" class="btn-outline px-3 py-2 text-start font-medium" data-open-modal="contemplationModal">Daily Contemplation</button>
+    </div>
+    <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border-hairline)] text-xs">
+      <button type="button" class="btn-outline px-2.5 py-1.5 flex-1" data-open-modal="qiblaModal">Qibla</button>
+      <button type="button" class="btn-outline px-2.5 py-1.5 flex-1" data-open-modal="settingsModal">Audio Settings</button>
+      <button type="button" id="mobileMoreThemeBtn" class="btn-outline px-2.5 py-1.5 flex-1">Theme</button>
+    </div>
+  </div>
+
+  <!-- Phase 2: Mobile 390px Bottom Thumb Bar (< 1024px) -->
+  <nav id="mobileThumbBar" class="mobile-thumb-bar lg:hidden" aria-label="Mobile quick controls">
+    <div class="grid grid-cols-4 max-w-xl mx-auto">
+      <button type="button" id="thumbReadBtn" class="thumb-nav-btn is-active" aria-label="Read">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Read</span>
+      </button>
+      <button type="button" id="thumbAudioBtn" class="thumb-nav-btn" aria-label="Toggle audio player" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        <span>Audio</span>
+      </button>
+      <button type="button" id="thumbMorphBtn" class="thumb-nav-btn" aria-label="Toggle Live Morphology" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Morph</span>
+      </button>
+      <button type="button" id="thumbMoreBtn" class="thumb-nav-btn" aria-label="More traditions and tools" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+        <span>More</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- Qibla Compass Modal -->
   <div id="qiblaModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qiblaModalTitle">
@@ -5652,6 +5878,7 @@
 
         async renderQuran() {
           const vp = document.getElementById('mainViewport');
+          Sanctuary.UI.syncStudyToolbar();
           const st = Sanctuary.AppState.quran;
           const isHifz = st.subMode === 'memorize';
           const curSurah = Sanctuary.Config.surahList.find(x => x[0] === st.surah) || Sanctuary.Config.surahList[0];
@@ -5991,6 +6218,7 @@
 
         async renderTorah() {
           const vp = document.getElementById('mainViewport');
+          Sanctuary.UI.syncStudyToolbar();
           const st = Sanctuary.AppState.torah;
           const bookInfo = Sanctuary.Config.torahBooks.find(b => b.id === st.book) || Sanctuary.Config.torahBooks[0];
           const secOrder = ['Torah', "Nevi'im", 'Ketuvim'];
@@ -6068,6 +6296,7 @@
 
         async renderGospels() {
           const vp = document.getElementById('mainViewport');
+          Sanctuary.UI.syncStudyToolbar();
           const st = Sanctuary.AppState.gospels;
           const bookInfo = Sanctuary.Config.gospelBooks.find(b => b.id === st.book) || Sanctuary.Config.gospelBooks[3];
           const bookOpts = Sanctuary.Config.gospelBooks.map(b =>
@@ -7175,17 +7404,285 @@
           this.setTextScale(cur + delta);
         },
 
-        setLiveDockVisible(visible) {
+        setLiveDockVisible(visible, persist) {
           Sanctuary.AppState.showLiveDock = !!visible;
           const dock = document.getElementById('liveMorphDock');
           const btn = document.getElementById('toggleLiveDockBtn');
-          if (dock) dock.classList.toggle('hidden', !visible);
-          document.body.classList.toggle('dock-open', !!visible);
+          const thumbMorph = document.getElementById('thumbMorphBtn');
+          const hideForTab = Sanctuary.AppState.activeTab === 'arabic' || Sanctuary.AppState.activeTab === 'library';
+          if (dock) dock.classList.toggle('hidden', !visible || hideForTab);
+          document.body.classList.toggle('dock-open', !!visible && !hideForTab);
           if (btn) {
             btn.classList.toggle('bg-[var(--accent-crimson)]', !!visible);
             btn.classList.toggle('text-[var(--accent-contrast)]', !!visible);
           }
-          try { localStorage.setItem('sanctuary_show_live_dock', visible ? '1' : '0'); } catch (e) {}
+          if (thumbMorph) {
+            thumbMorph.classList.toggle('is-active', !!visible);
+            thumbMorph.setAttribute('aria-pressed', visible ? 'true' : 'false');
+          }
+          if (persist !== false) {
+            try { localStorage.setItem('sanctuary_show_live_dock', visible ? '1' : '0'); } catch (e) {}
+          }
+        },
+
+        setAudioBarVisible(visible) {
+          const bar = document.getElementById('floatingAudioBar');
+          const fab = document.getElementById('audioCornerFab');
+          const thumbAudio = document.getElementById('thumbAudioBtn');
+          if (bar) bar.classList.toggle('hidden', !visible);
+          document.body.classList.toggle('audio-bar-open', !!visible);
+          if (fab) {
+            fab.classList.toggle('hidden', !!visible);
+            fab.classList.toggle('flex', !visible);
+          }
+          if (thumbAudio) {
+            thumbAudio.classList.toggle('is-active', !!visible);
+            thumbAudio.setAttribute('aria-pressed', visible ? 'true' : 'false');
+          }
+        },
+
+        setMoreSheetOpen(open) {
+          const sheet = document.getElementById('mobileMoreSheet');
+          const btn = document.getElementById('thumbMoreBtn');
+          if (sheet) sheet.classList.toggle('hidden', !open);
+          if (btn) {
+            btn.classList.toggle('is-active', !!open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          }
+        },
+
+        setStickySearchOpen(open) {
+          const panel = document.getElementById('stickySearchPanel');
+          const btn = document.getElementById('stickySearchToggleBtn');
+          const inp = document.getElementById('stickySearchInput');
+          if (panel) panel.classList.toggle('hidden', !open);
+          if (btn) {
+            btn.classList.toggle('is-active', !!open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          }
+          if (open && inp) {
+            setTimeout(() => inp.focus(), 40);
+          }
+        },
+
+        syncStudyToolbar() {
+          const tab = Sanctuary.AppState.activeTab;
+          const isReader = tab === 'quran' || tab === 'torah' || tab === 'gospels';
+          const readerGrp = document.getElementById('stickyReaderNavGroup');
+          const utilCtx = document.getElementById('stickyUtilityContext');
+          const ctxLbl = document.getElementById('stickyContextLabel');
+          const bookSel = document.getElementById('stickyBookSelect');
+          const chSel = document.getElementById('stickyChapterSelect');
+          const prevBtn = document.getElementById('stickyPrevChapterBtn');
+          const nextBtn = document.getElementById('stickyNextChapterBtn');
+          const dispGrp = document.getElementById('stickyDisplayGroup');
+          const dispMobBtn = document.getElementById('stickyDisplayMobileBtn');
+          const dispMobBar = document.getElementById('stickyDisplayMobileBar');
+          const searchInp = document.getElementById('stickySearchInput');
+          const searchToggle = document.getElementById('stickySearchToggleBtn');
+
+          if (readerGrp) readerGrp.classList.toggle('hidden', !isReader);
+          if (utilCtx) {
+            utilCtx.classList.toggle('hidden', isReader);
+            utilCtx.classList.toggle('flex', !isReader);
+          }
+          if (dispGrp) dispGrp.classList.toggle('md:inline-flex', isReader);
+          if (dispGrp) dispGrp.classList.toggle('hidden', true);
+          if (dispMobBtn) dispMobBtn.classList.toggle('hidden', !isReader);
+          if (!isReader && dispMobBar) dispMobBar.classList.add('hidden');
+          if (searchToggle) searchToggle.classList.toggle('hidden', tab === 'arabic');
+
+          if (!isReader) {
+            const names = { asma: 'Asma-ul-Husna (99 Names)', arabic: 'Arabic Learning Lab', library: 'Islamic Library' };
+            if (ctxLbl) ctxLbl.textContent = names[tab] || 'Study';
+            if (searchInp) searchInp.placeholder = tab === 'asma' ? 'Filter 99 Names or meanings…' : 'Filter Library entries…';
+            return;
+          }
+
+          let activeMode = 'both';
+          if (tab === 'quran') {
+            const st = Sanctuary.AppState.quran;
+            activeMode = st.displayMode;
+            if (bookSel) bookSel.classList.add('hidden');
+            if (chSel) {
+              chSel.innerHTML = Sanctuary.Config.surahList.map(s =>
+                `<option value="${s[0]}" ${s[0] === st.surah ? 'selected' : ''}>${s[0]}. ${Sanctuary.Utils.escapeHtml(s[1])}</option>`
+              ).join('');
+            }
+            if (prevBtn) prevBtn.disabled = st.surah <= 1;
+            if (nextBtn) nextBtn.disabled = st.surah >= Sanctuary.Config.surahList.length;
+            if (searchInp) searchInp.placeholder = 'Search Qur’an (e.g. mercy, light, patience)…';
+          } else if (tab === 'torah') {
+            const st = Sanctuary.AppState.torah;
+            activeMode = st.displayMode;
+            const books = Sanctuary.Config.torahBooks;
+            const bIdx = Math.max(0, books.findIndex(b => b.id === st.book));
+            const bookInfo = books[bIdx] || books[0];
+            if (bookSel) {
+              bookSel.classList.remove('hidden');
+              bookSel.innerHTML = books.map(b =>
+                `<option value="${Sanctuary.Utils.escapeHtml(b.id)}" ${b.id === st.book ? 'selected' : ''}>${Sanctuary.Utils.escapeHtml(b.id)}</option>`
+              ).join('');
+            }
+            if (chSel) {
+              chSel.innerHTML = Array.from({ length: bookInfo.chapters }, (_, i) =>
+                `<option value="${i + 1}" ${i + 1 === st.chapter ? 'selected' : ''}>Ch. ${i + 1}</option>`
+              ).join('');
+            }
+            if (prevBtn) prevBtn.disabled = (bIdx === 0 && st.chapter <= 1);
+            if (nextBtn) nextBtn.disabled = (bIdx === books.length - 1 && st.chapter >= bookInfo.chapters);
+            if (searchInp) searchInp.placeholder = `Filter verses in ${bookInfo.id} ${st.chapter}…`;
+          } else if (tab === 'gospels') {
+            const st = Sanctuary.AppState.gospels;
+            activeMode = st.displayMode;
+            const books = Sanctuary.Config.gospelBooks;
+            const bIdx = Math.max(0, books.findIndex(b => b.id === st.book));
+            const bookInfo = books[bIdx] || books[0];
+            if (bookSel) {
+              bookSel.classList.remove('hidden');
+              bookSel.innerHTML = books.map(b =>
+                `<option value="${Sanctuary.Utils.escapeHtml(b.id)}" ${b.id === st.book ? 'selected' : ''}>${Sanctuary.Utils.escapeHtml(b.id)}</option>`
+              ).join('');
+            }
+            if (chSel) {
+              chSel.innerHTML = Array.from({ length: bookInfo.chapters }, (_, i) =>
+                `<option value="${i + 1}" ${i + 1 === st.chapter ? 'selected' : ''}>Ch. ${i + 1}</option>`
+              ).join('');
+            }
+            if (prevBtn) prevBtn.disabled = (bIdx === 0 && st.chapter <= 1);
+            if (nextBtn) nextBtn.disabled = (bIdx === books.length - 1 && st.chapter >= bookInfo.chapters);
+            if (searchInp) searchInp.placeholder = `Filter verses in ${bookInfo.id} ${st.chapter}…`;
+          }
+
+          document.querySelectorAll('.sticky-display-btn').forEach(btn => {
+            const isAct = btn.dataset.mode === activeMode;
+            btn.classList.toggle('bg-[var(--accent-crimson)]', isAct);
+            btn.classList.toggle('text-[var(--accent-contrast)]', isAct);
+            btn.classList.toggle('font-medium', isAct);
+            btn.classList.toggle('bg-[var(--bg-canvas)]', !isAct);
+            btn.classList.toggle('text-[var(--ink-primary)]', !isAct);
+          });
+        },
+
+        stepChapter(delta) {
+          const tab = Sanctuary.AppState.activeTab;
+          Sanctuary.AudioEngine.stop();
+          Sanctuary.AppState.activeVerseIdx = 0;
+          if (tab === 'quran') {
+            const maxS = Sanctuary.Config.surahList.length;
+            const next = Math.max(1, Math.min(maxS, Sanctuary.AppState.quran.surah + delta));
+            if (next === Sanctuary.AppState.quran.surah) return;
+            Sanctuary.AppState.quran.surah = next;
+            Sanctuary.Views.renderQuran();
+          } else if (tab === 'torah' || tab === 'gospels') {
+            const st = Sanctuary.AppState[tab];
+            const books = tab === 'torah' ? Sanctuary.Config.torahBooks : Sanctuary.Config.gospelBooks;
+            const bIdx = Math.max(0, books.findIndex(b => b.id === st.book));
+            const curBook = books[bIdx] || books[0];
+            let nextCh = st.chapter + delta;
+            let nextBIdx = bIdx;
+            if (nextCh < 1) {
+              if (bIdx === 0) return;
+              nextBIdx = bIdx - 1;
+              nextCh = books[nextBIdx].chapters;
+            } else if (nextCh > curBook.chapters) {
+              if (bIdx >= books.length - 1) return;
+              nextBIdx = bIdx + 1;
+              nextCh = 1;
+            }
+            st.book = books[nextBIdx].id;
+            st.chapter = nextCh;
+            if (tab === 'torah') Sanctuary.Views.renderTorah();
+            else Sanctuary.Views.renderGospels();
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        async runStickySearch() {
+          const inp = document.getElementById('stickySearchInput');
+          const resBox = document.getElementById('stickySearchResults');
+          if (!inp || !resBox) return;
+          const q = inp.value.trim();
+          const tab = Sanctuary.AppState.activeTab;
+          if (!q) {
+            resBox.classList.add('hidden');
+            resBox.innerHTML = '';
+            return;
+          }
+          if (tab === 'asma') {
+            Sanctuary.AppState.asma.search = q;
+            Sanctuary.Views.renderAsma();
+            resBox.classList.add('hidden');
+            return;
+          }
+          if (tab === 'library') {
+            Sanctuary.AppState.library.search = q;
+            Sanctuary.Views.renderLibrary();
+            resBox.classList.add('hidden');
+            return;
+          }
+          resBox.classList.remove('hidden');
+          if (tab === 'torah' || tab === 'gospels') {
+            const verses = (Sanctuary.AppState[tab].data && Sanctuary.AppState[tab].data.verses) || [];
+            const ql = q.toLowerCase();
+            const hits = verses
+              .map((v, i) => ({ v, i }))
+              .filter(({ v }) =>
+                String(v.en || '').toLowerCase().includes(ql) ||
+                String(v.translit || '').toLowerCase().includes(ql) ||
+                String(v.orig || '').toLowerCase().includes(ql)
+              );
+            if (!hits.length) {
+              resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">No matches in this chapter for “${Sanctuary.Utils.escapeHtml(q)}”.</div>`;
+              return;
+            }
+            const labelBase = `${Sanctuary.AppState[tab].book} ${Sanctuary.AppState[tab].chapter}`;
+            resBox.innerHTML = hits.map(({ v, i }) => `
+              <button type="button" class="w-full text-start panel-card p-2 hover:border-[var(--accent-crimson)] sticky-local-hit" data-vidx="${i}">
+                <div class="text-[11px] font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(labelBase)}:${Sanctuary.Utils.escapeHtml(String(v.num))}</div>
+                <div class="text-xs text-[var(--ink-primary)] line-clamp-2">${Sanctuary.Utils.escapeHtml(v.en || v.orig)}</div>
+              </button>
+            `).join('');
+            resBox.querySelectorAll('.sticky-local-hit').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const idx = Number(btn.dataset.vidx);
+                Sanctuary.SyncEngine.highlightVerse(idx);
+                this.setStickySearchOpen(false);
+                const card = document.querySelector(`.verse-card[data-verse-idx="${idx}"]`);
+                if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              });
+            });
+            return;
+          }
+
+          // Quran live search via Al-Quran Cloud (timeout-guarded & escaped)
+          resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Searching Al-Quran Cloud…</div>`;
+          try {
+            const r = await Sanctuary.Utils.fetchWithTimeout(`https://api.alquran.cloud/v1/search/${encodeURIComponent(q)}/all/${Sanctuary.AppState.quran.edition}`, 8000);
+            if (!r.ok) throw new Error('Search unavailable');
+            const j = await r.json();
+            const matches = (j.data && j.data.matches) ? j.data.matches.slice(0, 10) : [];
+            if (!matches.length) {
+              resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">No matches found for “${Sanctuary.Utils.escapeHtml(q)}”.</div>`;
+              return;
+            }
+            resBox.innerHTML = matches.map(m => `
+              <button type="button" class="w-full text-start panel-card p-2 hover:border-[var(--accent-crimson)] sticky-q-hit" data-surah="${Sanctuary.Utils.escapeHtml(String(m.surah.number))}" data-ayah="${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}">
+                <div class="text-[11px] font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(String(m.surah.englishName))} ${Sanctuary.Utils.escapeHtml(String(m.surah.number))}:${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}</div>
+                <div class="text-xs text-[var(--ink-primary)] line-clamp-2">${Sanctuary.Utils.escapeHtml(m.text)}</div>
+              </button>
+            `).join('');
+            resBox.querySelectorAll('.sticky-q-hit').forEach(btn => {
+              btn.addEventListener('click', () => {
+                Sanctuary.AppState.quran.surah = Number(btn.dataset.surah);
+                Sanctuary.AppState.activeVerseIdx = Math.max(0, Number(btn.dataset.ayah) - 1);
+                this.setStickySearchOpen(false);
+                Sanctuary.Views.renderQuran();
+              });
+            });
+          } catch (err) {
+            resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Search could not reach Al-Quran Cloud right now.</div>`;
+          }
         },
 
         positionDropdown(menu, anchorBtn) {
@@ -7239,12 +7736,15 @@
             dock.classList.toggle('hidden', tab === 'arabic' || tab === 'library');
           }
           Sanctuary.AudioEngine.stop();
+          this.setMoreSheetOpen(false);
+          this.setStickySearchOpen(false);
           if (tab === 'quran') Sanctuary.Views.renderQuran();
           else if (tab === 'torah') Sanctuary.Views.renderTorah();
           else if (tab === 'gospels') Sanctuary.Views.renderGospels();
           else if (tab === 'asma') Sanctuary.Views.renderAsma();
           else if (tab === 'arabic') Sanctuary.Views.renderArabicLab();
           else if (tab === 'library') Sanctuary.Views.renderLibrary();
+          this.syncStudyToolbar();
         },
 
         bindEvents() {
@@ -7470,18 +7970,129 @@
             e.target.classList.toggle('text-[var(--accent-contrast)]', Sanctuary.AppState.audio.repeat);
           });
 
-          // Minimize / Restore Audio Bar
-          const bar = document.getElementById('floatingAudioBar');
-          const fab = document.getElementById('audioCornerFab');
-          document.getElementById('audioMinimizeBtn').addEventListener('click', () => {
-            bar.classList.add('hidden');
-            fab.classList.remove('hidden');
-            fab.classList.add('flex');
+          // Minimize / Restore Audio Bar (unified with mobile thumb bar)
+          document.getElementById('audioMinimizeBtn').addEventListener('click', () => this.setAudioBarVisible(false));
+          document.getElementById('audioCornerFab').addEventListener('click', () => this.setAudioBarVisible(true));
+
+          // Phase 2: Persistent Sticky Study Toolbar bindings
+          const stPrev = document.getElementById('stickyPrevChapterBtn');
+          const stNext = document.getElementById('stickyNextChapterBtn');
+          const stBook = document.getElementById('stickyBookSelect');
+          const stCh = document.getElementById('stickyChapterSelect');
+          const stBack = document.getElementById('stickyBackToReaderBtn');
+          const stDispMob = document.getElementById('stickyDisplayMobileBtn');
+          const stDispMobBar = document.getElementById('stickyDisplayMobileBar');
+          const stSearchBtn = document.getElementById('stickySearchToggleBtn');
+          const stSearchClose = document.getElementById('stickySearchCloseBtn');
+          const stSearchRun = document.getElementById('stickySearchRunBtn');
+          const stSearchInp = document.getElementById('stickySearchInput');
+
+          if (stPrev) stPrev.addEventListener('click', () => this.stepChapter(-1));
+          if (stNext) stNext.addEventListener('click', () => this.stepChapter(1));
+          if (stBook) stBook.addEventListener('change', (e) => {
+            const tab = Sanctuary.AppState.activeTab;
+            if (tab !== 'torah' && tab !== 'gospels') return;
+            Sanctuary.AppState[tab].book = e.target.value;
+            Sanctuary.AppState[tab].chapter = 1;
+            Sanctuary.AppState.activeVerseIdx = 0;
+            if (tab === 'torah') Sanctuary.Views.renderTorah();
+            else Sanctuary.Views.renderGospels();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           });
-          fab.addEventListener('click', () => {
-            bar.classList.remove('hidden');
-            fab.classList.add('hidden');
-            fab.classList.remove('flex');
+          if (stCh) stCh.addEventListener('change', (e) => {
+            const tab = Sanctuary.AppState.activeTab;
+            const val = Number(e.target.value);
+            Sanctuary.AppState.activeVerseIdx = 0;
+            if (tab === 'quran') { Sanctuary.AppState.quran.surah = val; Sanctuary.Views.renderQuran(); }
+            else if (tab === 'torah') { Sanctuary.AppState.torah.chapter = val; Sanctuary.Views.renderTorah(); }
+            else if (tab === 'gospels') { Sanctuary.AppState.gospels.chapter = val; Sanctuary.Views.renderGospels(); }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+          if (stBack) stBack.addEventListener('click', () => {
+            Sanctuary.AppState.quran.subMode = 'explore';
+            this.switchTab('quran');
+          });
+          document.querySelectorAll('.sticky-display-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const mode = btn.dataset.mode;
+              const tab = Sanctuary.AppState.activeTab;
+              if (tab === 'quran') { Sanctuary.AppState.quran.displayMode = mode; Sanctuary.Views.renderQuran(); }
+              else if (tab === 'torah') { Sanctuary.AppState.torah.displayMode = mode; Sanctuary.Views.renderTorah(); }
+              else if (tab === 'gospels') { Sanctuary.AppState.gospels.displayMode = mode; Sanctuary.Views.renderGospels(); }
+              if (stDispMobBar) stDispMobBar.classList.add('hidden');
+              if (stDispMob) stDispMob.setAttribute('aria-expanded', 'false');
+            });
+          });
+          if (stDispMob && stDispMobBar) {
+            stDispMob.addEventListener('click', () => {
+              const willOpen = stDispMobBar.classList.contains('hidden');
+              stDispMobBar.classList.toggle('hidden', !willOpen);
+              stDispMob.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+              stDispMob.classList.toggle('is-active', willOpen);
+            });
+          }
+          if (stSearchBtn) stSearchBtn.addEventListener('click', () => {
+            const panel = document.getElementById('stickySearchPanel');
+            this.setStickySearchOpen(panel && panel.classList.contains('hidden'));
+          });
+          if (stSearchClose) stSearchClose.addEventListener('click', () => this.setStickySearchOpen(false));
+          if (stSearchRun) stSearchRun.addEventListener('click', () => this.runStickySearch());
+          if (stSearchInp) stSearchInp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') this.runStickySearch();
+            else if (e.key === 'Escape') this.setStickySearchOpen(false);
+          });
+
+          // Phase 2: Mobile 390px Bottom Thumb Bar bindings
+          const tRead = document.getElementById('thumbReadBtn');
+          const tAudio = document.getElementById('thumbAudioBtn');
+          const tMorph = document.getElementById('thumbMorphBtn');
+          const tMore = document.getElementById('thumbMoreBtn');
+          const mMoreClose = document.getElementById('mobileMoreCloseBtn');
+          const mMoreTheme = document.getElementById('mobileMoreThemeBtn');
+          if (tRead) tRead.addEventListener('click', () => {
+            this.setMoreSheetOpen(false);
+            this.setStickySearchOpen(false);
+            const active = document.querySelector('.verse-card.active-verse') || document.getElementById('mainViewport');
+            if (active) active.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          if (tAudio) tAudio.addEventListener('click', () => {
+            this.setMoreSheetOpen(false);
+            const bar = document.getElementById('floatingAudioBar');
+            this.setAudioBarVisible(bar ? bar.classList.contains('hidden') : true);
+          });
+          if (tMorph) tMorph.addEventListener('click', () => {
+            this.setMoreSheetOpen(false);
+            this.setLiveDockVisible(!Sanctuary.AppState.showLiveDock);
+          });
+          if (tMore) tMore.addEventListener('click', () => {
+            const sheet = document.getElementById('mobileMoreSheet');
+            this.setMoreSheetOpen(sheet ? sheet.classList.contains('hidden') : true);
+          });
+          if (mMoreClose) mMoreClose.addEventListener('click', () => this.setMoreSheetOpen(false));
+          if (mMoreTheme) mMoreTheme.addEventListener('click', () => {
+            this.toggleTheme();
+            this.setMoreSheetOpen(false);
+          });
+          document.querySelectorAll('.mobile-jump-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const target = btn.dataset.jump || '';
+              this.setMoreSheetOpen(false);
+              if (target.startsWith('quran:')) {
+                Sanctuary.AppState.quran.subMode = target.split(':')[1];
+                if (Sanctuary.AppState.quran.subMode === 'memorize' && Sanctuary.AppState.quran.hifzMask === 'none') {
+                  Sanctuary.AppState.quran.hifzMask = 'partial';
+                }
+                this.switchTab('quran');
+              } else {
+                this.switchTab(target);
+              }
+            });
+          });
+          document.querySelectorAll('#mobileMoreSheet [data-open-modal]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              this.setMoreSheetOpen(false);
+              Sanctuary.Modals.open(btn.dataset.openModal);
+            });
           });
 
           // Modals open / close
@@ -7609,12 +8220,17 @@
       --------------------------------------------------------- */
       Sanctuary.Bootstrap = function () {
         Sanctuary.UI.bindEvents();
-        let dockPref = true;
+        const isCompactViewport = window.innerWidth < 1024;
+        let dockPref = !isCompactViewport;
         try {
-          if (localStorage.getItem('sanctuary_show_live_dock') === '0') dockPref = false;
+          const savedDock = localStorage.getItem('sanctuary_show_live_dock');
+          if (savedDock === '0') dockPref = false;
+          else if (savedDock === '1') dockPref = true;
         } catch (e) {}
-        Sanctuary.UI.setLiveDockVisible(dockPref);
+        Sanctuary.UI.setAudioBarVisible(!isCompactViewport);
+        Sanctuary.UI.setLiveDockVisible(dockPref, false);
         Sanctuary.Views.renderQuran();
+        Sanctuary.UI.syncStudyToolbar();
         // Pre-populate Live Morphology with Bismi (Al-Fatiha 1:1)
         const firstWord = Sanctuary.SEED_DATA.quran[1].verses[0].words[0];
         Sanctuary.MorphEngine.inspectWord(firstWord, 'ar', 0);
