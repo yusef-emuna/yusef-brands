@@ -683,6 +683,18 @@
     [data-theme="dark"] .nav-dropdown-menu {
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
+    @keyframes contemplationHintPulse {
+      0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-crimson) 0%, transparent); }
+      45% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-crimson) 24%, transparent); }
+    }
+    .contemplation-hint-pulse {
+      animation: contemplationHintPulse 1.6s ease-in-out 2;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .contemplation-hint-pulse {
+        animation: none;
+      }
+    }
     .nav-dropdown-menu.open {
       display: block;
     }
@@ -751,45 +763,48 @@
 
   <!-- Top Header (scrolls away cleanly on mobile < 1024px so only slim #studyToolbar stays pinned) -->
   <header id="siteTopHeader" class="relative z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur lg:sticky lg:top-0">
-    <div class="mx-auto max-w-7xl px-3 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <button type="button" data-open-modal="contemplationModal" class="h-10 w-10 rounded-xl bg-[var(--accent-sanctuary)] hover:bg-[var(--accent-sanctuary-deep)] active:scale-95 transition flex items-center justify-center text-[var(--accent-sanctuary-contrast)] shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--accent-brass)]" title="Daily Contemplation" aria-label="Daily Contemplation">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <polygon points="12,4 14.8,9.2 20,12 14.8,14.8 12,20 9.2,14.8 4,12 9.2,9.2" />
-            </svg>
-          </button>
-          <div>
-            <h1 class="font-display text-xl sm:text-2xl font-bold leading-none tracking-tight text-[var(--ink-primary)]">
-              Divine Rightly
-            </h1>
-            <p class="text-[11px] sm:text-xs text-[var(--ink-secondary)] mt-0.5 tracking-wide">
-              Scriptural Analysis Tool
-            </p>
-          </div>
+    <div class="mx-auto max-w-7xl px-3 sm:px-6 py-2.5 sm:py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-2.5 gap-y-2.5">
+      <!-- Unified Daily Contemplation Trigger (crimson symbol + quiet adjacent label, tappable as one unit) -->
+      <button type="button" id="dailyContemplationTrigger" data-open-modal="contemplationModal" class="order-3 sm:order-1 group inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/85 hover:border-[var(--accent-crimson)] active:scale-[0.98] ps-1 pe-2.5 py-1 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--accent-brass)] shrink-0" title="Daily Contemplation" aria-label="Open Daily Contemplation">
+        <span class="h-7 w-7 sm:h-9 sm:w-9 rounded-lg bg-[var(--accent-sanctuary)] group-hover:bg-[var(--accent-sanctuary-deep)] transition flex items-center justify-center text-[var(--accent-sanctuary-contrast)] shadow-sm shrink-0">
+          <svg width="18" height="18" class="sm:w-[20px] sm:h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <polygon points="12,4 14.8,9.2 20,12 14.8,14.8 12,20 9.2,14.8 4,12 9.2,9.2" />
+          </svg>
+        </span>
+        <span class="text-[11px] sm:text-xs font-medium text-[var(--ink-secondary)] group-hover:text-[var(--accent-crimson)] leading-tight whitespace-nowrap transition"><span class="hidden sm:inline">Daily </span>Contemplation</span>
+      </button>
+
+      <!-- Brand Wordmark -->
+      <div id="brandWordmark" class="order-1 sm:order-2 select-none">
+        <h1 class="font-display text-xl sm:text-2xl font-bold leading-none tracking-tight text-[var(--ink-primary)]">
+          Divine Rightly
+        </h1>
+        <p class="text-[11px] sm:text-xs text-[var(--ink-secondary)] mt-0.5 tracking-wide">
+          Scriptural Analysis Tool
+        </p>
+      </div>
+
+      <!-- Mobile Utility Row (< 1024px) -->
+      <div class="order-2 sm:order-3 ms-auto flex lg:hidden items-center gap-1.5 shrink-0">
+        <div class="flex items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] overflow-hidden" role="group" aria-label="Text Size">
+          <button type="button" id="hdrTextDecMobile" class="px-2 py-1.5 text-[11px] font-bold hover:bg-[var(--bg-panel)]" title="Decrease text size" aria-label="Decrease text size">A−</button>
+          <span id="hdrTextValMobile" class="px-1 text-[10px] font-semibold text-[var(--accent-crimson)] min-w-[30px] text-center">100%</span>
+          <button type="button" id="hdrTextIncMobile" class="px-2 py-1.5 text-[11px] font-bold hover:bg-[var(--bg-panel)]" title="Increase text size" aria-label="Increase text size">A+</button>
         </div>
-        <!-- Mobile Utility Row -->
-        <div class="flex lg:hidden items-center gap-1.5">
-          <div class="flex items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] overflow-hidden" role="group" aria-label="Text Size">
-            <button type="button" id="hdrTextDecMobile" class="px-2 py-1.5 text-[11px] font-bold hover:bg-[var(--bg-panel)]" title="Decrease text size" aria-label="Decrease text size">A−</button>
-            <span id="hdrTextValMobile" class="px-1 text-[10px] font-semibold text-[var(--accent-crimson)] min-w-[30px] text-center">100%</span>
-            <button type="button" id="hdrTextIncMobile" class="px-2 py-1.5 text-[11px] font-bold hover:bg-[var(--bg-panel)]" title="Increase text size" aria-label="Increase text size">A+</button>
-          </div>
-          <button type="button" id="themeToggleBtnMobile" class="btn-outline p-2 flex items-center justify-center" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
-          <button type="button" data-open-modal="qiblaModal" class="btn-outline p-2 flex items-center justify-center" title="Qibla Compass" aria-label="Qibla Compass">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-          </button>
-          <button type="button" data-open-modal="settingsModal" class="btn-outline p-2 flex items-center justify-center" title="Voices &amp; Audio" aria-label="Voices &amp; Audio">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-          </button>
-        </div>
+        <button type="button" id="themeToggleBtnMobile" class="btn-outline p-2 flex items-center justify-center" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" data-open-modal="qiblaModal" class="btn-outline p-2 flex items-center justify-center" title="Qibla Compass" aria-label="Qibla Compass">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        </button>
+        <button type="button" data-open-modal="settingsModal" class="btn-outline p-2 flex items-center justify-center" title="Voices &amp; Audio" aria-label="Voices &amp; Audio">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        </button>
       </div>
 
       <!-- Main Navigation Tabs -->
-      <nav class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0" aria-label="Primary Navigation">
+      <nav class="order-4 sm:w-full lg:w-auto lg:order-3 lg:mx-auto flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5 lg:pb-0" aria-label="Primary Navigation">
         <div class="nav-dropdown-wrap">
           <button type="button" class="nav-tab active flex items-center justify-center" data-tab="quran" id="quranTabBtn" aria-haspopup="true" aria-expanded="false">
             <span>Islam</span>
@@ -804,7 +819,7 @@
       </nav>
 
       <!-- Desktop Utility Buttons -->
-      <div class="hidden lg:flex items-center gap-1.5">
+      <div class="hidden lg:flex lg:order-4 items-center gap-1.5 shrink-0">
         <div class="flex items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] overflow-hidden me-1" role="group" aria-label="Reading Text Size">
           <button type="button" id="hdrTextDecDesktop" class="px-2.5 py-1.5 text-xs font-bold hover:bg-[var(--bg-panel)] transition" title="Decrease text size" aria-label="Decrease text size">A−</button>
           <span id="hdrTextValDesktop" class="px-1.5 text-[11px] font-semibold text-[var(--accent-crimson)] min-w-[38px] text-center select-none">100%</span>
@@ -9126,6 +9141,21 @@
         const topHdrEl = document.getElementById('siteTopHeader');
         if (topHdrEl && typeof ResizeObserver !== 'undefined') {
           new ResizeObserver(() => Sanctuary.UI.syncHeaderStickyOffset()).observe(topHdrEl);
+        }
+        // One-time subtle discoverability pulse on Daily Contemplation trigger (first visit only)
+        const dcBtn = document.getElementById('dailyContemplationTrigger');
+        if (dcBtn) {
+          try {
+            if (localStorage.getItem('sanctuary_contemplation_hint_seen') !== '1') {
+              dcBtn.classList.add('contemplation-hint-pulse');
+              const markSeen = () => {
+                dcBtn.classList.remove('contemplation-hint-pulse');
+                try { localStorage.setItem('sanctuary_contemplation_hint_seen', '1'); } catch (e) {}
+              };
+              dcBtn.addEventListener('animationend', markSeen, { once: true });
+              dcBtn.addEventListener('click', markSeen, { once: true });
+            }
+          } catch (e) {}
         }
       };
 
