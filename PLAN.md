@@ -1,7 +1,7 @@
 # Yusef Emuna Brands — Master Architecture & Action Plan
 
-> **Status:** Active — Foundation complete (`99639fc`); `DivineRightly` Stage 2 cleanup + Track 1 UX overhaul (Direction C — Modern Codex Workbench) merged to `main` and deploying to production via Netlify.
-> **Last updated:** 2026-12-31
+> **Status:** Active — Foundation complete (`99639fc`); `DivineRightly` Stage 2 cleanup, Track 1 UX overhaul, and **Track 2 (`track2-fortify`, Phases 2A–2D, Fortification, HadeethEnc) merged to `main` (`3609ad2`)**; production hosted on **Cloudflare Pages** (`https://divinerightly.pages.dev/`), Netlify paused fallback until Jan 16.
+> **Last updated:** 2027-01-01
 > **Scope:** Four brands in one staged monorepo: `DivineRightly`, `Collective.Remembering`, `Emuna.Institute`, and `PanAfricaConnect`.
 
 ---
@@ -238,7 +238,7 @@ Will capture verbatim:
 
 | Item | Provider | Cost | Free Alternative / Notes |
 | :--- | :--- | :--- | :--- |
-| Hosting (4 new sites) | Netlify / Cloudflare Pages (free tiers) | **$0/mo** | `DivineRightly` Stage 1 deploys from GitHub to Netlify (static `apps/divinerightly`); Cloudflare Pages (`*.pages.dev`, unlimited bandwidth) planned for the remaining sites unless consolidated. Existing portfolio stays untouched on Netlify ($0/mo). |
+| Hosting (4 new sites) | Cloudflare Pages / Netlify (free tiers) | **$0/mo** | `DivineRightly` production is live on **Cloudflare Pages** (`https://divinerightly.pages.dev/`, connected to `main`); published **Netlify** site stays live untouched as paused fallback (credits exhausted until Jan 16). Remaining sites planned for Cloudflare Pages (`*.pages.dev`, unlimited bandwidth) unless consolidated. Existing portfolio stays untouched on Netlify ($0/mo). |
 | Code hosting & CI | GitHub (free) | **$0/mo** | Already connected. |
 | Fonts (Latin + AR/HE/EL/Ge'ez) | SIL OFL self-hosted | **$0** | Zero licensing fees (Google Fonts retained as temporary debt on `DivineRightly` Stage 1 prototype). |
 | Analytics (Stage 1) | None | **$0/mo** | Optional Cloudflare Web Analytics later (cookieless, free). |
@@ -277,17 +277,17 @@ Before any site (or foundation) is marked "done":
 
 ---
 
-## 10. Track 2 — Word-Corpus & Audio Timestamp Build Plan (`DivineRightly`, Approved)
+## 10. Track 2 — Word-Corpus & Audio Timestamp Build Plan (`DivineRightly`, Merged)
 
-> **Status:** **Approved** on branch `track2-fortify` (zero ShareAlike policy: MorphGNT and Perseus CC BY-SA XML rejected; Lane restricted to 1863–1893 Public Domain text only; STEPBible `TAGNT`/`TBESG`/`TBESH` + Abbott-Smith PD + Strong's CC0 + Open Scriptures BDB/OSHB + `cpfair/quran-align` approved). **Phase 2A (Foundation) and Phase 2B (Hebrew + Greek Cross-Tradition Parity) complete** on `track2-fortify`; Arabic provenance audit waits for clean machine-readable PD 1863–1893 Lane text/citation table.
+> **Status:** **Merged to `main` (`3609ad2`)** — Phases 2A–2D, Fortification Pass, and `HadeethEnc.com` import complete (zero ShareAlike policy: MorphGNT and Perseus CC BY-SA XML rejected; Lane restricted to 1863–1893 Public Domain text only; STEPBible `TAGNT`/`TBESG`/`TBESH` + Abbott-Smith PD + Strong's CC0 + Open Scriptures BDB/OSHB + `cpfair/quran-align` + `HadeethEnc.com` approved). Arabic Lane expansion stays honestly deferred pending clean machine-readable PD 1863–1893 text.
 
-### Audited Coverage Progress (`track2-fortify` after Phase 2B)
+### Audited Coverage Progress (`main` after Phase 2D merge `3609ad2`)
 | Language | Current Curated Depth | Entry Schema | Running Text Coverage |
 | :--- | :--- | :--- | :--- |
-| **Arabic (`ar`)** | **190 roots** (`Sanctuary.ARABIC_ROOTS`) + 28 letters + heuristic analyzer | 7-field rich structure (`literal`, `assoc[]`, `core`, `field`, `wazn`, `related`, `note`) | Unchanged in Phase 2B (awaits clean machine-readable PD 1863–1893 Lane text/citations; never invent citations). |
-| **Hebrew (`he`)** | **200 top-frequency Torah lemmas** (`public/data/lexicon/he/<letter>.json`, `21` chunks, `48.8 KB` gz total, max chunk `7.1 KB` gz + `19.6 KB` gz `index.json` with `4,349` verified surface forms) | Unified provenance-backed schema (`openscriptures-bdb`, `stepbible-tbesh`, `openscriptures-morphhb`, all CC BY 4.0) | **68.50%** (`54,835 / 80,052` Torah tokens across Gen–Deut) — **parity achieved** with Arabic's 190 roots. |
-| **Koine Greek (`el`)** | **200 top-frequency Gospel lemmas** (`public/data/lexicon/el/<letter>.json`, `22` chunks, `51.2 KB` gz total, max chunk `6.1 KB` gz + `10.4 KB` gz `index.json` with `2,224` breathing-aware surface forms) | Unified provenance-backed schema (`abbott-smith-1922-pd` 199/200 matched, `strongs-greek-1890-cc0`, `stepbible-tbesg`, `stepbible-tagnt`) | **78.62%** (`50,853 / 64,680` Gospel TR tokens across Mat–Jhn) — **parity achieved** with Arabic's 190 roots. |
-| **Word Audio Timestamps** | **0 real timing files** (planned in Phase 2C) | Proportional heuristic (`"Estimated sync"` badge) | `cpfair/quran-align` (CC BY 4.0) approved for Phase 2C. |
+| **Arabic (`ar`)** | **190 roots** (`Sanctuary.ARABIC_ROOTS`) + 28 letters + heuristic analyzer | 7-field rich structure (`literal`, `assoc[]`, `core`, `field`, `wazn`, `related`, `note`) | Unchanged (awaits clean machine-readable PD 1863–1893 Lane text/citations; never invent citations). |
+| **Hebrew (`he`)** | **8,723 lemmas** (`8,640` attested + `83` unattested; `public/data/lexicon/he/<letter>.json`, `22` letter chunks `א..ת` + `index.json`, `1,315.6 KB` gz total, `44,655` surface forms) | Unified provenance-backed schema (`openscriptures-bdb`, `stepbible-tbesh`, `openscriptures-morphhb`, all CC BY 4.0) | **98.05%** full Tanakh (`300,808 / 306,785` tokens across 39 books); **97.82%** Torah (`78,305 / 80,052`). |
+| **Koine Greek (`el`)** | **5,856 lemmas** (`5,629` Strong's + `227` standalone Abbott-Smith; `public/data/lexicon/el/<letter>.json`, `24` letter chunks `α..ω` + `index.json`, `876.9 KB` gz total, `20,435` breathing-aware surface forms) | Unified provenance-backed schema (`abbott-smith-1922-pd`, `strongs-greek-1890-cc0`, `stepbible-tbesg`, `stepbible-tagnt`) | **100.00%** full NT TR (`137,193 / 137,193` tokens across 27 books); **100.00%** Gospels TR (`64,680 / 64,680`). |
+| **Word Audio Timestamps** | **456 Quran timing JSONs** (`4` clean reciters × `114` surahs, `1,960.8 KB` gz; `ar.abdurrahmaansudais` excluded) | `cpfair/quran-align` (`CC BY 4.0`) — flips badge to `"Word-synced"` when loaded; HE/EL/Sudais stay `"Estimated sync"` | MFA feasibility logged in `DECISIONS.md` (research only — not built). |
 
 ### Unified Provenance-Backed Entry Schema (Zero Invented Data)
 All Track 2 entries across Arabic, Hebrew, and Greek share one Zod-validated JSON schema in `packages/content-schemas/src/corpus.ts` matching Arabic's rich study depth, plus mandatory source traceability:
@@ -345,11 +345,11 @@ No corpus tables are inlined into `index.html`. All Track 2 datasets are built b
 4. **HadeethEnc Import + Phase 2C — Top-500 & Quran Timestamps (Complete on `track2-fortify` @ `7259896`):**
    - `9/10` canonical Hadith cards restored verbatim from `HadeethEnc.com` (2 prototype misnumberings corrected; `Riyad 222` hidden/flagged as AR-only).
    - Hebrew & Greek expanded to Top-500 (`82.58%` Torah / `89.11%` Gospels TR); `456` `cpfair/quran-align` timestamp chunks wired with live `Word-synced` badge flip.
-5. **Phase 2D — Full Scriptural Coverage, Arabic PD Audit & MFA Research (Complete on `track2-fortify`):**
+5. **Phase 2D — Full Scriptural Coverage, Arabic PD Audit & MFA Research (Complete & merged @ `3609ad2`):**
    - **Hebrew (`d54d646`):** **`8,723` lemmas** (`8,640` attested across all 39 Tanakh books + `83` unattested Strong's/TBESH entries) across all **22** letters (`44,655` surface forms) → **`98.05%` full-Tanakh token coverage** (`97.82%` Torah).
    - **Koine Greek (`119924b`):** **`5,856` lemmas** (`5,629` Strong's + `227` standalone Abbott-Smith headwords; `5,297` attested across all 27 NT TR books + `332` unattested) across all **24** letters (`20,435` surface forms) → **`100.00%` full-NT TR token coverage** (`100.00%` Gospels TR).
-   - **Arabic PD Lane Audit:** Documented in `DECISIONS.md` — clean machine-readable PD Lane text not found (all clean digital texts are Perseus `CC BY-SA`; Archive.org PD scans have corrupted OCR); **190** existing roots remain untouched and Arabic expansion stays honestly deferred.
-   - **MFA Feasibility (research only, not built):** Documented in `DECISIONS.md` — Greek is feasible (medium effort, Modern Greek CV v2.0.0 models) once Karvounakis TR PD audio dedication is confirmed; Hebrew is blocked on missing pretrained MFA models and verified PD full-Tanakh audio.
+   - **Arabic PD Lane Audit (`4808611`):** Documented in `DECISIONS.md` — clean machine-readable PD Lane text not found (all clean digital texts are Perseus `CC BY-SA`; Archive.org PD scans have corrupted OCR); **190** existing roots remain untouched and Arabic expansion stays honestly deferred.
+   - **MFA Feasibility (`4808611`, research only, not built):** Documented in `DECISIONS.md` — Greek is feasible (medium effort, Modern Greek CV v2.0.0 models) once Karvounakis TR PD audio dedication is confirmed; Hebrew is blocked on missing pretrained MFA models and verified PD full-Tanakh audio.
 
 ---
 
@@ -357,13 +357,12 @@ No corpus tables are inlined into `index.html`. All Track 2 datasets are built b
 
 **Current state (2027-01-01):**
 - **Monorepo foundation** complete (`99639fc`).
-- **`DivineRightly` production (`origin/main` @ `076ea6c`):** Stage 2 cleanup, Track 1 UX overhaul, layering fix, Yusuf Ali default & contact email, Daily Contemplation label, `17/17` seed verification + `49:13` Easter egg with hidden founder-intention slot.
-- **Hosting transition:** Netlify production deploys remain paused (credits exhausted until Jan 16; published Netlify site stays live untouched as fallback). Owner is connecting **Cloudflare Pages** (Option A, GitHub `yusef-emuna/yusef-brands`, branch `main`, build `pnpm --filter @yusef-brands/divinerightly build`, publish `apps/divinerightly/dist`); live `*.pages.dev` verification pending URL.
-- **Branch `track2-fortify`:** Phases **2A → 2B → Fortification → HadeethEnc + 2C → 2D** complete (**`14,579` verified HE/EL lexicon entries, `456` Quran word-timestamp chunks, `9` verified / `1` hidden Hadith cards, `0` ShareAlike**). Ready for batch review & merge when owner approves.
+- **`DivineRightly` production (`main`, Track 2 merged @ `3609ad2`):** Stage 2 cleanup, Track 1 UX overhaul, layering fix, Yusuf Ali default & contact email, Daily Contemplation label, `17/17` seed verification + `49:13` Easter egg with hidden founder-intention slot, **plus Track 2 (`track2-fortify`: Phases 2A–2D, Fortification Pass, HadeethEnc import)** — **`14,579` verified HE/EL lexicon entries, `456` Quran word-timestamp chunks, `9` verified / `1` hidden Hadith cards, `0` ShareAlike**.
+- **Hosting:** **Cloudflare Pages** is the live production host at **`https://divinerightly.pages.dev/`** (verified pre-merge; GitHub `yusef-emuna/yusef-brands`, branch `main`, build `pnpm --filter @yusef-brands/divinerightly build`, publish `apps/divinerightly/dist`). **Netlify** stays live untouched as paused fallback (credits exhausted until Jan 16).
 - **Integrity:** `17/17` verified offline seed verses (`SEED_DATA` SHA-256 `e4cb544420b3dbd3ee9776bb425d336d26ebb75a978c1bcfeda2e4e3fb2973fb`), `0` external CDNs, `$0/mo`.
 
 **Exact next steps:**
-1. **Owner review of `track2-fortify` & merge decision** (and verify Cloudflare `*.pages.dev` URL once Dashboard Option A is live).
+1. **Verify post-merge Cloudflare Pages deploy** at `https://divinerightly.pages.dev/` once `origin/main` finishes building (confirm lazy lexicon word-taps in Torah/Gospels, `Word-synced` Quran audio badge, and attributed Hadith cards).
 2. **Future media/Arabic tracks (when ready):** Verify Karvounakis TR PD audio dedication for Greek MFA alignment, verify `everyayah.com`/`cdn.islamic.network` MP3 reuse rights before public launch, and run layout-aware bilingual OCR + QA on 1863–1893 PD Lane scans for Arabic roots.
 3. **Quiet-presence editorial build (`Collective.Remembering`)** whenever ready, pending owner's selected repo-uploaded photos, one-line essence statement, and Stage 1 offerings/focus areas.
 
