@@ -9,11 +9,19 @@ import {
   extractAssocFromGlosses,
   sortObjectKeys,
   truncateClean,
-  writeDeterministicJson,
+  writeCompactDeterministicJson,
 } from "./sources.mjs";
 
-const TORAH_BOOKS = ["Gen", "Exod", "Lev", "Num", "Deut"];
-const TOP_COUNT = 500;
+const TORAH_BOOKS = new Set(["Gen", "Exod", "Lev", "Num", "Deut"]);
+const TANAKH_BOOKS = [
+  // Torah (5)
+  "Gen", "Exod", "Lev", "Num", "Deut",
+  // Nevi'im (21)
+  "Josh", "Judg", "1Sam", "2Sam", "1Kgs", "2Kgs", "Isa", "Jer", "Ezek",
+  "Hos", "Joel", "Amos", "Obad", "Jonah", "Mic", "Nah", "Hab", "Zeph", "Hag", "Zech", "Mal",
+  // Ketuvim (13)
+  "Ps", "Prov", "Job", "Song", "Ruth", "Lam", "Eccl", "Esth", "Dan", "Ezra", "Neh", "1Chr", "2Chr",
+];
 
 /**
  * Strip Hebrew cantillation + vowel marks (niqqud) WITHOUT running Unicode NFC normalization
@@ -252,17 +260,21 @@ function parseTbesh(txtPath) {
   return byStrong;
 }
 
-function scanTorahMorphhb(bookPaths) {
-  const lemmaCounts = new Map(); // strongNum -> count
+function scanTanakhMorphhb(bookEntries) {
+  const lemmaCounts = new Map(); // strongNum -> count (full Tanakh)
+  const torahLemmaCounts = new Map(); // strongNum -> count (Torah 5 books)
   const surfaceCounts = new Map(); // consonantalSurface -> Map<strongNum, count>
   let corpusTokenTotal = 0;
+  let torahTokenTotal = 0;
 
-  for (const filePath of bookPaths) {
+  for (const { book, filePath } of bookEntries) {
+    const isTorah = TORAH_BOOKS.has(book);
     const xml = fs.readFileSync(filePath, "utf8");
     const re = /<w\s+([^>]*)>([\s\S]*?)<\/w>/g;
     let m;
     while ((m = re.exec(xml))) {
       corpusTokenTotal++;
+      if (isTorah) torahTokenTotal++;
       const attrs = m[1];
       const rawSurface = m[2];
       const lemmaAttr = (attrs.match(/lemma="([^"]+)"/) || [])[1] || "";
@@ -271,6 +283,7 @@ function scanTorahMorphhb(bookPaths) {
       if (!numMatch) continue;
       const strongNum = Number(numMatch[1]);
       lemmaCounts.set(strongNum, (lemmaCounts.get(strongNum) || 0) + 1);
+      if (isTorah) torahLemmaCounts.set(strongNum, (torahLemmaCounts.get(strongNum) || 0) + 1);
 
       const fullSurface = stripHebrewPoints(rawSurface);
       const parts = rawSurface.split("/");
@@ -288,20 +301,19 @@ function scanTorahMorphhb(bookPaths) {
     }
   }
 
-  return { lemmaCounts, surfaceCounts, corpusTokenTotal };
+  return { lemmaCounts, torahLemmaCounts, surfaceCounts, corpusTokenTotal, torahTokenTotal };
 }
 
 export async function buildHebrewCorpus() {
-  const bookPaths = [];
-  for (const book of TORAH_BOOKS) {
-    bookPaths.push(
-      await ensureSourceFile(
-        `morphhb/${book}.xml`,
-        UPSTREAM_PINS.morphhb.repo,
-        UPSTREAM_PINS.morphhb.sha,
-        `wlc/${book}.xml`
-      )
+  const bookEntries = [];
+  for (const book of TANAKH_BOOKS) {
+    const filePath = await ensureSourceFile(
+      `morphhb/${book}.xml`,
+      UPSTREAM_PINS.morphhb.repo,
+      UPSTREAM_PINS.morphhb.sha,
+      `wlc/${book}.xml`
     );
+    bookEntries.push({ book, filePath });
   }
   const strongPath = await ensureSourceFile(
     "hebrewlexicon/HebrewStrong.xml",
@@ -328,27 +340,40 @@ export async function buildHebrewCorpus() {
     "Lexicons/TBESH - Translators Brief lexicon of Extended Strongs for Hebrew - STEPBible.org CC BY.txt"
   );
 
-  const { lemmaCounts, surfaceCounts, corpusTokenTotal } = scanTorahMorphhb(bookPaths);
+  const { lemmaCounts, torahLemmaCounts, surfaceCounts, corpusTokenTotal, torahTokenTotal } =
+    scanTanakhMorphhb(bookEntries);
   const strongMap = parseHebrewStrong(strongPath);
   const { byId: lexById, byStrong: lexByStrong } = parseLexicalIndex(lexIdxPath);
   const bdbMap = parseBdb(bdbPath);
   const tbeshMap = parseTbesh(tbeshPath);
 
-  const ranked = [...lemmaCounts.entries()]
-    .filter(([num]) => strongMap.has(num) || tbeshMap.has(num))
-    .sort((a, b) => b[1] - a[1] || a[0] - b[0])
-    .slice(0, TOP_COUNT);
+  // Include all attested Tanakh lemmas ordered by full-Tanakh frequency descending,
+  // then remaining Strong's / TBESH lemmas (unattested under WLC numeric Strong's) sorted by ID.
+  const allCandidateNums = new Set([
+    ...lemmaCounts.keys(),
+    ...strongMap.keys(),
+    ...tbeshMap.keys(),
+  ]);
+  const ranked = [...allCandidateNums]
+    .filter((num) => strongMap.has(num) || tbeshMap.has(num))
+    .map((num) => [num, lemmaCounts.get(num) || 0])
+    .sort((a, b) => b[1] - a[1] || a[0] - b[0]);
 
-  const topSet = new Set(ranked.map(([num]) => num));
+  const includedSet = new Set(ranked.map(([num]) => num));
+  const attestedCount = ranked.filter(([, c]) => c > 0).length;
   const coveredTokenTotal = ranked.reduce((sum, [, c]) => sum + c, 0);
   const coveragePercent = Number(((coveredTokenTotal / corpusTokenTotal) * 100).toFixed(2));
+  const torahCoveredTotal = [...torahLemmaCounts.entries()]
+    .filter(([num]) => includedSet.has(num))
+    .reduce((sum, [, c]) => sum + c, 0);
+  const torahCoveragePercent = Number(((torahCoveredTotal / torahTokenTotal) * 100).toFixed(2));
 
   const chunksByLetter = new Map();
   const entryMetaByNum = new Map();
   const usedSources = new Set(["openscriptures-morphhb"]);
 
   ranked.forEach(([num, occurrences], idx) => {
-    const rank = idx + 1;
+    const rank = occurrences > 0 ? idx + 1 : undefined;
     const strong = strongMap.get(num);
     const lex = lexByStrong.get(num);
     const bdb = lex && lex.bdb ? bdbMap.get(lex.bdb) : null;
@@ -375,7 +400,7 @@ export async function buildHebrewCorpus() {
       (strong && strong.defs && strong.defs[0]) ||
       (bdb && bdb.defs && bdb.defs[0]) ||
       `Hebrew lexeme H${num}`;
-    const core = cleanText(coreRaw);
+    const core = cleanText(coreRaw) || `Hebrew lexeme H${num}`;
 
     // Literal / primary definition strictly from BDB 1906, TBESH abridged BDB, or Strong's <meaning>
     let literalRaw = "";
@@ -388,7 +413,7 @@ export async function buildHebrewCorpus() {
     } else {
       literalRaw = core;
     }
-    const literal = truncateClean(cleanText(literalRaw), 260);
+    const literal = truncateClean(cleanText(literalRaw), 260) || core;
 
     const assoc = extractAssocFromGlosses(
       [
@@ -466,12 +491,14 @@ export async function buildHebrewCorpus() {
         url: UPSTREAM_PINS.stepbible.url,
       });
     }
-    provenance.push({
-      sourceId: "openscriptures-morphhb",
-      entryRef: `OSHB Torah rank #${rank} (${occurrences}×)`,
-      license: UPSTREAM_PINS.morphhb.license,
-      url: UPSTREAM_PINS.morphhb.url,
-    });
+    if (occurrences > 0 && rank !== undefined) {
+      provenance.push({
+        sourceId: "openscriptures-morphhb",
+        entryRef: `OSHB Tanakh rank #${rank} (${occurrences}×)`,
+        license: UPSTREAM_PINS.morphhb.license,
+        url: UPSTREAM_PINS.morphhb.url,
+      });
+    }
 
     const entry = {
       id,
@@ -487,8 +514,7 @@ export async function buildHebrewCorpus() {
       field: null,
       related,
       note,
-      rank,
-      occurrences,
+      ...(rank !== undefined ? { rank, occurrences } : {}),
       provenance,
     };
 
@@ -501,7 +527,7 @@ export async function buildHebrewCorpus() {
     entryMetaByNum.set(num, { id, letter, key });
   });
 
-  // Clean and emit per-letter Hebrew lexicon chunks
+  // Clean and emit compact deterministic per-letter Hebrew lexicon chunks
   const heDir = path.join(PUBLIC_DATA_ROOT, "lexicon", "he");
   fs.rmSync(heDir, { recursive: true, force: true });
   fs.mkdirSync(heDir, { recursive: true });
@@ -509,7 +535,7 @@ export async function buildHebrewCorpus() {
   const emittedLetters = [...chunksByLetter.keys()].sort();
   for (const letter of emittedLetters) {
     const bucket = chunksByLetter.get(letter);
-    writeDeterministicJson(path.join(heDir, `${letter}.json`), {
+    writeCompactDeterministicJson(path.join(heDir, `${letter}.json`), {
       schemaVersion: 1,
       kind: "lexicon",
       script: "he",
@@ -520,13 +546,13 @@ export async function buildHebrewCorpus() {
     });
   }
 
-  // Build verified Torah surface-form index for top-200 lemmas
+  // Build verified full-Tanakh surface-form index across all emitted lemmas
   const forms = {};
   for (const [surface, numCounts] of surfaceCounts.entries()) {
     let bestNum = null;
     let bestCount = 0;
     for (const [num, c] of numCounts.entries()) {
-      if (!topSet.has(num)) continue;
+      if (!includedSet.has(num)) continue;
       if (c > bestCount || (c === bestCount && (bestNum === null || num < bestNum))) {
         bestNum = num;
         bestCount = c;
@@ -537,14 +563,13 @@ export async function buildHebrewCorpus() {
       forms[surface] = [meta.id, meta.letter];
     }
   }
-  // Ensure every canonical consonantal lemma key itself resolves directly
   for (const [, meta] of entryMetaByNum.entries()) {
     if (!forms[meta.key]) {
       forms[meta.key] = [meta.id, meta.letter];
     }
   }
 
-  writeDeterministicJson(path.join(heDir, "index.json"), {
+  writeCompactDeterministicJson(path.join(heDir, "index.json"), {
     schemaVersion: 1,
     kind: "lexicon-index",
     script: "he",
@@ -557,7 +582,7 @@ export async function buildHebrewCorpus() {
     provenance: [
       {
         sourceId: "openscriptures-morphhb",
-        entryRef: `OSHB Torah (Gen–Deut @ ${UPSTREAM_PINS.morphhb.sha.slice(0, 7)})`,
+        entryRef: `OSHB Tanakh (39 books @ ${UPSTREAM_PINS.morphhb.sha.slice(0, 7)})`,
         license: UPSTREAM_PINS.morphhb.license,
         url: UPSTREAM_PINS.morphhb.url,
       },
@@ -568,11 +593,16 @@ export async function buildHebrewCorpus() {
   return {
     script: "he",
     entryCount: ranked.length,
+    attestedCount,
+    unattestedCount: ranked.length - attestedCount,
     letters: emittedLetters,
     surfaceFormCount: Object.keys(forms).length,
     corpusTokenTotal,
     coveredTokenTotal,
     coveragePercent,
+    torahTokenTotal,
+    torahCoveredTotal,
+    torahCoveragePercent,
     sources: [...usedSources].sort(),
     top10: ranked.slice(0, 10).map(([num, c], i) => ({
       rank: i + 1,

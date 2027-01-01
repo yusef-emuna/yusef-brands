@@ -157,6 +157,11 @@ export function writeDeterministicJson(targetPath, obj) {
   fs.writeFileSync(targetPath, JSON.stringify(obj, null, 2) + "\n", "utf8");
 }
 
+export function writeCompactDeterministicJson(targetPath, obj) {
+  fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+  fs.writeFileSync(targetPath, JSON.stringify(obj) + "\n", "utf8");
+}
+
 /** Sort object keys lexicographically so emitted JSON is 100% deterministic. */
 export function sortObjectKeys(obj) {
   const out = {};
