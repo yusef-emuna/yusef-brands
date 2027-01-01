@@ -192,6 +192,19 @@ Any corpus JSON file whose `sourceId` is not listed below fails both `pnpm check
    - **Hebrew Tanakh (`WLC`):** `MontrealCorpusTools/mfa-models` ships **no pretrained Hebrew acoustic model, dictionary, or G2P model**. Options require either training a dedicated model (`mfa train`) with a custom niqqud-aware G2P dictionary, or short verse-level alignment with `Wav2Vec2-Hebrew` (reported to drift on full chapters). No verified full-Tanakh PD/CC-BY audio recording was confirmed (`Mechon Mamre`, `Chabad.org`, `PocketTorah`, `Haktuvim` are not confirmed PD; Archive.org `Dan Be'eri` needs rights verification). **Verdict: Blocked (high effort)** until verified PD verse-segmented Hebrew audio exists.
    - **Note:** Both readers currently use browser `speechSynthesis` (`he-IL`, `el-GR`); MFA aligns *fixed recorded audio files*, not arbitrary client-side OS voices. Both stay honestly labeled **`Estimated sync`** until verified recordings + alignments ship.
 
+## 2027-01-01 — Arabic Curated-Root Accuracy Audit & Exact-Match Hardening (`fix/arabic-root-accuracy`)
+
+1. **Audit Scope & Verification Reference:** Audited all **`189`** entries in `Sanctuary.ARABIC_ROOTS`, all `303` entries in `Sanctuary.ARABIC_WORD_ROOT_OVERRIDES`, all `35` `Sanctuary.ARABIC_PARTICLES`, and the full Arabic word-to-root matching pipeline (`normalizeArabicMatch`, `matchCuratedRoot`, `analyzeArabicWord`, `buildArabicLiteralAssoc`) against classical Arabic triliteral morphology (reference-checked against E. W. Lane's 1863–1893 *Arabic-English Lexicon* [PD] and Ibn Manẓūr's *Lisān al-ʿArab* [PD]; zero third-party copyrighted text imported).
+2. **Curated Data Corrections Made:**
+   - **4 wrong root keys fixed:** `'أ ر د'` → `'ر و د'` (*irādah* / *yurīdu*, Form IV), `'أ ع د'` → `'ع د د'` (*ʿadad* / *aʿadda*), `'ك و ث ر'` → `'ك ث ر'` (*al-Kawthar*, pattern `فَوْعَل` of triliteral `ك ث ر`), `'م و ي'` → `'م و ه'` (*māʾ* / *miyāh*).
+   - **Wrong override & related-word conflations fixed:** Remapped `'ملاك'`, `'ملائكه'`, `'الملائكه'` from `'م ل ك'` to `'أ ل ك'` (*alaka*, "message-bearer"); removed `مَلَائِكَة` from `'م ل ك'` `related`; fixed `'و ض ع'` `related` (`وَدْع` → `وَضْع`); deduplicated `'الجنه'` and `'ايه'` override keys.
+   - **26 corrupted `wazn` templates fixed:** Corrected root-letter typos leaked into `ف-ع-ل` templates (e.g., `فَعُور`, `فُشُوع`, `فُخُول`, `فِعْمَة`, `فُعْر`, `فَعْت`, `فَعْن`, `فَعَاعَة`, `فِهَاد`, `فَعِير`, `فَاعِح`, `فَاعِع`).
+   - **Removed unsourced single-letter symbolism (`Sanctuary.ARABIC_RADICAL_CUES`) & fabricated Tier 3 synthesis:** Words without a curated lexicon entry now render honestly as **`Curated Entry in Formation`** (showing verified root letters only when known via verified seed/override, never guessing roots or inventing letter-cue etymology).
+3. **Matching Hardening & Automated Regression Gate:**
+   - Eliminated consonant wildcard substitution and unverified 2-letter expansion (`matchCuratedRoot` now enforces exact 3-/4-letter root match only; 2-letter geminate expansion requires explicit Uthmani shadda `ّ` `U+0651` on radical 2).
+   - Added diacritic-aware homograph/particle disambiguation (`أَلَا` vs `إِلَّا`, `أَمْ` vs `أُمّ`, `فَهُمْ` vs `فَهِمَ`, `بُكْمٌ` vs `بِكُمْ`, `الٓمٓ`, `لَهُ`, `وَمِن`, `وَلَمْ`, `وَلَوْ`, `وَلَٰكِن`, `أُو۟لَٰٓئِكَ`), tanwin-alif stripping, suffix-first stripping (protecting initial `ك`/`س` root letters), and normalized Uthmani hamza-alif (`ءَا` → `ا`) override lookup.
+   - Added [`apps/divinerightly/scripts/verify-arabic-roots.mjs`](apps/divinerightly/scripts/verify-arabic-roots.mjs) (`63` Quranic regression cases + `29/29` Al-Fatiha seed checks + `189`-root structural/wazn validation) wired into both `pnpm check` and `pnpm build`.
+
 ---
 
 ## Scripture, Translation, Tafsir & Audio License Log
