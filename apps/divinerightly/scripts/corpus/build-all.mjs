@@ -44,14 +44,14 @@ async function main() {
 
   writeDeterministicJson(path.join(PUBLIC_DATA_ROOT, "manifest.json"), manifest);
 
-  console.log("=== Phase 2C Corpus & Attribution ETL Summary ===");
+  console.log("=== Phase 2D Full Corpus & Attribution ETL Summary ===");
   console.log(
-    `Hebrew (Torah Gen–Deut): ${he.entryCount} lemmas across ${he.letters.length} letter chunks, ` +
-      `${he.surfaceFormCount} surface forms, covering ${he.coveredTokenTotal}/${he.corpusTokenTotal} tokens (${he.coveragePercent}%)`
+    `Hebrew (Tanakh 39 books + Strong's/TBESH): ${he.entryCount} lemmas (${he.attestedCount} attested, ${he.unattestedCount} unattested) across ${he.letters.length} letter chunks, ` +
+      `${he.surfaceFormCount} surface forms, Tanakh ${he.coveredTokenTotal}/${he.corpusTokenTotal} (${he.coveragePercent}%), Torah ${he.torahCoveredTotal}/${he.torahTokenTotal} (${he.torahCoveragePercent}%)`
   );
   console.log(
-    `Greek  (Gospels TR):     ${el.entryCount} lemmas across ${el.letters.length} letter chunks, ` +
-      `${el.surfaceFormCount} surface forms, covering ${el.coveredTokenTotal}/${el.corpusTokenTotal} tokens (${el.coveragePercent}%)`
+    `Greek  (NT 27 books TR + Abbott-Smith):    ${el.entryCount} lemmas (${el.strongsCount} Strong's + ${el.extraAbbottSmithCount} standalone AS, ${el.attestedCount} attested) across ${el.letters.length} letter chunks, ` +
+      `${el.surfaceFormCount} surface forms, NT TR ${el.coveredTokenTotal}/${el.corpusTokenTotal} (${el.coveragePercent}%), Gospels ${el.gospelsCoveredTotal}/${el.gospelsTokenTotal} (${el.gospelsCoveragePercent}%)`
   );
   for (const s of ts.stats) {
     console.log(

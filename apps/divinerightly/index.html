@@ -5534,7 +5534,7 @@
             ? 'Verified Hebrew Lexicon'
             : (scriptType === 'el' ? 'Verified Greek Lexicon' : 'Verified Lexicon');
           const freqText = (entry.rank && entry.occurrences)
-            ? `${scriptType === 'he' ? 'Torah' : (scriptType === 'el' ? 'Gospels' : 'Corpus')} #${entry.rank} · ${entry.occurrences.toLocaleString()}×`
+            ? `${scriptType === 'he' ? 'Tanakh' : (scriptType === 'el' ? 'NT TR' : 'Corpus')} #${entry.rank} · ${entry.occurrences.toLocaleString()}×`
             : '';
           const assocHtml = (entry.assoc && entry.assoc.length) ? `
             <div class="flex flex-wrap gap-1.5 pt-0.5">
