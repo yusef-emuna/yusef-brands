@@ -1,0 +1,1326 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "ε",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G1437": {
+      "id": "el:G1437",
+      "script": "el",
+      "key": "εαν",
+      "lemma": "ἐάν",
+      "transliteration": "eán",
+      "pos": "Pronoun",
+      "pattern": "contr. fr. εἰ ἄν",
+      "literal": "representing something as \"under certain circumstances actual or liable to happen,\" but not so definitely expected as in the case of εἰ c. ind. (Bl., §65, 4; cf.,), if haply, if; c. subjc. (cl.); pres.",
+      "core": "if",
+      "assoc": [
+        "if",
+        "if haply"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G1487",
+        "Strong's G302"
+      ],
+      "note": "Derivation: from G1487 and G302",
+      "rank": 51,
+      "occurrences": 179,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἐάν (G1437)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1437",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1437",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #51 (179×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1438": {
+      "id": "el:G1438",
+      "script": "el",
+      "key": "h:εαυτου",
+      "lemma": "ἑαυτοῦ",
+      "transliteration": "heautoû",
+      "pos": "Pronoun",
+      "pattern": null,
+      "literal": "of himself, herself, itself; at his own house; with, to himself; of one another",
+      "core": "themself",
+      "assoc": [
+        "themself",
+        "himself",
+        "herself",
+        "itself",
+        "at his own house"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G846"
+      ],
+      "note": "Derivation: from a reflexive pronoun otherwise obsolete and the genitive case (dative case or accusative case) of G846",
+      "rank": 58,
+      "occurrences": 134,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἑαυτοῦ (G1438)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1438",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1438",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #58 (134×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1453": {
+      "id": "el:G1453",
+      "script": "el",
+      "key": "εγειρω",
+      "lemma": "ἐγείρω",
+      "transliteration": "egeírō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to awaken, arouse from sleep:, metaph., of spiritual awakening, (pass.), pass., to be aroused, wake up:, ἀπὸ τ. ὕπνου,.",
+      "core": "to arise",
+      "assoc": [
+        "arise",
+        "awaken",
+        "arouse from sleep",
+        "aroused",
+        "wake up"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G58"
+      ],
+      "note": "Derivation: probably akin to the base of G58 (through the idea of collecting one's faculties)",
+      "rank": 127,
+      "occurrences": 65,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἐγείρω (G1453)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1453",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1453",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #127 (65×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1473": {
+      "id": "el:G1473",
+      "script": "el",
+      "key": "εγω",
+      "lemma": "ἐγώ",
+      "transliteration": "egṓ",
+      "pos": "Pronoun",
+      "pattern": null,
+      "literal": "I. The nom. is usually emphatic, when expressed as subjc, as in, al. But often there is no apparent emphasis, as, ἰδοὺ ἐ. (= Heb. הִנֵּנִי, cf.), ἐ. (like Heb. אֲנִי), I am,.",
+      "core": "I/we",
+      "assoc": [
+        "we",
+        "I am",
+        "what have we in common",
+        "and I",
+        "even I"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary pronoun of the first person I (only expressed when emphatic)",
+      "rank": 17,
+      "occurrences": 495,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἐγώ (G1473)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1473",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1473",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #17 (495×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1487": {
+      "id": "el:G1487",
+      "script": "el",
+      "key": "ει",
+      "lemma": "εἰ",
+      "transliteration": "ei",
+      "pos": "Pronoun",
+      "pattern": null,
+      "literal": "Conditional, if; c. indic., expressing a general assumption; pres.: seq. indic, pres., al.; seq. imperat., al.; seq. fut. indic., al.; seq. pf. or aor., with negation in apodosis, al.; similarly, seq. impf., seq. quæst.",
+      "core": "if",
+      "assoc": [
+        "if",
+        "whether",
+        "but if also",
+        "but even if",
+        "but if not"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary particle of conditionality",
+      "rank": 45,
+      "occurrences": 196,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith εἰ (G1487)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1487",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1487",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #45 (196×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1510": {
+      "id": "el:G1510",
+      "script": "el",
+      "key": "ειμι",
+      "lemma": "εἰμί",
+      "transliteration": "eimí",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "with various uses and significations, like the English verb to be. As substantive verb. Of persons and things, to be, exist:, al; ὁ ὢν καὶ ὁ ἦν (for past ptcp.), (v. Swete, Ap., 5; M, Pr., 228); τὰ (μὴ) ὄντα,.",
+      "core": "to be",
+      "assoc": [
+        "be",
+        "exist",
+        "happen",
+        "take place",
+        "present"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: the first person singular present indicative; a prolonged form of a primary and defective verb",
+      "rank": 6,
+      "occurrences": 1254,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith εἰμί (G1510)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1510",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1510",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #6 (1254×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1519": {
+      "id": "el:G1519",
+      "script": "el",
+      "key": "εισ",
+      "lemma": "εἰς",
+      "transliteration": "eis",
+      "pos": "Preposition",
+      "pattern": null,
+      "literal": "expressing entrance, direction, limit, into, unto, to, upon, towards, for, among (Lat. in, c. acc.). Of place. After verbs of motion; of entrance into",
+      "core": "toward",
+      "assoc": [
+        "toward",
+        "into",
+        "unto",
+        "to",
+        "upon"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary preposition",
+      "rank": 11,
+      "occurrences": 790,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith εἰς (G1519)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1519",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1519",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #11 (790×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1520": {
+      "id": "el:G1520",
+      "script": "el",
+      "key": "h:εισ",
+      "lemma": "εἷς",
+      "transliteration": "heîs",
+      "pos": "Adjective",
+      "pattern": "μιά, ἕν, gen. ἑνός, μιᾶς, ἑνός",
+      "literal": "one; one; a single (one); one, alone; one and the same",
+      "core": "one",
+      "assoc": [
+        "one",
+        "single",
+        "alone",
+        "one and the same"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary numeral",
+      "rank": 48,
+      "occurrences": 188,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith εἷς (G1520)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1520",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1520",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #48 (188×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1525": {
+      "id": "el:G1525",
+      "script": "el",
+      "key": "εισερχομαι",
+      "lemma": "εἰσ-έρχομαι",
+      "transliteration": "eisérchomai",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to go in; into, enter; to go in and out",
+      "core": "to enter",
+      "assoc": [
+        "enter",
+        "go in",
+        "into",
+        "go in and out"
+      ],
+      "field": null,
+      "related": [
+        "LXX: בּוֹא",
+        "Strong's G1519",
+        "Strong's G2064"
+      ],
+      "note": "[in LXX chiefly for בּוֹא;]",
+      "rank": 66,
+      "occurrences": 124,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith εἰσ-έρχομαι (G1525)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1525",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1525",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #66 (124×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1537": {
+      "id": "el:G1537",
+      "script": "el",
+      "key": "εκ",
+      "lemma": "ἐκ",
+      "transliteration": "ek",
+      "pos": "Preposition",
+      "pattern": null,
+      "literal": "from out of, from (see Addendum, p. 492).",
+      "core": "out from",
+      "assoc": [
+        "out from",
+        "from out of",
+        "from",
+        "from among",
+        "motion"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary preposition denoting origin (the point whence action or motion proceeds), from, out (of place, time, or cause",
+      "rank": 22,
+      "occurrences": 392,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἐκ (G1537)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1537",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1537",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #22 (392×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1544": {
+      "id": "el:G1544",
+      "script": "el",
+      "key": "εκβαλλω",
+      "lemma": "ἐκ-βάλλω",
+      "transliteration": "ekbállō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to drive, cast or send out, to expel: c. acc rei, mid. (σῖτον), seq. εἰς, pass., c. acc pers., al.; δαιμόνια, al.; id. seq. ἐκ, παρά, ἐν, (ἐν) τ. ὀνόματι, λόγῳ, seq. ἔξω, id. c. gen., al.; of expulsion from home, from the Church,.",
+      "core": "to expel",
+      "assoc": [
+        "expel",
+        "drive",
+        "cast",
+        "send out",
+        "to expel"
+      ],
+      "field": null,
+      "related": [
+        "LXX: גָּרַשׁ, שָׁלַךְ, יָצָא",
+        "Strong's G1537",
+        "Strong's G906"
+      ],
+      "note": "[in LXX chiefly for גָּרַשׁ pi., also for שָׁלַךְ hi., יָצָא hi., יָרַשׁ hi., etc.;]",
+      "rank": 120,
+      "occurrences": 69,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἐκ-βάλλω (G1544)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1544",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1544",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #120 (69×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1563": {
+      "id": "el:G1563",
+      "script": "el",
+      "key": "εκει",
+      "lemma": "ἐκεῖ",
+      "transliteration": "ekeî",
+      "pos": "Adverb",
+      "pattern": null,
+      "literal": "properly, of place, there:, al.; οἱ ἐ., οὗ... ἐ., pleonastic, ὅπου... ἐ. (= שָׁם אֲשֶׁר, al.), (cf. Bl., § 50, 4).",
+      "core": "there",
+      "assoc": [
+        "there",
+        "thither"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שָׁם"
+      ],
+      "note": "[in LXX chiefly for שָׁם;]",
+      "rank": 106,
+      "occurrences": 79,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἐκεῖ (G1563)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1563",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1563",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #106 (79×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1565": {
+      "id": "el:G1565",
+      "script": "el",
+      "key": "εκεινοσ",
+      "lemma": "ἐκεῖνος",
+      "transliteration": "ekeînos",
+      "pos": "Pronoun",
+      "pattern": "-η, -ο",
+      "literal": "that; he, she, it; that way",
+      "core": "that",
+      "assoc": [
+        "that",
+        "he",
+        "she",
+        "it",
+        "that way"
+      ],
+      "field": null,
+      "related": [
+        "LXX: הַהוּא,הוּא",
+        "Strong's G1563"
+      ],
+      "note": "(< ἐκεῖ), [in LXX chiefly for הַהוּא,הוּא, and cogn. forms;]",
+      "rank": 49,
+      "occurrences": 182,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἐκεῖνος (G1565)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1565",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1565",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #49 (182×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1722": {
+      "id": "el:G1722",
+      "script": "el",
+      "key": "εν",
+      "lemma": "ἐν",
+      "transliteration": "en",
+      "pos": "Preposition",
+      "pattern": null,
+      "literal": "in, within, on, at, by, among; in my Father's house; with; by, with; at the rate of, amounting to",
+      "core": "in/on/among",
+      "assoc": [
+        "in",
+        "on",
+        "among",
+        "within",
+        "at"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G1519",
+        "Strong's G1537"
+      ],
+      "note": "Derivation: a primary preposition denoting (fixed) position (in place, time or state), and (by implication) instrumentality (medially or constructively), i.e. a relation of rest (intermediate between G1519 and G1537)",
+      "rank": 7,
+      "occurrences": 1024,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἐν (G1722)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1722",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1722",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #7 (1024×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1831": {
+      "id": "el:G1831",
+      "script": "el",
+      "key": "εξερχομαι",
+      "lemma": "ἐξ-έρχομαι",
+      "transliteration": "exérchomai",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to go, or come out of",
+      "core": "to go out",
+      "assoc": [
+        "go out",
+        "go",
+        "or come out of"
+      ],
+      "field": null,
+      "related": [
+        "LXX: יצא, עלה,בֹּוא",
+        "Strong's G1537",
+        "Strong's G2064"
+      ],
+      "note": "[in LXX chiefly and very freq. for יצא, also for עלה,בֹּוא, etc.;] depon.,",
+      "rank": 55,
+      "occurrences": 145,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἐξ-έρχομαι (G1831)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1831",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1831",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #55 (145×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1849": {
+      "id": "el:G1849",
+      "script": "el",
+      "key": "εξουσια",
+      "lemma": "ἐξουσία",
+      "transliteration": "exousía",
+      "pos": "Noun · Feminine",
+      "pattern": "-ας, ἡ",
+      "literal": "prop., liberty or power to act, freedom to exercise the inward force or faculty expressed by δύναμις (q.v.):; ἐ. ἔχειν, id. seq. inf., c. gen. obj., seq. ἐπί, c. acc., περί,.",
+      "core": "authority",
+      "assoc": [
+        "authority",
+        "liberty",
+        "power to act",
+        "right",
+        "jurisdiction"
+      ],
+      "field": null,
+      "related": [
+        "LXX: מֶמְשָׁלָה",
+        "SYN.: v.s. δύναμις.",
+        "Strong's G1832"
+      ],
+      "note": "(< ἔξεστι), [in LXX:; (מֶמְשָׁלָה), freq. in Da for Aram. שָׁלְטָן, etc.; al.;]",
+      "rank": 180,
+      "occurrences": 44,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἐξουσία (G1849)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1849",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1849",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #180 (44×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1905": {
+      "id": "el:G1905",
+      "script": "el",
+      "key": "επερωταω",
+      "lemma": "ἐπ-ερωτάω",
+      "transliteration": "eperōtáō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to in­quire of, consult, question: c. acc pers., al.; c. dupl. acc, al.; c. acc pers., seq. λέγων, εἰ, al.; ἐ. θεόν, (LXX).",
+      "core": "to question",
+      "assoc": [
+        "question",
+        "in­quire of",
+        "consult",
+        "beg of",
+        "demand of"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שָׁאַל, דָּרַשׁ",
+        "Strong's G1909",
+        "Strong's G2065"
+      ],
+      "note": "[in LXX chiefly for שָׁאַל, also for דָּרַשׁ, etc.;]",
+      "rank": 181,
+      "occurrences": 44,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἐπ-ερωτάω (G1905)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1905",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1905",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #181 (44×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1909": {
+      "id": "el:G1909",
+      "script": "el",
+      "key": "επι",
+      "lemma": "ἐπί",
+      "transliteration": "epí",
+      "pos": "Preposition",
+      "pattern": null,
+      "literal": "on, upon; on, upon; over; at, by; in the presence of, before",
+      "core": "upon/to/against",
+      "assoc": [
+        "upon",
+        "to",
+        "against",
+        "on",
+        "over"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary preposition",
+      "rank": 21,
+      "occurrences": 393,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἐπί (G1909)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1909",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1909",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #21 (393×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2064": {
+      "id": "el:G2064",
+      "script": "el",
+      "key": "ερχομαι",
+      "lemma": "ἔρχομαι",
+      "transliteration": "érchomai",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to come; to go",
+      "core": "to come/go",
+      "assoc": [
+        "come",
+        "go"
+      ],
+      "field": null,
+      "related": [
+        "LXX: בּוֹא, הלךְ, אתה"
+      ],
+      "note": "[in LXX very freq. for בּוֹא, also for הלךְ ni., אתה, etc., 34 words in all;]",
+      "rank": 19,
+      "occurrences": 437,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἔρχομαι (G2064)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2064",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2064",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #19 (437×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2065": {
+      "id": "el:G2065",
+      "script": "el",
+      "key": "ερωταω",
+      "lemma": "ἐρωτάω",
+      "transliteration": "erōtáō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to ask, question (cl.): absol., c. acc pers., seq. λέγων, c. dupl. acc (WM, § 32, 4a), (M, Pr., 66 n); c. acc pers., seq. περί,.",
+      "core": "to ask",
+      "assoc": [
+        "ask",
+        "question",
+        "request"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שָׁאַל",
+        "SYN.: v.s. αἰτέω",
+        "Strong's G2046",
+        "Strong's G2045"
+      ],
+      "note": "[in LXX chiefly for שָׁאַל;]",
+      "rank": 197,
+      "occurrences": 42,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἐρωτάω (G2065)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2065",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2065",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #197 (42×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2087": {
+      "id": "el:G2087",
+      "script": "el",
+      "key": "h:ετεροσ",
+      "lemma": "ἕτερος",
+      "transliteration": "héteros",
+      "pos": "Adjective",
+      "pattern": "-α, -ον",
+      "literal": "other; the other; the one... the other; the next; one's neighbour",
+      "core": "other",
+      "assoc": [
+        "other",
+        "one... the other",
+        "next",
+        "one's neighbour",
+        "another"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אַחֵר"
+      ],
+      "note": "[in LXX chiefly for אַחֵר;]",
+      "rank": 198,
+      "occurrences": 42,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἕτερος (G2087)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2087",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2087",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #198 (42×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2112": {
+      "id": "el:G2112",
+      "script": "el",
+      "key": "ευθεωσ",
+      "lemma": "εὐθέως",
+      "transliteration": "euthéōs",
+      "pos": "Adverb",
+      "pattern": null,
+      "literal": "straightway, at once, directly:, (cf. Dalman, Words, 28 f.), and freq. in Mt, Lk, Jo, Ac (in Mk, εὐθύς), q.v.)",
+      "core": "immediately",
+      "assoc": [
+        "immediately",
+        "straightway",
+        "at once",
+        "directly"
+      ],
+      "field": null,
+      "related": [
+        "LXX: פִּתְאֹם",
+        "Strong's G2117"
+      ],
+      "note": "(< εὐθύς), [in LXX: (פִּתְאֹם); al.;]",
+      "rank": 112,
+      "occurrences": 75,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith εὐθέως (G2112)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2112",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2112",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #112 (75×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2147": {
+      "id": "el:G2147",
+      "script": "el",
+      "key": "h:ευρισκω",
+      "lemma": "εὑρίσκω",
+      "transliteration": "heurískō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to find; to find, find out; learn, discover; to find for oneself, gain, procure, obtain",
+      "core": "to find/meet",
+      "assoc": [
+        "find",
+        "meet",
+        "find out",
+        "learn",
+        "discover"
+      ],
+      "field": null,
+      "related": [
+        "LXX: מצא, נשׂג"
+      ],
+      "note": "[in LXX chiefly for מצא, also for נשׂג hi., etc.;]",
+      "rank": 78,
+      "occurrences": 101,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith εὑρίσκω (G2147)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2147",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2147",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #78 (101×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2192": {
+      "id": "el:G2192",
+      "script": "el",
+      "key": "εχω",
+      "lemma": "ἔχω",
+      "transliteration": "échō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to have, as in cl., in various senses and constructions. Trans.; to have, hold, hold fast, etc.; to hold, as, in the hand:, al.; ἐν τ. χειρί",
+      "core": "to have/be",
+      "assoc": [
+        "have",
+        "be",
+        "hold",
+        "hold fast",
+        "bear"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אָצֵל, בַּעַל, יֵשׁ"
+      ],
+      "note": "[in LXX for אָצֵל , בַּעַל, יֵשׁ, etc., 59 words in all;] (on the Aktionsart of the various tenses, v. M, Pr., 110, 145, 150, 183),",
+      "rank": 32,
+      "occurrences": 299,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἔχω (G2192)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2192",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2192",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #32 (299×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2193": {
+      "id": "el:G2193",
+      "script": "el",
+      "key": "h:εωσ",
+      "lemma": "ἕως",
+      "transliteration": "héōs",
+      "pos": "Preposition",
+      "pattern": null,
+      "literal": "expressing the terminus ad quem (cf. Burton, § 321 ff.). As conjunction; till, until; of a fact in past time, c. indic.:, al. (, al.)",
+      "core": "until",
+      "assoc": [
+        "until",
+        "till",
+        "as long as",
+        "while",
+        "unto"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: of uncertain affinity",
+      "rank": 79,
+      "occurrences": 101,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἕως (G2193)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2193",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2193",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #79 (101×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3165": {
+      "id": "el:G3165",
+      "script": "el",
+      "key": "εγω",
+      "lemma": "ἐγώ",
+      "transliteration": "mé",
+      "pos": "Pronoun",
+      "pattern": null,
+      "literal": "I. The nom. is usually emphatic, when expressed as subjc, as in, al. But often there is no apparent emphasis, as, ἰδοὺ ἐ. (= Heb. הִנֵּנִי, cf.), ἐ. (like Heb. אֲנִי), I am,.",
+      "core": "me",
+      "assoc": [
+        "me",
+        "I am",
+        "what have we in common",
+        "and I",
+        "even I"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G1691"
+      ],
+      "note": "Derivation: a shorter (and probably original) form of G1691",
+      "rank": 9,
+      "occurrences": 834,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἐγώ (G3165)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3165",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3165",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #9 (834×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "λ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G2036": {
+      "id": "el:G2036",
+      "script": "el",
+      "key": "λεγω",
+      "lemma": "λέγω",
+      "transliteration": "épō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "in Hom., to pick out, gather, reckon, recount.",
+      "core": "to say",
+      "assoc": [
+        "say",
+        "pick out",
+        "gather",
+        "reckon",
+        "recount"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אמר, נְאֻם",
+        "Strong's G2046",
+        "Strong's G4483",
+        "Strong's G5346"
+      ],
+      "note": "[in LXX very freq., chiefly for אמר; λέγει for נְאֻם; al.;]",
+      "rank": 12,
+      "occurrences": 775,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith λέγω (G2036)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2036",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2036",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #12 (775×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2980": {
+      "id": "el:G2980",
+      "script": "el",
+      "key": "λαλεω",
+      "lemma": "λαλέω",
+      "transliteration": "laléō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to utter: of inanimate things, metaph.,.",
+      "core": "to speak",
+      "assoc": [
+        "speak",
+        "utter",
+        "talk",
+        "say"
+      ],
+      "field": null,
+      "related": [
+        "LXX: דּבר, אמר",
+        "SYN.: v.s. λέγω."
+      ],
+      "note": "[in LXX chiefly for דּבר pi., also for אמר, etc.;]",
+      "rank": 62,
+      "occurrences": 128,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith λαλέω (G2980)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2980",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2980",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #62 (128×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2983": {
+      "id": "el:G2983",
+      "script": "el",
+      "key": "λαμβανω",
+      "lemma": "λαμβάνω",
+      "transliteration": "lambánō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to take; lay hold of; to receive",
+      "core": "to take",
+      "assoc": [
+        "take",
+        "lay hold of",
+        "receive"
+      ],
+      "field": null,
+      "related": [
+        "LXX: לקח, נשׂא, לכד",
+        "Strong's G1209"
+      ],
+      "note": "[in LXX chiefly for לקח, also for נשׂא, לכד, אחז, etc.;]",
+      "rank": 57,
+      "occurrences": 138,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith λαμβάνω (G2983)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2983",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2983",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #57 (138×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2992": {
+      "id": "el:G2992",
+      "script": "el",
+      "key": "λαοσ",
+      "lemma": "λαός",
+      "transliteration": "laós",
+      "pos": "Noun · Masculine",
+      "pattern": "-οῦ, ὁ",
+      "literal": "the people at large (Hom., al.), esp. of people assembled:, al.; pl. (Hom., al., π.; v. MM, xvi),.",
+      "core": "a people",
+      "assoc": [
+        "people"
+      ],
+      "field": null,
+      "related": [
+        "LXX: עַם, לְאֹם",
+        "SYN.: v.s. δῆμος."
+      ],
+      "note": "[in LXX very freq. for עַם; al.; occasionally for לְאֹם (, al.), etc.;]",
+      "rank": 147,
+      "occurrences": 56,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith λαός (G2992)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2992",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2992",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #147 (56×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3004": {
+      "id": "el:G3004",
+      "script": "el",
+      "key": "λεγω",
+      "lemma": "λέγω",
+      "transliteration": "légō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "in Hom., to pick out, gather, reckon, recount.",
+      "core": "to say",
+      "assoc": [
+        "say",
+        "pick out",
+        "gather",
+        "reckon",
+        "recount"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אמר, נְאֻם"
+      ],
+      "note": "[in LXX very freq., chiefly for אמר; λέγει for נְאֻם; al.;]",
+      "rank": 8,
+      "occurrences": 967,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith λέγω (G3004)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3004",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3004",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #8 (967×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3056": {
+      "id": "el:G3056",
+      "script": "el",
+      "key": "λογοσ",
+      "lemma": "λόγος",
+      "transliteration": "lógos",
+      "pos": "Noun · Masculine",
+      "pattern": "-ου, ὁ",
+      "literal": "Of that by which the inward thought is expressed, Lat. oratio, sermo, vox, verbum. a word, not in the grammatical sense of a mere name (ἔπος, ὄνομα, ῥῆμα), but a word as embodying a conception or idea",
+      "core": "word",
+      "assoc": [
+        "word",
+        "saying",
+        "statement",
+        "declaration",
+        "word of God"
+      ],
+      "field": null,
+      "related": [
+        "from λέγω",
+        "LXX: דָּבָר, אֵמֶר, מִלָּה",
+        "Strong's G3004"
+      ],
+      "note": "[in LXX chiefly for דָּבָר, also for אֵמֶר, מִלָּה, etc.;]",
+      "rank": 65,
+      "occurrences": 125,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith λόγος (G3056)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3056",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3056",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #65 (125×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "ד",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H1696": {
+      "id": "he:H1696",
+      "script": "he",
+      "key": "דבר",
+      "lemma": "דָבַר",
+      "transliteration": "dâbar",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual / Hiphil / Hithpael",
+      "literal": "Qal speak; Niph. reciprocal sense, speak with one another, talk; Pi. speak",
+      "core": "to speak: speak",
+      "assoc": [
+        "speak: speak",
+        "speak",
+        "speak with one another",
+        "talk",
+        "arrange"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 24,
+      "occurrences": 415,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB d.ai.aa · Strong's H1696",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1696",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #24 (415×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1697": {
+      "id": "he:H1697",
+      "script": "he",
+      "key": "דבר",
+      "lemma": "דָּבָר",
+      "transliteration": "dâbâr",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "sg. speech, discourse, saying, word, as the sum of that which is spoken; sg. saying, utterance, sentence, as a section of a discourse; sg. a word, words",
+      "core": "word",
+      "assoc": [
+        "word",
+        "speech",
+        "discourse",
+        "saying",
+        "matter"
+      ],
+      "field": null,
+      "related": [
+        "דָבַר (H1696)",
+        "דְּבוֹרָה (H1682)",
+        "דְּבִיר (H1688)",
+        "דִּבֵּר (H1699)",
+        "דֶּ֫בֶר (H1698)",
+        "דִּבְרָה (H1700)"
+      ],
+      "note": "Etymology: from H1696",
+      "rank": 50,
+      "occurrences": 256,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB d.ai.ab · Strong's H1697",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1697",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #50 (256×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1818": {
+      "id": "he:H1818",
+      "script": "he",
+      "key": "דם",
+      "lemma": "דָּם",
+      "transliteration": "dâm",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "blood of man or animal; usually blood become visible; blood used with religious significance",
+      "core": "blood",
+      "assoc": [
+        "blood",
+        "juice",
+        "bloodshed"
+      ],
+      "field": null,
+      "related": [
+        "דָּמַם (H1826)",
+        "אָדַם (H119)"
+      ],
+      "note": "Etymology: from H1826 (compare H119)",
+      "rank": 86,
+      "occurrences": 166,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB d.br.aa · Strong's H1818",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1818",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #86 (166×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1870": {
+      "id": "he:H1870",
+      "script": "he",
+      "key": "דרך",
+      "lemma": "דֶּרֶךְ",
+      "transliteration": "derek",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "way, road, path; journey; of direction, almost or quite = toward",
+      "core": "way: conduct",
+      "assoc": [
+        "way: conduct",
+        "way",
+        "road",
+        "distance",
+        "journey"
+      ],
+      "field": null,
+      "related": [
+        "דָּרַךְ (H1869)",
+        "דַּרְכְּמוֹן (H1871)",
+        "מִדְרָךְ (H4096)"
+      ],
+      "note": "Etymology: from H1869",
+      "rank": 119,
+      "occurrences": 116,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB d.ci.ab · Strong's H1870",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1870",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #119 (116×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

@@ -9,6 +9,7 @@ import {
   ChapterMorphChunkSchema,
   CorpusManifestSchema,
   LexiconChunkSchema,
+  LexiconIndexSchema,
 } from "../../../packages/content-schemas/dist/index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -22,6 +23,7 @@ const indexHtmlPath = path.join(appRoot, "index.html");
 
 const SCHEMAS = {
   lexicon: LexiconChunkSchema,
+  "lexicon-index": LexiconIndexSchema,
   morph: ChapterMorphChunkSchema,
   timestamps: AudioTimestampChunkSchema,
 };
@@ -105,6 +107,9 @@ function collectJsonFiles(dir, out = []) {
 
 const declaredRelPaths = new Set();
 for (const script of ["ar", "he", "el"]) {
+  if (manifest.lexiconIndex && manifest.lexiconIndex[script]) {
+    declaredRelPaths.add(path.join("lexicon", script, "index.json"));
+  }
   for (const letter of manifest.lexicon[script]) {
     declaredRelPaths.add(path.join("lexicon", script, `${letter}.json`));
   }
@@ -126,7 +131,11 @@ for (const rel of declaredRelPaths) {
 }
 
 const diskFiles = collectJsonFiles(dataRoot).filter((f) => path.resolve(f) !== path.resolve(manifestPath));
+const lexiconChunksByKey = new Map();
+const lexiconIndexes = [];
 let validatedChunks = 0;
+let totalEntries = 0;
+
 for (const file of diskFiles) {
   const rel = path.relative(dataRoot, file);
   if (!declaredRelPaths.has(rel)) {
@@ -141,10 +150,36 @@ for (const file of diskFiles) {
   if (!parsed.success) {
     fail(`Corpus chunk failed provenance/schema validation (${rel}): ${parsed.error.message}`);
   }
+  const data = parsed.data;
+  for (const srcId of data.sources) {
+    if (!manifest.sources.includes(srcId)) {
+      fail(`Chunk ${rel} cites source "${srcId}" missing from manifest.sources`);
+    }
+  }
+  if (data.kind === "lexicon") {
+    lexiconChunksByKey.set(`${data.script}:${data.letter}`, data);
+    totalEntries += Object.keys(data.entries).length;
+  } else if (data.kind === "lexicon-index") {
+    lexiconIndexes.push({ rel, data });
+  }
   validatedChunks++;
 }
+
+// Verify referential integrity between lexicon-index surface forms and actual letter chunks
+for (const { rel, data } of lexiconIndexes) {
+  for (const [surface, [entryId, letter]] of Object.entries(data.forms)) {
+    const chunk = lexiconChunksByKey.get(`${data.script}:${letter}`);
+    if (!chunk) {
+      fail(`${rel}: surface form "${surface}" points to missing letter chunk "${data.script}:${letter}"`);
+    }
+    if (!chunk.entries[entryId]) {
+      fail(`${rel}: surface form "${surface}" points to missing entry "${entryId}" in letter chunk "${letter}"`);
+    }
+  }
+}
+
 console.log(
-  `PASS | public/data/manifest.json valid (${validatedChunks} production corpus chunks validated; Phase 2A baseline = 0)`
+  `PASS | public/data/manifest.json valid (${validatedChunks} chunks validated, ${totalEntries} provenance-tagged lexicon entries, ${lexiconIndexes.length} surface indexes verified)`
 );
 
 // 4. Verify Greek 'εν' vs 'h:εν' disambiguation & zero duplicate keys in index.html

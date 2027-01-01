@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "τ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G5087": {
+      "id": "el:G5087",
+      "script": "el",
+      "key": "τιθημι",
+      "lemma": "τίθημι",
+      "transliteration": "títhēmi",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to place, lay, set; to have put; placed, to place for oneself; to put down, lay down; to kneel",
+      "core": "to place",
+      "assoc": [
+        "place",
+        "lay",
+        "set",
+        "have put",
+        "placed"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שִׁית,נתן,שׂוּם"
+      ],
+      "note": "[in LXX for שִׁית,נתן,שׂוּם, etc.;]",
+      "rank": 195,
+      "occurrences": 43,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τίθημι (G5087)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5087",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5087",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #195 (43×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5100": {
+      "id": "el:G5100",
+      "script": "el",
+      "key": "τισ",
+      "lemma": "τις",
+      "transliteration": "tìs",
+      "pos": "Pronoun",
+      "pattern": "neut., τι, gen., τινός",
+      "literal": "As subst., one, a certain one:, al.; pl., τίνες, certain, some",
+      "core": "one",
+      "assoc": [
+        "one",
+        "a certain one",
+        "certain",
+        "some",
+        "someone"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: an enclitic indefinite pronoun",
+      "rank": 46,
+      "occurrences": 191,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τις (G5100)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5100",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5100",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #46 (191×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5101": {
+      "id": "el:G5101",
+      "script": "el",
+      "key": "τισ",
+      "lemma": "τίς",
+      "transliteration": "tís",
+      "pos": "Pronoun",
+      "pattern": null,
+      "literal": "who, which, what?; which, what?; who, what?; what?; why",
+      "core": "which?",
+      "assoc": [
+        "which",
+        "who",
+        "what",
+        "why",
+        "who? what? which"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G5100"
+      ],
+      "note": "Derivation: probably emphatic of G5100",
+      "rank": 24,
+      "occurrences": 360,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τίς (G5101)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5101",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5101",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #24 (360×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5117": {
+      "id": "el:G5117",
+      "script": "el",
+      "key": "τοποσ",
+      "lemma": "τόπος",
+      "transliteration": "tópos",
+      "pos": "Noun · Masculine",
+      "pattern": "-ου, ὁ",
+      "literal": "place; in divers places; region; a piece of ground",
+      "core": "place",
+      "assoc": [
+        "place",
+        "divers places",
+        "region",
+        "piece of ground"
+      ],
+      "field": null,
+      "related": [
+        "LXX: מָקֹום"
+      ],
+      "note": "[in LXX chiefly for מָקֹום;]",
+      "rank": 150,
+      "occurrences": 55,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τόπος (G5117)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5117",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5117",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #150 (55×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5119": {
+      "id": "el:G5119",
+      "script": "el",
+      "key": "τοτε",
+      "lemma": "τότε",
+      "transliteration": "tóte",
+      "pos": "Adverb",
+      "pattern": "demonstr. adv. of time, correlat. of ὅτε",
+      "literal": "then, at that time; of concurrent events: and freq., seq. ptcp., opp. to νῦν, ὁ τ. κόσμος",
+      "core": "then",
+      "assoc": [
+        "then",
+        "at that time",
+        "thereupon"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G3588",
+        "Strong's G3753"
+      ],
+      "note": "Derivation: from (the neuter of) G3588 and G3753",
+      "rank": 70,
+      "occurrences": 120,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τότε (G5119)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5119",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5119",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #70 (120×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5185": {
+      "id": "el:G5185",
+      "script": "el",
+      "key": "τυφλοσ",
+      "lemma": "τυφλός",
+      "transliteration": "typhlós",
+      "pos": "Adjective",
+      "pattern": "-ή, -όν",
+      "literal": "blind: as subst., ὁ τ., (LXX), al. Metaph.:,.",
+      "core": "blind",
+      "assoc": [
+        "blind"
+      ],
+      "field": null,
+      "related": [
+        "LXX: עִוֵּר",
+        "Strong's G5187"
+      ],
+      "note": "[in LXX for עִוֵּר;]",
+      "rank": 167,
+      "occurrences": 48,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τυφλός (G5185)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5185",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5185",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #167 (48×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

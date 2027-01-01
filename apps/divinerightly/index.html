@@ -2280,11 +2280,12 @@
         };
       };
 
-      // Track 2 Phase 2A: Lazy static corpus chunk loader (manifest-gated, zero 404s, offline-safe)
+      // Track 2 Phase 2A/2B: Lazy static corpus chunk loader (manifest-gated, zero 404s, offline-safe)
       Sanctuary.MorphStore = {
         baseUrl: './data',
         manifest: null,
         _manifestPromise: null,
+        _indexCache: new Map(),
         _lexiconCache: new Map(),
         _morphCache: new Map(),
         _timestampCache: new Map(),
@@ -2322,26 +2323,69 @@
           return this._manifestPromise;
         },
 
-        letterKeyFor(script, rawWord) {
+        normalizeSurfaceKey(script, rawWord) {
           const s = String(rawWord || '').trim();
           if (!s) return '';
-          if (script === 'ar') {
-            const clean = Sanctuary.Utils.stripTashkeel
-              ? Sanctuary.Utils.stripTashkeel(s).replace(/[^\u0621-\u064A]/g, '')
-              : s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\s]/g, '');
-            return clean.charAt(0) || '';
-          }
           if (script === 'he') {
-            const clean = Sanctuary.Utils.stripHebrewNiqqud
-              ? Sanctuary.Utils.stripHebrewNiqqud(s).replace(/[^\u05D0-\u05EA]/g, '')
-              : s.replace(/[\u0591-\u05C7\s־׃]/g, '');
-            return clean.charAt(0) || '';
+            // Strip cantillation + niqqud WITHOUT Unicode NFC normalization (OSHB guidance)
+            return s
+              .replace(/[\u0591-\u05C7]/g, '')
+              .replace(/[/־׃\s.,;:!?()\[\]]/g, '')
+              .trim();
           }
           if (script === 'el') {
-            const clean = s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^α-ω]/g, '');
-            return clean.charAt(0) || '';
+            const clean = s.replace(/[.,;:··!?()\[\]«»"'’—-]/g, '').trim();
+            const nfd = clean.toLowerCase().normalize('NFD');
+            let hasRough = false;
+            let seenBase = 0;
+            for (let i = 0; i < nfd.length; i++) {
+              const code = nfd.charCodeAt(i);
+              if (code >= 0x0300 && code <= 0x036f) {
+                if (nfd[i] === '\u0314' && seenBase <= 2) {
+                  hasRough = true;
+                  break;
+                }
+              } else {
+                seenBase++;
+                if (seenBase > 2) break;
+              }
+            }
+            const stripped = nfd
+              .replace(/[\u0300-\u036f]/g, '')
+              .replace(/ς/g, 'σ')
+              .replace(/[^α-ω]/g, '');
+            if (!stripped) return '';
+            return hasRough ? `h:${stripped}` : stripped;
+          }
+          if (script === 'ar') {
+            return Sanctuary.Utils.stripTashkeel
+              ? Sanctuary.Utils.stripTashkeel(s).replace(/[^\u0621-\u064A]/g, '')
+              : s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\s]/g, '');
           }
           return '';
+        },
+
+        letterKeyFor(script, rawWord) {
+          const norm = this.normalizeSurfaceKey(script, rawWord);
+          if (!norm) return '';
+          if (script === 'el') {
+            const bare = norm.startsWith('h:') ? norm.slice(2) : norm;
+            return bare.charAt(0) || '';
+          }
+          if (script === 'he') {
+            const first = norm.replace(/[^\u05D0-\u05EA]/g, '').charAt(0);
+            const finals = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+            return finals[first] || first || '';
+          }
+          return norm.charAt(0) || '';
+        },
+
+        hasLexiconIndex(script) {
+          return Boolean(
+            this.manifest &&
+            this.manifest.lexiconIndex &&
+            this.manifest.lexiconIndex[script] === true
+          );
         },
 
         hasLexiconChunk(script, letter) {
@@ -2370,6 +2414,46 @@
             Array.isArray(this.manifest.timestamps[script][reciterId]) &&
             this.manifest.timestamps[script][reciterId].includes(String(chapterKey))
           );
+        },
+
+        async loadLexiconIndex(script) {
+          await this.init();
+          if (!this.hasLexiconIndex(script)) return null;
+          if (this._indexCache.has(script)) return this._indexCache.get(script);
+          if (this._inflight.has(`idx:${script}`)) return this._inflight.get(`idx:${script}`);
+
+          const url = `${this.baseUrl}/lexicon/${encodeURIComponent(script)}/index.json`;
+          const p = this._fetchJson(url).then(idx => {
+            this._inflight.delete(`idx:${script}`);
+            if (idx && idx.schemaVersion === 1 && idx.kind === 'lexicon-index' && idx.forms) {
+              this._indexCache.set(script, idx);
+              return idx;
+            }
+            return null;
+          });
+          this._inflight.set(`idx:${script}`, p);
+          return p;
+        },
+
+        resolveSurfaceMeta(script, rawWord) {
+          const idx = this._indexCache.get(script);
+          if (!idx || !idx.forms) return null;
+          const surface = this.normalizeSurfaceKey(script, rawWord);
+          if (!surface) return null;
+          if (idx.forms[surface]) return idx.forms[surface];
+          if (script === 'el') {
+            if (surface.startsWith('h:') && idx.forms[surface.slice(2)]) {
+              return idx.forms[surface.slice(2)];
+            }
+            if (!surface.startsWith('h:') && idx.forms['h:' + surface]) {
+              return idx.forms['h:' + surface];
+            }
+          }
+          if (script === 'he' && surface.length > 3 && /^[והבכלמש]/.test(surface)) {
+            const stripped = surface.slice(1);
+            if (idx.forms[stripped]) return idx.forms[stripped];
+          }
+          return null;
         },
 
         async loadLexiconChunk(script, letter) {
@@ -2440,9 +2524,19 @@
           return p;
         },
 
-        getCachedLexiconEntry(script, lookupKey, lexiconId) {
+        getCachedLexiconEntry(script, lookupKey, lexiconId, rawWord) {
           if (lexiconId && this._entryById.has(lexiconId)) {
             return this._entryById.get(lexiconId);
+          }
+          if (rawWord) {
+            const surfMeta = this.resolveSurfaceMeta(script, rawWord);
+            if (surfMeta && this._entryById.has(surfMeta[0])) {
+              return this._entryById.get(surfMeta[0]);
+            }
+          }
+          const normKey = rawWord ? this.normalizeSurfaceKey(script, rawWord) : '';
+          if (normKey && this._entryByKey.has(`${script}:${normKey}`)) {
+            return this._entryByKey.get(`${script}:${normKey}`);
           }
           if (lookupKey && this._entryByKey.has(`${script}:${lookupKey}`)) {
             return this._entryByKey.get(`${script}:${lookupKey}`);
@@ -2454,13 +2548,26 @@
         },
 
         async ensureLexiconForWord(script, rawWord) {
-          const letter = this.letterKeyFor(script, rawWord);
-          if (!letter) return false;
+          if (!rawWord) return false;
           await this.init();
-          if (!this.hasLexiconChunk(script, letter)) return false;
-          const cacheKey = `${script}:${letter}`;
-          if (this._lexiconCache.has(cacheKey)) return false;
-          const loaded = await this.loadLexiconChunk(script, letter);
+          let targetLetter = '';
+          if (this.hasLexiconIndex(script)) {
+            await this.loadLexiconIndex(script);
+            const surfMeta = this.resolveSurfaceMeta(script, rawWord);
+            if (surfMeta) {
+              targetLetter = surfMeta[1];
+            }
+          }
+          if (!targetLetter) {
+            targetLetter = this.letterKeyFor(script, rawWord);
+          }
+          if (!targetLetter || !this.hasLexiconChunk(script, targetLetter)) return false;
+          const cacheKey = `${script}:${targetLetter}`;
+          if (this._lexiconCache.has(cacheKey)) {
+            // Index may have just finished loading while chunk was already cached
+            return Boolean(this.getCachedLexiconEntry(script, '', null, rawWord));
+          }
+          const loaded = await this.loadLexiconChunk(script, targetLetter);
           return Boolean(loaded);
         }
       };
@@ -5361,7 +5468,7 @@
               ? (hebrewInfo ? hebrewInfo.root : '')
               : (greekInfo ? greekInfo.lookupKey : ''));
           const corpusEntry = Sanctuary.MorphStore
-            ? Sanctuary.MorphStore.getCachedLexiconEntry(scriptType, lookupKey, wordObj.lexiconId)
+            ? Sanctuary.MorphStore.getCachedLexiconEntry(scriptType, lookupKey, wordObj.lexiconId, wordObj.t)
             : null;
           const effectiveRoot = corpusEntry
             ? (corpusEntry.lemma || corpusEntry.key)
@@ -5385,6 +5492,12 @@
           const esc = Sanctuary.Utils.escapeHtml;
           const dir = scriptType === 'el' ? 'ltr' : 'rtl';
           const fontCls = scriptType === 'ar' ? 'font-ar text-lg' : (scriptType === 'he' ? 'font-he text-lg' : 'font-el text-base');
+          const scriptBadge = scriptType === 'he'
+            ? 'Verified Hebrew Lexicon'
+            : (scriptType === 'el' ? 'Verified Greek Lexicon' : 'Verified Lexicon');
+          const freqText = (entry.rank && entry.occurrences)
+            ? `${scriptType === 'he' ? 'Torah' : (scriptType === 'el' ? 'Gospels' : 'Corpus')} #${entry.rank} · ${entry.occurrences.toLocaleString()}×`
+            : '';
           const assocHtml = (entry.assoc && entry.assoc.length) ? `
             <div class="flex flex-wrap gap-1.5 pt-0.5">
               ${entry.assoc.map(tag =>
@@ -5393,27 +5506,31 @@
             </div>
           ` : '';
           const provHtml = (entry.provenance && entry.provenance.length) ? `
-            <div class="pt-1.5 border-t border-[var(--border-hairline)]/60 text-[10px] text-[var(--ink-secondary)]">
-              <strong class="text-[var(--ink-primary)]">Source:</strong>
+            <div class="pt-1.5 border-t border-[var(--border-hairline)]/60 text-[10px] text-[var(--ink-secondary)] leading-relaxed">
+              <strong class="text-[var(--ink-primary)]">Sources &amp; Attribution:</strong>
               ${entry.provenance.map(p => `${esc(p.entryRef)} (${esc(p.license)})`).join(' · ')}
             </div>
           ` : '';
           return `
             <div class="panel-card p-3.5 text-sm space-y-2.5 border-s-4 border-s-[var(--accent-crimson)]">
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] uppercase tracking-wider font-semibold bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30">Verified Lexicon</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] uppercase tracking-wider font-semibold bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30">${esc(scriptBadge)}</span>
+                  ${freqText ? `<span class="text-[10px] font-medium text-[var(--ink-secondary)]">${esc(freqText)}</span>` : ''}
+                </div>
                 <span class="${fontCls} font-bold text-[var(--ink-primary)]" dir="${dir}">${esc(entry.lemma || entry.key)}</span>
               </div>
               <div class="space-y-1">
-                <div class="text-[10px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">Literal &amp; Root Meaning</div>
+                <div class="text-[10px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">Lexical Definition</div>
                 <p class="font-serif-body text-sm leading-relaxed text-[var(--ink-primary)]">${esc(entry.literal)}</p>
               </div>
               ${assocHtml}
               <div class="grid grid-cols-1 gap-1.5 text-xs text-[var(--ink-secondary)] pt-1.5 border-t border-[var(--border-hairline)]/60">
-                <div><strong class="text-[var(--ink-primary)]">Core Meaning:</strong> ${esc(entry.core)}</div>
-                <div><strong class="text-[var(--ink-primary)]">Semantic Field:</strong> ${esc(entry.field)}</div>
-                ${entry.pattern ? `<div><strong class="text-[var(--ink-primary)]">Form / Pattern:</strong> ${esc(entry.pattern)}</div>` : ''}
-                ${(entry.related && entry.related.length) ? `<div><strong class="text-[var(--ink-primary)]">Related:</strong> <span class="${fontCls} text-sm text-[var(--ink-primary)]" dir="${dir}">${esc(entry.related.join(', '))}</span></div>` : ''}
+                <div><strong class="text-[var(--ink-primary)]">Core Gloss:</strong> ${esc(entry.core)}</div>
+                <div><strong class="text-[var(--ink-primary)]">Part of Speech:</strong> ${esc(entry.pos)}</div>
+                ${entry.field ? `<div><strong class="text-[var(--ink-primary)]">Semantic Field:</strong> ${esc(entry.field)}</div>` : ''}
+                ${entry.pattern ? `<div><strong class="text-[var(--ink-primary)]">Stems / Form:</strong> ${esc(entry.pattern)}</div>` : ''}
+                ${(entry.related && entry.related.length) ? `<div><strong class="text-[var(--ink-primary)]">Related / Etymological Links:</strong> <span class="${fontCls} text-sm text-[var(--ink-primary)]" dir="${dir}">${esc(entry.related.join(' · '))}</span></div>` : ''}
               </div>
               ${entry.note ? `<div class="pt-2 border-t border-[var(--border-hairline)]/70 text-xs italic text-[var(--ink-secondary)] leading-relaxed">${esc(entry.note)}</div>` : ''}
               ${provHtml}

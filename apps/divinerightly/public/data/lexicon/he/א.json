@@ -1,0 +1,1510 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "א",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H1": {
+      "id": "he:H1",
+      "script": "he",
+      "key": "אב",
+      "lemma": "אָב",
+      "transliteration": "ʼâb",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "father of individual; of God as father of his people; head of household, family or clan",
+      "core": "father",
+      "assoc": [
+        "father",
+        "father of individual",
+        "father of his people",
+        "head of household",
+        "ancestor"
+      ],
+      "field": null,
+      "related": [
+        "אבה",
+        "אַבְרָהָם (H85)",
+        "אַבְרָם (H87)"
+      ],
+      "note": "Etymology: a primitive word",
+      "rank": 25,
+      "occurrences": 413,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.ae.ab · Strong's H1",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0001",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #25 (413×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H113": {
+      "id": "he:H113",
+      "script": "he",
+      "key": "אדון",
+      "lemma": "אָדוֹן",
+      "transliteration": "ʼâdôwn",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) firm, strong, lord, master; 1a) lord, master; 1a1) reference to men; 1a1a) superintendent of household, of affairs; 1a1b) master; 1a1c) king; 1a2) reference to God; 1a2a) the Lord God; 1a2b) Lord of the whole earth; 1b) lords, kings; 1b1) reference to…",
+      "core": "lord",
+      "assoc": [
+        "lord",
+        "sovereign",
+        "controller"
+      ],
+      "field": null,
+      "related": [
+        "אדן",
+        "אֶ֫דֶן (H134)",
+        "אֲדֹנָי (H136)"
+      ],
+      "note": "Etymology: or (shortened) אָדֹן; from an unused root (meaning to rule )",
+      "rank": 155,
+      "occurrences": 91,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.be.ac · Strong's H113",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0113",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #155 (91×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H120": {
+      "id": "he:H120",
+      "script": "he",
+      "key": "אדם",
+      "lemma": "אָדָם",
+      "transliteration": "ʼâdâm",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "a man = human being; coll. man, mankind; n.pr.m. Adam, first man (without art.)",
+      "core": "man",
+      "assoc": [
+        "man",
+        "mankind",
+        "ruddy",
+        "human being"
+      ],
+      "field": null,
+      "related": [
+        "אֲדָמָה (H127)",
+        "אָדַם (H119)"
+      ],
+      "note": "Etymology: from H119",
+      "rank": 130,
+      "occurrences": 107,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.bc.ab · Strong's H120",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0120",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #130 (107×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H127": {
+      "id": "he:H127",
+      "script": "he",
+      "key": "אדמה",
+      "lemma": "אֲדָמָה",
+      "transliteration": "ʼădâmâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "ground (as tilled, yielding sustenance); piece of ground, landed property; earth as material substance",
+      "core": "land: soil",
+      "assoc": [
+        "land: soil",
+        "ground",
+        "land",
+        "tilled",
+        "piece of ground"
+      ],
+      "field": null,
+      "related": [
+        "אדם",
+        "אָדָם (H121)",
+        "אָדַם (H119)"
+      ],
+      "note": "Etymology: from H119",
+      "rank": 149,
+      "occurrences": 96,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.bc.ac · Strong's H127",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0127",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #149 (96×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H168": {
+      "id": "he:H168",
+      "script": "he",
+      "key": "אהל",
+      "lemma": "אֹהֶל",
+      "transliteration": "ʼôhel",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "tent of nomad; dwelling, habitation; the sacred tent used in worship of God",
+      "core": "tent",
+      "assoc": [
+        "tent",
+        "dwelling",
+        "habitation",
+        "sacred tent"
+      ],
+      "field": null,
+      "related": [
+        "אָהַל (H167)",
+        "אׇהֳלָה (H170)",
+        "אׇהֳלִיבָה (H172)",
+        "אָהַל (H166)"
+      ],
+      "note": "Etymology: from H166",
+      "rank": 59,
+      "occurrences": 215,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.bl.ab · Strong's H168",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0168",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #59 (215×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H175": {
+      "id": "he:H175",
+      "script": "he",
+      "key": "אהרון",
+      "lemma": "אַהֲרוֹן",
+      "transliteration": "ʼAhărôwn",
+      "pos": "Proper Name · Masculine",
+      "pattern": null,
+      "literal": "A man of the tribe of Levi living at the time of Egypt and Wilderness, first mentioned at Exo.4.14;; son of: Amram (H6019) and Jochebed (H3115);; brother of: Moses (H4872) and Miriam (H4813); married to Elisheba (H0472);; father of: Nadab (H5070), Abihu…",
+      "core": "Aaron",
+      "assoc": [
+        "Aaron",
+        "Aharon"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: of uncertain derivation",
+      "rank": 42,
+      "occurrences": 301,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.bn.ab · Strong's H175",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0175",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #42 (301×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H176": {
+      "id": "he:H176",
+      "script": "he",
+      "key": "או",
+      "lemma": "אוֹ",
+      "transliteration": "ʼôw",
+      "pos": "Conjunction",
+      "pattern": null,
+      "literal": "1) or, rather; 1a) implying that the latter choice is preferred; 1b) or if, introducing an example to be seen under a particular principle; 1c) (in series) either...or, whether...or; 1d) if perchance; 1e) except, or else; 2) whether, not the least, if…",
+      "core": "or",
+      "assoc": [
+        "or",
+        "desire",
+        "if"
+      ],
+      "field": null,
+      "related": [
+        "אָוָה (H183)",
+        "אַוָּה (H185)",
+        "מַאֲוַי (H3970)",
+        "תַּאֲוָה (H8378)"
+      ],
+      "note": "Etymology: presumed to be the 'constructive' or genitival form of אַו; short for H185",
+      "rank": 49,
+      "occurrences": 256,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.bs.ab · Strong's H176",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0176a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #49 (256×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H251": {
+      "id": "he:H251",
+      "script": "he",
+      "key": "אח",
+      "lemma": "אָח",
+      "transliteration": "ʼâch",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "brother, born of same mother (& father); indef. = relative; fig. of resemblance",
+      "core": "brother: male-sibling",
+      "assoc": [
+        "brother: male-sibling",
+        "brother",
+        "one … another"
+      ],
+      "field": null,
+      "related": [
+        "אחה",
+        "אַחֲוָה (H264)",
+        "אָחוֹת (H269)"
+      ],
+      "note": "Etymology: a primitive word",
+      "rank": 45,
+      "occurrences": 285,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.ck.ab · Strong's H251",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0251",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #45 (285×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H259": {
+      "id": "he:H259",
+      "script": "he",
+      "key": "אחד",
+      "lemma": "אֶחָד",
+      "transliteration": "ʼechâd",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "one; = each, every; = a certain",
+      "core": "one",
+      "assoc": [
+        "one",
+        "each",
+        "every",
+        "certain",
+        "united"
+      ],
+      "field": null,
+      "related": [
+        "אָחַד (H258)"
+      ],
+      "note": "Etymology: a numeral from H258",
+      "rank": 26,
+      "occurrences": 400,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.cj.aa · Strong's H259",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0259",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #26 (400×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H310": {
+      "id": "he:H310",
+      "script": "he",
+      "key": "אחר",
+      "lemma": "אַחַר",
+      "transliteration": "ʼachar",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "adv. of place, behind; of time, afterwards; prep. of place, behind, after",
+      "core": "after",
+      "assoc": [
+        "after",
+        "hinder",
+        "following part",
+        "behind",
+        "afterwards"
+      ],
+      "field": null,
+      "related": [
+        "אָחַר (H309)",
+        "אָחוֹר (H268)",
+        "אַחֵר (H312)",
+        "אַחֲרוֹן (H314)",
+        "אַחֲרִית (H319)",
+        "אֲחֹרַנִּית (H322)"
+      ],
+      "note": "Etymology: from H309",
+      "rank": 69,
+      "occurrences": 198,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.cp.ac · Strong's H310",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0310a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #69 (198×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H352": {
+      "id": "he:H352",
+      "script": "he",
+      "key": "איל",
+      "lemma": "אַיִל",
+      "transliteration": "ʼayil",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) ram; 1a) ram (as food); 1b) ram (as sacrifice); 1c) ram (skin dyed red, for tabernacle)",
+      "core": "ram",
+      "assoc": [
+        "ram",
+        "leader",
+        "chief",
+        "strength",
+        "strong"
+      ],
+      "field": null,
+      "related": [
+        "אול",
+        "אוּל (H193)",
+        "אוּלָם (H197)",
+        "אַיָּל (H354)",
+        "אַיָּלָה (H355)",
+        "אֵילָם (H361)"
+      ],
+      "note": "Etymology: from the same as H193",
+      "rank": 117,
+      "occurrences": 117,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.bx.ah · Strong's H352",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0352a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #117 (117×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H369": {
+      "id": "he:H369",
+      "script": "he",
+      "key": "אין",
+      "lemma": "אַיִן",
+      "transliteration": "ʼayin",
+      "pos": "Negative Particle",
+      "pattern": null,
+      "literal": "to nothing, as nothing; cstr. אֵין, very freq. as particle of negation, is not, are not, was not, were not; אֵין לְ׳, with subst., or pron., there is (was) not to … = … have, has, had, etc. not",
+      "core": "nothing",
+      "assoc": [
+        "nothing",
+        "nought",
+        "as nothing",
+        "is not",
+        "nonentity"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: as if from a primitive root meaning to be nothing or not exist",
+      "rank": 111,
+      "occurrences": 129,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.cz.aa · Strong's H369",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0369",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #111 (129×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H376": {
+      "id": "he:H376",
+      "script": "he",
+      "key": "איש",
+      "lemma": "אִישׁ",
+      "transliteration": "ʼîysh",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": ": man; 1) man; 1a) man, male (in contrast to woman, female); 1b) husband; 1c) human being, person (in contrast to God); 1d) servant; 1e) mankind; 1f) champion; 1g) great man; 2) whosoever; 3) each (adjective)",
+      "core": "man",
+      "assoc": [
+        "man"
+      ],
+      "field": null,
+      "related": [
+        "אישׁ",
+        "אִישׁוֹן (H380)",
+        "אֱנוֹשׁ (H582)"
+      ],
+      "note": "Etymology: contracted for H582 (or perhaps rather from an unused root meaning to be extant )",
+      "rank": 22,
+      "occurrences": 570,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.da.ab · Strong's H376",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0376",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #22 (570×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H398": {
+      "id": "he:H398",
+      "script": "he",
+      "key": "אכל",
+      "lemma": "אָכַל",
+      "transliteration": "ʼâkal",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual / Hiphil",
+      "literal": "Qal eat, human subject; of beasts, birds, etc., eat, devour; fig. of fire, devour, consume",
+      "core": "to eat",
+      "assoc": [
+        "eat",
+        "devour"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 35,
+      "occurrences": 328,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.dc.aa · Strong's H398",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0398",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #35 (328×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H408": {
+      "id": "he:H408",
+      "script": "he",
+      "key": "אל",
+      "lemma": "אַל",
+      "transliteration": "ʼal",
+      "pos": "Negative Particle",
+      "pattern": null,
+      "literal": "1) not, no, nor, neither, nothing (as wish or preference); 1a) do not, let not (with a verb); 1b) let there not be (with a verb understood); 1c) not, no (with substantive); 1d) nothing (as substantive); Aramaic equivalent: al (אַל \"not\" H0409)",
+      "core": "not",
+      "assoc": [
+        "not",
+        "nothing"
+      ],
+      "field": null,
+      "related": [
+        "לֹא (H3808)"
+      ],
+      "note": "Etymology: a negative particle (akin to H3808)",
+      "rank": 134,
+      "occurrences": 104,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.dh.aa · Strong's H408",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0408",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #134 (104×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H413": {
+      "id": "he:H413",
+      "script": "he",
+      "key": "אל",
+      "lemma": "אֵל",
+      "transliteration": "ʼêl",
+      "pos": "Preposition",
+      "pattern": null,
+      "literal": "of motion to or unto a person or place; Where the limit is actually entered, into; Of direction towards anything",
+      "core": "to(wards)",
+      "assoc": [
+        "motion to",
+        "direction towards",
+        "to",
+        "unto",
+        "into"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: (but only used in the shortened constructive form אֶל ); a primitive particle; properly, denoting motion towards, but occasionally used of a quiescent position, i.e.",
+      "rank": 4,
+      "occurrences": 1682,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.di.aa · Strong's H413",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0413",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #4 (1682×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H428": {
+      "id": "he:H428",
+      "script": "he",
+      "key": "אלה",
+      "lemma": "אֵלֶּה",
+      "transliteration": "ʼêl-leh",
+      "pos": "Biblical Hebrew Lexeme",
+      "pattern": null,
+      "literal": "in appos. to a subst. with a pron. suff. (always without the article); repeated, אלה … ואלה, these … those; with the art. (but only after a subst. determined likewise by the art.)",
+      "core": "these",
+      "assoc": [
+        "these",
+        "those"
+      ],
+      "field": null,
+      "related": [
+        "אֵל (H411)"
+      ],
+      "note": "Etymology: prolonged from H411",
+      "rank": 47,
+      "occurrences": 264,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.dk.aa · Strong's H428",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0428",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #47 (264×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H430": {
+      "id": "he:H430",
+      "script": "he",
+      "key": "אלהים",
+      "lemma": "אֱלֹהִים",
+      "transliteration": "ʼĕlôhîym",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "pl. in number. rulers, judges, either as divine representatives at sacred places or as reflecting divine majesty and power; divine ones, superhuman beings including God and angels; angels",
+      "core": "God",
+      "assoc": [
+        "God",
+        "rulers",
+        "judges",
+        "divine ones",
+        "angels"
+      ],
+      "field": null,
+      "related": [
+        "אלה",
+        "אֵל (H410)",
+        "אֱלֹהַּ (H433)"
+      ],
+      "note": "Etymology: plural of H433",
+      "rank": 14,
+      "occurrences": 812,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.dl.ad · Strong's H430",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0430",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #14 (812×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H505": {
+      "id": "he:H505",
+      "script": "he",
+      "key": "אלף",
+      "lemma": "אֶלֶף",
+      "transliteration": "ʼeleph",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": ": thousand; 1) a thousand; 1a) as numeral; 2) a thousand, company; 2a) as a company of men under one leader, troops",
+      "core": "thousand",
+      "assoc": [
+        "thousand"
+      ],
+      "field": null,
+      "related": [
+        "אֶלֶף (H504)"
+      ],
+      "note": "Etymology: prop, the same as H504",
+      "rank": 113,
+      "occurrences": 123,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.dt.aa · Strong's H505",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0505",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #113 (123×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H518": {
+      "id": "he:H518",
+      "script": "he",
+      "key": "אם",
+      "lemma": "אִם",
+      "transliteration": "ʼim",
+      "pos": "Biblical Hebrew Lexeme",
+      "pattern": null,
+      "literal": "hypoth. part. if; Interrog. part.",
+      "core": "if",
+      "assoc": [
+        "if",
+        "lo",
+        "whether",
+        "although",
+        "Oh that"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive particle",
+      "rank": 36,
+      "occurrences": 327,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.du.af · Strong's H518",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0518a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #36 (327×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H520": {
+      "id": "he:H520",
+      "script": "he",
+      "key": "אמה",
+      "lemma": "אַמָּה",
+      "transliteration": "ʼammâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "cubit-a measure of distance (the forearm), roughly 18 in (. 5m). There are several cubits used in the OT, the cubit of a man or common cubit ( De 3:11 ), the legal cubit or cubit of the sanctuary ( Eze 40:5 ) plus others. See a Bible Dictionary for a…",
+      "core": "cubit",
+      "assoc": [
+        "cubit",
+        "foundation",
+        "mother",
+        "door-base"
+      ],
+      "field": null,
+      "related": [
+        "אמם",
+        "אֵם (H517)",
+        "אֻמָּה (H523)"
+      ],
+      "note": "Etymology: prolonged from H517",
+      "rank": 186,
+      "occurrences": 73,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.dx.ae · Strong's H520",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0520a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #186 (73×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H559": {
+      "id": "he:H559",
+      "script": "he",
+      "key": "אמר",
+      "lemma": "אָמַר",
+      "transliteration": "ʼâmar",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Hiphil / Hithpael",
+      "literal": "Qal Say; Say in the heart (= think); Promise",
+      "core": "to say",
+      "assoc": [
+        "say",
+        "utter",
+        "Say in the heart",
+        "Promise"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 8,
+      "occurrences": 1373,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.ea.aa · Strong's H559",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0559",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #8 (1373×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H589": {
+      "id": "he:H589",
+      "script": "he",
+      "key": "אני",
+      "lemma": "אֲנִי",
+      "transliteration": "ʼănîy",
+      "pos": "Pronoun",
+      "pattern": null,
+      "literal": "I (first pers. sing. -usually used for emphasis)",
+      "core": "I",
+      "assoc": [
+        "I"
+      ],
+      "field": null,
+      "related": [
+        "אָנֹכִי (H595)"
+      ],
+      "note": "Etymology: contracted from H595",
+      "rank": 77,
+      "occurrences": 181,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.eg.aa · Strong's H589",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0589",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #77 (181×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H595": {
+      "id": "he:H595",
+      "script": "he",
+      "key": "אנכי",
+      "lemma": "אָנֹכִי",
+      "transliteration": "ʼânôkîy",
+      "pos": "Pronoun",
+      "pattern": null,
+      "literal": "I (first pers. sing.); Another spelling of a.ni (אֲנִי, אָֽנֹכִ֫י \"I\" H0589)",
+      "core": "I",
+      "assoc": [
+        "I"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: sometimes, אָנֹכִי; a primitive pronoun",
+      "rank": 100,
+      "occurrences": 141,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.ei.aa · Strong's H595",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0595",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #100 (141×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H68": {
+      "id": "he:H68",
+      "script": "he",
+      "key": "אבן",
+      "lemma": "אֶבֶן",
+      "transliteration": "ʼeben",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "in natural state; stone, as material; precious stone, gen. with modifying word",
+      "core": "stone",
+      "assoc": [
+        "stone",
+        "precious stone",
+        "stone containing metal",
+        "ore"
+      ],
+      "field": null,
+      "related": [
+        "בָּנָה (H1129)"
+      ],
+      "note": "Etymology: from the root of H1129 through the meaning to build",
+      "rank": 158,
+      "occurrences": 88,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.am.aa · Strong's H68",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0068",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #158 (88×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H702": {
+      "id": "he:H702",
+      "script": "he",
+      "key": "ארבע",
+      "lemma": "אַרְבַּע",
+      "transliteration": "ʼarbaʻ",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": "four",
+      "core": "four",
+      "assoc": [
+        "four"
+      ],
+      "field": null,
+      "related": [
+        "רבע",
+        "אַרְבָּעִים (H705)",
+        "אַרְבַּעְתַּיִם (H706)",
+        "רְבִיעִי (H7243)",
+        "רִבֵּעַ (H7256)",
+        "רֶ֫בַע (H7253)"
+      ],
+      "note": "Etymology: masculine אַרְבָּעָה; from H7251",
+      "rank": 146,
+      "occurrences": 98,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.al.ab · Strong's H702",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0702",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #146 (98×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H776": {
+      "id": "he:H776",
+      "script": "he",
+      "key": "ארץ",
+      "lemma": "אֶרֶץ",
+      "transliteration": "ʼerets",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "earth, whole earth (opp. to a part); earth, opp. to heaven, sky; earth = inhabitants of earth",
+      "core": "land: country/planet",
+      "assoc": [
+        "land: country",
+        "planet",
+        "earth",
+        "land"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: from an unused root probably meaning to be firm",
+      "rank": 13,
+      "occurrences": 849,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.fx.aa · Strong's H776",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0776",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #13 (849×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H784": {
+      "id": "he:H784",
+      "script": "he",
+      "key": "אש",
+      "lemma": "אֵשׁ",
+      "transliteration": "ʼêsh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "fire, of conflagration; of supernatural fire; fire for cooking, roasting, parching",
+      "core": "fire",
+      "assoc": [
+        "fire"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive word",
+      "rank": 132,
+      "occurrences": 105,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.gb.aa · Strong's H784",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0784",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #132 (105×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H802": {
+      "id": "he:H802",
+      "script": "he",
+      "key": "אשה",
+      "lemma": "אִשָּׁה",
+      "transliteration": "ʼishshâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "woman; Wife (woman belonging to a man, usually cstr. or sf.); Female of animals",
+      "core": "woman",
+      "assoc": [
+        "woman",
+        "wife",
+        "female"
+      ],
+      "field": null,
+      "related": [
+        "אנשׁ",
+        "אִישׁ (H376)",
+        "אֱנוֹשׁ (H582)"
+      ],
+      "note": "Etymology: feminine of H376 or H582; irregular plural, נָשִׁים;(used in the same wide sense as H582)",
+      "rank": 39,
+      "occurrences": 307,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.eq.ab · Strong's H802",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0802",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #39 (307×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H834": {
+      "id": "he:H834",
+      "script": "he",
+      "key": "אשר",
+      "lemma": "אֲשֶׁר",
+      "transliteration": "ʼăsher",
+      "pos": "Biblical Hebrew Lexeme",
+      "pattern": null,
+      "literal": "A: 1) (relative part.); 1a) which, who; 1b) that which; 2) (conj); 2a) that (in obj clause); 2b) when; 2c) since; 2d) as; 2e) conditional if; B: Beth+ 1) in (that) which; 2) (adv); 2a) where; 3) (conj); 3a) in that, inasmuch as; 3b) on account of; C: Mem+ 1)…",
+      "core": "which",
+      "assoc": [
+        "which",
+        "who",
+        "what",
+        "that",
+        "when"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive relative pronoun (of every gender and number)",
+      "rank": 2,
+      "occurrences": 1908,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.gk.aa · Strong's H834",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0834a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #2 (1908×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H85": {
+      "id": "he:H85",
+      "script": "he",
+      "key": "אברהם",
+      "lemma": "אַבְרָהָם",
+      "transliteration": "ʼAbrâhâm",
+      "pos": "Proper Name · Masculine",
+      "pattern": null,
+      "literal": "A man living at the time of the Patriarchs, first mentioned at Gen.11.26;; son of: Terah (H8646);; brother of: Nahor (H5152H), Haran (H2039) and Sarah (H8283); married to Sarah (H8283), Hagar (H1904) and Keturah (H6989);; father of: Ishmael (H3458), Isaac…",
+      "core": "Abraham",
+      "assoc": [
+        "Abraham",
+        "exalted father",
+        "Abram"
+      ],
+      "field": null,
+      "related": [
+        "אבה",
+        "אָב (H1)",
+        "אַבְרָם (H87)"
+      ],
+      "note": "Etymology: contracted from H1 and an unused root (probably meaning to be populous); father of a multitude",
+      "rank": 90,
+      "occurrences": 151,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.ae.aw · Strong's H85",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0085",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #90 (151×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H853": {
+      "id": "he:H853",
+      "script": "he",
+      "key": "את",
+      "lemma": "אֵת",
+      "transliteration": "ʼêth",
+      "pos": "Particle",
+      "pattern": null,
+      "literal": "sign of the definite direct object, not translated in English but generally preceding and indicating the accusative; Aramaic equivalent: yat (יָת \"whom\" H3487)",
+      "core": "[Obj.]",
+      "assoc": [
+        "mark of the accusative",
+        "self",
+        "even",
+        "namely"
+      ],
+      "field": null,
+      "related": [
+        "אוֹת (H226)"
+      ],
+      "note": "Etymology: apparent contracted from H226 in the demonstrative sense of entity",
+      "rank": 1,
+      "occurrences": 4153,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.gm.aa · Strong's H853",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0853",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #1 (4153×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H854": {
+      "id": "he:H854",
+      "script": "he",
+      "key": "את",
+      "lemma": "אֵת",
+      "transliteration": "ʼêth",
+      "pos": "Preposition",
+      "pattern": null,
+      "literal": "Of companionship, together with; Of localities; אֵת פּ׳ denotes specially in one's possession or keeping",
+      "core": "with",
+      "assoc": [
+        "with",
+        "proximity",
+        "together with",
+        "from proximity with",
+        "from the surroundings"
+      ],
+      "field": null,
+      "related": [
+        "אָנָה (H579)"
+      ],
+      "note": "Etymology: probably from H579",
+      "rank": 43,
+      "occurrences": 296,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.gn.aa · Strong's H854",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0854",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #43 (296×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H859": {
+      "id": "he:H859",
+      "script": "he",
+      "key": "אתה",
+      "lemma": "אַתָּה",
+      "transliteration": "ʼattâh",
+      "pos": "Pronoun",
+      "pattern": null,
+      "literal": "you (second pers. sing. masc.)",
+      "core": "you(m.s.)",
+      "assoc": [
+        "you",
+        "thou",
+        "thee",
+        "ye"
+      ],
+      "field": null,
+      "related": [
+        "אנת"
+      ],
+      "note": "Etymology: or (shortened); אַתָּ; or אַת; feminine (irregular) sometimes אַתִּי; plural masculine אַתֶּם; feminine אַתֶּן; or אַתֵּנָה lemma אתֵּנָה missing vowel, corrected to אַתֵּנָה; or אַתֵּנָּה; a primitive…",
+      "rank": 46,
+      "occurrences": 265,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB a.er.ad · Strong's H859",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0859a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #46 (265×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

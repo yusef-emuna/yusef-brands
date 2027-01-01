@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "θ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G2281": {
+      "id": "el:G2281",
+      "script": "el",
+      "key": "θαλασσα",
+      "lemma": "θάλασσα",
+      "transliteration": "thálassa",
+      "pos": "Noun · Feminine",
+      "pattern": "-ης, ἡ",
+      "literal": "the sea",
+      "core": "sea",
+      "assoc": [
+        "sea"
+      ],
+      "field": null,
+      "related": [
+        "LXX: יָם",
+        "Strong's G251"
+      ],
+      "note": "[in LXX chiefly for יָם;]",
+      "rank": 176,
+      "occurrences": 45,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith θάλασσα (G2281)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2281",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2281",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #176 (45×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2309": {
+      "id": "el:G2309",
+      "script": "el",
+      "key": "θελω",
+      "lemma": "θέλω",
+      "transliteration": "thélō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to will; be willing; wish; desire",
+      "core": "to will/desire",
+      "assoc": [
+        "will",
+        "desire",
+        "be willing",
+        "wish"
+      ],
+      "field": null,
+      "related": [
+        "LXX: חפץ,אבה, מאן",
+        "Strong's G138"
+      ],
+      "note": "[in LXX for חפץ,אבה; c. neg., מאן pi., etc.;]",
+      "rank": 71,
+      "occurrences": 115,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith θέλω (G2309)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2309",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2309",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #71 (115×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2316": {
+      "id": "el:G2316",
+      "script": "el",
+      "key": "θεοσ",
+      "lemma": "θεός",
+      "transliteration": "theós",
+      "pos": "Noun",
+      "pattern": "-οῦ, ὁ, ἡ , late voc., θεέ",
+      "literal": "a god or deity, God. In polytheistic sense, a god or deity:, al.; pl.",
+      "core": "God",
+      "assoc": [
+        "God",
+        "god or deity",
+        "deity"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אֱלֹהִים, אֵל, יהוה"
+      ],
+      "note": "[in LXX chiefly for אֱלֹהִים, also for אֵל and other cognate forms, יהוה, etc.;]",
+      "rank": 29,
+      "occurrences": 312,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith θεός (G2316)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2316",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2316",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #29 (312×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

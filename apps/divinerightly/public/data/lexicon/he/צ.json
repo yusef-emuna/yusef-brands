@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "צ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H6629": {
+      "id": "he:H6629",
+      "script": "he",
+      "key": "צאן",
+      "lemma": "צֹאן",
+      "transliteration": "tsôʼn",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": "1) small cattle, sheep, sheep and goats, flock, flocks; 1a) small cattle (usually of sheep and goats); 1b) of multitude (simile); 1c) of multitude (metaphor)",
+      "core": "flock",
+      "assoc": [
+        "flock",
+        "small cattle",
+        "sheep and goats",
+        "flocks"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: or צאוֹן; (Psalm 144:13), from an unused root meaning to migrate",
+      "rank": 120,
+      "occurrences": 116,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB r.ab.ab · Strong's H6629",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6629",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #120 (116×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6635": {
+      "id": "he:H6635",
+      "script": "he",
+      "key": "צבא",
+      "lemma": "צָבָא",
+      "transliteration": "tsâbâʼ",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "army, host; war, warfare, service; service",
+      "core": "army",
+      "assoc": [
+        "army",
+        "war",
+        "warfare",
+        "host",
+        "mass"
+      ],
+      "field": null,
+      "related": [
+        "צָבָא (H6633)"
+      ],
+      "note": "Etymology: or (feminine) צְבָאָה; from H6633",
+      "rank": 157,
+      "occurrences": 90,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB r.ac.ab · Strong's H6635",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6635a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #157 (90×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6680": {
+      "id": "he:H6680",
+      "script": "he",
+      "key": "צוה",
+      "lemma": "צָוָה",
+      "transliteration": "tsâvâh",
+      "pos": "Verb",
+      "pattern": "Piel / Pual",
+      "literal": "1) to command, charge, give orders, lay charge, give charge to, order; 1a)(Piel); 1a1) to lay charge upon; 1a2) to give charge to, give command to; 1a3) to give charge unto; 1a4) to give charge over, appoint; 1a5) to give charge, command; 1a6) to charge…",
+      "core": "to command",
+      "assoc": [
+        "command",
+        "lay charge",
+        "give charge",
+        "charge",
+        "order"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 51,
+      "occurrences": 252,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB r.az.aa · Strong's H6680",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6680",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #51 (252×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

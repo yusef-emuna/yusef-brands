@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "ש",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H7650": {
+      "id": "he:H7650",
+      "script": "he",
+      "key": "שבע",
+      "lemma": "שָׁבַע",
+      "transliteration": "shâbaʻ",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Hiphil",
+      "literal": "Qal Pt. pass. those sworn with (= who have sworn) oaths; Niph.;— swear, take an oath; Hiph. cause take an oath, subj. always man",
+      "core": "to swear",
+      "assoc": [
+        "swear",
+        "seven oneself",
+        "bind oneself by seven things",
+        "those sworn with",
+        "oaths"
+      ],
+      "field": null,
+      "related": [
+        "שֶׁ֫בַע (H7651)",
+        "שָׁבוּעַ (H7620)",
+        "שְׁבוּעָה (H7621)",
+        "שְׁבִיעִי (H7637)",
+        "שִׁבְעִים (H7657)",
+        "שִׁבְעָ֫נָה (H7658)"
+      ],
+      "note": "Etymology: a primitive root; properly to be complete, but used only as a denominative from H7651",
+      "rank": 195,
+      "occurrences": 70,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.av.ah · Strong's H7650",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7650",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #195 (70×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7651": {
+      "id": "he:H7651",
+      "script": "he",
+      "key": "שבע",
+      "lemma": "שֶׁבַע",
+      "transliteration": "shebaʻ",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": "1) seven (cardinal number); 1a) as ordinal number; 1b) in combination-17, 700 etc; Aramaic equivalent: shiv.ah (שִׁבְעָה \"seven\" H7655)",
+      "core": "seven",
+      "assoc": [
+        "seven",
+        "full",
+        "seven times",
+        "week",
+        "indefinite"
+      ],
+      "field": null,
+      "related": [
+        "שָׁבַע (H7650)"
+      ],
+      "note": "Etymology: or (masculine) ( שִׁבְעָה ); from H7650; a primitive cardinal number",
+      "rank": 75,
+      "occurrences": 185,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.av.aa · Strong's H7651",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7651",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #75 (185×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7704": {
+      "id": "he:H7704",
+      "script": "he",
+      "key": "שדה",
+      "lemma": "שָׂדֶה",
+      "transliteration": "sâdeh",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "open field, country; definite portion of ground, field, land; land, opp. sea",
+      "core": "Sirion",
+      "assoc": [
+        "Sirion",
+        "field",
+        "land"
+      ],
+      "field": null,
+      "related": [
+        "שׂדה"
+      ],
+      "note": "Etymology: or שָׂדַי; from an unused root meaning to spread out",
+      "rank": 118,
+      "occurrences": 117,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB u.ak.ac · Strong's H7704",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7704a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #118 (117×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7725": {
+      "id": "he:H7725",
+      "script": "he",
+      "key": "שוב",
+      "lemma": "שׁוּב",
+      "transliteration": "shûwb",
+      "pos": "Verb",
+      "pattern": "Qal / Pual / Hiphil / Hophal / Polel",
+      "literal": "Qal 683;— turn back, return: turn back; return, come or go back; esp. return unto",
+      "core": "to return: return",
+      "assoc": [
+        "return: return",
+        "turn back",
+        "return",
+        "turn",
+        "retreat"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 79,
+      "occurrences": 180,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.bn.aa · Strong's H7725",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7725",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #79 (180×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7760": {
+      "id": "he:H7760",
+      "script": "he",
+      "key": "שום",
+      "lemma": "שׂוּם",
+      "transliteration": "sûwm",
+      "pos": "Verb",
+      "pattern": "Qal / Hiphil / Hophal",
+      "literal": "Qal put, set, in a place; put something upon; put, lay, set",
+      "core": "to set: make",
+      "assoc": [
+        "set: make",
+        "put",
+        "place",
+        "set"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: or שִׂים; a primitive root",
+      "rank": 89,
+      "occurrences": 152,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB u.ap.aa · Strong's H7760",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7760a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #89 (152×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7969": {
+      "id": "he:H7969",
+      "script": "he",
+      "key": "שלוש",
+      "lemma": "שָׁלוֹשׁ",
+      "transliteration": "shâlôwsh",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": "1) three, triad; 1a) 3, 300, third; Aramaic equivalent: te.lat (תְּלָת \"three\" H8532)",
+      "core": "three",
+      "assoc": [
+        "three",
+        "triad",
+        "third",
+        "thrice"
+      ],
+      "field": null,
+      "related": [
+        "שׁלשׁ",
+        "שָׁלִישׁ (H7991)",
+        "שְׁלִישִׁי (H7992)",
+        "שִׁלֵּשׁ (H8029)",
+        "שָׁלַשׁ (H8027)",
+        "שְׁלֹשִׁים (H7970)"
+      ],
+      "note": "Etymology: or שָׁלֹשׁ; masculine שְׁלוֹשָׁה; or שְׁלֹשָׁה; a primitive number",
+      "rank": 121,
+      "occurrences": 115,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.du.ab · Strong's H7969",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7969",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #121 (115×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7970": {
+      "id": "he:H7970",
+      "script": "he",
+      "key": "שלושים",
+      "lemma": "שְׁלוֹשִׁים",
+      "transliteration": "shᵉlôwshîym",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "bef. n. sg.; as ordin.",
+      "core": "thirty",
+      "assoc": [
+        "thirty",
+        "thirtieth"
+      ],
+      "field": null,
+      "related": [
+        "שׁלשׁ",
+        "שָׁלִישׁ (H7991)",
+        "שְׁלִישִׁי (H7992)",
+        "שִׁלֵּשׁ (H8029)",
+        "שָׁלַשׁ (H8027)",
+        "שָׁלֹשׁ (H7969)"
+      ],
+      "note": "Etymology: or שְׁלֹשִׁים; multiple of H7969",
+      "rank": 200,
+      "occurrences": 68,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.du.af · Strong's H7970",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7970",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #200 (68×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7971": {
+      "id": "he:H7971",
+      "script": "he",
+      "key": "שלח",
+      "lemma": "שָׁלַח",
+      "transliteration": "shâlach",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual / Hiphil",
+      "literal": "Qal send: human subj.; send: subj. י׳ (God); stretch out, esp. acc. hand",
+      "core": "to send: depart",
+      "assoc": [
+        "send: depart",
+        "send",
+        "stretch out",
+        "send away"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 67,
+      "occurrences": 201,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.dl.aa · Strong's H7971",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7971",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #67 (201×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8033": {
+      "id": "he:H8033",
+      "script": "he",
+      "key": "שם",
+      "lemma": "שָׁם",
+      "transliteration": "shâm",
+      "pos": "Adverb",
+      "pattern": null,
+      "literal": "1) there, thither; 1a) there; 1b) thither (after verbs of motion); 1c) from there, thence; 1d) then (as an adverb of time); Aramaic equivalent: tam.mah (תַּמָּה \"there\" H8536)",
+      "core": "there",
+      "assoc": [
+        "there",
+        "thither",
+        "then",
+        "thence"
+      ],
+      "field": null,
+      "related": [
+        "אֲשֶׁר (H834)"
+      ],
+      "note": "Etymology: a primitive particle (rather from the relative pronoun, H834)",
+      "rank": 48,
+      "occurrences": 259,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.dv.aa · Strong's H8033",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8033",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #48 (259×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8034": {
+      "id": "he:H8034",
+      "script": "he",
+      "key": "שם",
+      "lemma": "שֵׁם",
+      "transliteration": "shêm",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "of river, beasts, city, i.e. exact designation of it; usu. of pers.; = reputation",
+      "core": "name",
+      "assoc": [
+        "name",
+        "reputation",
+        "memorial",
+        "monument",
+        "appellation"
+      ],
+      "field": null,
+      "related": [
+        "שׂוּם (H7760)",
+        "שָׁמַיִם (H8064)"
+      ],
+      "note": "Etymology: a primitive word [perhaps rather from H7760 through the idea of definite and conspicuous position; compare H8064]",
+      "rank": 52,
+      "occurrences": 252,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.dv.ab · Strong's H8034",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8034",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #52 (252×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8064": {
+      "id": "he:H8064",
+      "script": "he",
+      "key": "שמים",
+      "lemma": "שָׁמַיִם",
+      "transliteration": "shâmayim",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "visible heavens, sky, where stars, etc., are; phrases; as abode of God",
+      "core": "heaven",
+      "assoc": [
+        "heaven",
+        "heavens",
+        "sky",
+        "visible heavens",
+        "aloft"
+      ],
+      "field": null,
+      "related": [
+        "שׁמה"
+      ],
+      "note": "Etymology: dual of an unused singular שָׁמֶה; from an unused root meaning to be lofty",
+      "rank": 142,
+      "occurrences": 100,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.dy.ab · Strong's H8064",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8064",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #142 (100×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8081": {
+      "id": "he:H8081",
+      "script": "he",
+      "key": "שמן",
+      "lemma": "שֶׁמֶן",
+      "transliteration": "shemen",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) fat, oil; 1a) fat, fatness; 1b) oil, olive oil; 1b1) as staple, medicament or unguent; 1b2) for anointing; 1c) fat (of fruitful land, valleys) (metaph)",
+      "core": "oil",
+      "assoc": [
+        "oil",
+        "fat",
+        "grease",
+        "richness"
+      ],
+      "field": null,
+      "related": [
+        "שָׁמֵן (H8080)",
+        "אַשְׁמַנִּים (H820)",
+        "מִשְׁמָן (H4924)"
+      ],
+      "note": "Etymology: from H8080",
+      "rank": 131,
+      "occurrences": 106,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.eb.ad · Strong's H8081",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8081",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #131 (106×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8085": {
+      "id": "he:H8085",
+      "script": "he",
+      "key": "שמע",
+      "lemma": "שָׁמַע",
+      "transliteration": "shâmaʻ",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Hiphil",
+      "literal": "Qal 1052 subj. pers. hum.; י׳ (God) subj.; Niph. 42 be heard, of voice, sound",
+      "core": "to hear: hear",
+      "assoc": [
+        "hear: hear",
+        "hear",
+        "be heard",
+        "be heard of",
+        "be regarded"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 54,
+      "occurrences": 241,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.ed.aa · Strong's H8085",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8085",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #54 (241×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8104": {
+      "id": "he:H8104",
+      "script": "he",
+      "key": "שמר",
+      "lemma": "שָׁמַר",
+      "transliteration": "shâmar",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Hithpael",
+      "literal": "Qal 425 keep, have charge of; keep, guard, captives; hence, watch for, wait for",
+      "core": "to keep: obey",
+      "assoc": [
+        "keep: obey",
+        "keep",
+        "watch",
+        "preserve",
+        "have charge of"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 93,
+      "occurrences": 148,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.ef.aa · Strong's H8104",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8104",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #93 (148×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8141": {
+      "id": "he:H8141",
+      "script": "he",
+      "key": "שנה",
+      "lemma": "שָׁנֶה",
+      "transliteration": "shâneh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "1) year; 1a) as division of time; 1b) as measure of time; 1c) as indication of age; 1d) a lifetime (of years of life); Aramaic equivalent: she.nah (שְׁנָה \"year\" H8140)",
+      "core": "year",
+      "assoc": [
+        "year",
+        "revolution"
+      ],
+      "field": null,
+      "related": [
+        "שָׁנָה (H8138)",
+        "שָׁנָא (H8132)"
+      ],
+      "note": "Etymology: (in plural or (feminine) שָׁנָה; from H8138",
+      "rank": 31,
+      "occurrences": 371,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.ek.ab · Strong's H8141",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8141",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #31 (371×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8147": {
+      "id": "he:H8147",
+      "script": "he",
+      "key": "שנים",
+      "lemma": "שְׁנַיִם",
+      "transliteration": "shᵉnayim",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": "1) two; 1a) two (the cardinal number); 1a1) two, both, double, twice; 1b) second (the ordinal number); 1c) in combination with other numbers; 1d) both (a dual number)",
+      "core": "two",
+      "assoc": [
+        "two",
+        "twofold"
+      ],
+      "field": null,
+      "related": [
+        "שָׁנָה (H8138)",
+        "מִשְׁנֶה (H4932)",
+        "שִׁנְאָן (H8136)",
+        "שֵׁנִי (H8145)"
+      ],
+      "note": "Etymology: dual of H8145; feminine שְׁתַּיִם",
+      "rank": 34,
+      "occurrences": 329,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.em.ab · Strong's H8147",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8147",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #34 (329×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8337": {
+      "id": "he:H8337",
+      "script": "he",
+      "key": "שש",
+      "lemma": "שֵׁשׁ",
+      "transliteration": "shêsh",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": "1) six; 1a) six (cardinal number); 1b) sixth (ordinal number); 1c) in combination with other numbers; Aramaic equivalent: shet (שֵׁת \"six\" H8353)",
+      "core": "six",
+      "assoc": [
+        "six",
+        "sixth"
+      ],
+      "field": null,
+      "related": [
+        "שׁדשׁ",
+        "שִׁשָּׁה (H8341)",
+        "שִׁשִּׁי (H8345)",
+        "שִׁשִּׁים (H8346)",
+        "שׂוּשׂ (H7797)"
+      ],
+      "note": "Etymology: masculine שִׁשָּׁה; a primitive number; see H7797",
+      "rank": 190,
+      "occurrences": 73,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.bk.ab · Strong's H8337",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8337",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #190 (73×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

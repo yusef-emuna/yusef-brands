@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "ה",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H1931": {
+      "id": "he:H1931",
+      "script": "he",
+      "key": "הוא",
+      "lemma": "הוּא",
+      "transliteration": "hûwʼ",
+      "pos": "Pronoun",
+      "pattern": null,
+      "literal": "an emph. he ( she, it, they ), sometimes equivalent to himself ( herself, itself, themselves ), or (esp. with the art.) that ( those ); It resumes the subj. with emph.; Where, however, the pron. follows the pred., its position gives it the minimum of…",
+      "core": "he/she/it",
+      "assoc": [
+        "he",
+        "she",
+        "it",
+        "self",
+        "same"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: of which the feminine (beyond the Pentateuch) is הִיא; he a primitive word, the third person pronoun singular",
+      "rank": 18,
+      "occurrences": 645,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB e.aw.aa · Strong's H1931",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1931",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #18 (645×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1961": {
+      "id": "he:H1961",
+      "script": "he",
+      "key": "היה",
+      "lemma": "הָיָה",
+      "transliteration": "hâyâh",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal",
+      "literal": "Qal Fall out, happen; occur, take place, come about, come to pass; esp. & very oft., come about, come to pass וַיְהִי and it came to pass that, most often (c. 292 t.)",
+      "core": "to be",
+      "assoc": [
+        "be",
+        "fall out",
+        "come to pass",
+        "become",
+        "exist"
+      ],
+      "field": null,
+      "related": [
+        "הָוָא (H1933)"
+      ],
+      "note": "Etymology: a primitive root (compare H1933)",
+      "rank": 10,
+      "occurrences": 1050,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB e.bf.aa · Strong's H1961",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1961",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #10 (1050×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1980": {
+      "id": "he:H1980",
+      "script": "he",
+      "key": "הלך",
+      "lemma": "הָלַךְ",
+      "transliteration": "hâlak",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Hithpael",
+      "literal": "Qal Impf. usually (629 t.) as if from ילך lit. of persons; Also of animals, in similar meanings and combinations; in like manner of inanimate things",
+      "core": "to go: went",
+      "assoc": [
+        "go: went",
+        "go",
+        "come",
+        "walk",
+        "pass away"
+      ],
+      "field": null,
+      "related": [
+        "יָלַךְ (H3212)"
+      ],
+      "note": "Etymology: akin to H3212; a primitive root",
+      "rank": 166,
+      "occurrences": 85,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB e.bn.aa · Strong's H1980",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1980",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #166 (85×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1992": {
+      "id": "he:H1992",
+      "script": "he",
+      "key": "הם",
+      "lemma": "הֵם",
+      "transliteration": "hêm",
+      "pos": "Biblical Hebrew Lexeme",
+      "pattern": null,
+      "literal": "they, these, the same, who",
+      "core": "they(masc.)",
+      "assoc": [
+        "they"
+      ],
+      "field": null,
+      "related": [
+        "הוּא (H1931)"
+      ],
+      "note": "Etymology: or (prolonged) הֵמָּה; masculine plural from H1931",
+      "rank": 115,
+      "occurrences": 120,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB e.bs.aa · Strong's H1992",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1992",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #115 (120×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2009": {
+      "id": "he:H2009",
+      "script": "he",
+      "key": "הנה",
+      "lemma": "הִנֵּה",
+      "transliteration": "hinnêh",
+      "pos": "Interjection",
+      "pattern": null,
+      "literal": "behold, lo, see, if",
+      "core": "behold",
+      "assoc": [
+        "behold",
+        "lo"
+      ],
+      "field": null,
+      "related": [
+        "הֵן (H2005)",
+        "הֵ֫נָּה (H2008)"
+      ],
+      "note": "Etymology: prolongation for H2005",
+      "rank": 60,
+      "occurrences": 213,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB e.bz.ab · Strong's H2009",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2009",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #60 (213×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2022": {
+      "id": "he:H2022",
+      "script": "he",
+      "key": "הר",
+      "lemma": "הַר",
+      "transliteration": "har",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "mountain, hill; hill-country, mountain-region",
+      "core": "mountain: mount",
+      "assoc": [
+        "mountain: mount",
+        "mountain",
+        "hill",
+        "hill-country",
+        "range"
+      ],
+      "field": null,
+      "related": [
+        "הרר",
+        "הָרָר (H2042)"
+      ],
+      "note": "Etymology: a shortened form of H2042",
+      "rank": 91,
+      "occurrences": 150,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB e.cf.ab · Strong's H2022",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2022",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #91 (150×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

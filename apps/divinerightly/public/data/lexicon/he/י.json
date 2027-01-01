@@ -1,0 +1,726 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "י",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H3027": {
+      "id": "he:H3027",
+      "script": "he",
+      "key": "יד",
+      "lemma": "יָד",
+      "transliteration": "yâd",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": "hand; Fig. = strength, power; Fig. = side",
+      "core": "hand",
+      "assoc": [
+        "hand",
+        "strength",
+        "power",
+        "side",
+        "open"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive word",
+      "rank": 30,
+      "occurrences": 385,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB j.aq.aa · Strong's H3027",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3027",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #30 (385×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3045": {
+      "id": "he:H3045",
+      "script": "he",
+      "key": "ידע",
+      "lemma": "יָדַע",
+      "transliteration": "yâdaʻ",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual / Hiphil / Hophal / Hithpael",
+      "literal": "Qal know, learn to know; perceive; perceive and see; find out and discern",
+      "core": "to know",
+      "assoc": [
+        "know",
+        "learn to know",
+        "perceive",
+        "perceive and see",
+        "seeing"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 83,
+      "occurrences": 174,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB j.au.aa · Strong's H3045",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3045",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #83 (174×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3068": {
+      "id": "he:H3068",
+      "script": "he",
+      "key": "יהוה",
+      "lemma": "יְהֹוָה",
+      "transliteration": "Yᵉhôvâh",
+      "pos": "Title",
+      "pattern": null,
+      "literal": "יהוה is not used by E in Gn, but is given Ex 3:12-15 as the name of the God who revealed Himself to Moses at Horeb; יהוה is used with אלהים and suffixes, especially in D; the phrase † אֲנִי יהוה is noteworthy",
+      "core": "LORD",
+      "assoc": [
+        "LORD",
+        "Yahweh",
+        "one bringing into being",
+        "life-giver",
+        "Existent"
+      ],
+      "field": null,
+      "related": [
+        "הָוָה (H1933)",
+        "הַוָּה (H1942)",
+        "הֹוָה (H1943)",
+        "הַיָּה (H1962)",
+        "יָהּ (H3050)",
+        "הָיָה (H1961)"
+      ],
+      "note": "Etymology: from H1961",
+      "rank": 3,
+      "occurrences": 1815,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB e.az.ae · Strong's H3068",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3068",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #3 (1815×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3117": {
+      "id": "he:H3117",
+      "script": "he",
+      "key": "יום",
+      "lemma": "יוֹם",
+      "transliteration": "yôwm",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "day, opp. night; Day as division of time; יוֹם י׳ day of Yahweh, chiefly as time of his coming in judgment, involving often blessedness for righteous",
+      "core": "day",
+      "assoc": [
+        "day",
+        "day of Yahweh",
+        "days"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: from an unused root meaning to be hot",
+      "rank": 15,
+      "occurrences": 668,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB j.ay.aa · Strong's H3117",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3117",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #15 (668×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3130": {
+      "id": "he:H3130",
+      "script": "he",
+      "key": "יוסף",
+      "lemma": "יוֹסֵף",
+      "transliteration": "Yôwçêph",
+      "pos": "Proper Name · Masculine",
+      "pattern": null,
+      "literal": "elder son of Jacob and Rachael; a man of Issachar; a son of Asaph",
+      "core": "Joseph",
+      "assoc": [
+        "Joseph",
+        "he adds",
+        "increases"
+      ],
+      "field": null,
+      "related": [
+        "יָסַף (H3254)"
+      ],
+      "note": "Etymology: future of H3254; let him add (or perhaps simply active participle adding )",
+      "rank": 82,
+      "occurrences": 175,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB j.bz.ab · Strong's H3130",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3130",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #82 (175×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3205": {
+      "id": "he:H3205",
+      "script": "he",
+      "key": "ילד",
+      "lemma": "יָלַד",
+      "transliteration": "yâlad",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual / Hiphil / Hophal / Hithpael",
+      "literal": "Qal bear, bring forth; less often beget; of both parents",
+      "core": "to beget",
+      "assoc": [
+        "beget",
+        "bear",
+        "bring forth",
+        "bear young",
+        "act as midwife"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 63,
+      "occurrences": 205,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB j.bn.aa · Strong's H3205",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3205",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #63 (205×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3212": {
+      "id": "he:H3212",
+      "script": "he",
+      "key": "ילך",
+      "lemma": "יָלַךְ",
+      "transliteration": "yâlak",
+      "pos": "Verb",
+      "pattern": "Qal / Hiphil",
+      "literal": "Qal Impf. usually (629 t.) as if from ילך lit. of persons; Also of animals, in similar meanings and combinations; in like manner of inanimate things",
+      "core": "to walk",
+      "assoc": [
+        "walk",
+        "go",
+        "come",
+        "pass away",
+        "die"
+      ],
+      "field": null,
+      "related": [
+        "הָלַךְ (H1980)",
+        "הָלִיךְ (H1978)",
+        "הֲלִיכָה (H1979)",
+        "הֵ֫לֶךְ (H1982)",
+        "מַהֲלָךְ (H4109)",
+        "תַּהֲלוּכָה (H8418)"
+      ],
+      "note": "Etymology: a primitive root (compare H1980)",
+      "rank": 56,
+      "occurrences": 229,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB e.bn.aa · Strong's H3212",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3212",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #56 (229×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3220": {
+      "id": "he:H3220",
+      "script": "he",
+      "key": "ים",
+      "lemma": "יָם",
+      "transliteration": "yâm",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": ": sea; 1) sea; 1a) Mediterranean Sea; 1b) Red Sea; 1c) Dead Sea; 1d) Sea of Galilee; 1e) sea (general); 1f) mighty river (Nile); 1g) the sea (the great basin in the temple court); 1h) seaward, west, westward",
+      "core": "sea",
+      "assoc": [
+        "sea",
+        "large body of water",
+        "Mediterranean Sea",
+        "large river",
+        "artifical basin"
+      ],
+      "field": null,
+      "related": [
+        "ימם",
+        "יֵמִם (H3222)"
+      ],
+      "note": "Etymology: from an unused root meaning to roar",
+      "rank": 160,
+      "occurrences": 87,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB j.br.ab · Strong's H3220",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3220",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #160 (87×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3290": {
+      "id": "he:H3290",
+      "script": "he",
+      "key": "יעקב",
+      "lemma": "יַעֲקֹב",
+      "transliteration": "Yaʻăqôb",
+      "pos": "Proper Name · Masculine",
+      "pattern": null,
+      "literal": "as n.pr.m.; as n.pr.gent.",
+      "core": "Jacob",
+      "assoc": [
+        "Jacob",
+        "Jaakob"
+      ],
+      "field": null,
+      "related": [
+        "עקב",
+        "עֵ֫קֶב (H6118)",
+        "עָקֵב (H6119)",
+        "עָקַב (H6117)",
+        "עָקֹב (H6121)",
+        "עׇקְבָה (H6122)"
+      ],
+      "note": "Etymology: from H6117; heel-catcher (i.e. supplanter)",
+      "rank": 61,
+      "occurrences": 212,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.eu.aj · Strong's H3290",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3290",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #61 (212×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3318": {
+      "id": "he:H3318",
+      "script": "he",
+      "key": "יצא",
+      "lemma": "יָצָא",
+      "transliteration": "yâtsâʼ",
+      "pos": "Verb",
+      "pattern": "Qal / Hiphil / Hophal",
+      "literal": "Qal go or come out or forth from ( מִן ) a place; go forth from (the presence of) a person; in technical senses",
+      "core": "to come out: come",
+      "assoc": [
+        "come out: come",
+        "go",
+        "come out",
+        "forth",
+        "bring"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 32,
+      "occurrences": 348,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB j.cq.aa · Strong's H3318",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3318",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #32 (348×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3327": {
+      "id": "he:H3327",
+      "script": "he",
+      "key": "יצחק",
+      "lemma": "יִצְחָק",
+      "transliteration": "Yitschâq",
+      "pos": "Proper Name · Masculine",
+      "pattern": null,
+      "literal": "A man living at the time of the Patriarchs, first mentioned at Gen.17.19;; son of: Abraham (H0085) and Sarah (H8283);; half-brother of: Ishmael (H3458), Zimran (H2175), Jokshan (H3370), Medan (H4091), Midian (H4080), Ishbak (H3435) and Shuah (H7744); married…",
+      "core": "Isaac",
+      "assoc": [
+        "Isaac",
+        "he laugheth",
+        "Jitschak"
+      ],
+      "field": null,
+      "related": [
+        "צָחַק (H6711)",
+        "יִשְׂחָק (H3446)",
+        "צְחֹק (H6712)"
+      ],
+      "note": "Etymology: from H6711; laughter (i.e. mochery)",
+      "rank": 148,
+      "occurrences": 98,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB r.br.ac · Strong's H3327",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3327",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #148 (98×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3372": {
+      "id": "he:H3372",
+      "script": "he",
+      "key": "ירא",
+      "lemma": "יָרֵא",
+      "transliteration": "yârêʼ",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel",
+      "literal": "Qal fear, be afraid; stand in awe of; fear, reverence, honour",
+      "core": "to fear",
+      "assoc": [
+        "fear",
+        "be afraid",
+        "stand in awe of",
+        "revere",
+        "frighten"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 175,
+      "occurrences": 81,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB j.df.aa · Strong's H3372",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3372",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #175 (81×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3381": {
+      "id": "he:H3381",
+      "script": "he",
+      "key": "ירד",
+      "lemma": "יָרַד",
+      "transliteration": "yârad",
+      "pos": "Verb",
+      "pattern": "Qal / Hiphil / Hophal",
+      "literal": "Qal 306 come or go down; go down (usu. from mountain or hill-country into plain), to battle; go down to (acc.) threshing-floor",
+      "core": "to go down",
+      "assoc": [
+        "go down",
+        "come",
+        "descend",
+        "go downwards",
+        "fall"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 159,
+      "occurrences": 88,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB j.dh.aa · Strong's H3381",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3381",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #159 (88×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3423": {
+      "id": "he:H3423",
+      "script": "he",
+      "key": "ירש",
+      "lemma": "יָרַשׁ",
+      "transliteration": "yârash",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Hiphil",
+      "literal": "Qal take possession of, esp. bu force, have as a possession, often with collat. idea of taking in place of others, succeeding to, inheriting; inherit, sq. acc. pers. = be one's heir; = impoverish",
+      "core": "to possess: possess",
+      "assoc": [
+        "possess: possess",
+        "take possession of",
+        "inherit",
+        "dispossess",
+        "have as a possession"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: or יָרֵשׁ; a primitive root",
+      "rank": 139,
+      "occurrences": 102,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB j.dq.aa · Strong's H3423",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3423",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #139 (102×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3427": {
+      "id": "he:H3427",
+      "script": "he",
+      "key": "ישב",
+      "lemma": "יָשַׁב",
+      "transliteration": "yâshab",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Hiphil / Hophal",
+      "literal": "Qal sit; sit, sit down; sit down",
+      "core": "to dwell",
+      "assoc": [
+        "dwell",
+        "sit",
+        "remain",
+        "settle",
+        "marry"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 68,
+      "occurrences": 199,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB j.ds.aa · Strong's H3427",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3427",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #68 (199×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3478": {
+      "id": "he:H3478",
+      "script": "he",
+      "key": "ישראל",
+      "lemma": "יִשְׂרָאֵל",
+      "transliteration": "Yisrâʼêl",
+      "pos": "Proper Name · Masculine",
+      "pattern": null,
+      "literal": "n.pr.m. second name of Jacob; n.pr.gent. name of Hebrew nation",
+      "core": "Israel",
+      "assoc": [
+        "Israel",
+        "Ēl persisteth",
+        "persevereth",
+        "he will rule as God",
+        "Jisraël"
+      ],
+      "field": null,
+      "related": [
+        "שָׂרָה (H8280)",
+        "אֵל (H410)"
+      ],
+      "note": "Etymology: from H8280 and H410",
+      "rank": 21,
+      "occurrences": 587,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB u.ce.ab · Strong's H3478",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3478",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #21 (587×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

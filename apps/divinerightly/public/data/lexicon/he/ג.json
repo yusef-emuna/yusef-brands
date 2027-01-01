@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "ג",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H1419": {
+      "id": "he:H1419",
+      "script": "he",
+      "key": "גדול",
+      "lemma": "גָּדוֹל",
+      "transliteration": "gâdôwl",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "in magnitude and extent; in number; in intensity",
+      "core": "great: large",
+      "assoc": [
+        "great: large",
+        "great",
+        "loud",
+        "do great things",
+        "greatness"
+      ],
+      "field": null,
+      "related": [
+        "גָּדַל (H1431)",
+        "גְּדוּלָּה (H1420)",
+        "גָּדֵל (H1432)",
+        "גֹּ֫דֶל (H1433)",
+        "גְּדִלִים (H1434)",
+        "מִגְדּוֹל (H4024)"
+      ],
+      "note": "Etymology: or גָּדֹל; (shortened) from H1431",
+      "rank": 138,
+      "occurrences": 102,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB c.aq.ae · Strong's H1419",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1419a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #138 (102×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1471": {
+      "id": "he:H1471",
+      "script": "he",
+      "key": "גוי",
+      "lemma": "גּוֹי",
+      "transliteration": "gôwy",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) nation, people; 1a) nation, people; 1a1) usually of non-Hebrew people; 1a2) of descendants of Abraham; 1a3) of Israel; 1b) of swarm of locusts, other animals (fig.)",
+      "core": "nation",
+      "assoc": [
+        "nation",
+        "people",
+        "Gentile",
+        "troop",
+        "flight"
+      ],
+      "field": null,
+      "related": [
+        "גוה",
+        "גֵּו (H1460)",
+        "גַּו (H1458)",
+        "גֵּוָה (H1465)",
+        "גְּוִיָּה (H1472)"
+      ],
+      "note": "Etymology: rarely (shortened) גֹּי; apparently from the same root as H1465 (in the sense of massing)",
+      "rank": 152,
+      "occurrences": 92,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB c.ba.ag · Strong's H1471",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1471a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #152 (92×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1571": {
+      "id": "he:H1571",
+      "script": "he",
+      "key": "גם",
+      "lemma": "גַּם",
+      "transliteration": "gam",
+      "pos": "Conjunction",
+      "pattern": null,
+      "literal": "1) also, even, indeed, moreover, yea; 1a) also, moreover (giving emphasis); 1b) neither, neither...nor (with negative); 1c) even (for stress); 1d) indeed, yea (introducing climax); 1e) also (of correspondence or retribution); 1f) but, yet, though…",
+      "core": "also",
+      "assoc": [
+        "also",
+        "moreover",
+        "yea",
+        "assemblage",
+        "even"
+      ],
+      "field": null,
+      "related": [
+        "גמם",
+        "מְגַמָּה (H4041)"
+      ],
+      "note": "Etymology: by contraction from an unused root meaning to gather",
+      "rank": 81,
+      "occurrences": 177,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB c.ck.ab · Strong's H1571",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1571",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #81 (177×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1616": {
+      "id": "he:H1616",
+      "script": "he",
+      "key": "גר",
+      "lemma": "גֵּר",
+      "transliteration": "gêr",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) sojourner; 1a) a temporary inhabitant, a newcomer lacking inherited rights; 1b) of foreigners in Israel, though conceded rights",
+      "core": "sojourner",
+      "assoc": [
+        "sojourner",
+        "guest",
+        "foreigner"
+      ],
+      "field": null,
+      "related": [
+        "גּוּר (H1481)",
+        "גֵּרוּת (H1628)",
+        "מָגוֹר (H4033)",
+        "מְגוּרָה (H4035)",
+        "מַמְּגֻרוֹת (H4460)"
+      ],
+      "note": "Etymology: or (fully) geyr (gare); from H1481",
+      "rank": 199,
+      "occurrences": 68,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB c.bf.ad · Strong's H1616",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1616",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #199 (68×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

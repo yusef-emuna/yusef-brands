@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "σ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G4521": {
+      "id": "el:G4521",
+      "script": "el",
+      "key": "σαββατον",
+      "lemma": "σάββατον",
+      "transliteration": "sábbaton",
+      "pos": "Noun · Neuter",
+      "pattern": "†, -ου, τό , and σάββατα, -ων, τά",
+      "literal": "the seventh day of the week, the sabbath",
+      "core": "Sabbath",
+      "assoc": [
+        "Sabbath",
+        "seventh day",
+        "seven days",
+        "a week"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שַׁבָּת, שַׁבָּתוֹן",
+        "Strong's H7676"
+      ],
+      "note": "[in LXX for שַׁבָּת, שַׁבָּתוֹן;]",
+      "rank": 148,
+      "occurrences": 55,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith σάββατον (G4521)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4521",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4521",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #148 (55×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4592": {
+      "id": "el:G4592",
+      "script": "el",
+      "key": "σημειον",
+      "lemma": "σημεῖον",
+      "transliteration": "sēmeîon",
+      "pos": "Noun · Neuter",
+      "pattern": "-ου, τό",
+      "literal": "a sign, mark, token",
+      "core": "sign",
+      "assoc": [
+        "sign",
+        "mark",
+        "token"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אוֹת",
+        "Strong's G4591"
+      ],
+      "note": "[in LXX chiefly for אוֹת;]",
+      "rank": 166,
+      "occurrences": 48,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith σημεῖον (G4592)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4592",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4592",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #166 (48×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4613": {
+      "id": "el:G4613",
+      "script": "el",
+      "key": "σιμων",
+      "lemma": "Σίμων",
+      "transliteration": "Símōn",
+      "pos": "Koine Greek Lexeme",
+      "pattern": "-ωνος, ὁ",
+      "literal": "a Greek name (transliterated סִימוֺן in Heb.) used as a substitute for Συμεών (q.v.), Simon",
+      "core": "Simon",
+      "assoc": [
+        "Simon",
+        "Simon Peter"
+      ],
+      "field": null,
+      "related": [
+        "Strong's H8095"
+      ],
+      "note": "Derivation: of Hebrew origin (H8095)",
+      "rank": 136,
+      "occurrences": 61,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith Σίμων (G4613)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4613",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4613",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #136 (61×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4771": {
+      "id": "el:G4771",
+      "script": "el",
+      "key": "συ",
+      "lemma": "σύ",
+      "transliteration": "sý",
+      "pos": "Pronoun",
+      "pattern": null,
+      "literal": "thou, you",
+      "core": "you",
+      "assoc": [
+        "you",
+        "thou"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: the personal pronoun of the second person singular",
+      "rank": 4,
+      "occurrences": 1547,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith σύ (G4771)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4771",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4771",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #4 (1547×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4982": {
+      "id": "el:G4982",
+      "script": "el",
+      "key": "σωζω",
+      "lemma": "σώζω",
+      "transliteration": "sṓzō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to save",
+      "core": "to save",
+      "assoc": [
+        "save"
+      ],
+      "field": null,
+      "related": [
+        "LXX: ישׁע, מלט, נצל"
+      ],
+      "note": "[in LXX chiefly for ישׁע hi., also for מלט ni., נצל ni., etc.;]",
+      "rank": 149,
+      "occurrences": 55,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith σώζω (G4982)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4982",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4982",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #149 (55×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

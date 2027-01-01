@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "β",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G906": {
+      "id": "el:G906",
+      "script": "el",
+      "key": "βαλλω",
+      "lemma": "βάλλω",
+      "transliteration": "bállō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to throw, cast, put, place; to pour; to be laid, to lie ill; to rush",
+      "core": "to throw: throw",
+      "assoc": [
+        "throw: throw",
+        "throw",
+        "cast",
+        "put",
+        "place"
+      ],
+      "field": null,
+      "related": [
+        "LXX: נפל, שׂום, ידד"
+      ],
+      "note": "[in LXX for נפל, שׂום, ידד, etc.;]",
+      "rank": 104,
+      "occurrences": 81,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith βάλλω (G906)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G906",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G0906",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #104 (81×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G907": {
+      "id": "el:G907",
+      "script": "el",
+      "key": "βαπτιζω",
+      "lemma": "βαπτίζω",
+      "transliteration": "baptízō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to dip, immerse, sink; generally (in Polyb., iii, 72, of soldiers wading breast-deep; in i, 51, of the sinking of ships); metaph., to overwhelm (; cf. MM, Exp., x); c. cogn. acc., βάπτισμα β.,. Mid.",
+      "core": "to baptize",
+      "assoc": [
+        "baptize",
+        "dip",
+        "immerse",
+        "sink",
+        "overwhelm"
+      ],
+      "field": null,
+      "related": [
+        "LXX: טבל",
+        "Strong's G911"
+      ],
+      "note": "(<), [in LXX: (טבל); *;]",
+      "rank": 173,
+      "occurrences": 46,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith βαπτίζω (G907)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G907",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G0907",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #173 (46×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G932": {
+      "id": "el:G932",
+      "script": "el",
+      "key": "βασιλεια",
+      "lemma": "βασιλεία",
+      "transliteration": "basileía",
+      "pos": "Noun · Feminine",
+      "pattern": "-ας, ἡ",
+      "literal": "prop. abstract, sovereignty, royal power, dominion:, λαβεῖν β., δοῦναι τὴν, ἔχειν β., ἔρχεσθαι ἐν τ. (εἰς τὴν) β., β. τ. θεοῦ,.",
+      "core": "kingdom",
+      "assoc": [
+        "kingdom",
+        "sovereignty",
+        "royal power",
+        "dominion",
+        "royal majesty"
+      ],
+      "field": null,
+      "related": [
+        "LXX: מַמְלָכָה מַלְכוּת",
+        "Strong's G935"
+      ],
+      "note": "(<), [in LXX chiefly for מַמְלָכָה מַלְכוּת;]",
+      "rank": 64,
+      "occurrences": 126,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith βασιλεία (G932)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G932",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G0932",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #64 (126×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G935": {
+      "id": "el:G935",
+      "script": "el",
+      "key": "βασιλευσ",
+      "lemma": "βασιλεύς",
+      "transliteration": "basileús",
+      "pos": "Noun · Masculine",
+      "pattern": "-έως, ὁ",
+      "literal": "a king",
+      "core": "king",
+      "assoc": [
+        "king"
+      ],
+      "field": null,
+      "related": [
+        "LXX: מֶלֶךְ",
+        "Strong's G939"
+      ],
+      "note": "[in LXX chiefly for מֶלֶךְ;]",
+      "rank": 137,
+      "occurrences": 60,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith βασιλεύς (G935)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G935",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G0935",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #137 (60×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G991": {
+      "id": "el:G991",
+      "script": "el",
+      "key": "βλεπω",
+      "lemma": "βλέπω",
+      "transliteration": "blépō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "of bodily sight; to see, have sight (opp. to τυφλὸς εἶναι)",
+      "core": "to see",
+      "assoc": [
+        "see",
+        "have sight",
+        "perceive",
+        "look",
+        "discern"
+      ],
+      "field": null,
+      "related": [
+        "LXX: ראה, פּנה"
+      ],
+      "note": "[in LXX chiefly for ראה, also for פּנה, etc.;]",
+      "rank": 122,
+      "occurrences": 67,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith βλέπω (G991)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G991",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G0991",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #122 (67×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

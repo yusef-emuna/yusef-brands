@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "ק",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H6942": {
+      "id": "he:H6942",
+      "script": "he",
+      "key": "קדש",
+      "lemma": "קָדַשׁ",
+      "transliteration": "qâdash",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual / Hiphil / Hithpael",
+      "literal": "Qal be set apart, consecrated, hallowed; be hallowed, by contact with sacred things, and so tabooed from profane use, or forfeited to sancturay; consecrated, tabooed (supr.)",
+      "core": "to consecrate: consecate",
+      "assoc": [
+        "consecrate: consecate",
+        "be set apart",
+        "consecrated",
+        "be hallowed",
+        "be"
+      ],
+      "field": null,
+      "related": [
+        "קדשׁ",
+        "מִקְדָּשׁ (H4720)",
+        "קָדוֹשׁ (H6918)",
+        "קֶ֫דֶשׁ (H6943)",
+        "קָדֵשׁ (H6945)",
+        "קֹ֫דֶשׁ (H6944)"
+      ],
+      "note": "Etymology: a primitive root",
+      "rank": 184,
+      "occurrences": 75,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.an.ad · Strong's H6942",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6942",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #184 (75×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6944": {
+      "id": "he:H6944",
+      "script": "he",
+      "key": "קדש",
+      "lemma": "קֹדֶשׁ",
+      "transliteration": "qôdesh",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) apartness, holiness, sacredness, separateness; 1a) apartness, sacredness, holiness; 1a1) of God; 1a2) of places; 1a3) of things; 1b) set-apartness, separateness",
+      "core": "holiness",
+      "assoc": [
+        "holiness",
+        "apartness",
+        "sacredness",
+        "sacred",
+        "sanctity"
+      ],
+      "field": null,
+      "related": [
+        "קדשׁ",
+        "מִקְדָּשׁ (H4720)",
+        "קָדוֹשׁ (H6918)",
+        "קֶ֫דֶשׁ (H6943)",
+        "קָדֵשׁ (H6945)",
+        "קָדַשׁ (H6942)"
+      ],
+      "note": "Etymology: from H6942",
+      "rank": 57,
+      "occurrences": 221,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.an.ab · Strong's H6944",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6944",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #57 (221×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6963": {
+      "id": "he:H6963",
+      "script": "he",
+      "key": "קול",
+      "lemma": "קוֹל",
+      "transliteration": "qôwl",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": ": voice/shout/loud; 1) voice, sound, noise; 1a) voice; 1b) sound (of instrument)",
+      "core": "voice",
+      "assoc": [
+        "voice",
+        "sound"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: or קֹל; from an unused root meaning to call aloud",
+      "rank": 140,
+      "occurrences": 102,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.au.ab · Strong's H6963",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6963a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #140 (102×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6965": {
+      "id": "he:H6965",
+      "script": "he",
+      "key": "קום",
+      "lemma": "קוּם",
+      "transliteration": "qûwm",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "; Combined with lev (לֵב \"Leb\" H3820B); § -Kamai = \"my adversary\"; Leb-kamai, i.e., people of Gambulai",
+      "core": "(Leb)-kamai",
+      "assoc": [
+        "-kamai",
+        "rise"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 95,
+      "occurrences": 145,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB l.ai.ae · Strong's H6965",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6965a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #95 (145×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7121": {
+      "id": "he:H7121",
+      "script": "he",
+      "key": "קרא",
+      "lemma": "קָרָא",
+      "transliteration": "qârâʼ",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Pual",
+      "literal": "Qal call, cry, utter a loud sound; call, cry; call unto some one",
+      "core": "to call: call to",
+      "assoc": [
+        "call: call to",
+        "call",
+        "proclaim",
+        "read",
+        "cry"
+      ],
+      "field": null,
+      "related": [
+        "קָרָא (H7122)"
+      ],
+      "note": "Etymology: a primitive root (rather identical with H7122 through the idea of accosting a person met)",
+      "rank": 73,
+      "occurrences": 193,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.cy.aa · Strong's H7121",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7121",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #73 (193×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7126": {
+      "id": "he:H7126",
+      "script": "he",
+      "key": "קרב",
+      "lemma": "קָרַב",
+      "transliteration": "qârab",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Hiphil",
+      "literal": "Qal 93 approach; Niph. he shall be brought unto God; Pi. cause to approach, bring near",
+      "core": "to present: come",
+      "assoc": [
+        "present: come",
+        "come near",
+        "approach",
+        "he shall be brought unto God",
+        "cause to approach"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 71,
+      "occurrences": 198,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.da.aa · Strong's H7126",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7126",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #71 (198×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7130": {
+      "id": "he:H7130",
+      "script": "he",
+      "key": "קרב",
+      "lemma": "קֶרֶב",
+      "transliteration": "qereb",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": ": among/within; 1) midst, among, inner part, middle; 1a) inward part; 1a1) physical sense; 1a2) as seat of thought and emotion; 1a3) as faculty of thought and emotion; 1b) in the midst, among, from among (of a number of persons); 1c) entrails (of sacrificial…",
+      "core": "entrails: among",
+      "assoc": [
+        "entrails: among",
+        "inward part",
+        "midst",
+        "nearest",
+        "center"
+      ],
+      "field": null,
+      "related": [
+        "קָרַב (H7126)"
+      ],
+      "note": "Etymology: from H7126",
+      "rank": 145,
+      "occurrences": 99,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.db.ab · Strong's H7130",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7130",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #145 (99×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7133": {
+      "id": "he:H7133",
+      "script": "he",
+      "key": "קרבן",
+      "lemma": "קׇרְבָּן",
+      "transliteration": "qorbân",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "offering, oblation; Also means: qur.ban (קֻרְבָּן \"offering\" H7133B)",
+      "core": "offering",
+      "assoc": [
+        "offering",
+        "brought near",
+        "present"
+      ],
+      "field": null,
+      "related": [
+        "קָרַב (H7126)",
+        "קְרָב (H7128)",
+        "קָרֵב (H7131)",
+        "קָרֹב (H7138)",
+        "קִרְבָה (H7132)"
+      ],
+      "note": "Etymology: or קֻרְבָּן; from H7126",
+      "rank": 180,
+      "occurrences": 78,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.da.ag · Strong's H7133",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7133a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #180 (78×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

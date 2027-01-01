@@ -1,0 +1,668 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "ב",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H1004": {
+      "id": "he:H1004",
+      "script": "he",
+      "key": "בית",
+      "lemma": "בַּיִת",
+      "transliteration": "bayith",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "nm; place, origin, between",
+      "core": "place",
+      "assoc": [
+        "place",
+        "between",
+        "house"
+      ],
+      "field": null,
+      "related": [
+        "בִּין (H995)",
+        "בֵּין (H996)",
+        "בִּינָה (H998)",
+        "בֵּנַיִם (H1143)",
+        "מָבוֹן (H4000)",
+        "תְּבוּנָה (H8394)"
+      ],
+      "note": "Etymology: probably from H1129 abbreviated",
+      "rank": 37,
+      "occurrences": 324,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.bo.ad · Strong's H1004",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1004a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #37 (324×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1060": {
+      "id": "he:H1060",
+      "script": "he",
+      "key": "בכור",
+      "lemma": "בְּכוֹר",
+      "transliteration": "bᵉkôwr",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "men and women; animals; figurative",
+      "core": "firstborn",
+      "assoc": [
+        "firstborn",
+        "first-born",
+        "men and women",
+        "animals",
+        "figurative"
+      ],
+      "field": null,
+      "related": [
+        "בָּכַר (H1069)",
+        "בִּכּוּרָה (H1063)",
+        "בִּכּוּרִים (H1061)",
+        "בְּכִירָה (H1067)",
+        "בֶּכֶר (H1070)",
+        "בְּכֹרָה (H1062)"
+      ],
+      "note": "Etymology: from H1069",
+      "rank": 196,
+      "occurrences": 69,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.br.ab · Strong's H1060",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1060",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #196 (69×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1121": {
+      "id": "he:H1121",
+      "script": "he",
+      "key": "בן",
+      "lemma": "בֵּן",
+      "transliteration": "bên",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "son, male child, born of a woman; children (male and female); youth, young men",
+      "core": "son: child",
+      "assoc": [
+        "son: child",
+        "son",
+        "children",
+        "youth",
+        "young men"
+      ],
+      "field": null,
+      "related": [
+        "בָּנָה (H1129)"
+      ],
+      "note": "Etymology: from H1129",
+      "rank": 7,
+      "occurrences": 1498,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.ca.aa · Strong's H1121",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1121a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #7 (1498×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1241": {
+      "id": "he:H1241",
+      "script": "he",
+      "key": "בקר",
+      "lemma": "בָּקָר",
+      "transliteration": "bâqâr",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": "1) cattle, herd, oxen, ox; 1a) cattle (generic pl. but sing. in form-coll); 1b) herd (particular one); 1c) head of cattle (individually)",
+      "core": "cattle",
+      "assoc": [
+        "cattle",
+        "herd",
+        "ox",
+        "beeve",
+        "plowing"
+      ],
+      "field": null,
+      "related": [
+        "בָּקַר (H1239)",
+        "בּוֹקֵר (H951)",
+        "בֹּ֫קֶר (H1242)",
+        "בַּקָּרָה (H1243)",
+        "בִּקֹּ֫רֶת (H1244)"
+      ],
+      "note": "Etymology: from H1239",
+      "rank": 147,
+      "occurrences": 98,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.cu.ab · Strong's H1241",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1241",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #147 (98×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1242": {
+      "id": "he:H1242",
+      "script": "he",
+      "key": "בקר",
+      "lemma": "בֹּקֶר",
+      "transliteration": "bôqer",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "morning (of point of time, time at which, never during which, Eng. morning = forenoon; morrow, next day",
+      "core": "morning",
+      "assoc": [
+        "morning",
+        "morrow",
+        "next day",
+        "dawn"
+      ],
+      "field": null,
+      "related": [
+        "בָּקַר (H1239)",
+        "בּוֹקֵר (H951)",
+        "בָּקָר (H1241)",
+        "בַּקָּרָה (H1243)",
+        "בִּקֹּ֫רֶת (H1244)"
+      ],
+      "note": "Etymology: from H1239",
+      "rank": 176,
+      "occurrences": 80,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.cu.ad · Strong's H1242",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1242",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #176 (80×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1285": {
+      "id": "he:H1285",
+      "script": "he",
+      "key": "ברית",
+      "lemma": "בְּרִית",
+      "transliteration": "bᵉrîyth",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "between men. treaty, alliance, league; constitution, ordinance, between monarch and subjects; agreement, pledge",
+      "core": "covenant",
+      "assoc": [
+        "covenant",
+        "treaty",
+        "alliance",
+        "league",
+        "constitution"
+      ],
+      "field": null,
+      "related": [
+        "ברה",
+        "בָּרָה (H1262)",
+        "בָּרָא (H1254)"
+      ],
+      "note": "Etymology: from H1262 (in the sense of cutting [like H1254])",
+      "rank": 173,
+      "occurrences": 82,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.da.ab · Strong's H1285",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1285",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #173 (82×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1288": {
+      "id": "he:H1288",
+      "script": "he",
+      "key": "ברך",
+      "lemma": "בָּרַךְ",
+      "transliteration": "bârak",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual / Hiphil / Hithpael",
+      "literal": "Qal kneel down; bless; Niph. bless oneself",
+      "core": "to bless",
+      "assoc": [
+        "bless",
+        "kneel",
+        "kneel down",
+        "bless oneself",
+        "curse"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 103,
+      "occurrences": 137,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.dd.aa · Strong's H1288",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1288",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #103 (137×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1320": {
+      "id": "he:H1320",
+      "script": "he",
+      "key": "בשר",
+      "lemma": "בָּשָׂר",
+      "transliteration": "bâsâr",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "of the body; flesh for the body itself; male organ of generation (euphemism)",
+      "core": "flesh",
+      "assoc": [
+        "flesh",
+        "the body",
+        "body itself",
+        "male organ of generation",
+        "freshness"
+      ],
+      "field": null,
+      "related": [
+        "בָּשַׂר (H1319)",
+        "בְּשֹׂרָה (H1309)"
+      ],
+      "note": "Etymology: from H1319",
+      "rank": 102,
+      "occurrences": 138,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.dj.ab · Strong's H1320",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1320",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #102 (138×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1323": {
+      "id": "he:H1323",
+      "script": "he",
+      "key": "בת",
+      "lemma": "בַּת",
+      "transliteration": "bath",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "daughter, female child; young women, women; with name of city, land, or people, poet. personif. of that city or inhabitants",
+      "core": "daughter",
+      "assoc": [
+        "daughter",
+        "young women",
+        "women",
+        "villages"
+      ],
+      "field": null,
+      "related": [
+        "בֵּן (H1121)",
+        "בִּנְיָמִין (H1144)",
+        "בָּנָה (H1129)"
+      ],
+      "note": "Etymology: from H1129 (as feminine of H1121)",
+      "rank": 65,
+      "occurrences": 204,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.ca.at · Strong's H1323",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1323",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #65 (204×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H899": {
+      "id": "he:H899",
+      "script": "he",
+      "key": "בגד",
+      "lemma": "בֶּגֶד",
+      "transliteration": "beged",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "treachery, deceit",
+      "core": "treachery",
+      "assoc": [
+        "treachery",
+        "garment",
+        "covering",
+        "clothing",
+        "pillage"
+      ],
+      "field": null,
+      "related": [
+        "בָּגַד (H898)",
+        "בֹּגְדוֹת (H900)",
+        "בָּגוֹד (H901)"
+      ],
+      "note": "Etymology: from H898",
+      "rank": 123,
+      "occurrences": 113,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.ae.ae · Strong's H899",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0899a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #123 (113×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H905": {
+      "id": "he:H905",
+      "script": "he",
+      "key": "בד",
+      "lemma": "בַּד",
+      "transliteration": "bad",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "prop. in a state of separation, alone, by itself; concr. part; parts, specif. extended from something",
+      "core": "alone: pole",
+      "assoc": [
+        "alone: pole",
+        "separation",
+        "part",
+        "a state of separation",
+        "alone"
+      ],
+      "field": null,
+      "related": [
+        "בָּדַד (H909)",
+        "בָּדָד (H910)"
+      ],
+      "note": "Etymology: from H909",
+      "rank": 156,
+      "occurrences": 90,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.af.ab · Strong's H905",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0905",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #156 (90×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H929": {
+      "id": "he:H929",
+      "script": "he",
+      "key": "בהמה",
+      "lemma": "בְּהֵמָה",
+      "transliteration": "bᵉhêmâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "of living creatures other than man; opp. also to wild beasts; rarely of wild beasts, esp. carnivora",
+      "core": "animal",
+      "assoc": [
+        "animal",
+        "beast",
+        "cattle",
+        "wild beasts",
+        "dumb"
+      ],
+      "field": null,
+      "related": [
+        "בהם",
+        "בְּהֵמוֹת (H930)"
+      ],
+      "note": "Etymology: from an unused root (probably meaning to be mute )",
+      "rank": 137,
+      "occurrences": 103,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.al.ab · Strong's H929",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0929",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #137 (103×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H935": {
+      "id": "he:H935",
+      "script": "he",
+      "key": "בוא",
+      "lemma": "בּוֹא",
+      "transliteration": "bôwʼ",
+      "pos": "Verb",
+      "pattern": "Qal / Hiphil / Hophal",
+      "literal": "Qal come in; come (approach, arrive); go, i.e. walk, associate with",
+      "core": "to come (in): come",
+      "assoc": [
+        "come : come",
+        "come in",
+        "come",
+        "go in",
+        "go"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 20,
+      "occurrences": 619,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.ap.aa · Strong's H935",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0935",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #20 (619×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H996": {
+      "id": "he:H996",
+      "script": "he",
+      "key": "בין",
+      "lemma": "בֵּין",
+      "transliteration": "bêyn",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "always (exc. dual) as prep. in the interval of, between; Dual בֵּנַ֫יִם space between two armies",
+      "core": "between",
+      "assoc": [
+        "between",
+        "interval",
+        "space between",
+        "the interval of",
+        "space between two armies"
+      ],
+      "field": null,
+      "related": [
+        "בִּין (H995)",
+        "בִּינָה (H998)",
+        "בֵּית (H1004)",
+        "בֵּנַיִם (H1143)",
+        "מָבוֹן (H4000)",
+        "תְּבוּנָה (H8394)"
+      ],
+      "note": "Etymology: (sometimes in the plural masculine or feminine); properly, the constructive form of an otherwise unused noun from H995; a distinction; but used only as a preposition,",
+      "rank": 87,
+      "occurrences": 165,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.bo.ac · Strong's H996",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0996",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #87 (165×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

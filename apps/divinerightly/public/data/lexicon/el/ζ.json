@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "ζ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G2212": {
+      "id": "el:G2212",
+      "script": "el",
+      "key": "ζητεω",
+      "lemma": "ζητέω",
+      "transliteration": "zētéō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to seek, seek for:, c. acc. pers., al.; id. seq. ἐν, c. acc. rei, seq. ἐν, ψυχήν, of plotting against one's life (, al.), (LXX). Metaph., to seek by thinking, search after, inquire into:, τ. θεόν,.",
+      "core": "to seek",
+      "assoc": [
+        "seek",
+        "seek for",
+        "search after",
+        "inquire into"
+      ],
+      "field": null,
+      "related": [
+        "LXX: בּקשׁ, דּרשׁ"
+      ],
+      "note": "[in LXX chiefly for בּקשׁ pi., also for דּרשׁ, etc.;]",
+      "rank": 101,
+      "occurrences": 82,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ζητέω (G2212)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2212",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2212",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #101 (82×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2222": {
+      "id": "el:G2222",
+      "script": "el",
+      "key": "ζωη",
+      "lemma": "ζωή",
+      "transliteration": "zōḗ",
+      "pos": "Noun · Feminine",
+      "pattern": "-ῆς, ἡ",
+      "literal": "life (in Hom., Hdt., = βίος, q.v.; later, existence, vita quâ vivimus, as distinct from βίος, vita quam vivimus; opp. to θάνατος); of natural life:, πνεῦμα ζωῆς, ψυχὴ ζωῆς, of the life of one risen from the dead,.",
+      "core": "life",
+      "assoc": [
+        "life"
+      ],
+      "field": null,
+      "related": [
+        "LXX: חַיִּים",
+        "SYN.: v.s. βίος.",
+        "Strong's G2198"
+      ],
+      "note": "[in LXX chiefly for חַיִּים;]",
+      "rank": 153,
+      "occurrences": 53,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ζωή (G2222)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2222",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2222",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #153 (53×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

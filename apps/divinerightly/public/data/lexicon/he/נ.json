@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "נ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H4994": {
+      "id": "he:H4994",
+      "script": "he",
+      "key": "נא",
+      "lemma": "נָא",
+      "transliteration": "nâʼ",
+      "pos": "Interjection",
+      "pattern": null,
+      "literal": "1) I (we) pray, now, please; 1a) used in entreaty or exhortation",
+      "core": "please",
+      "assoc": [
+        "please",
+        "we",
+        "pray",
+        "now",
+        "I pray"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive particle of incitement and entreaty, which may usually be rendered",
+      "rank": 128,
+      "occurrences": 109,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB n.ab.aa · Strong's H4994",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4994",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #128 (109×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5159": {
+      "id": "he:H5159",
+      "script": "he",
+      "key": "נחלה",
+      "lemma": "נַחֲלָה",
+      "transliteration": "nachălâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "property; portion, share; inheritance",
+      "core": "inheritance",
+      "assoc": [
+        "inheritance",
+        "possession",
+        "property",
+        "portion",
+        "inherited"
+      ],
+      "field": null,
+      "related": [
+        "נחל",
+        "נְחִילָה (H5155)",
+        "נָחַל (H5157)"
+      ],
+      "note": "Etymology: from H5157 (in its usual sense)",
+      "rank": 185,
+      "occurrences": 74,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB n.cp.ab · Strong's H5159",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5159",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #185 (74×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5221": {
+      "id": "he:H5221",
+      "script": "he",
+      "key": "נכה",
+      "lemma": "נָכָה",
+      "transliteration": "nâkâh",
+      "pos": "Verb",
+      "pattern": "Niphal / Pual / Hiphil / Hophal",
+      "literal": "Niph. and he shall be smitten [struck by weapon in battle] and die; Pu. both be smitten down by the hail; Hiph. lit., smite (with a single, non-fatal, blow), strike",
+      "core": "to smite",
+      "assoc": [
+        "smite",
+        "and he shall be smitten",
+        "and die",
+        "be smitten down",
+        "strike"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 144,
+      "occurrences": 99,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB n.dk.aa · Strong's H5221",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5221",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #144 (99×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5265": {
+      "id": "he:H5265",
+      "script": "he",
+      "key": "נסע",
+      "lemma": "נָסַע",
+      "transliteration": "nâçaʻ",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Hiphil",
+      "literal": "Qal 137 pull out or up; hence (from pulling up tent-pegs), set out; depart",
+      "core": "to set out",
+      "assoc": [
+        "set out",
+        "pull out",
+        "up",
+        "journey",
+        "pull"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 116,
+      "occurrences": 120,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB n.dz.aa · Strong's H5265",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5265",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #116 (120×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5315": {
+      "id": "he:H5315",
+      "script": "he",
+      "key": "נפש",
+      "lemma": "נֶפֶשׁ",
+      "transliteration": "nephesh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "= that which breathes, the breathing substance or being; The נפשׁ becomes a living being; The נפשׁ is specif.",
+      "core": "soul",
+      "assoc": [
+        "soul",
+        "living being",
+        "life",
+        "self",
+        "person"
+      ],
+      "field": null,
+      "related": [
+        "נפשׁ",
+        "נָפַשׁ (H5314)"
+      ],
+      "note": "Etymology: from H5314",
+      "rank": 64,
+      "occurrences": 205,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB n.en.ab · Strong's H5315",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5315",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #64 (205×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5375": {
+      "id": "he:H5375",
+      "script": "he",
+      "key": "נשא",
+      "lemma": "נָשָׂא",
+      "transliteration": "nâsâʼ",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Hiphil / Hithpael",
+      "literal": "Qal lift, lift up; Bear, carry; Take, take away",
+      "core": "to lift: raise",
+      "assoc": [
+        "lift: raise",
+        "lift",
+        "carry",
+        "take",
+        "lift up"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: or נָסָה; (Psalm 4:6 [7]), a primitive root",
+      "rank": 85,
+      "occurrences": 168,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB n.fm.aa · Strong's H5375",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5375",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #85 (168×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5387": {
+      "id": "he:H5387",
+      "script": "he",
+      "key": "נשיא",
+      "lemma": "נָשִׂיא",
+      "transliteration": "nâsîyʼ",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "one lifted up, chief, prince, captain, leader",
+      "core": "leader",
+      "assoc": [
+        "leader",
+        "rising mist",
+        "vapour",
+        "exalted",
+        "king"
+      ],
+      "field": null,
+      "related": [
+        "נָשָׂא (H5375)",
+        "מַשָּׂא (H4853)",
+        "מַשֹּׂא (H4856)",
+        "מַשָּׂאָה (H4858)",
+        "מַשְׂאֵת (H4864)",
+        "מִתְנַשֵּׂא (H4984)"
+      ],
+      "note": "Etymology: or נָשִׂא; from H5375",
+      "rank": 194,
+      "occurrences": 71,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB n.fm.ae · Strong's H5387",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5387a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #194 (71×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5414": {
+      "id": "he:H5414",
+      "script": "he",
+      "key": "נתן",
+      "lemma": "נָתַן",
+      "transliteration": "nâthan",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Hophal",
+      "literal": "Qal 1917 give; Put, set; Make, constitute",
+      "core": "to give: give",
+      "assoc": [
+        "give: give",
+        "give",
+        "put",
+        "set",
+        "make"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 17,
+      "occurrences": 647,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB n.gg.aa · Strong's H5414",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5414",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #17 (647×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

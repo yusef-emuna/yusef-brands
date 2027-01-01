@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "η",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G2228": {
+      "id": "el:G2228",
+      "script": "el",
+      "key": "η",
+      "lemma": "ἤ",
+      "transliteration": "ḗ",
+      "pos": "Conjunction",
+      "pattern": null,
+      "literal": "disjunctive, or; between single words",
+      "core": "or",
+      "assoc": [
+        "or",
+        "either... or",
+        "than",
+        "before",
+        "or even"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary particle of distinction between two connected terms",
+      "rank": 53,
+      "occurrences": 156,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἤ (G2228)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2228",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2228",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #53 (156×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2250": {
+      "id": "el:G2250",
+      "script": "el",
+      "key": "h:ημερα",
+      "lemma": "ἡμέρα",
+      "transliteration": "hēméra",
+      "pos": "Noun · Feminine",
+      "pattern": "-ας, ἡ",
+      "literal": "day; by day; at mid-day; a day's journey; tribunal",
+      "core": "day",
+      "assoc": [
+        "day",
+        "by day",
+        "at mid-day",
+        "day's journey",
+        "tribunal"
+      ],
+      "field": null,
+      "related": [
+        "LXX: יוֹם",
+        "Strong's G5610",
+        "Strong's G1476"
+      ],
+      "note": "[in LXX chiefly (very freq.) for יוֹם;]",
+      "rank": 50,
+      "occurrences": 180,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἡμέρα (G2250)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2250",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2250",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #50 (180×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

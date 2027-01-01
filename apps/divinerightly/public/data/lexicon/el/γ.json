@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "γ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G1056": {
+      "id": "el:G1056",
+      "script": "el",
+      "key": "γαλιλαια",
+      "lemma": "Γαλιλαία",
+      "transliteration": "Galilaía",
+      "pos": "Proper / Place Name",
+      "pattern": "-ας, ἡ",
+      "literal": "Galilee, the name of the northern region of Palestine in NT times: Γ. τῶν ἐθνῶν, (LXX); θάλασσα τῆς Γ., (cf.).",
+      "core": "Galilee",
+      "assoc": [
+        "Galilee"
+      ],
+      "field": null,
+      "related": [
+        "Strong's H1551"
+      ],
+      "note": "Derivation: of Hebrew origin (H1551)",
+      "rank": 138,
+      "occurrences": 58,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith Γαλιλαία (G1056)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1056",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1056",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #138 (58×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1063": {
+      "id": "el:G1063",
+      "script": "el",
+      "key": "γαρ",
+      "lemma": "γάρ",
+      "transliteration": "gár",
+      "pos": "Conjunction",
+      "pattern": null,
+      "literal": "verily then, hence, in truth, indeed, yea, then, why, and when giving a reason or explanation, for, the usage in NT being in general accord with that of cl.; explicative and epexegetic",
+      "core": "for",
+      "assoc": [
+        "for",
+        "verily then",
+        "truth",
+        "indeed",
+        "yea"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary particle",
+      "rank": 25,
+      "occurrences": 358,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γάρ (G1063)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1063",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1063",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #25 (358×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1080": {
+      "id": "el:G1080",
+      "script": "el",
+      "key": "γενναω",
+      "lemma": "γεννάω",
+      "transliteration": "gennáō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "of the father, to beget: c. acc., seq. ἐκ,.",
+      "core": "to beget",
+      "assoc": [
+        "beget",
+        "bring forth",
+        "bear",
+        "begotten",
+        "born"
+      ],
+      "field": null,
+      "related": [
+        "LXX: ילד",
+        "Strong's G1085"
+      ],
+      "note": "(< γέννα, poët. for γένος), [in LXX chiefly for ילד;]",
+      "rank": 121,
+      "occurrences": 68,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γεννάω (G1080)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1080",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1080",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #121 (68×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1093": {
+      "id": "el:G1093",
+      "script": "el",
+      "key": "γη",
+      "lemma": "γῆ",
+      "transliteration": "gē",
+      "pos": "Noun · Feminine",
+      "pattern": "γῆς, ἡ",
+      "literal": "the earth, world:, al.; opp. to οὐρανός",
+      "core": "earth: planet",
+      "assoc": [
+        "earth: planet",
+        "earth",
+        "world",
+        "land",
+        "ground"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אֶרֶץ, אֲדָמָה"
+      ],
+      "note": "[in LXX for אֶרֶץ, אֲדָמָה, etc.;]",
+      "rank": 82,
+      "occurrences": 98,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γῆ (G1093)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1093",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1093",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #82 (98×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1096": {
+      "id": "el:G1096",
+      "script": "el",
+      "key": "γιγνομαι",
+      "lemma": "γίγνομαι",
+      "transliteration": "gínomai",
+      "pos": "Verb",
+      "pattern": "v.s. γίνομαι.",
+      "literal": "to cause to be (\"gen\"-erate), i.e. (reflexively) to become (come into being), used with great latitude (literal, figurative, intensive, etc.)",
+      "core": "to be",
+      "assoc": [
+        "be"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a prolongation and middle voice form of a primary verb",
+      "rank": 30,
+      "occurrences": 303,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γίγνομαι (G1096)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1096",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1096",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #30 (303×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1097": {
+      "id": "el:G1097",
+      "script": "el",
+      "key": "γινωσκω",
+      "lemma": "γινώσκω",
+      "transliteration": "ginṓskō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to be taking in knowledge, come to know, recognize, perceive, understand; to know, realize; to become known; to know; to know",
+      "core": "to know",
+      "assoc": [
+        "know",
+        "taking in knowledge",
+        "come to know",
+        "recognize",
+        "perceive"
+      ],
+      "field": null,
+      "related": [
+        "LXX: ידע"
+      ],
+      "note": "[in LXX chiefly for ידע;]",
+      "rank": 75,
+      "occurrences": 112,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γινώσκω (G1097)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1097",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1097",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #75 (112×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1122": {
+      "id": "el:G1122",
+      "script": "el",
+      "key": "γραμματευσ",
+      "lemma": "γραμματεύς",
+      "transliteration": "grammateús",
+      "pos": "Noun · Masculine",
+      "pattern": "-έως , ὁ",
+      "literal": "a secretary; γ. τ. πόλεως, a state-clerk:.",
+      "core": "scribe",
+      "assoc": [
+        "scribe",
+        "secretary",
+        "a biblical scholar",
+        "teacher of the law"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שׁטר, ספר",
+        "Strong's G1121"
+      ],
+      "note": "(< γράμμα), [in LXX always for שׁטר in Hex., elsewhere chiefly for ספר;]",
+      "rank": 134,
+      "occurrences": 62,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γραμματεύς (G1122)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1122",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1122",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #134 (62×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1125": {
+      "id": "el:G1125",
+      "script": "el",
+      "key": "γραφω",
+      "lemma": "γράφω",
+      "transliteration": "gráphō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to scrape, graze (Hom.), and later (Hdt.) to sketch, draw.",
+      "core": "to write",
+      "assoc": [
+        "write",
+        "scrape",
+        "graze",
+        "sketch",
+        "draw"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary verb",
+      "rank": 129,
+      "occurrences": 64,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γράφω (G1125)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1125",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1125",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #129 (64×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1135": {
+      "id": "el:G1135",
+      "script": "el",
+      "key": "γυνη",
+      "lemma": "γυνή",
+      "transliteration": "gynḗ",
+      "pos": "Noun · Feminine",
+      "pattern": "-αικός, ἡ",
+      "literal": "a woman, married or unmarried:, al.; ὕπανδρος γ., γ. χήρα, in vocat., γύναι implies neither reproof nor severity, but is used freq. as a term of respect and endearment,.",
+      "core": "woman",
+      "assoc": [
+        "woman",
+        "wife",
+        "deaconess"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אִשָּׁה",
+        "Strong's G1096"
+      ],
+      "note": "[in LXX for אִשָּׁה;]",
+      "rank": 72,
+      "occurrences": 114,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γυνή (G1135)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1135",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1135",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #72 (114×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

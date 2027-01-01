@@ -138,7 +138,7 @@ export type ProvenanceRecord = z.infer<typeof ProvenanceRecordSchema>;
 
 /**
  * Unified lexicon entry schema matching Arabic's rich study depth across ar/he/el.
- * Every field must come from a verified source; unsupported optional notes MUST be null.
+ * Every field must come from a verified source; unsupported optional fields MUST be null.
  */
 export const LexiconEntrySchema = z
   .object({
@@ -152,9 +152,11 @@ export const LexiconEntrySchema = z
     literal: z.string().min(1),
     core: z.string().min(1),
     assoc: z.array(z.string().min(1)).min(1).max(8),
-    field: z.string().min(1),
+    field: z.string().min(1).nullable(),
     related: z.array(z.string().min(1)).max(16).default([]),
     note: z.string().min(1).nullable(),
+    rank: z.number().int().positive().optional(),
+    occurrences: z.number().int().positive().optional(),
     provenance: z.array(ProvenanceRecordSchema).min(1, "Every lexicon entry requires at least one verified provenance record"),
   })
   .strict()
@@ -203,6 +205,34 @@ export const LexiconChunkSchema = z
     }
   });
 export type LexiconChunk = z.infer<typeof LexiconChunkSchema>;
+
+/**
+ * Lazy-loaded surface-form lookup index (`public/data/lexicon/{ar,he,el}/index.json`).
+ * Maps verified inflected surface forms (from OSHB / STEPBible TAGNT) to `[lexiconId, letterChunk]`
+ * so MorphStore resolves inflected words cleanly while fetching only the needed letter chunk.
+ */
+export const LexiconIndexSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    kind: z.literal("lexicon-index"),
+    script: CorpusScriptSchema,
+    generatedAt: z.string().datetime(),
+    topCount: z.number().int().positive(),
+    corpusTokenTotal: z.number().int().positive(),
+    coveredTokenTotal: z.number().int().positive(),
+    coveragePercent: z.number().min(0).max(100),
+    sources: z.array(ApprovedCorpusSourceIdSchema).min(1),
+    provenance: z.array(ProvenanceRecordSchema).min(1),
+    forms: z.record(
+      z.string().min(1),
+      z.tuple([
+        z.string().regex(/^(ar|he|el):[A-Za-z0-9._:-]+$/),
+        z.string().min(1),
+      ])
+    ),
+  })
+  .strict();
+export type LexiconIndex = z.infer<typeof LexiconIndexSchema>;
 
 /** Compact token-level morphological parse record inside a chapter morph chunk. */
 export const MorphTokenSchema = z
@@ -268,6 +298,14 @@ export const CorpusManifestSchema = z
   .object({
     schemaVersion: z.literal(1),
     generatedAt: z.string().datetime(),
+    lexiconIndex: z
+      .object({
+        ar: z.boolean(),
+        he: z.boolean(),
+        el: z.boolean(),
+      })
+      .strict()
+      .optional(),
     lexicon: z.object({
       ar: z.array(z.string().min(1)),
       he: z.array(z.string().min(1)),
@@ -287,3 +325,4 @@ export const CorpusManifestSchema = z
   })
   .strict();
 export type CorpusManifest = z.infer<typeof CorpusManifestSchema>;
+

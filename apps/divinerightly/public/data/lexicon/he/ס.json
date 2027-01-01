@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "ס",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H5439": {
+      "id": "he:H5439",
+      "script": "he",
+      "key": "סביב",
+      "lemma": "סָבִיב",
+      "transliteration": "çâbîyb",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": ": around/border; subst; 1) places round about, circuit, round about; adv; 2) in a circuit, a circuit, round about; prep; 3) in the circuit, from every side",
+      "core": "around",
+      "assoc": [
+        "around",
+        "circuit",
+        "round about",
+        "circle",
+        "neighbour"
+      ],
+      "field": null,
+      "related": [
+        "סָבַב (H5437)",
+        "מוּסָב (H4141)",
+        "מוּסַבָּה (H4142)",
+        "מֵסַב (H4524)",
+        "נְסִבָּה (H5252)",
+        "סִבָּה (H5438)"
+      ],
+      "note": "Etymology: or (feminine) סְבִיבָה; from H5437",
+      "rank": 187,
+      "occurrences": 73,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB o.ad.ac · Strong's H5439",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5439",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #187 (73×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

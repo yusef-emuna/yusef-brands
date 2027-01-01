@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "υ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G5207": {
+      "id": "el:G5207",
+      "script": "el",
+      "key": "h:υιοσ",
+      "lemma": "υἱός",
+      "transliteration": "huiós",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "a son; a man",
+      "core": "son",
+      "assoc": [
+        "son",
+        "man"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: apparently a primary word",
+      "rank": 36,
+      "occurrences": 255,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith υἱός (G5207)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5207",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5207",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #36 (255×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5217": {
+      "id": "el:G5217",
+      "script": "el",
+      "key": "h:υπαγω",
+      "lemma": "ὑπ-άγω",
+      "transliteration": "hypágō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "a word of the vulgar language, in Pres. and impf. only (Bl., § 53, 1).",
+      "core": "to go",
+      "assoc": [
+        "go",
+        "lead",
+        "bring under",
+        "subdue",
+        "lead on slowly"
+      ],
+      "field": null,
+      "related": [
+        "LXX: הָלַךְ",
+        "Strong's G5259",
+        "Strong's G71"
+      ],
+      "note": "[in LXX: (הָלַךְ hi.), elsewhere only as v.l.; al.;]",
+      "rank": 114,
+      "occurrences": 73,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ὑπ-άγω (G5217)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5217",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5217",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #114 (73×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5259": {
+      "id": "el:G5259",
+      "script": "el",
+      "key": "h:υπο",
+      "lemma": "ὑπό",
+      "transliteration": "hypó",
+      "pos": "Preposition",
+      "pattern": null,
+      "literal": "C. gen., primarily of place, under, hence, metaph., of the efficient cause, by: after passive verbs, c. gen. pers., al.; c. gen. rei, al.; with neut. verbs and verbs with pass. meaning",
+      "core": "by/under: by",
+      "assoc": [
+        "by",
+        "under: by",
+        "under",
+        "subject to",
+        "about"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary preposition",
+      "rank": 109,
+      "occurrences": 77,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ὑπό (G5259)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5259",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5259",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #109 (77×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

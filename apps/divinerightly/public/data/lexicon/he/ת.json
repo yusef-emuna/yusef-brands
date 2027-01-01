@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "ת",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H8432": {
+      "id": "he:H8432",
+      "script": "he",
+      "key": "תוך",
+      "lemma": "תָּוֶךְ",
+      "transliteration": "tâvek",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) midst, middle; 1a) midst, middle; 1b) into, through (after verbs of motion); 1c) among (of a number of persons); 1d) between (of things arranged by twos); 1e) from among (as to take or separate etc)",
+      "core": "midst",
+      "assoc": [
+        "midst",
+        "bisection",
+        "centre"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: from an unused root meaning to sever",
+      "rank": 109,
+      "occurrences": 133,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB w.aj.ae · Strong's H8432",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8432",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #109 (133×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8478": {
+      "id": "he:H8478",
+      "script": "he",
+      "key": "תחת",
+      "lemma": "תַּחַת",
+      "transliteration": "tachath",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": ": under/below; 1) the under part, beneath, instead of, as, for, for the sake of, flat, unto, where, whereas n m; 1a) the under part adv accus; 1b) beneath prep; 1c) under, beneath; 1c1) at the foot of (idiom); 1c2) sweetness, subjection, woman, being…",
+      "core": "underneath: under",
+      "assoc": [
+        "underneath: under",
+        "under part",
+        "underneath",
+        "below",
+        "instead of"
+      ],
+      "field": null,
+      "related": [
+        "תּוֹחַ (H8430)"
+      ],
+      "note": "Etymology: from the same as H8430",
+      "rank": 104,
+      "occurrences": 137,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB w.an.aa · Strong's H8478",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8478",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #104 (137×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

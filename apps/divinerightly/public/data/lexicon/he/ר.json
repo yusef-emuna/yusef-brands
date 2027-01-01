@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "ר",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H7200": {
+      "id": "he:H7200",
+      "script": "he",
+      "key": "ראה",
+      "lemma": "רָאָה",
+      "transliteration": "râʼâh",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Pual / Hiphil / Hophal / Hithpael",
+      "literal": "Qal 1141 see, subj.; see, c. acc. rei; see, sq. acc. cl. or phr. of closer design",
+      "core": "to see: see",
+      "assoc": [
+        "see: see",
+        "see"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 27,
+      "occurrences": 396,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.ab.aa · Strong's H7200",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7200",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #27 (396×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7218": {
+      "id": "he:H7218",
+      "script": "he",
+      "key": "ראש",
+      "lemma": "רֹאשׁ",
+      "transliteration": "rôʼsh",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": ": head; 1) head, top, summit, upper part, chief, total, sum, height, front, beginning; 1a) head (of man, animals); 1b) top, tip (of mountain); 1c) height (of stars); 1d) chief, head (of man, city, nation, place, family, priest); 1e) head, front, beginning…",
+      "core": "head",
+      "assoc": [
+        "head",
+        "Rôsh"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: from an unused root apparently meaning to shake",
+      "rank": 96,
+      "occurrences": 144,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.ad.al · Strong's H7218",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7218a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #96 (144×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7451": {
+      "id": "he:H7451",
+      "script": "he",
+      "key": "רע",
+      "lemma": "רַע",
+      "transliteration": "raʻ",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "evil, distress, adversity; evil, injury, wrong; ethical evil",
+      "core": "bad: harmful",
+      "assoc": [
+        "bad: harmful",
+        "evil",
+        "distress",
+        "misery",
+        "injury"
+      ],
+      "field": null,
+      "related": [
+        "רעע",
+        "מֵרַע (H4827)",
+        "רֹעַ (H7455)",
+        "רָעַע (H7489)"
+      ],
+      "note": "Etymology: from H7489",
+      "rank": 150,
+      "occurrences": 96,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.dq.ad · Strong's H7451",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7451a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #150 (96×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

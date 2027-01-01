@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "פ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H6310": {
+      "id": "he:H6310",
+      "script": "he",
+      "key": "פה",
+      "lemma": "פֶּה",
+      "transliteration": "peh",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "mouth, of man, organ of eating and drinking; external organ; much oftener, as organ of speech, of man",
+      "core": "lip",
+      "assoc": [
+        "lip",
+        "mouth",
+        "edge",
+        "extremity",
+        "blowing"
+      ],
+      "field": null,
+      "related": [
+        "פָּאָה (H6284)"
+      ],
+      "note": "Etymology: from H6284",
+      "rank": 112,
+      "occurrences": 124,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.al.aa · Strong's H6310",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6310",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #112 (124×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6440": {
+      "id": "he:H6440",
+      "script": "he",
+      "key": "פנים",
+      "lemma": "פָּנִים",
+      "transliteration": "pânîym",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "face, faces; presence, person; technically, see one's face, i.e. appear before one, in one's presence",
+      "core": "face: before",
+      "assoc": [
+        "face: before",
+        "face",
+        "faces",
+        "presence",
+        "before"
+      ],
+      "field": null,
+      "related": [
+        "פָּנָה (H6437)",
+        "לִפְנָ֑י (H3942)",
+        "פְּנִ֫ימָה (H6441)",
+        "פְּנִימִי (H6442)"
+      ],
+      "note": "Etymology: plural (but always as singular) of an unused noun פָּנֶה; from H6437)",
+      "rank": 19,
+      "occurrences": 627,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.bu.ab · Strong's H6440",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6440",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #19 (627×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6485": {
+      "id": "he:H6485",
+      "script": "he",
+      "key": "פקד",
+      "lemma": "פָּקַד",
+      "transliteration": "pâqad",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual / Hiphil / Hophal / Hithpael",
+      "literal": "Qal pay attention to, observe (with care, practical interest); attend to, in act, see to; seek (with interest, desire)",
+      "core": "to reckon: list",
+      "assoc": [
+        "reckon: list",
+        "attend to",
+        "visit",
+        "muster",
+        "appoint"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 106,
+      "occurrences": 135,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.co.aa · Strong's H6485",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6485a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #106 (135×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6499": {
+      "id": "he:H6499",
+      "script": "he",
+      "key": "פר",
+      "lemma": "פַּר",
+      "transliteration": "par",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "young bull, steer, bullock",
+      "core": "bullock",
+      "assoc": [
+        "bullock",
+        "young bull",
+        "steer",
+        "breaking",
+        "dividing"
+      ],
+      "field": null,
+      "related": [
+        "פרר",
+        "פָּרָה (H6510)",
+        "פָּרַר (H6565)"
+      ],
+      "note": "Etymology: or פָּר; from H6565",
+      "rank": 154,
+      "occurrences": 92,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.dn.ab · Strong's H6499",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6499",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #154 (92×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6547": {
+      "id": "he:H6547",
+      "script": "he",
+      "key": "פרעה",
+      "lemma": "פַּרְעֹה",
+      "transliteration": "Parʻôh",
+      "pos": "Title",
+      "pattern": null,
+      "literal": "A man of the Egyptians living at the time of the Patriarchs, first mentioned at Gen.12.15; § Pharaoh = \"great house\"; the common title of the king of Egypt",
+      "core": "Pharaoh",
+      "assoc": [
+        "Pharaoh",
+        "Paroh"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: of Egyptian derivation",
+      "rank": 58,
+      "occurrences": 216,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.dh.ab · Strong's H6547",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6547",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #58 (216×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6607": {
+      "id": "he:H6607",
+      "script": "he",
+      "key": "פתח",
+      "lemma": "פֶּתַח",
+      "transliteration": "pethach",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "opening, doorway, entrance",
+      "core": "entrance",
+      "assoc": [
+        "entrance",
+        "opening",
+        "doorway",
+        "door",
+        "entrance way"
+      ],
+      "field": null,
+      "related": [
+        "פָּתַח (H6605)",
+        "מִפְתָּח (H4669)",
+        "מַפְתֵּחַ (H4668)",
+        "פֵּ֫תַח (H6608)",
+        "פִּתְחוֹן (H6610)",
+        "פְּתִיחָה (H6609)"
+      ],
+      "note": "Etymology: from H6605",
+      "rank": 183,
+      "occurrences": 75,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.ea.ab · Strong's H6607",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6607",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #183 (75×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

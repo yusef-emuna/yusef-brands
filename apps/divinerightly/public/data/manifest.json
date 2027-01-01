@@ -1,10 +1,60 @@
 {
   "schemaVersion": 1,
   "generatedAt": "2026-12-31T00:00:00.000Z",
+  "lexiconIndex": {
+    "ar": false,
+    "he": true,
+    "el": true
+  },
   "lexicon": {
     "ar": [],
-    "he": [],
-    "el": []
+    "he": [
+      "א",
+      "ב",
+      "ג",
+      "ד",
+      "ה",
+      "ז",
+      "ח",
+      "ט",
+      "י",
+      "כ",
+      "ל",
+      "מ",
+      "נ",
+      "ס",
+      "ע",
+      "פ",
+      "צ",
+      "ק",
+      "ר",
+      "ש",
+      "ת"
+    ],
+    "el": [
+      "α",
+      "β",
+      "γ",
+      "δ",
+      "ε",
+      "ζ",
+      "η",
+      "θ",
+      "ι",
+      "κ",
+      "λ",
+      "μ",
+      "ν",
+      "ο",
+      "π",
+      "σ",
+      "τ",
+      "υ",
+      "φ",
+      "χ",
+      "ψ",
+      "ω"
+    ]
   },
   "morph": {
     "ar": [],
@@ -16,5 +66,13 @@
     "he": {},
     "el": {}
   },
-  "sources": []
+  "sources": [
+    "abbott-smith-1922-pd",
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "stepbible-tbesh",
+    "strongs-greek-1890-cc0"
+  ]
 }

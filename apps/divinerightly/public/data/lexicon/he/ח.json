@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "ח",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H2320": {
+      "id": "he:H2320",
+      "script": "he",
+      "key": "חדש",
+      "lemma": "חֹדֶשׁ",
+      "transliteration": "chôdesh",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": ": month; 1) the new moon, month, monthly; 1a) the first day of the month; 1b) the lunar month",
+      "core": "month",
+      "assoc": [
+        "month",
+        "newness",
+        "new moon",
+        "new"
+      ],
+      "field": null,
+      "related": [
+        "חָדַשׁ (H2318)",
+        "חָדָשׁ (H2319)"
+      ],
+      "note": "Etymology: from H2318",
+      "rank": 162,
+      "occurrences": 86,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB h.aw.ac · Strong's H2320",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2320",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #162 (86×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2398": {
+      "id": "he:H2398",
+      "script": "he",
+      "key": "חטא",
+      "lemma": "חָטָא",
+      "transliteration": "châṭâʼ",
+      "pos": "Verb",
+      "pattern": "Qal / Piel / Hiphil / Hithpael",
+      "literal": "Qal miss; sin, miss the goal or path of right and duty; incur guilt, penalty by sin, forfeit",
+      "core": "to sin",
+      "assoc": [
+        "sin",
+        "miss",
+        "go wrong",
+        "forfeit",
+        "lack"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 192,
+      "occurrences": 72,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB h.bu.aa · Strong's H2398",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2398",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #192 (72×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2403": {
+      "id": "he:H2403",
+      "script": "he",
+      "key": "חטאה",
+      "lemma": "חַטָּאָה",
+      "transliteration": "chaṭṭâʼâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "sin, sinful thing",
+      "core": "sin",
+      "assoc": [
+        "sin",
+        "sinful thing",
+        "offence",
+        "penalty",
+        "occasion"
+      ],
+      "field": null,
+      "related": [
+        "חָטָא (H2398)",
+        "חֵטְא (H2399)",
+        "חַטָּא (H2400)",
+        "חֲטָאָה (H2401)"
+      ],
+      "note": "Etymology: or חַטָּאת; from H2398",
+      "rank": 98,
+      "occurrences": 142,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB h.bu.ad · Strong's H2403",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2403a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #98 (142×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2416": {
+      "id": "he:H2416",
+      "script": "he",
+      "key": "חי",
+      "lemma": "חַי",
+      "transliteration": "chay",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "adj; 1) living, alive; 1a) green (of vegetation); 1b) flowing, fresh (of water); 1c) lively, active (of man); 1d) reviving (of the springtime); Aramaic equivalent: chay (חַי \"living\" H2417)",
+      "core": "alive",
+      "assoc": [
+        "alive",
+        "kinsfolk",
+        "raw",
+        "fresh",
+        "strong"
+      ],
+      "field": null,
+      "related": [
+        "חָיָה (H2421)",
+        "חָיֶה (H2422)",
+        "חַיּוּת (H2424)",
+        "חָיַי (H2425)",
+        "מִחְיָה (H4241)"
+      ],
+      "note": "Etymology: from H2421",
+      "rank": 105,
+      "occurrences": 136,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB h.cd.ac · Strong's H2416",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2416a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #105 (136×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2421": {
+      "id": "he:H2421",
+      "script": "he",
+      "key": "חיה",
+      "lemma": "חָיָה",
+      "transliteration": "châyâh",
+      "pos": "Verb",
+      "pattern": "Qal / Piel / Hiphil",
+      "literal": "Qal 203 live; be quickened, revive; Pi. preserve alive, let live",
+      "core": "to live",
+      "assoc": [
+        "live",
+        "be quickened",
+        "revive",
+        "preserve alive"
+      ],
+      "field": null,
+      "related": [
+        "חָוָה (H2331)"
+      ],
+      "note": "Etymology: a primitive root (compare H2331, H2421)",
+      "rank": 171,
+      "occurrences": 83,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB h.cd.aa · Strong's H2421",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2421",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #171 (83×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2568": {
+      "id": "he:H2568",
+      "script": "he",
+      "key": "חמש",
+      "lemma": "חָמֵשׁ",
+      "transliteration": "châmêsh",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": "1) five; 1a) five (cardinal number); 1b) a multiple of five (with another number); 1c) fifth (ordinal number)",
+      "core": "five",
+      "assoc": [
+        "five"
+      ],
+      "field": null,
+      "related": [
+        "חמשׁ",
+        "חֲמִישִׁי (H2549)",
+        "חָמַשׁ (H2567)",
+        "חֹ֫מֶשׁ (H2569)",
+        "חֲמִשִּׁים (H2572)"
+      ],
+      "note": "Etymology: masculine חֲמִשָּׁה; a primitive numeral",
+      "rank": 101,
+      "occurrences": 139,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB h.dr.ab · Strong's H2568",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2568",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #101 (139×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2572": {
+      "id": "he:H2572",
+      "script": "he",
+      "key": "חמשים",
+      "lemma": "חֲמִשִּׁים",
+      "transliteration": "chămishshîym",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": "1) fifty; 1a) fifty (cardinal number); 1b) a multiple of fifty (with other numbers); 1c) fiftieth (ordinal number)",
+      "core": "fifty",
+      "assoc": [
+        "fifty"
+      ],
+      "field": null,
+      "related": [
+        "חמשׁ",
+        "חֲמִישִׁי (H2549)",
+        "חָמֵשׁ (H2568)",
+        "חָמַשׁ (H2567)",
+        "חֹ֫מֶשׁ (H2569)"
+      ],
+      "note": "Etymology: multiple of H2568",
+      "rank": 193,
+      "occurrences": 72,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB h.dr.ae · Strong's H2572",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2572",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #193 (72×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2583": {
+      "id": "he:H2583",
+      "script": "he",
+      "key": "חנה",
+      "lemma": "חָנָה",
+      "transliteration": "chânâh",
+      "pos": "Verb",
+      "pattern": "Qal",
+      "literal": "Qal decline, of day drawing to its close; encamp (prop. verge toward, incline to, settle at, of goal of day’s march)",
+      "core": "to camp",
+      "assoc": [
+        "camp",
+        "decline",
+        "bend down",
+        "encamp",
+        "incline"
+      ],
+      "field": null,
+      "related": [
+        "חָנַן (H2603)"
+      ],
+      "note": "Etymology: a primitive root (compare H2603)",
+      "rank": 163,
+      "occurrences": 86,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB h.dv.aa · Strong's H2583",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2583",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #163 (86×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "ט",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H2889": {
+      "id": "he:H2889",
+      "script": "he",
+      "key": "טהור",
+      "lemma": "טָהוֹר",
+      "transliteration": "ṭâhôwr",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "1) pure, clean; 1a) clean (ceremonially-of animals); 1b) pure (physically); 1c) pure, clean (morally, ethically)",
+      "core": "pure",
+      "assoc": [
+        "pure",
+        "clean"
+      ],
+      "field": null,
+      "related": [
+        "טָהֵר (H2891)",
+        "טְהוֹר (H2890)",
+        "טֳהָר (H2892)",
+        "טׇהֳרָה (H2893)"
+      ],
+      "note": "Etymology: or טָהֹר; from H2891",
+      "rank": 197,
+      "occurrences": 69,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB i.ah.ae · Strong's H2889",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2889",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #197 (69×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2896": {
+      "id": "he:H2896",
+      "script": "he",
+      "key": "טוב",
+      "lemma": "טוֹב",
+      "transliteration": "ṭôwb",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "welfare, prosperity, happiness; good things; good = benefit",
+      "core": "pleasant",
+      "assoc": [
+        "pleasant",
+        "good thing",
+        "benefit",
+        "welfare",
+        "prosperity"
+      ],
+      "field": null,
+      "related": [
+        "טוּב (H2898)",
+        "טוֹב (H2895)"
+      ],
+      "note": "Etymology: from H2895",
+      "rank": 164,
+      "occurrences": 86,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB i.ai.ac · Strong's H2896",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2896a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #164 (86×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2930": {
+      "id": "he:H2930",
+      "script": "he",
+      "key": "טמא",
+      "lemma": "טָמֵא",
+      "transliteration": "ṭâmêʼ",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual / Hithpael",
+      "literal": "Qal be or become unclean; Niph. defile oneself, be defiled; Pi. defile",
+      "core": "to defile",
+      "assoc": [
+        "defile",
+        "be",
+        "become unclean",
+        "defile oneself",
+        "be foul"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 122,
+      "occurrences": 114,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB i.ay.aa · Strong's H2930",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2930a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #122 (114×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "ψ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G5590": {
+      "id": "el:G5590",
+      "script": "el",
+      "key": "ψυχη",
+      "lemma": "ψυχή",
+      "transliteration": "psychḗ",
+      "pos": "Noun · Feminine",
+      "pattern": "-ῆς, ἡ",
+      "literal": "breath (Lat. anima), breath of life, life (Hom., al.; in Arist., of the vital principle)",
+      "core": "soul",
+      "assoc": [
+        "soul",
+        "breath",
+        "breath of life",
+        "life",
+        "vital principle"
+      ],
+      "field": null,
+      "related": [
+        "LXX: נֶפֶשׁ, לֵבַב,לֵב",
+        "Strong's G5594"
+      ],
+      "note": "[in LXX very freq. for נֶפֶשׁ, sometimes for לֵבַב,לֵב, etc.;]",
+      "rank": 161,
+      "occurrences": 49,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ψυχή (G5590)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5590",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5590",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #161 (49×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

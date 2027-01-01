@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "ז",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H2063": {
+      "id": "he:H2063",
+      "script": "he",
+      "key": "זאת",
+      "lemma": "זֹאת",
+      "transliteration": "zôʼth",
+      "pos": "Biblical Hebrew Lexeme",
+      "pattern": null,
+      "literal": "standing alone; In appos. to subst.; More oft. as pred.",
+      "core": "this",
+      "assoc": [
+        "this",
+        "here"
+      ],
+      "field": null,
+      "related": [
+        "זֶה (H2088)"
+      ],
+      "note": "Etymology: irregular feminine of H2088",
+      "rank": 80,
+      "occurrences": 179,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB g.ah.aa · Strong's H2063",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2063",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #80 (179×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2077": {
+      "id": "he:H2077",
+      "script": "he",
+      "key": "זבח",
+      "lemma": "זֶבַח",
+      "transliteration": "zebach",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "general name for all sacrifices eaten at feasts of the God of Israel; of other deities; there are several kinds which are gradually distinguished the covenant sacrifice, between Jacob and Laban",
+      "core": "sacrifice",
+      "assoc": [
+        "sacrifice",
+        "covenant sacrifice",
+        "passover",
+        "annual sacrifice",
+        "thank offering"
+      ],
+      "field": null,
+      "related": [
+        "זָבַח (H2076)",
+        "מִזְבֵּחַ (H4196)"
+      ],
+      "note": "Etymology: from H2076",
+      "rank": 191,
+      "occurrences": 72,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB g.ae.ab · Strong's H2077",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2077",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #191 (72×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2088": {
+      "id": "he:H2088",
+      "script": "he",
+      "key": "זה",
+      "lemma": "זֶה",
+      "transliteration": "zeh",
+      "pos": "Biblical Hebrew Lexeme",
+      "pattern": null,
+      "literal": "standing alone; In appos. to subst.; More oft. as pred.",
+      "core": "this",
+      "assoc": [
+        "this",
+        "here",
+        "that"
+      ],
+      "field": null,
+      "related": [
+        "זֹאת (H2063)"
+      ],
+      "note": "Etymology: a primitive word",
+      "rank": 33,
+      "occurrences": 338,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB g.ah.aa · Strong's H2088",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2088",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #33 (338×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2091": {
+      "id": "he:H2091",
+      "script": "he",
+      "key": "זהב",
+      "lemma": "זָהָב",
+      "transliteration": "zâhâb",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "= gold-ore, gold in raw state; gold as wealth; gold as spoil of war",
+      "core": "gold",
+      "assoc": [
+        "gold",
+        "golden oil",
+        "something gold-colored",
+        "oil",
+        "clear sky"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: from an unused root meaning to shimmer",
+      "rank": 97,
+      "occurrences": 143,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB g.al.ab · Strong's H2091",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2091",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #97 (143×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2233": {
+      "id": "he:H2233",
+      "script": "he",
+      "key": "זרע",
+      "lemma": "זֶרַע",
+      "transliteration": "zeraʻ",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "lit.: a sowing; sowing as regularly recurring at its season; seed",
+      "core": "seed",
+      "assoc": [
+        "seed",
+        "sowing",
+        "offspring",
+        "fruit",
+        "plant"
+      ],
+      "field": null,
+      "related": [
+        "זָרַע (H2232)",
+        "זֵרוּעַ (H2221)",
+        "זֵרֹעַ (H2235)",
+        "יִזְרְעֶאל (H3157)",
+        "מִזְרָע (H4218)"
+      ],
+      "note": "Etymology: from H2232",
+      "rank": 126,
+      "occurrences": 112,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB g.cl.ab · Strong's H2233",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2233",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #126 (112×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

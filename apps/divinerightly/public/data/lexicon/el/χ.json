@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "χ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G5495": {
+      "id": "el:G5495",
+      "script": "el",
+      "key": "χειρ",
+      "lemma": "χείρ",
+      "transliteration": "cheír",
+      "pos": "Noun · Feminine",
+      "pattern": "gen., χειρος , ἡ",
+      "literal": "the hand",
+      "core": "hand",
+      "assoc": [
+        "hand"
+      ],
+      "field": null,
+      "related": [
+        "LXX: יָד",
+        "Strong's G5494",
+        "Strong's G5490"
+      ],
+      "note": "[in LXX chiefly for יָד;]",
+      "rank": 95,
+      "occurrences": 90,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith χείρ (G5495)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5495",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5495",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #95 (90×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5547": {
+      "id": "el:G5547",
+      "script": "el",
+      "key": "χριστοσχρ",
+      "lemma": "χριστός (Χρ-)",
+      "transliteration": "Christós",
+      "pos": "Koine Greek Lexeme",
+      "pattern": "-ή, -όν",
+      "literal": "as adj., of things, anointing, to be used as ointment (Æsch., Eur., al.; τ. ἔλαιον τὸ χ.,)",
+      "core": "Christ",
+      "assoc": [
+        "Christ",
+        "anointing",
+        "to be used as ointment",
+        "anointed",
+        "Messiah"
+      ],
+      "field": null,
+      "related": [
+        "LXX: מָשִׁיחַ",
+        "Strong's G5548"
+      ],
+      "note": "(<), [in LXX for מָשִׁיחַ and cogn. forms;]",
+      "rank": 143,
+      "occurrences": 58,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith χριστός (Χρ-) (G5547)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5547",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5547",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #143 (58×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

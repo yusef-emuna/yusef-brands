@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "φ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G5315": {
+      "id": "el:G5315",
+      "script": "el",
+      "key": "φαγομαι",
+      "lemma": "φάγομαι",
+      "transliteration": "phágō",
+      "pos": "Verb",
+      "pattern": "Hellenistic for cl. ἔδομαι, v.s. ἐσθίω.",
+      "literal": "to eat (literally or figuratively)",
+      "core": "to eat",
+      "assoc": [
+        "eat"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G2068"
+      ],
+      "note": "Derivation: a primary verb (used as an alternate of G2068 in certain tenses)",
+      "rank": 125,
+      "occurrences": 66,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith φάγομαι (G5315)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5315",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5315",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #125 (66×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5330": {
+      "id": "el:G5330",
+      "script": "el",
+      "key": "φαρισαιοσ",
+      "lemma": "Φαρισαῖος",
+      "transliteration": "Pharisaîos",
+      "pos": "Koine Greek Lexeme",
+      "pattern": "-ου, ὁ",
+      "literal": "a Pharisee:, usually in pl., al.; Φ. κ. γραμματεῖς, al.; Φ. κ. Σαδδυκαῖοι, al.; ἀρχιερεῖς, al. (v. DB, iii, 826 b).",
+      "core": "Pharisee",
+      "assoc": [
+        "Pharisee"
+      ],
+      "field": null,
+      "related": [
+        "Strong's H6567"
+      ],
+      "note": "Derivation: of Hebrew origin (compare H6567)",
+      "rank": 96,
+      "occurrences": 88,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith Φαρισαῖος (G5330)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5330",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5330",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #96 (88×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5399": {
+      "id": "el:G5399",
+      "script": "el",
+      "key": "φοβεω",
+      "lemma": "φοβέω",
+      "transliteration": "phobéō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "in Hom., to put to flight. Pass., to be put to flight, to flee affrighted",
+      "core": "to fear",
+      "assoc": [
+        "fear",
+        "put to flight",
+        "to flee affrighted",
+        "terrify",
+        "frighten"
+      ],
+      "field": null,
+      "related": [
+        "LXX: ירא",
+        "Strong's G5401"
+      ],
+      "note": "(<) [in LXX chiefly for ירא;]",
+      "rank": 152,
+      "occurrences": 54,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith φοβέω (G5399)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5399",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5399",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #152 (54×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5456": {
+      "id": "el:G5456",
+      "script": "el",
+      "key": "φωνη",
+      "lemma": "φωνή",
+      "transliteration": "phōnḗ",
+      "pos": "Noun · Feminine",
+      "pattern": "-ῆς, ἡ",
+      "literal": "a voice; speech, language",
+      "core": "voice/sound: voice",
+      "assoc": [
+        "voice",
+        "sound: voice",
+        "speech",
+        "language"
+      ],
+      "field": null,
+      "related": [
+        "LXX: קוֺל",
+        "Strong's G5316"
+      ],
+      "note": "[in LXX chiefly and very freq. for קוֺל;]",
+      "rank": 189,
+      "occurrences": 44,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith φωνή (G5456)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5456",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5456",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #189 (44×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "he",
+  "letter": "כ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "openscriptures-bdb",
+    "openscriptures-morphhb",
+    "stepbible-tbesh"
+  ],
+  "entries": {
+    "he:H3532": {
+      "id": "he:H3532",
+      "script": "he",
+      "key": "כבש",
+      "lemma": "כֶּבֶשׂ",
+      "transliteration": "kebes",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "lamb, sheep, young ram",
+      "core": "lamb",
+      "assoc": [
+        "lamb",
+        "ram"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: from an unused root meaning to dominate",
+      "rank": 161,
+      "occurrences": 87,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.al.af · Strong's H3532",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3532",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #161 (87×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3548": {
+      "id": "he:H3548",
+      "script": "he",
+      "key": "כהן",
+      "lemma": "כֹּהֵן",
+      "transliteration": "kôhên",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) priest, principal officer or chief ruler; 1a) priest-king (Melchizedek, Messiah); 1b) pagan priests; 1c) priests of Jehovah; 1d) Levitical priests; 1e) Zadokite priests; 1f) Aaronic priests; 1g) the high priest; Aramaic equivalent: ka.hen (כָּהֵן \"priest\"…",
+      "core": "priest",
+      "assoc": [
+        "priest",
+        "officiating",
+        "acting priest"
+      ],
+      "field": null,
+      "related": [
+        "כָּהַן (H3547)",
+        "כְּהֻנָּה (H3550)"
+      ],
+      "note": "Etymology: active participle of H3547",
+      "rank": 44,
+      "occurrences": 295,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.as.ab · Strong's H3548",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3548",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #44 (295×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3588": {
+      "id": "he:H3588",
+      "script": "he",
+      "key": "כי",
+      "lemma": "כִּי",
+      "transliteration": "kîy",
+      "pos": "Conjunction",
+      "pattern": null,
+      "literal": "that; Of time, when, of the past; elsewhere כִּי has a force approximating to if, though it usu. represents a case as more likely to occur than אִם",
+      "core": "for",
+      "assoc": [
+        "for",
+        "that",
+        "when",
+        "relative conjunction"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive particle (the full form of the prepositional prefix) indicating causal relations of all kinds, antecedent or consequent",
+      "rank": 11,
+      "occurrences": 1040,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.bg.aa · Strong's H3588",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3588a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #11 (1040×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3605": {
+      "id": "he:H3605",
+      "script": "he",
+      "key": "כל",
+      "lemma": "כֹּל",
+      "transliteration": "kôl",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "with foll. gen. (as usually) the whole of, to be rendered, however, often in our idiom, to avoid stiffness, any or every; Absolutely: without the art., all things, all; with the art. הַכֹּל where the sense is limited by the context to things (or persons)…",
+      "core": "all",
+      "assoc": [
+        "all",
+        "whole",
+        "whole of",
+        "any",
+        "every"
+      ],
+      "field": null,
+      "related": [
+        "כָּלַל (H3634)",
+        "כָּלִיל (H3632)",
+        "מִכְלוֹל (H4358)",
+        "מִכְלָל (H4359)",
+        "מַכְלֻל (H4360)"
+      ],
+      "note": "Etymology: or (Jeremiah 33:8) כּוֹל; from H3634",
+      "rank": 5,
+      "occurrences": 1595,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.bn.ab · Strong's H3605",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3605",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #5 (1595×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3627": {
+      "id": "he:H3627",
+      "script": "he",
+      "key": "כלי",
+      "lemma": "כְּלִי",
+      "transliteration": "kᵉlîy",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) article, vessel, implement, utensil; 1a) article, object (general); 1b) utensil, implement, apparatus, vessel; 1b1) implement (of hunting or war); 1b2) implement (of music); 1b3) implement, tool (of labour); 1b4) equipment, yoke (of oxen); 1b5) utensils…",
+      "core": "article/utensil",
+      "assoc": [
+        "article",
+        "utensil",
+        "vessel",
+        "prepared",
+        "apparatus"
+      ],
+      "field": null,
+      "related": [
+        "כָּלָה (H3615)",
+        "כָּלֶה (H3616)",
+        "כִּלָּיוֹן (H3631)",
+        "מִכְלָה (H4357)",
+        "תִּכְלָה (H8502)",
+        "תַּכְלִית (H8503)"
+      ],
+      "note": "Etymology: from H3615",
+      "rank": 143,
+      "occurrences": 99,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.bk.aj · Strong's H3627",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3627",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #143 (99×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3651": {
+      "id": "he:H3651",
+      "script": "he",
+      "key": "כן",
+      "lemma": "כֵּן",
+      "transliteration": "kên",
+      "pos": "Adverb",
+      "pattern": null,
+      "literal": "adv; adj; 1) right, just, honest, true, veritable; 1a) right, just, honest; 1b) correct; 1c) true, veritable",
+      "core": "right",
+      "assoc": [
+        "right",
+        "forasmuch as",
+        "set upright",
+        "just",
+        "rightly"
+      ],
+      "field": null,
+      "related": [
+        "כּוּן (H3559)"
+      ],
+      "note": "Etymology: from H3559",
+      "rank": 76,
+      "occurrences": 182,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.bg.ac · Strong's H3651",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3651a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #76 (182×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3701": {
+      "id": "he:H3701",
+      "script": "he",
+      "key": "כסף",
+      "lemma": "כֶּסֶף",
+      "transliteration": "keçeph",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "= silver ore, raw silver; silver as bright, shining; silver, as wealth",
+      "core": "silver: money",
+      "assoc": [
+        "silver: money",
+        "silver",
+        "money",
+        "pale"
+      ],
+      "field": null,
+      "related": [
+        "כָּסַף (H3700)"
+      ],
+      "note": "Etymology: from H3700",
+      "rank": 94,
+      "occurrences": 146,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.cm.ab · Strong's H3701",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3701",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #94 (146×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3722": {
+      "id": "he:H3722",
+      "script": "he",
+      "key": "כפר",
+      "lemma": "כָּפַר",
+      "transliteration": "kâphar",
+      "pos": "Verb",
+      "pattern": "Piel / Pual / Hithpael",
+      "literal": "Pi. cover over, pacify, propitiate; cover over, atone for sin, without sacrifice; cover over, atone for sin and persons by legal rites",
+      "core": "to atone",
+      "assoc": [
+        "atone",
+        "cover over",
+        "pacify",
+        "make propitiation",
+        "cover"
+      ],
+      "field": null,
+      "related": [
+        "כֹּפֶר (H3724)",
+        "כִּפֻּרִים (H3725)",
+        "כַּפֹּרֶת (H3727)"
+      ],
+      "note": "Etymology: a primitive root",
+      "rank": 178,
+      "occurrences": 79,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.ct.ac · Strong's H3722",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3722a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #178 (79×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3772": {
+      "id": "he:H3772",
+      "script": "he",
+      "key": "כרת",
+      "lemma": "כָּרַת",
+      "transliteration": "kârath",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Pual / Hiphil / Hophal",
+      "literal": "Qal cut off; cut down; hew, timber",
+      "core": "to cut: cut",
+      "assoc": [
+        "cut: cut",
+        "cut off",
+        "cut down",
+        "hew",
+        "cut"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 198,
+      "occurrences": 69,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.dh.aa · Strong's H3772",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3772",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #198 (69×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    }
+  }
+}

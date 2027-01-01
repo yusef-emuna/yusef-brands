@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "κ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G2521": {
+      "id": "el:G2521",
+      "script": "el",
+      "key": "καθημαι",
+      "lemma": "κάθ-ημαι",
+      "transliteration": "káthēmai",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to sit; be seated",
+      "core": "to sit",
+      "assoc": [
+        "sit",
+        "be seated"
+      ],
+      "field": null,
+      "related": [
+        "LXX: ישׁב",
+        "Strong's G2596"
+      ],
+      "note": "[in LXX chiefly for ישׁב;]",
+      "rank": 182,
+      "occurrences": 44,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κάθ-ημαι (G2521)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2521",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2521",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #182 (44×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2531": {
+      "id": "el:G2531",
+      "script": "el",
+      "key": "καθωσ",
+      "lemma": "καθώς",
+      "transliteration": "kathṓs",
+      "pos": "Conjunction",
+      "pattern": null,
+      "literal": "according as; even as; just as; as",
+      "core": "as/just as",
+      "assoc": [
+        "as",
+        "just as",
+        "according as",
+        "even as"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G2596",
+        "Strong's G5613"
+      ],
+      "note": "Derivation: from G2596 and G5613",
+      "rank": 140,
+      "occurrences": 58,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith καθώς (G2531)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2531",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2531",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #140 (58×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2532": {
+      "id": "el:G2532",
+      "script": "el",
+      "key": "και",
+      "lemma": "καί",
+      "transliteration": "kaí",
+      "pos": "Conjunction",
+      "pattern": null,
+      "literal": "and. Copulative. Connecting single words; in general:, al. mult.; repeated before each of the terms in a series",
+      "core": "and",
+      "assoc": [
+        "and",
+        "and so",
+        "and yet",
+        "then",
+        "and indeed"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: apparently, a primary particle, having a copulative and sometimes also a cumulative force",
+      "rank": 2,
+      "occurrences": 4703,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith καί (G2532)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2532",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2532",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #2 (4703×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2564": {
+      "id": "el:G2564",
+      "script": "el",
+      "key": "καλεω",
+      "lemma": "καλέω",
+      "transliteration": "kaléō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to call, summon: c. acc. pers., seq. ἐκ, (LXX); metaph.,.",
+      "core": "to call: call",
+      "assoc": [
+        "call: call",
+        "call",
+        "summon",
+        "call to one's house",
+        "invite"
+      ],
+      "field": null,
+      "related": [
+        "LXX: קרא",
+        "Strong's G2753"
+      ],
+      "note": "[in LXX chiefly for קרא;]",
+      "rank": 116,
+      "occurrences": 72,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith καλέω (G2564)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2564",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2564",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #116 (72×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2570": {
+      "id": "el:G2570",
+      "script": "el",
+      "key": "καλοσ",
+      "lemma": "καλός",
+      "transliteration": "kalós",
+      "pos": "Adjective",
+      "pattern": "-ή, -όν",
+      "literal": "primarily, of outward form (\"related to... ἀγαθός as the appearance to the essence,\" Cremer, 339), fair, beautiful: λίθοι (EV, goodly),.",
+      "core": "good",
+      "assoc": [
+        "good",
+        "fair",
+        "beautiful",
+        "goodly",
+        "excellent"
+      ],
+      "field": null,
+      "related": [
+        "LXX: טוֹב, טוֹבָה, יָפֶה",
+        "SYN.: v.s. ἀγαθός."
+      ],
+      "note": "[in LXX chiefly for טוֹב, טוֹבָה, also for יָפֶה, etc.;]",
+      "rank": 164,
+      "occurrences": 48,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith καλός (G2570)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2570",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2570",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #164 (48×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2588": {
+      "id": "el:G2588",
+      "script": "el",
+      "key": "καρδια",
+      "lemma": "καρδία",
+      "transliteration": "kardía",
+      "pos": "Noun · Feminine",
+      "pattern": "-ας, ἡ",
+      "literal": "the heart, the bodily organ which is regarded as the seat of life (, al.).",
+      "core": "heart",
+      "assoc": [
+        "heart"
+      ],
+      "field": null,
+      "related": [
+        "LXX: לֵב, לֵבָב"
+      ],
+      "note": "[in LXX chiefly for לֵב, לֵבָב;]",
+      "rank": 141,
+      "occurrences": 58,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith καρδία (G2588)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2588",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2588",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #141 (58×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2590": {
+      "id": "el:G2590",
+      "script": "el",
+      "key": "καρποσ",
+      "lemma": "καρπός",
+      "transliteration": "karpós",
+      "pos": "Noun · Masculine",
+      "pattern": "-οῦ, ὁ",
+      "literal": "fruit: of trees, of vines, of fields, βλαστάνειν, ποιεῖν (cf. Heb. עָשָׂה פְּרִי), διδόναι, φέρειν, ἀποδιδόναι, ὁ κ. τ. κοιλίας (פְּרִי בֶּטֶן,), τ. ὀσφύος (, al.),.",
+      "core": "fruit",
+      "assoc": [
+        "fruit"
+      ],
+      "field": null,
+      "related": [
+        "LXX: פְּרִי",
+        "Strong's G726"
+      ],
+      "note": "[in LXX chiefly for פְּרִי;]",
+      "rank": 183,
+      "occurrences": 44,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith καρπός (G2590)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2590",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2590",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #183 (44×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2596": {
+      "id": "el:G2596",
+      "script": "el",
+      "key": "κατα",
+      "lemma": "κατά",
+      "transliteration": "katá",
+      "pos": "Preposition",
+      "pattern": null,
+      "literal": "down, downwards. C. gen. (WM, § 47, k; Bl., § 42, 2). C. gen. rei, in local sense; down, down from",
+      "core": "according to",
+      "assoc": [
+        "according to",
+        "down",
+        "downwards",
+        "down from",
+        "throughout"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary particle",
+      "rank": 73,
+      "occurrences": 114,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κατά (G2596)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2596",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2596",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #73 (114×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2597": {
+      "id": "el:G2597",
+      "script": "el",
+      "key": "καταβαινω",
+      "lemma": "κατα-βαίνω",
+      "transliteration": "katabaínō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to go or come down, descend. Of persons:, seq. ἀπό, ἐκ, ἐκ τ. οὐρανοῦ, εἰς, ἐπί, c. acc. loc., c. acc. pers., ἐν, πρός, c. acc. pers.,.",
+      "core": "to come/go down",
+      "assoc": [
+        "come",
+        "go down",
+        "go",
+        "come down",
+        "descend"
+      ],
+      "field": null,
+      "related": [
+        "LXX: ירד",
+        "Strong's G2596",
+        "Strong's G939"
+      ],
+      "note": "[in LXX chiefly for ירד;]",
+      "rank": 192,
+      "occurrences": 43,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κατα-βαίνω (G2597)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2597",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2597",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #192 (43×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2889": {
+      "id": "el:G2889",
+      "script": "el",
+      "key": "κοσμοσ",
+      "lemma": "κόσμος",
+      "transliteration": "kósmos",
+      "pos": "Noun · Masculine",
+      "pattern": "-ου, ὁ",
+      "literal": "order (Hom., Plat., al.).",
+      "core": "world",
+      "assoc": [
+        "world",
+        "order",
+        "ornament",
+        "adornment",
+        "universe"
+      ],
+      "field": null,
+      "related": [
+        "LXX: צבא, עֲדִי, כְּלִי",
+        "Strong's G2865"
+      ],
+      "note": "[in LXX:; (צבא); (עֲדִי), (כְּלִי), al., and freq.; al;]",
+      "rank": 91,
+      "occurrences": 94,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κόσμος (G2889)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2889",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2889",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #91 (94×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2962": {
+      "id": "el:G2962",
+      "script": "el",
+      "key": "κυριοσ",
+      "lemma": "κύριος",
+      "transliteration": "kýrios",
+      "pos": "Noun · Masculine",
+      "pattern": "-α, -ον",
+      "literal": "having power; authority; lord; master",
+      "core": "lord: God",
+      "assoc": [
+        "lord: God",
+        "having power",
+        "authority",
+        "lord",
+        "master"
+      ],
+      "field": null,
+      "related": [
+        "LXX: יהוה, אָדוֹן, בַּעַל",
+        "SYN: v.s. δεσπότης."
+      ],
+      "note": "[in LXX (subst.) chiefly for יהוה, also for אָדוֹן, בַּעַל, etc.;]",
+      "rank": 35,
+      "occurrences": 261,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κύριος (G2962)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2962",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2962",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #35 (261×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

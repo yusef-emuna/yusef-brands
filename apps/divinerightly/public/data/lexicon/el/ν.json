@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "ν",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G3498": {
+      "id": "el:G3498",
+      "script": "el",
+      "key": "νεκροσ",
+      "lemma": "νεκρός",
+      "transliteration": "nekrós",
+      "pos": "Adjective",
+      "pattern": "-ά, -όν",
+      "literal": "dead, as adj., prop.:, al.; ὡσεὶ ν., of that which is subject to death,.",
+      "core": "dead",
+      "assoc": [
+        "dead"
+      ],
+      "field": null,
+      "related": [
+        "LXX: מֵת"
+      ],
+      "note": "[in LXX chiefly for מֵת possible misspelling of מָוֶת;]",
+      "rank": 200,
+      "occurrences": 42,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith νεκρός (G3498)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3498",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3498",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #200 (42×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3568": {
+      "id": "el:G3568",
+      "script": "el",
+      "key": "νυν",
+      "lemma": "νῦν",
+      "transliteration": "nŷn",
+      "pos": "Adverb",
+      "pattern": null,
+      "literal": "now; the present; as regards the present; just now; but now",
+      "core": "now",
+      "assoc": [
+        "now",
+        "present",
+        "as regards the present",
+        "just now",
+        "but now"
+      ],
+      "field": null,
+      "related": [
+        "LXX: עַתָּה"
+      ],
+      "note": "[in LXX chiefly for עַתָּה;]",
+      "rank": 170,
+      "occurrences": 47,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith νῦν (G3568)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3568",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3568",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #170 (47×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

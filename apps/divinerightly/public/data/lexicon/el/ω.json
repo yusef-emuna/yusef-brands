@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "ω",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G5602": {
+      "id": "el:G5602",
+      "script": "el",
+      "key": "h:ωδε",
+      "lemma": "ὧδε",
+      "transliteration": "hōde",
+      "pos": "Adverb",
+      "pattern": null,
+      "literal": "prop., of manner, so (Hom., al.).",
+      "core": "here",
+      "assoc": [
+        "here",
+        "so",
+        "hither"
+      ],
+      "field": null,
+      "related": [
+        "LXX: הֲֲלֹם,פֹּה,הִנֶּה",
+        "Strong's G3592"
+      ],
+      "note": "[in LXX for הֲֲלֹם,פֹּה,הִנֶּה, etc.;]",
+      "rank": 179,
+      "occurrences": 45,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ὧδε (G5602)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5602",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5602",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #179 (45×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5610": {
+      "id": "el:G5610",
+      "script": "el",
+      "key": "h:ωρα",
+      "lemma": "ὥρα",
+      "transliteration": "hṓra",
+      "pos": "Noun · Feminine",
+      "pattern": "-ας, ἡ",
+      "literal": "any time or period fixed by nature, esp. a season (Hom., Hdt., Plat., al.).",
+      "core": "hour",
+      "assoc": [
+        "hour",
+        "time",
+        "period",
+        "season",
+        "for a season"
+      ],
+      "field": null,
+      "related": [
+        "LXX: עֵת, שָׁעָה"
+      ],
+      "note": "[in LXX chiefly for עֵת and in Da for שָׁעָה;]",
+      "rank": 110,
+      "occurrences": 76,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ὥρα (G5610)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5610",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5610",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #110 (76×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5613": {
+      "id": "el:G5613",
+      "script": "el",
+      "key": "h:ωσ",
+      "lemma": "ὡς",
+      "transliteration": "hōs",
+      "pos": "Preposition",
+      "pattern": "adverbial form of the relative pron. ὅς, ἥ, ὅ.",
+      "literal": "as, like as, just as, even as; about, nearly; how; as quickly as possible; as, when, since",
+      "core": "as/when",
+      "assoc": [
+        "as",
+        "when",
+        "like as",
+        "just as",
+        "even as"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G3739"
+      ],
+      "note": "Derivation: probably adverb of comparative from G3739",
+      "rank": 60,
+      "occurrences": 133,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ὡς (G5613)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5613",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5613",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #60 (133×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}
