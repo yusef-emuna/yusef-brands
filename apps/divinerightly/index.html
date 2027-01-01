@@ -1660,6 +1660,7 @@
         },
         normalizeArabicMatch(str) {
           return String(str || '')
+            .replace(/ء[\u064B-\u065F\u0670]*ا/g, 'ا')
             .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u06E5\u06E6]/g, '')
             .replace(/[ٱأإآؤئء]/g, 'ا')
             .replace(/ى/g, 'ي')
@@ -1708,201 +1709,419 @@
           this._rootIndexCount = Object.keys(roots).length;
           return map;
         },
+        // Strict exact root-sequence match only: never substitute consonants with weak letters
+        // and never expand a 2-letter skeleton without verified shadda gemination.
         matchCuratedRoot(candidate) {
           if (!candidate) return null;
           const idx = this._getNormalizedRootIndex();
           const n = this.normalizeArabicMatch(candidate);
-          if (!n) return null;
-          if (idx.has(n)) return idx.get(n);
-          // Weak-letter & geminate alternatives (e.g. قال -> قول, هدي -> هدو, رب -> ربب)
-          if (n.length === 3) {
-            const alts = [
-              n[0] + 'و' + n[2],
-              n[0] + 'ي' + n[2],
-              n[0] + n[1] + 'و',
-              n[0] + n[1] + 'ي',
-              n[0] + n[1] + 'ا',
-              'و' + n.slice(1),
-              'ا' + n.slice(1)
-            ];
-            for (const a of alts) {
-              if (idx.has(a)) return idx.get(a);
-            }
+          if (!n || n.length < 3) return null;
+          return idx.has(n) ? idx.get(n) : null;
+        },
+        // Expand a 2-letter stem into a geminate triliteral (C1 C2 C2) ONLY when the raw Uthmani
+        // word explicitly carries a shadda (U+0651) on C2 (e.g., رَبِّ -> ربب, صُمٌّ -> صمم).
+        expandShaddaGeminate(rawWord, stem) {
+          if (!rawWord || !stem || stem.length !== 2) return null;
+          const chars = Array.from(String(rawWord));
+          const baseIdx = [];
+          for (let i = 0; i < chars.length; i++) {
+            const norm = this.normalizeArabicMatch(chars[i]);
+            if (norm) baseIdx.push({ ch: norm, pos: i });
           }
-          if (n.length === 2) {
-            const alts = [
-              n[0] + n[1] + n[1],
-              n[0] + 'و' + n[1],
-              n[0] + 'ي' + n[1],
-              n[0] + n[1] + 'و',
-              n[0] + n[1] + 'ي',
-              'و' + n,
-              'ا' + n
-            ];
-            for (const a of alts) {
-              if (idx.has(a)) return idx.get(a);
+          for (let i = 0; i + 1 < baseIdx.length; i++) {
+            if (baseIdx[i].ch === stem[0] && baseIdx[i + 1].ch === stem[1]) {
+              const start = baseIdx[i + 1].pos + 1;
+              const end = (i + 2 < baseIdx.length) ? baseIdx[i + 2].pos : chars.length;
+              const marks = chars.slice(start, end).join('');
+              if (marks.includes('\u0651')) {
+                return stem[0] + stem[1] + stem[1];
+              }
             }
           }
           return null;
         },
+        // Diacritic-aware homograph & compound function-word resolver so particles never
+        // collide with unrelated triliteral roots (e.g., أَلَا vs إِلَّا, أَمْ vs أُمّ, فَهُمْ vs فَهْم, لَهُ vs أ ل ه).
+        resolveArabicParticle(rawWord, normRaw) {
+          const particles = Sanctuary.ARABIC_PARTICLES || {};
+          const raw = String(rawWord || '').trim();
+          if (!normRaw) return null;
+
+          // Disambiguate أَلَا (Unquestionably/Lo!) vs إِلَّا (Except)
+          if (normRaw === 'الا') {
+            const hasShaddaOnLam = /ل[^\u0621-\u064A]*\u0651/.test(raw);
+            if (raw.startsWith('أ') && !hasShaddaOnLam) {
+              return {
+                role: 'Attention Particle',
+                literal: 'Opening alert particle (a-lā): “Unquestionably / Lo! / Pay heed.”',
+                assoc: ['attention', 'unquestionably', 'pay heed'],
+                core: 'Unquestionably / Lo! / Surely.',
+                field: 'Emphasis & Attention',
+                note: 'Distinct from illā (إِلَّا, “except”); introduces an emphatic statement in Quranic discourse.'
+              };
+            }
+            return particles['الا'] || null;
+          }
+
+          // Disambiguate أَمْ (or) vs أُمّ (mother, root أ م م)
+          if (normRaw === 'ام') {
+            const hasShaddaOnMim = /م[^\u0621-\u064A]*\u0651/.test(raw);
+            const hasDammaOnAlif = /[أا][^\u0621-\u064A]*\u064F/.test(raw);
+            if (!hasShaddaOnMim && !hasDammaOnAlif) {
+              return {
+                role: 'Interrogative / Disjunctive Conjunction',
+                literal: 'Alternative conjunction (am): “or (in a question or choice).”',
+                assoc: ['or', 'alternative', 'whether'],
+                core: 'Or / whether.',
+                field: 'Conjunction & Choice',
+                note: 'Distinct from umm (أُمّ, root أ م م, “mother”).'
+              };
+            }
+            return null;
+          }
+
+          // Disambiguate فَهُمْ (fa- + hum, "so they") vs فَهِمَ (root ف ه م, "understood")
+          if (normRaw === 'فهم' && (/ه[^\u0621-\u064A]*\u064F/.test(raw) || /م[^\u0621-\u064A]*\u0652/.test(raw))) {
+            return {
+              role: 'Conjunction + Detached Pronoun (3m Pl.)',
+              literal: 'Conjunction fa- (“so / thus”) + hum (“they”): “so they / therefore they.”',
+              assoc: ['so they', 'therefore', 'pronoun'],
+              core: 'So they / thus they.',
+              field: 'Pronoun & Sequence',
+              note: 'Compound of fa- + hum; distinct from the verb fahima (فَهِمَ, “to understand”).'
+            };
+          }
+
+          if (particles[normRaw]) return particles[normRaw];
+
+          // Exact compound particles/prepositions + attached pronouns (never misrouted to roots)
+          const compoundMap = {
+            'له': ['Preposition + Pronoun (3ms)', 'Preposition li- (“for/to”) + -hu (“him/it”).', 'For him / to him / to it.'],
+            'لها': ['Preposition + Pronoun (3fs)', 'Preposition li- (“for/to”) + -hā (“her/it”).', 'For her / to her / to it.'],
+            'لهم': ['Preposition + Pronoun (3mp)', 'Preposition li- (“for/to”) + -hum (“them”).', 'For them / to them.'],
+            'ولهم': ['Conjunction + Prep. + Pronoun', 'Wa- (“and”) + li- (“for/to”) + -hum (“them”).', 'And for them / and they shall have.'],
+            'فلهم': ['Conjunction + Prep. + Pronoun', 'Fa- (“so”) + li- (“for/to”) + -hum (“them”).', 'So for them / then they shall have.'],
+            'لك': ['Preposition + Pronoun (2s)', 'Preposition li- (“for/to”) + -ka (“you”).', 'For you / to you.'],
+            'لكم': ['Preposition + Pronoun (2mp)', 'Preposition li- (“for/to”) + -kum (“you all”).', 'For you (pl.) / to you.'],
+            'لنا': ['Preposition + Pronoun (1p)', 'Preposition li- (“for/to”) + -nā (“us”).', 'For us / to us.'],
+            'لي': ['Preposition + Pronoun (1s)', 'Preposition li- (“for/to”) + -ī (“me”).', 'For me / to me.'],
+            'فيه': ['Preposition + Pronoun (3ms)', 'Preposition fī (“in”) + -hi (“it/him”).', 'In it / therein.'],
+            'فيها': ['Preposition + Pronoun (3fs)', 'Preposition fī (“in”) + -hā (“it/her”).', 'In it / therein.'],
+            'فيهم': ['Preposition + Pronoun (3mp)', 'Preposition fī (“in”) + -hum (“them”).', 'Among them / in them.'],
+            'فيكم': ['Preposition + Pronoun (2mp)', 'Preposition fī (“in”) + -kum (“you all”).', 'Among you / in you.'],
+            'به': ['Preposition + Pronoun (3ms)', 'Preposition bi- (“in/by/with”) + -hi (“it/him”).', 'In it / with it / by Him.'],
+            'بها': ['Preposition + Pronoun (3fs)', 'Preposition bi- (“in/by/with”) + -hā (“it/her”).', 'With it / by it.'],
+            'بهم': ['Preposition + Pronoun (3mp)', 'Preposition bi- (“in/by/with”) + -hum (“them”).', 'With them / against them.'],
+            'بك': ['Preposition + Pronoun (2s)', 'Preposition bi- (“in/by/with”) + -ka (“you”).', 'With you / by you.'],
+            'بكم': null, // Disambiguated below (بِكُمْ "with you" vs بُكْمٌ "mute")
+            'بنا': ['Preposition + Pronoun (1p)', 'Preposition bi- (“in/by/with”) + -nā (“us”).', 'With us / by us.'],
+            'لفي': ['Emphatic Particle + Preposition', 'Emphatic la- (“surely/indeed”) + fī (“in”).', 'Surely in / indeed in.'],
+            'اليك': ['Preposition + Pronoun (2s)', 'Preposition ilā (“to/toward”) + -ka (“you”).', 'To you / unto you.'],
+            'اليكم': ['Preposition + Pronoun (2mp)', 'Preposition ilā (“to/toward”) + -kum (“you all”).', 'To you (pl.).'],
+            'اليه': ['Preposition + Pronoun (3ms)', 'Preposition ilā (“to/toward”) + -hi (“him/it”).', 'To him / unto Him.'],
+            'اليها': ['Preposition + Pronoun (3fs)', 'Preposition ilā (“to/toward”) + -hā (“her/it”).', 'To her / to it.'],
+            'اليهم': ['Preposition + Pronoun (3mp)', 'Preposition ilā (“to/toward”) + -hum (“them”).', 'To them / toward them.'],
+            'الينا': ['Preposition + Pronoun (1p)', 'Preposition ilā (“to/toward”) + -nā (“us”).', 'To us / unto Us.'],
+            'ومن': ['Conjunction + Preposition/Pronoun', 'Wa- (“and”) + min (“from/among”) or man (“whoever”).', 'And from / and among / and whoever.'],
+            'فمن': ['Conjunction + Preposition/Pronoun', 'Fa- (“so/then”) + min (“from”) or man (“whoever”).', 'So whoever / then from.'],
+            'مما': ['Preposition + Relative Pronoun', 'Min (“from/of”) assimilated with mā (“what/that which”).', 'From what / out of that which.'],
+            'ومما': ['Conjunction + Prep. + Relative', 'Wa- (“and”) + min (“from”) + mā (“what”).', 'And out of what / and from that which.'],
+            'منه': ['Preposition + Pronoun (3ms)', 'Min (“from/of”) + -hu (“him/it”).', 'From him / from it.'],
+            'منها': ['Preposition + Pronoun (3fs)', 'Min (“from/of”) + -hā (“her/it”).', 'From it / thereof.'],
+            'منهم': ['Preposition + Pronoun (3mp)', 'Min (“from/of”) + -hum (“them”).', 'From them / among them.'],
+            'منكم': ['Preposition + Pronoun (2mp)', 'Min (“from/of”) + -kum (“you all”).', 'From you / among you.'],
+            'منا': ['Preposition + Pronoun (1p)', 'Min (“from/of”) + -nā (“us”).', 'From us / among us.'],
+            'ولم': ['Conjunction + Past Negation', 'Wa- (“and”) + lam (“did not”).', 'And did not / nor did.'],
+            'فلم': ['Conjunction + Past Negation', 'Fa- (“so/then”) + lam (“did not”).', 'So did not / then did not.'],
+            'الم': ['Interrogative + Past Negation', 'A- (“have/did…?”) + lam (“not”).', 'Did not…? / Have not…?'],
+            'لو': ['Conditional Particle', 'Counterfactual conditional particle (law): “if / were it that.”', 'If (hypothetical).'],
+            'ولو': ['Conjunction + Conditional Particle', 'Wa- (“and”) + law (“if/even if”).', 'And if / even if.'],
+            'فلو': ['Conjunction + Conditional Particle', 'Fa- (“so”) + law (“if”).', 'So if / then if.'],
+            'او': ['Disjunctive Conjunction', 'Coordinating conjunction (aw): “or.”', 'Or.'],
+            'لكن': ['Adversative Conjunction', 'Adversative particle (lākin): “but / however.”', 'But / however.'],
+            'ولكن': ['Conjunction + Adversative Particle', 'Wa- (“and”) + lākin (“but / however”).', 'And yet / but / however.'],
+            'انما': ['Restrictive Particle', 'Emphatic inna (“indeed”) + restrictive mā: “only / indeed only.”', 'Only / solely / indeed only.'],
+            'وانما': ['Conjunction + Restrictive Particle', 'Wa- (“and”) + innamā (“only”).', 'And only.'],
+            'فانما': ['Conjunction + Restrictive Particle', 'Fa- (“so”) + innamā (“only”).', 'Then only / so only.'],
+            'اولائك': ['Distal Demonstrative Pronoun (Pl.)', 'Plural distal demonstrative (ulāʾika): “those.”', 'Those.'],
+            'واولائك': ['Conjunction + Demonstrative (Pl.)', 'Wa- (“and”) + ulāʾika (“those”).', 'And those.'],
+            'اولااك': ['Distal Demonstrative Pronoun (Pl.)', 'Plural distal demonstrative (ulāʾika): “those.”', 'Those.'],
+            'واولااك': ['Conjunction + Demonstrative (Pl.)', 'Wa- (“and”) + ulāʾika (“those”).', 'And those.'],
+            'اولاك': ['Distal Demonstrative Pronoun (Pl.)', 'Plural distal demonstrative (ulāʾika): “those.”', 'Those.'],
+            'واولاك': ['Conjunction + Demonstrative (Pl.)', 'Wa- (“and”) + ulāʾika (“those”).', 'And those.'],
+            'اوليك': ['Distal Demonstrative Pronoun (Pl.)', 'Plural distal demonstrative (ulāʾika): “those.”', 'Those.'],
+            'واوليك': ['Conjunction + Demonstrative (Pl.)', 'Wa- (“and”) + ulāʾika (“those”).', 'And those.'],
+            'والذين': ['Conjunction + Relative Pronoun (Pl.)', 'Wa- (“and”) + alladhīna (“those who”).', 'And those who.'],
+            'فالذين': ['Conjunction + Relative Pronoun (Pl.)', 'Fa- (“so”) + alladhīna (“those who”).', 'So those who.'],
+            'للذين': ['Preposition + Relative Pronoun (Pl.)', 'Li- (“for/to”) + alladhīna (“those who”).', 'For those who.'],
+            'والذي': ['Conjunction + Relative Pronoun (Sg.)', 'Wa- (“and”) + alladhī (“the one who”).', 'And the one who.'],
+            'وما': ['Conjunction + Relative/Neg. Particle', 'Wa- (“and”) + mā (“what / not”).', 'And what / and not.'],
+            'فما': ['Conjunction + Relative/Neg. Particle', 'Fa- (“so/then”) + mā (“what / not”).', 'So what / and not.'],
+            'بما': ['Preposition + Relative Particle', 'Bi- (“in/by/with”) + mā (“what/that which”).', 'In what / by what / because of what.'],
+            'كما': ['Preposition + Relative Particle', 'Ka- (“like/as”) + mā (“what/as”).', 'Just as / like what.'],
+            'لما': ['Temporal / Negation Particle', 'Temporal conjunction (lammā): “when / once.”', 'When / once.'],
+            'فلما': ['Conjunction + Temporal Particle', 'Fa- (“so/then”) + lammā (“when”).', 'So when / then when.'],
+            'ولما': ['Conjunction + Temporal Particle', 'Wa- (“and”) + lammā (“when / not yet”).', 'And when / and not yet.'],
+            'كلما': ['Temporal / Distributive Compound', 'Kulla (“every”) + mā (“whenever”): “whenever / every time.”', 'Whenever / every time.'],
+            'واذا': ['Conjunction + Temporal Particle', 'Wa- (“and”) + idhā (“when / whenever”).', 'And when / and whenever.'],
+            'فاذا': ['Conjunction + Temporal Particle', 'Fa- (“so/then”) + idhā (“when / behold”).', 'Then when / behold.'],
+            'وهم': ['Conjunction + Pronoun (3mp)', 'Wa- (“and”) + hum (“they”).', 'And they / while they.'],
+            'وهو': ['Conjunction + Pronoun (3ms)', 'Wa- (“and”) + huwa (“He/he/it”).', 'And He / and it.'],
+            'فهو': ['Conjunction + Pronoun (3ms)', 'Fa- (“so”) + huwa (“He/he/it”).', 'So he / then it is.'],
+            'انهم': ['Emphatic Particle + Pronoun (3mp)', 'Inna (“indeed”) + -hum (“they”).', 'Indeed they.'],
+            'انكم': ['Emphatic Particle + Pronoun (2mp)', 'Inna (“indeed”) + -kum (“you all”).', 'Indeed you (pl.).'],
+            'اني': ['Emphatic Particle + Pronoun (1s)', 'Inna (“indeed”) + -ī (“I”).', 'Indeed I.'],
+            'وان': ['Conjunction + Particle', 'Wa- (“and”) + inna/in/an (“indeed / if / that”).', 'And indeed / and if.'],
+            'فان': ['Conjunction + Particle', 'Fa- (“so/then”) + inna/in (“indeed / if”).', 'So indeed / then if.'],
+            'وعلي': ['Conjunction + Preposition', 'Wa- (“and”) + ʿalā (“upon/over”).', 'And upon / and over.'],
+            'معكم': ['Preposition + Pronoun (2mp)', 'Maʿa (“with”) + -kum (“you all”).', 'With you (pl.).'],
+            'معهم': ['Preposition + Pronoun (3mp)', 'Maʿa (“with”) + -hum (“them”).', 'With them.'],
+            'معه': ['Preposition + Pronoun (3ms)', 'Maʿa (“with”) + -hu (“him”).', 'With him.'],
+            'عنه': ['Preposition + Pronoun (3ms)', 'ʿAn (“from/about”) + -hu (“him/it”).', 'From him / about it.'],
+            'عنهم': ['Preposition + Pronoun (3mp)', 'ʿAn (“from/about”) + -hum (“them”).', 'From them / about them.'],
+            'عنكم': ['Preposition + Pronoun (2mp)', 'ʿAn (“from/about”) + -kum (“you all”).', 'From you (pl.).']
+          };
+          // Disambiguate بِكُمْ (with you pl.) vs بُكْمٌ (mute, root ب ك م)
+          if (normRaw === 'بكم') {
+            if (/ب[^\u0621-\u064A]*\u064F/.test(raw) || /ك[^\u0621-\u064A]*\u0652/.test(raw)) return null;
+            return { role: 'Preposition + Pronoun (2mp)', literal: 'Preposition bi- (“in/by/with”) + -kum (“you all”).', assoc: [], core: 'With you (pl.).', field: 'Function Word / Compound', note: '' };
+          }
+          // Handle Al-Baqarah 2:1 Muqatta'at (الٓمٓ) distinctly from interrogative أَلَمْ
+          if (normRaw === 'الم' && (raw.includes('\u0653') || !raw.includes('أ'))) {
+            return {
+              role: 'Muqaṭṭaʿāt (Disjoined Quranic Letters)',
+              literal: 'Opening disjoined letters (Alif-Lām-Mīm); classical exegesis notes their ultimate meaning belongs to God alone.',
+              assoc: ['opening letters', 'muqattaʿāt', 'revelation'],
+              core: 'Alif-Lām-Mīm (disjoined opening letters).',
+              field: 'Quranic Opening Letters',
+              note: 'Recited by individual letter names; not a triliteral verb or noun root.'
+            };
+          }
+          if (compoundMap[normRaw]) {
+            const [role, literal, core] = compoundMap[normRaw];
+            return { role, literal, assoc: [], core, field: 'Function Word / Compound', note: '' };
+          }
+          return null;
+        },
+        _getNormalizedOverrides() {
+          const rawOverrides = Sanctuary.ARABIC_WORD_ROOT_OVERRIDES || {};
+          const keys = Object.keys(rawOverrides);
+          if (this._overrideIndexCache && this._overrideIndexCount === keys.length) {
+            return this._overrideIndexCache;
+          }
+          const out = Object.create(null);
+          for (const k of keys) {
+            out[k] = rawOverrides[k];
+            const nk = this.normalizeArabicMatch(k);
+            if (nk && !out[nk]) out[nk] = rawOverrides[k];
+          }
+          this._overrideIndexCache = out;
+          this._overrideIndexCount = keys.length;
+          return out;
+        },
         analyzeArabicWord(rawWord, glossHint) {
-          const clean = this.stripArabicDiacritics(rawWord).replace(/[^\u0621-\u064A]/g, '');
-          const normRaw = this.normalizeArabicMatch(rawWord);
-          if (!clean) return { root: '—', matchedRootKey: null, pos: 'Arabic Token', prefixes: [], suffixes: [], prefixItems: [], suffixItems: [], stem: '', pattern: null, note: '' };
+          const rawStr = String(rawWord || '').trim();
+          // Pause/waqf-only signs (ۖ ۗ ۛ ۚ ۙ ۘ ۜ)
+          if (rawStr && /^[\u06D6-\u06ED\s]+$/.test(rawStr)) {
+            return { isWaqf: true, root: '—', matchedRootKey: null, verifiedOverrideRoot: null, pos: 'Quranic Pause Mark (Waqf)', prefixes: [], suffixes: [], prefixItems: [], suffixItems: [], stem: '', pattern: null, note: '' };
+          }
+          const clean = this.stripArabicDiacritics(rawStr).replace(/[^\u0621-\u064A]/g, '');
+          const normRaw = this.normalizeArabicMatch(rawStr);
+          if (!clean || !normRaw) {
+            return { root: '—', matchedRootKey: null, verifiedOverrideRoot: null, pos: 'Arabic Token', prefixes: [], suffixes: [], prefixItems: [], suffixItems: [], stem: '', pattern: null, note: '' };
+          }
 
           const prefixItems = [];
           const suffixItems = [];
-          let stem = normRaw;
+          const overrides = this._getNormalizedOverrides();
+          const roots = Sanctuary.ARABIC_ROOTS || {};
 
           const prefixRules = [
-            ['وال', 'wa- + al-', 'and + the', 'binding alongside the known'],
-            ['فال', 'fa- + al-', 'so/then + the', 'immediately pointing to the known'],
-            ['بال', 'bi- + al-', 'in/by/with + the', 'clinging through / resting in the known'],
+            ['وبال', 'wa- + bi- + al-', 'and + with + the', 'and by means of the known'],
+            ['وال', 'wa- + al-', 'and + the', 'joining alongside the known'],
+            ['فال', 'fa- + al-', 'so/then + the', 'following with the known'],
+            ['بال', 'bi- + al-', 'in/by/with + the', 'by means of the known'],
             ['كال', 'ka- + al-', 'like + the', 'likening to the known'],
-            ['لل', 'li- + al-', 'for/to + the', 'directed toward / belonging to the known'],
+            ['ولل', 'wa- + li- + al-', 'and + for/to + the', 'and for the known'],
+            ['لل', 'li- + al-', 'for/to + the', 'directed toward the known'],
             ['ول', 'wa- + li-', 'and + for/to', 'and directed toward'],
             ['فل', 'fa- + li-', 'so + for/to', 'therefore directed toward'],
             ['وب', 'wa- + bi-', 'and + with/in', 'and carried by means of'],
-            ['وس', 'wa- + sa-', 'and + will', 'and surely moving ahead into'],
-            ['ال', 'al-', 'the', 'marking the specific, known entity'],
-            ['و', 'wa-', 'and', 'joining alongside in partnership'],
-            ['ف', 'fa-', 'so / then', 'following immediately as fruit/result'],
-            ['ب', 'bi-', 'in / with / by', 'entering, adhering to, or acting through'],
-            ['ل', 'li-', 'for / to', 'aimed toward or rightfully belonging to'],
-            ['ك', 'ka-', 'like / as', 'mirroring the likeness of'],
-            ['س', 'sa-', 'will (near future)', 'about to unfold ahead']
+            ['وس', 'wa- + sa-', 'and + will', 'and soon moving ahead'],
+            ['ال', 'al-', 'the', 'marking the definite entity'],
+            ['و', 'wa-', 'and', 'joining alongside'],
+            ['ف', 'fa-', 'so / then', 'following immediately'],
+            ['ب', 'bi-', 'in / with / by', 'through or with'],
+            ['ل', 'li-', 'for / to', 'directed toward'],
+            ['ك', 'ka-', 'like / as', 'likening to'],
+            ['س', 'sa-', 'will (near future)', 'about to unfold']
           ];
           const suffixRules = [
             ['كمو', '-kumū', 'you (pl.)', 'reaching toward all of you'],
             ['هما', '-humā', 'their / both of them', 'belonging to the pair'],
             ['تكم', '-takum', 'you (did) to you', 'from action turning toward you all'],
-            ['كم', '-kum', 'your / you (pl.)', 'addressed directly to all of you'],
-            ['هم', '-hum', 'their / them', 'belonging to / resting upon them'],
+            ['كم', '-kum', 'your / you (pl.)', 'addressed to all of you'],
+            ['هم', '-hum', 'their / them', 'belonging to them'],
             ['هن', '-hunna', 'their / them (fem.)', 'belonging to them (fem.)'],
-            ['نا', '-nā', 'our / us', 'belonging to us together'],
+            ['نا', '-nā', 'our / us', 'belonging to us'],
             ['ها', '-hā', 'her / its', 'belonging to her / it'],
             ['وا', '-ū', 'they (pl. verb)', 'carried out by a plural group'],
-            ['ون', '-ūn', 'plural (nom.)', 'a community characterized by'],
-            ['ين', '-īn', 'plural (gen./acc.)', 'those abiding in / marked by'],
-            ['ان', '-ān', 'dual / intensive', 'twin pairing or overflowing fullness'],
-            ['ات', '-āt', 'fem. plural', 'manifold instances of'],
-            ['تم', '-tum', 'you all (did)', 'completed by you all'],
-            ['ت', '-ta/-ti', 'you / fem.', 'marked by singular address or completion'],
-            ['ه', '-hu', 'his / him / it', 'returning back to him / it'],
-            ['ك', '-ka', 'your / you', 'intimately turned toward you'],
-            ['ي', '-ī', 'my / me', 'anchored within myself']
+            ['ون', '-ūn', 'plural (nom.)', 'plural nominal/verbal ending'],
+            ['ين', '-īn', 'plural (gen./acc.)', 'plural oblique ending'],
+            ['ان', '-ān', 'dual / intensive', 'dual or intensive ending'],
+            ['ات', '-āt', 'fem. plural', 'feminine plural ending'],
+            ['تم', '-tum', 'you all (did)', '2nd person plural past'],
+            ['ت', '-ta/-ti', 'you / fem.', 'singular subject or feminine marker'],
+            ['ه', '-hu', 'his / him / it / fem.', '3ms pronoun or tāʾ marbūṭah'],
+            ['ك', '-ka', 'your / you', '2nd person singular pronoun'],
+            ['ي', '-ī', 'my / me', '1st person singular pronoun']
           ];
 
-          // Direct check on full normalized token for irregular/Quranic forms first
-          const overrides = Sanctuary.ARABIC_WORD_ROOT_OVERRIDES || {};
-          let matchedRootKey = overrides[normRaw] || null;
-
-          // Strip prefix only if not already a short root word or known particle
-          const particles = Sanctuary.ARABIC_PARTICLES || {};
-          if (!matchedRootKey && !particles[normRaw]) {
-            for (const [p, form, shortLbl, lit] of prefixRules) {
-              if (stem.startsWith(p) && stem.length - p.length >= 2) {
-                if (p.length === 1 && p !== 'و' && p !== 'ف' && p !== 'ب' && p !== 'ل' && p !== 'ك' && p !== 'س') continue;
-                // Avoid stripping leading root consonant on common 3-letter words already in lexicon
-                if (stem.length === 3 && this.matchCuratedRoot(stem)) break;
-                prefixItems.push({ raw: p, form, label: shortLbl, lit });
-                stem = stem.slice(p.length);
-                break;
+          // Helper: strict pattern extraction preserving ALL 3 root radicals (zero weak-letter deletion from 3-letter stems)
+          const extractExactFromStem = (candStem) => {
+            if (!candStem) return null;
+            if (overrides[candStem]) return overrides[candStem];
+            const exact = this.matchCuratedRoot(candStem);
+            if (exact) return exact;
+            // Shadda-aware geminate expansion (ONLY if raw word carries shadda on radical 2)
+            if (candStem.length === 2) {
+              const gem = this.expandShaddaGeminate(rawStr, candStem);
+              if (gem) {
+                if (overrides[gem]) return overrides[gem];
+                const gemHit = this.matchCuratedRoot(gem);
+                if (gemHit) return gemHit;
               }
+              return null;
             }
-          }
-          if (!matchedRootKey && !particles[normRaw]) {
+            const cands = [];
+            const add = (c) => { if (c && c.length >= 3 && c.length <= 4 && !cands.includes(c)) cands.push(c); };
+            const baseList = [candStem];
+            if (candStem.length >= 4 && candStem.endsWith('ه')) {
+              const noTa = candStem.slice(0, -1);
+              baseList.push(noTa);
+              add(noTa);
+            }
+            for (const s of baseList) {
+              // Form X: مست/است/نست/يست/تست + C1 C2 C3 (len 6)
+              if (s.length === 6 && /^(مست|است|نست|يست|تست)/.test(s)) add(s.slice(3));
+              // Form VI: مت C1 ا C2 C3 (len 6) / ت C1 ا C2 C3 (len 5)
+              if (s.length === 6 && s.startsWith('مت') && s[3] === 'ا') add(s[2] + s[4] + s[5]);
+              if (s.length === 5 && s[0] === 'ت' && s[2] === 'ا') add(s[1] + s[3] + s[4]);
+              // Form V / VII: مت/ان + C1 C2 C3 (len 5)
+              if (s.length === 5 && (s.startsWith('مت') || s.startsWith('ان'))) add(s.slice(2));
+              // Form VIII: [ماتين] + C1 ت C2 C3 (len 5)
+              if (s.length === 5 && /^[ماتين]/.test(s) && s[2] === 'ت') add(s[1] + s[3] + s[4]);
+              // Form I passive participle: م C1 C2 و C3 (len 5)
+              if (s.length === 5 && s[0] === 'م' && s[3] === 'و') add(s[1] + s[2] + s[4]);
+              // Form II verbal noun: ت C1 C2 ي C3 (len 5)
+              if (s.length === 5 && s[0] === 'ت' && s[3] === 'ي') add(s[1] + s[2] + s[4]);
+              // Form IV verbal noun / broken plural أفعال: ا C1 C2 ا C3 (len 5)
+              if (s.length === 5 && s[0] === 'ا' && s[3] === 'ا') add(s[1] + s[2] + s[4]);
+              // Form III imperfect / participle: [ميتن] C1 ا C2 C3 (len 5)
+              if (s.length === 5 && /^[ميتن]/.test(s) && s[2] === 'ا') add(s[1] + s[3] + s[4]);
+              // Form with -ان suffix (فعلان len 5)
+              if (s.length === 5 && s.endsWith('ان')) add(s.slice(0, 3));
+              // Form IV / imperfect / noun-of-place: [اينتم] + C1 C2 C3 (len 4)
+              if (s.length === 4 && /^[اينتم]/.test(s)) add(s.slice(1));
+              // Form I active participle: C1 ا C2 C3 (len 4)
+              if (s.length === 4 && s[1] === 'ا') add(s[0] + s[2] + s[3]);
+              // Intensive / verbal noun / broken plural: C1 C2 [اوي] C3 (len 4 ONLY — never 3!)
+              if (s.length === 4 && (s[2] === 'ا' || s[2] === 'و' || s[2] === 'ي')) add(s[0] + s[1] + s[3]);
+            }
+            for (const c of cands) {
+              if (overrides[c]) return overrides[c];
+              const hit = this.matchCuratedRoot(c);
+              if (hit) return hit;
+            }
+            return null;
+          };
+
+          // Strip indefinite accusative tanwin alif (اً / ًۭا) only when raw token carries tanwin fathah + trailing alif
+          const hasTanwinAlif = /\u064B[^\u0621-\u064A]*ا$/.test(rawStr);
+          const baseNorm = (hasTanwinAlif && normRaw.length >= 4 && normRaw.endsWith('ا'))
+            ? normRaw.slice(0, -1)
+            : normRaw;
+
+          const particleInfo = this.resolveArabicParticle(rawStr, normRaw);
+
+          // Step 1: Direct check on full normalized token (and tanwin-stripped form) for exact overrides / curated roots
+          let resolvedKey = (!particleInfo)
+            ? (overrides[normRaw] || overrides[baseNorm] || this.matchCuratedRoot(baseNorm) || null)
+            : null;
+          let stem = baseNorm;
+
+          // Step 2: Try stripping ONLY inflectional suffixes BEFORE any 1-letter prefix stripping
+          // (protects words starting with root letters ك/س/ب/ف/ل/و such as كفروا -> كفر, سمعهم -> سمع)
+          if (!resolvedKey && !particleInfo) {
+            let suffOnlyStem = baseNorm;
+            const suffOnlyItems = [];
             for (const [s, form, shortLbl, lit] of suffixRules) {
-              if (stem.endsWith(s) && stem.length - s.length >= 2) {
-                // Avoid stripping weak final radical on a 3-letter curated root
-                if (stem.length === 3 && s.length === 1 && (this.matchCuratedRoot(stem) || overrides[stem])) break;
-                suffixItems.push({ raw: s, form, label: shortLbl, lit });
-                stem = stem.slice(0, stem.length - s.length);
+              if (suffOnlyStem.endsWith(s) && suffOnlyStem.length - s.length >= 3) {
+                suffOnlyItems.push({ raw: s, form, label: shortLbl, lit });
+                suffOnlyStem = suffOnlyStem.slice(0, suffOnlyStem.length - s.length);
                 break;
               }
             }
-          }
-
-          if (!matchedRootKey) {
-            matchedRootKey = overrides[stem] || this.matchCuratedRoot(stem);
-          }
-
-          // Try stripping verb/noun derivational affixes against curated roots
-          const candidateStems = [];
-          const pushCand = (c) => { if (c && c.length >= 2 && c.length <= 4 && !candidateStems.includes(c)) candidateStems.push(c); };
-          pushCand(stem);
-          if (stem.startsWith('مست')) pushCand(stem.slice(3));
-          if (stem.startsWith('است')) pushCand(stem.slice(3));
-          if (stem.startsWith('نست')) pushCand(stem.slice(3));
-          if (stem.startsWith('يست')) pushCand(stem.slice(3));
-          if (stem.startsWith('تست')) pushCand(stem.slice(3));
-          if (stem.startsWith('مت')) pushCand(stem.slice(2));
-          if (stem.startsWith('ان') && stem.length >= 5) pushCand(stem.slice(2));
-          if (/^[ينتام]/.test(stem) && stem.length >= 4) pushCand(stem.slice(1));
-          if (stem.length >= 4 && stem[1] === 'ت') pushCand(stem[0] + stem.slice(2));
-          if (stem.length >= 4 && stem[2] === 'ا') pushCand(stem.slice(0, 2) + stem.slice(3));
-          if (stem.length >= 4 && stem[1] === 'ا') pushCand(stem[0] + stem.slice(2));
-          if (stem.endsWith('ه') && stem.length >= 4) pushCand(stem.slice(0, -1));
-          // Strip internal long vowels (ا و ي) for participle/intensive forms
-          const noLongs = stem.replace(/^[منيتا]/, '').replace(/[اوي]/g, '');
-          pushCand(noLongs);
-          const coreNoLongs = stem.replace(/[اوي]/g, '');
-          pushCand(coreNoLongs);
-          if (stem.length === 4 && (stem[2] === 'و' || stem[2] === 'ي' || stem[2] === 'ا')) {
-            pushCand(stem[0] + stem[1] + stem[3]);
-          }
-          if (stem.length === 5 && stem[0] === 'م' && stem[3] === 'و') {
-            pushCand(stem[1] + stem[2] + stem[4]);
-          }
-          if (stem.length === 5 && stem[0] === 'ت' && stem[2] === 'ا') {
-            pushCand(stem[1] + stem[3] + stem[4]);
-          }
-          if (stem.length === 4 && stem[0] === 'ت') {
-            pushCand(stem.slice(1));
-          }
-          if (stem.length >= 4 && stem.endsWith('ن')) {
-            pushCand(stem.slice(0, -1));
-            pushCand(stem.slice(0, -1).replace(/[اوي]$/, ''));
-          }
-
-          if (!matchedRootKey) {
-            for (const c of candidateStems) {
-              const hit = overrides[c] || this.matchCuratedRoot(c);
-              if (hit) { matchedRootKey = hit; break; }
+            const directSuffHit = extractExactFromStem(suffOnlyStem);
+            if (directSuffHit) {
+              resolvedKey = directSuffHit;
+              stem = suffOnlyStem;
+              suffOnlyItems.forEach(x => suffixItems.push(x));
             }
+          }
+
+          // Step 3: Strip proclitic/definite prefix + inflectional suffix and check exact root / pattern
+          if (!resolvedKey && !particleInfo) {
+            let work = baseNorm;
+            for (const [p, form, shortLbl, lit] of prefixRules) {
+              if (!work.startsWith(p) || work.length - p.length < 2) continue;
+              // Never strip 'س' future prefix unless followed by an imperfect verb prefix (ي/ت/ا/ن)
+              if (p === 'س' && !/^[ينتا]/.test(work.slice(1))) continue;
+              // Avoid stripping leading consonant of an already-curated 3-letter root
+              if (work.length === 3 && p.length === 1 && this.matchCuratedRoot(work)) break;
+              prefixItems.push({ raw: p, form, label: shortLbl, lit });
+              work = work.slice(p.length);
+              break;
+            }
+            resolvedKey = extractExactFromStem(work);
+            if (!resolvedKey) {
+              for (const [s, form, shortLbl, lit] of suffixRules) {
+                if (work.endsWith(s) && work.length - s.length >= 2) {
+                  if (work.length === 3 && s.length === 1 && (this.matchCuratedRoot(work) || overrides[work])) break;
+                  suffixItems.push({ raw: s, form, label: shortLbl, lit });
+                  work = work.slice(0, work.length - s.length);
+                  break;
+                }
+              }
+              resolvedKey = extractExactFromStem(work);
+            }
+            stem = work;
           }
 
           const pattern = this.detectArabicPattern(stem);
+          const matchedRootKey = (resolvedKey && roots[resolvedKey]) ? resolvedKey : null;
+          const verifiedOverrideRoot = (resolvedKey && !roots[resolvedKey]) ? resolvedKey : null;
 
-          // Estimate triliteral skeleton fallback
-          let root = matchedRootKey || '';
-          if (!root) {
-            let est = stem.replace(/^(مست|است|نست|يست|تست|ان)/, '');
-            if (est.length >= 4 && /^[منيتا]/.test(est)) est = est.slice(1);
-            if (est.length >= 4 && est[1] === 'ت') est = est[0] + est.slice(2);
-            let rootChars = Array.from(est).filter(c => c !== 'ا' && c !== 'و' && c !== 'ي' && c !== 'ت' && c !== 'م' && c !== 'ن');
-            if (rootChars.length < 3) rootChars = Array.from(est).slice(0, 3);
-            if (rootChars.length < 3) rootChars = Array.from(stem).slice(0, 3);
-            root = rootChars.length >= 2 ? rootChars.slice(0, 3).join(' ') : '—';
-          }
+          // Honest root reporting: never fabricate a guessed consonant skeleton when unverified
+          const root = matchedRootKey || verifiedOverrideRoot || '—';
 
           const prefixes = prefixItems.map(x => `${x.form} (${x.label})`);
           const suffixes = suffixItems.map(x => `${x.form} (${x.label})`);
 
-          let pos = 'Noun / Particle';
-          if (particles[normRaw]) pos = particles[normRaw].role;
+          let pos = 'Arabic Word';
+          if (particleInfo) pos = particleInfo.role;
           else if (pattern) pos = pattern.label;
           else if (prefixItems.some(p => p.form.includes('al-'))) pos = 'Definite Noun';
-          else if (/^[ينتأ]/.test(stem) && stem.length >= 4) pos = 'Verb (Imperfect clue)';
-          else if (suffixItems.some(s => s.label.includes('plural'))) pos = 'Plural Noun / Adj';
+          else if (/^[ينتأ]/.test(stem) && stem.length >= 4) pos = 'Verb (Imperfect)';
+          else if (suffixItems.some(s => s.label.includes('plural'))) pos = 'Plural Form';
 
           const parts = [];
           if (prefixes.length) parts.push(`Prefix: ${prefixes.join(', ')}`);
           if (suffixes.length) parts.push(`Suffix: ${suffixes.join(', ')}`);
           const note = parts.length
-            ? `Structural break: ${parts.join(' · ')}. Root skeleton: ${root}${glossHint ? ` (“${glossHint}”)` : ''}.`
-            : `Core Arabic root skeleton: ${root} (${stem.length} base letters after diacritics).`;
-          return { root, matchedRootKey, pos, prefixes, suffixes, prefixItems, suffixItems, stem, pattern, note };
+            ? `Affixes: ${parts.join(' · ')}.${root !== '—' ? ` Root: ${root}` : ''}${glossHint ? ` (“${glossHint}”)` : ''}`
+            : (root !== '—' ? `Verified root: ${root}.` : 'Curated root entry in formation.');
+          return { root, matchedRootKey, verifiedOverrideRoot, pos, prefixes, suffixes, prefixItems, suffixItems, stem, pattern, note };
         }
       };
 
@@ -2703,7 +2922,7 @@
           core: 'Sovereignty, rightful possession, and governance.',
           field: 'Dominion & Kingship',
           wazn: 'فَاعِل / فَعِل',
-          related: 'مَلِك (King), مُلْك (dominion), مَلَائِكَة (angels — cf. ل أ ك)',
+          related: 'مَلِك (King), مُلْك (dominion), مَالِك (Master/Owner)',
           note: 'Māliki yawmi d-dīn highlights sole, uncontested authority when all worldly claims fall away.'
         },
         'ي و م': {
@@ -2954,7 +3173,7 @@
           assoc: ['visible thriving', 'spilling fullness', 'honoring a gift', 'fruitful return'],
           core: 'Gratitude, appreciation, visible acknowledgment.',
           field: 'Gratitude',
-          wazn: 'فَعَلَ / فَعُور',
+          wazn: 'فَعَلَ / فَعُول',
           related: 'شُكْر (gratitude), شَكُور (Most Appreciative)',
           note: 'Real shukr uses a blessing in a way that reflects its Giver.'
         },
@@ -2963,7 +3182,7 @@
           assoc: ['protective helmet', 'gentle veiling', 'shielding from harm', 'wiping clean'],
           core: 'Forgiveness, covering over, shielding protection.',
           field: 'Mercy & Forgiveness',
-          wazn: 'فَعَّال / فَعُور',
+          wazn: 'فَعَّال / فَعُول',
           related: 'غَفُور (All-Forgiving), غَفَّار (Perpetual Forgiver), مَغْفِرَة (forgiveness)',
           note: 'Goes beyond excusing: protects the repentant from lasting disgrace.'
         },
@@ -3350,7 +3569,7 @@
           assoc: ['unbending shaft', 'word matching deed', 'firm fidelity', 'proving true'],
           core: 'Truthfulness, sincerity, confirming truth, charity (ṣadaqah).',
           field: 'Integrity & Speech',
-          wazn: 'فَعْل / فِعِّيق',
+          wazn: 'فَعْل / فِعِّيل',
           related: 'صِدْق (truthfulness), صَدَقَة (sincere charity), صَدِيق (true friend)',
           note: 'Charity (ṣadaqah) proves the sincerity (ṣidq) of a believer’s faith.'
         },
@@ -3395,7 +3614,7 @@
           assoc: ['fixed horizon', 'bound word', 'kept appointment', 'certain arrival'],
           core: 'Promising, appointing time, pledged word.',
           field: 'Covenant & Time',
-          wazn: 'فَعْد',
+          wazn: 'فَعْل',
           related: 'وَعْد (promise), مَوْعِد (appointed time), مِيعَاد (rendezvous)',
           note: 'Divine promises stand absolutely firm against every delay.'
         },
@@ -3413,7 +3632,7 @@
           assoc: ['present on scene', 'open-eyed witness', 'testifying', 'seen world'],
           core: 'Witnessing, presence, testifying, martyrdom.',
           field: 'Truth & Presence',
-          wazn: 'فَعِيل / فَعَادَة',
+          wazn: 'فَعِيل / فَعَالَة',
           related: 'شَهِيد (Witness), شَهَادَة (testimony), مَشْهَد (scene)',
           note: 'The Shahādah declares immediate, personal witnessing of Divine Oneness.'
         },
@@ -3458,7 +3677,7 @@
           assoc: ['cleaving open', 'flowing stream', 'breaking daylight', 'abundance'],
           core: 'Flowing river, streaming light of day, abundance.',
           field: 'Nature & Creation',
-          wazn: 'فَعَال / فَعَر',
+          wazn: 'فَعَال / فَعْل',
           related: 'نَهْر (river), نَهَار (daylight), أَنْهَار (rivers)',
           note: 'Links rivers of water and rivers of morning light through one primal gesture.'
         },
@@ -3498,12 +3717,12 @@
           related: 'لَيْل (night), لَيْلَة (one night)',
           note: 'Framed in scripture as a mercy wrapping tired limbs and minds.'
         },
-        'م و ي': {
+        'م و ه': {
           literal: 'Clear fluid pooling, sliding, and refreshing everything thirsty — raw wellspring of all biological life.',
           assoc: ['flowing spring', 'life source', 'cleansing flow', 'refreshment'],
           core: 'Water, fluid life-source.',
           field: 'Nature & Creation',
-          wazn: 'مَاء',
+          wazn: 'فَعَل (مَاء)',
           related: 'مَاء (water)',
           note: '“We made from water every living thing” (21:30).'
         },
@@ -3512,7 +3731,7 @@
           assoc: ['unbolted gate', 'breakthrough', 'light pouring in', 'decisive opening'],
           core: 'Opening, unlocking, victory, decisive judgment.',
           field: 'Opening & Relief',
-          wazn: 'فَعَّال / فَاعِح',
+          wazn: 'فَعَّال / فَاعِل',
           related: 'فَاتِحَة (Opening), فَتَّاح (Opener), فَتْح (breakthrough)',
           note: 'Al-Fātiḥah is literally the key that unbolts the entire Qurʾān.'
         },
@@ -3593,7 +3812,7 @@
           assoc: ['guiding bridle', 'wise restraint', 'sound judgment', 'putting rightly'],
           core: 'Wisdom, judgment, soundness, putting things in place.',
           field: 'Wisdom & Law',
-          wazn: 'فَعِيل / فِعْمَة',
+          wazn: 'فَعِيل / فِعْلَة',
           related: 'حَكِيم (All-Wise), حِكْمَة (wisdom), حُكْم (judgment)',
           note: 'True wisdom balances strength with precision so nothing spills over.'
         },
@@ -3647,7 +3866,7 @@
           assoc: ['smooth ground', 'unblocked flow', 'gentle ease', 'open hand'],
           core: 'Ease, gentleness, smoothness, accessibility.',
           field: 'Ease & Relief',
-          wazn: 'فُعْر / فُعْل',
+          wazn: 'فُعْل / فَعِيل',
           related: 'يُسْر (ease), يَسِير (easy), مَيْسُور (gentle)',
           note: '“Indeed, alongside hardship rests ease” (94:5–6).'
         },
@@ -3719,7 +3938,7 @@
           assoc: ['cast out far', 'pelted away', 'wild guess', 'expelled'],
           core: 'Stoning, driving out, wild conjecture.',
           field: 'Protection & Warning',
-          wazn: 'فَعِيم / فَعِيل',
+          wazn: 'فَعِيل / فُعُول',
           related: 'رَجِيم (outcast/accursed), رُجُوم (missiles)',
           note: 'Marks Satan (ar-Rajīm) as cast out far from mercy.'
         },
@@ -3768,16 +3987,16 @@
           related: 'طَعَام (food), أَطْعَمَ (fed), طَعْم (taste)',
           note: 'Feeding the hungry stands among the clearest proofs of living faith.'
         },
-        'أ ع د': {
+        'ع د د': {
           literal: 'Making tools ready beforehand at arm’s reach — calm foresight preparing ahead.',
           assoc: ['ready beforehand', 'measured count', 'prepared gear', 'equipped'],
           core: 'Counting, preparing, readying.',
           field: 'Readiness',
-          wazn: 'عَدَد / إِعْدَاد',
+          wazn: 'فَعَل / إِفْعَال',
           related: 'عَدَد (number), عُدَّة (provision), أَعَدَّ (prepared)',
           note: 'Conveys both careful counting and purposeful readiness.'
         },
-        'ك و ث ر': {
+        'ك ث ر': {
           literal: 'Abundance rolling outward far past counting — overflowing spring of goodness without dry season.',
           assoc: ['overflowing bounty', 'endless spring', 'rich blessing', 'multiplied'],
           core: 'Abundance, overflowing fountain of good.',
@@ -3855,7 +4074,7 @@
           core: 'Placing down, lifting burden, establishing.',
           field: 'Relief & Order',
           wazn: 'فَعْل',
-          related: 'وَدْع (setting down), مَوْضِع (place), تَوَاضُع (humility)',
+          related: 'وَضْع (placing/setting down), مَوْضِع (place), تَوَاضُع (humility)',
           note: 'True humility (tawāḍuʿ) is laying heavy ego gently down on the ground.'
         },
         'ر ف ع': {
@@ -3863,7 +4082,7 @@
           assoc: ['lifting aloft', 'rising clear', 'honored rank', 'exaltation'],
           core: 'Raising, elevating, exalting, lifting.',
           field: 'Elevation',
-          wazn: 'فَعَلَ / فَاعِع',
+          wazn: 'فَعَلَ / فَاعِل',
           related: 'رَافِع (Exalter), رَفِيع (elevated), رِفْعَة (rank)',
           note: '“We raised high your mention” (94:4).'
         },
@@ -4133,7 +4352,7 @@
           assoc: ['deep tent-pegs', 'windproof roots', 'unmoved calm', 'confirmed'],
           core: 'Firmness, steadfastness, stability, proof.',
           field: 'Stability',
-          wazn: 'تَثْبِيت / فَعَات',
+          wazn: 'تَفْعِيل / فَاعِل',
           related: 'ثَابِت (firm), تَثْبِيت (making steadfast)',
           note: 'Asks God to anchor feet and heart firmly amid shifting storms.'
         },
@@ -4142,7 +4361,7 @@
           assoc: ['yielding soil', 'humbled voice', 'still limbs', 'reverent awe'],
           core: 'Humility, reverent stillness, devotion.',
           field: 'Worship & Inner Life',
-          wazn: 'فُشُوع',
+          wazn: 'فُعُول',
           related: 'خُشُوع (reverent focus), خَاشِع (humbled)',
           note: 'Heartfelt khushūʿ softens the inner ground so guidance sinks deep.'
         },
@@ -4178,7 +4397,7 @@
           assoc: ['entering shelter', 'coming home', 'inner peace', 'admittance'],
           core: 'Entering, inward access, admittance.',
           field: 'Sanctuary & Movement',
-          wazn: 'إِدْخَال / فُخُول',
+          wazn: 'إِفْعَال / فُعُول',
           related: 'دُخُول (entry), مُدْخَل (entrance)',
           note: '“Enter My Garden” (89:30) echoes pure homecoming.'
         },
@@ -4187,7 +4406,7 @@
           assoc: ['spotless crisp', 'washed clean', 'clear conscience', 'pure air'],
           core: 'Purity, cleansing, spotless integrity.',
           field: 'Purity',
-          wazn: 'تَطْهِير / فَعِير',
+          wazn: 'تَفْعِيل / فَعُول',
           related: 'طَاهِر (pure), طُهُور (purifying), تَطْهِير (cleansing)',
           note: 'Links physical cleanliness directly to moral transparency.'
         },
@@ -4196,7 +4415,7 @@
           assoc: ['covering with soil', 'burying plain light', 'ingratitude', 'concealing'],
           core: 'Covering over truth, disbelief, ingratitude.',
           field: 'Contrast & Responsibility',
-          wazn: 'فُعْر / فَاعِل',
+          wazn: 'فُعْل / فَاعِل',
           related: 'كُفْر (disbelief/ingratitude), كَافِر (rejector), كَفَّارَة (expiation/covering)',
           note: 'Notice how kaffārah (expiation) uses the same root gently: covering over past harm.'
         },
@@ -4205,7 +4424,7 @@
           assoc: ['burst riverbanks', 'overflowing limit', 'reckless excess', 'tyranny'],
           core: 'Transgressing bounds, overflowing, tyranny.',
           field: 'Warning & Excess',
-          wazn: 'فَعْي / فُغْيَان',
+          wazn: 'فُعْلَان / فَعَلَ',
           related: 'طُغْيَان (excess), طَاغُوت (false power)',
           note: 'Warns against forgetting our grounded human limits.'
         },
@@ -4223,7 +4442,7 @@
           assoc: ['tender nursing', 'earliest bond', 'nurturing warmth', 'dependence'],
           core: 'Nursing, suckling, nurturing bond.',
           field: 'Kinship & Care',
-          wazn: 'رَضَاع',
+          wazn: 'فَعَال / فَعَالَة',
           related: 'رَضَاعَة (nursing), مُرْضِعَة (nursing mother)',
           note: 'Highlights sacred care for newborns and mothers.'
         },
@@ -4232,7 +4451,7 @@
           assoc: ['shared pillar', 'loyal brother', 'standing equal', 'mutual care'],
           core: 'Brotherhood, kinship, loyal solidarity.',
           field: 'Community & Kinship',
-          wazn: 'فُعُوَّة',
+          wazn: 'فُعُولَة',
           related: 'أَخ (brother), أُخْت (sister), إِخْوَة (brethren)',
           note: 'In 49:10 believers are woven together as one caring family.'
         },
@@ -4241,7 +4460,7 @@
           assoc: ['rooted shelter', 'guiding elder', 'lineage source', 'provision'],
           core: 'Fatherhood, ancestry, source.',
           field: 'Kinship',
-          wazn: 'فَعَو',
+          wazn: 'فَعَل',
           related: 'أَب (father), آبَاء (ancestors)',
           note: 'Paired always with kindness and honoring elders.'
         },
@@ -4250,7 +4469,7 @@
           assoc: ['warm origin', 'guiding center', 'shared path', 'motherly core'],
           core: 'Mother, source, leader, united community.',
           field: 'Origin & Community',
-          wazn: 'فُعّ / فِعَال',
+          wazn: 'فُعْل / فِعَال',
           related: 'أُمّ (mother), أُمَّة (community), إِمَام (leader/guide)',
           note: 'Al-Fātiḥah is titled Umm al-Kitāb — the fertile mother-source of the entire Quran.'
         },
@@ -4277,7 +4496,7 @@
           assoc: ['fine stitching', 'strained pure honey', 'sincere counsel', 'pure goodwill'],
           core: 'Sincere goodwill, honest counsel, mending.',
           field: 'Ethics & Speech',
-          wazn: 'فُعْح / نُصْح',
+          wazn: 'فُعْل / فَعِيلَة',
           related: 'نَصِيحَة (sincere counsel), نَاصِح (trustworthy adviser)',
           note: 'Real advice heals gently like pure honey, never shaming.'
         },
@@ -4286,16 +4505,16 @@
           assoc: ['sweeping veil off', 'bright disclosure', 'open journey', 'written scroll'],
           core: 'Uncovering clearly, journeying, inscribed scroll.',
           field: 'Clarity & Journey',
-          wazn: 'فَعَر',
+          wazn: 'فَعَل',
           related: 'سَفَر (journey), سَفَرَة (scribes), مُسْفِرَة (shining bright)',
           note: 'A journey (safar) literally unveils a traveler’s true character.'
         },
-        'أ ر د': {
+        'ر و د': {
           literal: 'Turning the inner compass gently toward what one longs for — deliberate willing and intention (irādah).',
           assoc: ['turning compass', 'chosen longing', 'settled will', 'aim'],
           core: 'Intending, willing, desiring purposefully.',
           field: 'Will & Choice',
-          wazn: 'إِرَادَة',
+          wazn: 'إِفْعَالَة (Form IV)',
           related: 'إِرَادَة (will), مُرِيد (seeker/willing)',
           note: 'God wills ease and clarity for those turning sincerely toward Him.'
         },
@@ -4304,7 +4523,7 @@
           assoc: ['honest effort', 'climbing steep', 'earnest care', 'wholehearted'],
           core: 'Striving earnestly, utmost effort, perseverance.',
           field: 'Effort & Dedication',
-          wazn: 'فِهَاد / اِجْتِهَاد',
+          wazn: 'فِعَال / اِفْتِعَال',
           related: 'جُهْد (utmost effort), اِجْتِهَاد (scholarly striving)',
           note: 'Encompasses patient inner discipline, study, and steady moral work.'
         },
@@ -4322,7 +4541,7 @@
           assoc: ['frayed cord', 'thinning strength', 'weary slack', 'fragile'],
           core: 'Weakness, fragility, fatigue.',
           field: 'Human Fragility',
-          wazn: 'فَعْن',
+          wazn: 'فَعْل',
           related: 'وَهْن (weakness), أَوْهَن (frailest)',
           note: 'Contrasts fragile worldly plots with steady trust in God.'
         },
@@ -4331,7 +4550,7 @@
           assoc: ['sealed lips', 'quiet poise', 'hushed air', 'stillness'],
           core: 'Silence, quiet restraint.',
           field: 'Speech & Restraint',
-          wazn: 'فَعْت',
+          wazn: 'فَعْل',
           related: 'صَمْت (silence), صَامِت (silent)',
           note: 'Honors peaceful quiet as a vessel for wisdom.'
         },
@@ -4349,7 +4568,7 @@
           assoc: ['pairing even', 'standing beside', 'advocating for', 'twofold support'],
           core: 'Interceding, pairing into evenness, advocating.',
           field: 'Mercy & Advocacy',
-          wazn: 'فَعَاعَة',
+          wazn: 'فَعَالَة',
           related: 'شَفَاعَة (intercession), شَفْع (even pair)',
           note: 'No one stands truly alone before the Most Merciful.'
         }
@@ -4360,37 +4579,46 @@
         'الله': 'أ ل ه', 'لله': 'أ ل ه', 'بالله': 'أ ل ه', 'تالله': 'أ ل ه', 'والله': 'أ ل ه', 'فالله': 'أ ل ه',
         'اله': 'أ ل ه', 'الهكم': 'أ ل ه', 'الهنا': 'أ ل ه', 'الهي': 'أ ل ه', 'الهه': 'أ ل ه',
         'بسم': 'س م و', 'باسم': 'س م و', 'اسم': 'س م و', 'اسمه': 'س م و', 'اسماء': 'س م و', 'سماء': 'س م و', 'السماء': 'س م و', 'السماوات': 'س م و', 'السموات': 'س م و',
-        'رب': 'ر ب ب', 'ربي': 'ر ب ب', 'ربك': 'ر ب ب', 'ربكم': 'ر ب ب', 'ربنا': 'ر ب ب', 'ربهم': 'ر ب ب', 'الرب': 'ر ب ب',
-        'ناس': 'أ ن س', 'الناس': 'أ ن س', 'انسان': 'أ ن س', 'الانسان': 'أ ن س',
-        'ايمان': 'أ م ن', 'الايمان': 'أ م ن', 'امنوا': 'أ م ن', 'امن': 'أ م ن', 'يؤمنون': 'أ م ن', 'مؤمن': 'أ م ن', 'مؤمنين': 'أ م ن', 'المؤمنين': 'أ م ن', 'المؤمنون': 'أ م ن',
-        'صلاه': 'ص ل و', 'صلوه': 'ص ل و', 'الصلاه': 'ص ل و', 'الصلوه': 'ص ل و', 'صلي': 'ص ل و', 'صلوا': 'ص ل و', 'صلوات': 'ص ل و',
+        'رب': 'ر ب ب', 'ربي': 'ر ب ب', 'ربك': 'ر ب ب', 'ربكم': 'ر ب ب', 'ربنا': 'ر ب ب', 'ربهم': 'ر ب ب', 'الرب': 'ر ب ب', 'برب': 'ر ب ب', 'لربك': 'ر ب ب',
+        'ريب': 'ر ي ب',
+        'ناس': 'أ ن س', 'الناس': 'أ ن س', 'انسان': 'أ ن س', 'الانسان': 'أ ن س', 'انسن': 'أ ن س', 'الانسن': 'أ ن س',
+        'ايمان': 'أ م ن', 'الايمان': 'أ م ن', 'امنوا': 'أ م ن', 'امن': 'أ م ن', 'امنا': 'أ م ن', 'يؤمنون': 'أ م ن', 'يومنون': 'أ م ن', 'انومن': 'أ م ن', 'مؤمن': 'أ م ن', 'مؤمنين': 'أ م ن', 'مومنين': 'أ م ن', 'المؤمنين': 'أ م ن', 'المؤمنون': 'أ م ن',
+        'صلاه': 'ص ل و', 'صلوه': 'ص ل و', 'الصلاه': 'ص ل و', 'الصلوه': 'ص ل و', 'صلي': 'ص ل و', 'صل': 'ص ل و', 'فصل': 'ص ل و', 'صلوا': 'ص ل و', 'صلوات': 'ص ل و',
         'زكاه': 'ز ك و', 'زكوه': 'ز ك و', 'الزكاه': 'ز ك و', 'الزكوه': 'ز ك و',
         'حياه': 'ح ي ي', 'حيوه': 'ح ي ي', 'الحياه': 'ح ي ي', 'الحيوه': 'ح ي ي', 'حي': 'ح ي ي', 'الحي': 'ح ي ي',
-        'اتقي': 'و ق ي', 'اتقوا': 'و ق ي', 'تقوي': 'و ق ي', 'التقوي': 'و ق ي', 'متقين': 'و ق ي', 'المتقين': 'و ق ي', 'اتقاكم': 'و ق ي', 'وقنا': 'و ق ي', 'يتقي': 'و ق ي',
-        'اهدنا': 'ه د ي', 'اهد': 'ه د ي', 'هدي': 'ه د ي', 'الهدي': 'ه د ي', 'يهدي': 'ه د ي', 'هادي': 'ه د ي', 'اهتدوا': 'ه د ي',
+        'اتقي': 'و ق ي', 'اتقوا': 'و ق ي', 'تقوي': 'و ق ي', 'التقوي': 'و ق ي', 'متق': 'و ق ي', 'متقين': 'و ق ي', 'المتقين': 'و ق ي', 'للمتقين': 'و ق ي', 'المتقون': 'و ق ي', 'اتقاكم': 'و ق ي', 'وقنا': 'و ق ي', 'يتقي': 'و ق ي',
+        'اهدنا': 'ه د ي', 'اهد': 'ه د ي', 'هدي': 'ه د ي', 'الهدي': 'ه د ي', 'يهدي': 'ه د ي', 'هادي': 'ه د ي', 'اهتدوا': 'ه د ي', 'مهتدين': 'ه د ي',
+        'يوقنون': 'ي ق ن', 'موقنون': 'ي ق ن', 'موقنين': 'ي ق ن',
+        'اعطيناك': 'ع ط و', 'اعطينك': 'ع ط و', 'اعطي': 'ع ط و', 'يعطي': 'ع ط و',
+        'رزقنهم': 'ر ز ق', 'رزقناهم': 'ر ز ق',
+        'سواء': 'س و ي', 'طغينهم': 'ط غ ي', 'شيطينهم': 'ش ط ن',
+        'الكوثر': 'ك ث ر', 'كوثر': 'ك ث ر', 'كثير': 'ك ث ر',
+        'اراد': 'ر و د', 'يريد': 'ر و د', 'يريدون': 'ر و د', 'اراده': 'ر و د', 'مريد': 'ر و د',
+        'اعد': 'ع د د', 'اعددنا': 'ع د د', 'عدد': 'ع د د', 'عده': 'ع د د',
         'صراط': 'ص ر ط', 'الصراط': 'ص ر ط',
         'نار': 'ن و ر', 'النار': 'ن و ر', 'نور': 'ن و ر', 'النور': 'ن و ر',
-        'ماء': 'م و ي', 'الماء': 'م و ي',
+        'ماء': 'م و ه', 'الماء': 'م و ه', 'مياه': 'م و ه',
         'حق': 'ح ق ق', 'الحق': 'ح ق ق', 'حقا': 'ح ق ق',
-        'ضل': 'ض ل ل', 'الضالين': 'ض ل ل', 'ضلال': 'ض ل ل', 'يضل': 'ض ل ل',
-        'جنه': 'ج ن ن', 'الجنه': 'ج ن ن', 'جنات': 'ج ن ن', 'جن': 'ج ن ن', 'الجن': 'ج ن ن', 'الجنه': 'ج ن ن',
-        'ايه': 'أ ي ي', 'ايات': 'أ ي ي', 'الايات': 'أ ي ي', 'اياتنا': 'أ ي ي', 'ايه': 'أ ي ي',
+        'ضل': 'ض ل ل', 'الضالين': 'ض ل ل', 'ضلال': 'ض ل ل', 'ضلاله': 'ض ل ل', 'الضلاله': 'ض ل ل', 'يضل': 'ض ل ل',
+        'جنه': 'ج ن ن', 'الجنه': 'ج ن ن', 'جنات': 'ج ن ن', 'جن': 'ج ن ن', 'الجن': 'ج ن ن',
+        'ايه': 'أ ي ي', 'ايات': 'أ ي ي', 'الايات': 'أ ي ي', 'اياتنا': 'أ ي ي',
         'قال': 'ق و ل', 'قالوا': 'ق و ل', 'يقول': 'ق و ل', 'قل': 'ق و ل', 'قول': 'ق و ل', 'قولا': 'ق و ل', 'قيل': 'ق و ل',
-        'كان': 'ك و ن', 'كانوا': 'ك و ن', 'يكون': 'ك و ن', 'تكن': 'ك و ن', 'كن': 'ك و ن', 'كنت': 'ك و ن', 'كنتم': 'ك و ن',
+        'كان': 'ك و ن', 'كانوا': 'ك و ن', 'يكون': 'ك و ن', 'يكن': 'ك و ن', 'تكن': 'ك و ن', 'كن': 'ك و ن', 'كنت': 'ك و ن', 'كنتم': 'ك و ن',
         'يوم': 'ي و م', 'اليوم': 'ي و م', 'ايام': 'ي و م',
         'دين': 'د ي ن', 'الدين': 'د ي ن',
         'خير': 'خ ي ر', 'الخير': 'خ ي ر', 'خيرا': 'خ ي ر',
         'شر': 'ش ر ر', 'الشر': 'ش ر ر', 'شرا': 'ش ر ر',
         'دعا': 'د ع و', 'دعاء': 'د ع و', 'يدعو': 'د ع و', 'ادع': 'د ع و', 'ادعوا': 'د ع و',
-        'شاء': 'ش ي أ', 'يشاء': 'ش ي أ', 'شي': 'ش ي أ', 'شيء': 'ش ي أ', 'شيا': 'ش ي أ',
+        'شاء': 'ش ي أ', 'يشاء': 'ش ي أ', 'شي': 'ش ي أ', 'شيء': 'ش ي أ', 'شيا': 'ش ي أ', 'شئ': 'ش ي أ',
         'اب': 'أ ب و', 'ابا': 'أ ب و', 'اباء': 'أ ب و', 'ابائهم': 'أ ب و',
         'اخ': 'أ خ و', 'اخوه': 'أ خ و', 'اخوان': 'أ خ و', 'اخت': 'أ خ و',
+        'اخر': 'أ خ ر', 'الاخر': 'أ خ ر', 'الاخره': 'أ خ ر', 'وبالاخره': 'أ خ ر',
         'ام': 'أ م م', 'امه': 'أ م م', 'الامه': 'أ م م', 'امام': 'أ م م',
         'قلب': 'ق ل ب', 'قلبه': 'ق ل ب', 'قلوب': 'ق ل ب', 'قلوبهم': 'ق ل ب', 'القلوب': 'ق ل ب',
         'يد': 'ي د ي', 'يدي': 'ي د ي', 'ايديهم': 'ي د ي', 'ايديكم': 'ي د ي',
         'حب': 'ح ب ب', 'يحب': 'ح ب ب', 'احبه': 'ح ب ب', 'احب': 'ح ب ب',
         'عدو': 'ع د و', 'اعداء': 'ع د و',
-        'راي': 'ر أ ي', 'راوا': 'ر أ ي', 'يري': 'ر أ ي', 'الم تر': 'ر أ ي', 'تر': 'ر أ ي', 'تري': 'ر أ ي',
+        'راي': 'ر أ ي', 'راوا': 'ر أ ي', 'يري': 'ر أ ي', 'تر': 'ر أ ي', 'تري': 'ر أ ي',
         'جاء': 'ج ي أ', 'جاءت': 'ج ي أ', 'جاءهم': 'ج ي أ', 'يجي': 'ج ي أ',
         'اتي': 'أ ت ي', 'ياتي': 'أ ت ي', 'اتوا': 'أ ت ي', 'اتينا': 'أ ت ي',
         'قوي': 'ق و ي', 'القوي': 'ق و ي',
@@ -4401,18 +4629,20 @@
         'عوذ': 'ع و ذ', 'اعوذ': 'ع و ذ',
         'احد': 'أ ح د', 'واحد': 'و ح د', 'الواحد': 'و ح د',
         'صمد': 'ص م د', 'الصمد': 'ص م د',
+        'صم': 'ص م م',
         'يلد': 'و ل د', 'يولد': 'و ل د', 'ولد': 'و ل د', 'ولدا': 'و ل د',
         'كفوا': 'ك ف أ', 'كفو': 'ك ف أ',
         'تبارك': 'ب ر ك', 'مبارك': 'ب ر ك',
         'صاحب': 'ص ح ب', 'اصحاب': 'ص ح ب',
         'نبي': 'ن ب أ', 'النبي': 'ن ب أ', 'انبياء': 'ن ب أ',
         'رسول': 'ر س ل', 'الرسول': 'ر س ل', 'رسل': 'ر س ل', 'ارسلنا': 'ر س ل', 'مرسلين': 'ر س ل',
-        'ملاك': 'م ل ك', 'ملائكه': 'م ل ك', 'الملائكه': 'م ل ك',
-        'شيطان': 'ش ط ن', 'الشيطان': 'ش ط ن', 'شياطين': 'ش ط ن',
+        'ملاك': 'أ ل ك', 'ملائكه': 'أ ل ك', 'الملائكه': 'أ ل ك',
+        'شيطان': 'ش ط ن', 'الشيطان': 'ش ط ن', 'شياطين': 'ش ط ن', 'شياطينهم': 'ش ط ن',
         'رجيم': 'ر ج م', 'الرجيم': 'ر ج م',
-        'مستقيم': 'ق و م', 'المستقيم': 'ق و م', 'اقيموا': 'ق و م', 'قيام': 'ق و م', 'القيامه': 'ق و م', 'قوم': 'ق و م', 'القوم': 'ق و م',
+        'مستقيم': 'ق و م', 'المستقيم': 'ق و م', 'اقيموا': 'ق و م', 'يقيمون': 'ق و م', 'ويقيمون': 'ق و م', 'قاموا': 'ق و م', 'اقاموا': 'ق و م', 'قيام': 'ق و م', 'القيامه': 'ق و م', 'قوم': 'ق و م', 'القوم': 'ق و م',
         'نستعين': 'ع و ن',
         'انعمت': 'ن ع م', 'نعمه': 'ن ع م', 'نعم': 'ن ع م', 'نعيم': 'ن ع م', 'انعام': 'ن ع م',
+        'انذرتهم': 'ن ذ ر', 'اانذرتهم': 'ن ذ ر', 'تنذرهم': 'ن ذ ر',
         'قران': 'ق ر أ', 'القران': 'ق ر أ', 'اقرا': 'ق ر أ',
         'لتعارفوا': 'ع ر ف', 'تعرف': 'ع ر ف', 'معروف': 'ع ر ف', 'المعروف': 'ع ر ف',
         'اكرمكم': 'ك ر م', 'كريم': 'ك ر م', 'الكريم': 'ك ر م',
@@ -4430,6 +4660,7 @@
         'المغضوب': 'غ ض ب', 'غضب': 'غ ض ب',
         'غير': 'غ ي ر',
         'الحمد': 'ح م د', 'حمد': 'ح م د', 'حميد': 'ح م د', 'محمد': 'ح م د',
+        'وسواس': 'و س و س', 'الوسواس': 'و س و س', 'يوسوس': 'و س و س',
         'عليهم': 'ع ل و', 'عليك': 'ع ل و', 'علينا': 'ع ل و', 'علي': 'ع ل و', 'عليه': 'ع ل و', 'عليكم': 'ع ل و'
       };
 
@@ -4717,42 +4948,44 @@
         }
       };
 
-      // Concise radical-letter associative cues (grounded in classical Arabic letter semantics)
-      Sanctuary.ARABIC_RADICAL_CUES = {
-        'ا': 'oneness & initiation', 'أ': 'origin & breath', 'ب': 'entry & vessel',
-        'ت': 'completion & trust', 'ث': 'steadfast permanence', 'ج': 'gathering & containment',
-        'ح': 'vital breath & mercy', 'خ': 'depth & hidden layer', 'د': 'doorway & direction',
-        'ذ': 'vivid recall & flow', 'ر': 'flowing & nurturing', 'ز': 'purity & growth',
-        'س': 'serenity & smooth ease', 'ش': 'spreading radiance', 'ص': 'upright clarity',
-        'ض': 'weighty depth & spread', 'ط': 'anchored elevation', 'ظ': 'manifest shadow/watch',
-        'ع': 'wellspring & knowing', 'غ': 'veiling & mercy', 'ف': 'opening & parting',
-        'ق': 'firm grip & rectitude', 'ك': 'vessel & generosity', 'ل': 'joining & gentleness',
-        'م': 'source & fullness', 'ن': 'light & inner resonance', 'ه': 'pure presence & breath',
-        'و': 'binding & continuity', 'ي': 'pointing & steady flow'
-      };
-
-      // Master resolver: returns a guaranteed literal associative root definition for ANY Arabic word
+      // Master resolver: returns curated classical root, verified particle, or honest in-formation status (zero invented definitions)
       Sanctuary.Utils.buildArabicLiteralAssoc = function (wordObj) {
         if (!wordObj || !wordObj.t) return null;
         const raw = wordObj.t;
         const normRaw = this.normalizeArabicMatch(raw);
-        const particles = Sanctuary.ARABIC_PARTICLES || {};
         const roots = Sanctuary.ARABIC_ROOTS || {};
         const auto = this.analyzeArabicWord(raw, wordObj.g || '');
 
-        // Build literal morpheme chain from detected prefixes + core + suffixes
+        if (auto.isWaqf) {
+          return {
+            sourceType: 'waqf',
+            sourceLabel: 'Quranic Pause Mark (Waqf)',
+            rootKey: '—',
+            literal: 'Recitation pause/continuation marker in Uthmani script (not a lexical word).',
+            assoc: [],
+            core: 'Recitation pause sign (Waqf).',
+            field: 'Tajwid & Recitation',
+            wazn: '—',
+            waznForce: '',
+            related: '',
+            note: 'Marks a recommended or permissible pause in Quranic recitation.',
+            chain: [],
+            pos: 'Quranic Pause Mark'
+          };
+        }
+
+        // Build morpheme chain from detected prefixes + core + suffixes
         const chain = [];
         (auto.prefixItems || []).forEach(p => chain.push({ role: 'prefix', form: p.form, label: p.label, lit: p.lit }));
         const suffixChain = (auto.suffixItems || []).map(s => ({ role: 'suffix', form: s.form, label: s.label, lit: s.lit }));
 
-        // Tier 1: Direct particle / pronoun etymology (when explicitly marked '—' or exact particle match without curated root override)
+        // Tier 1: Explicit seed root takes precedence only if marked as curated; otherwise check diacritic-aware particle/homograph first
         const explicitCurated = (wordObj.root && wordObj.root !== '—') ? this.matchCuratedRoot(wordObj.root) : null;
-        const overrideCurated = (Sanctuary.ARABIC_WORD_ROOT_OVERRIDES || {})[normRaw] || null;
-        const pInfo = particles[normRaw] || (!explicitCurated && !overrideCurated && particles[auto.stem]);
+        const pInfo = this.resolveArabicParticle(raw, normRaw);
         if (pInfo && (!explicitCurated || wordObj.root === '—')) {
           return {
             sourceType: 'particle',
-            sourceLabel: 'Particle / Pronoun Etymology',
+            sourceLabel: 'Particle / Function Word',
             rootKey: '—',
             literal: pInfo.literal,
             assoc: pInfo.assoc || [],
@@ -4761,20 +4994,20 @@
             wazn: pInfo.role,
             waznForce: '',
             related: '',
-            note: pInfo.note,
+            note: pInfo.note || '',
             chain: chain.concat([{ role: 'root', form: raw, label: pInfo.role, lit: pInfo.core }], suffixChain),
             pos: wordObj.pos || pInfo.role
           };
         }
 
-        // Tier 2: Curated classical root lexicon match (via explicit seed root, override, or morphological analyzer)
-        const matchedKey = explicitCurated || overrideCurated || auto.matchedRootKey || null;
+        // Tier 2: Curated classical root lexicon match (exact root-sequence match via seed, override, shadda-geminate, or strict pattern)
+        const matchedKey = explicitCurated || auto.matchedRootKey || null;
         if (matchedKey && roots[matchedKey]) {
           const rInfo = roots[matchedKey];
           chain.push({ role: 'root', form: matchedKey, label: rInfo.field, lit: rInfo.core });
           return {
             sourceType: 'lexicon',
-            sourceLabel: 'Classical Root Lexicon',
+            sourceLabel: 'Curated Root Lexicon',
             rootKey: matchedKey,
             literal: rInfo.literal,
             assoc: rInfo.assoc || [],
@@ -4789,55 +5022,33 @@
           };
         }
 
-        // Tier 3: Guaranteed Literal Structural Synthesis (for rare words outside curated ~120 roots)
-        const rootKey = (wordObj.root && wordObj.root !== '—') ? wordObj.root.trim() : auto.root;
-        const radChars = Array.from(this.normalizeArabicMatch(rootKey)).slice(0, 3);
-        const cues = Sanctuary.ARABIC_RADICAL_CUES || {};
-        const cueList = radChars.map(c => ({ ch: c, cue: cues[c] || 'consonantal core' }));
+        // Tier 3: Honest in-formation status (zero guessed roots, zero invented letter-symbolism)
+        const verifiedRoot = (wordObj.root && wordObj.root !== '—')
+          ? wordObj.root.trim()
+          : (auto.verifiedOverrideRoot || '—');
+        const hasVerifiedRoot = verifiedRoot !== '—';
+        const literal = hasVerifiedRoot
+          ? `Verified classical root (${verifiedRoot}). A detailed curated lexicon entry for this root is in formation and will be added once verified from a public-domain classical Arabic lexicon.`
+          : 'Curated root entry in formation — this word is not yet in our verified classical Arabic root lexicon. No unverified root or etymology is guessed.';
 
-        const segments = [];
-        if (auto.prefixItems && auto.prefixItems.length) {
-          segments.push(auto.prefixItems.map(p => `${p.form} (“${p.label}”)`).join(' + '));
+        if (hasVerifiedRoot) {
+          chain.push({ role: 'root', form: verifiedRoot, label: wordObj.g || 'Verified root', lit: wordObj.g || 'Entry in formation' });
         }
-        if (wordObj.g) {
-          segments.push(`core action/sense “${wordObj.g}”`);
-        } else {
-          segments.push(`radical skeleton ${rootKey}`);
-        }
-        if (auto.pattern && auto.pattern.literalForce) {
-          segments.push(`shaped as ${auto.pattern.label} (${auto.pattern.literalForce.toLowerCase()})`);
-        }
-        if (auto.suffixItems && auto.suffixItems.length) {
-          segments.push(auto.suffixItems.map(s => `${s.form} (“${s.label}”)`).join(' + '));
-        }
-
-        const radicalSummary = cueList.length
-          ? ` Classical radical sound-cues link ${cueList.map(x => `${x.ch} (${x.cue})`).join(' · ')}.`
-          : '';
-        const literal = `Literally built from ${segments.join(', ')}.${radicalSummary}`;
-        const assoc = [];
-        if (auto.pattern) assoc.push(auto.pattern.code.split(' ')[0] + ' ' + (auto.pattern.code.split(' ')[1] || '').trim());
-        cueList.forEach(x => {
-          const shortCue = x.cue.split('&')[0].trim();
-          if (shortCue && !assoc.includes(shortCue)) assoc.push(shortCue);
-        });
-        if (auto.prefixItems && auto.prefixItems[0]) assoc.push(auto.prefixItems[0].label);
-        if (auto.suffixItems && auto.suffixItems[0]) assoc.push(auto.suffixItems[0].label);
-
-        chain.push({ role: 'root', form: rootKey, label: wordObj.g || 'Root skeleton', lit: wordObj.g || 'Unindexed classical root' });
 
         return {
-          sourceType: 'synthesis',
-          sourceLabel: 'Literal Structural Synthesis',
-          rootKey,
+          sourceType: 'formation',
+          sourceLabel: 'Curated Entry in Formation',
+          rootKey: verifiedRoot,
           literal,
-          assoc: assoc.slice(0, 5),
-          core: wordObj.g ? `Gloss-anchored sense: “${wordObj.g}” (root skeleton ${rootKey})` : `Consonant skeleton ${rootKey}`,
-          field: (auto.pattern && auto.pattern.label) ? auto.pattern.label : 'Morphological Structure',
+          assoc: [],
+          core: wordObj.g ? `Word gloss: “${wordObj.g}”` : 'Curated entry in formation',
+          field: (auto.pattern && auto.pattern.label) ? auto.pattern.label : 'Lexicon in Formation',
           wazn: (auto.pattern && auto.pattern.code) || auto.pos,
-          waznForce: (auto.pattern && auto.pattern.literalForce) || '',
+          waznForce: '',
           related: '',
-          note: 'This rare root is not yet in the curated classical lexicon; literal breakdown combines live affix grammar, word gloss, pattern force, and classical radical-letter associations.',
+          note: hasVerifiedRoot
+            ? 'Root letters verified; full classical definition deferred until clean public-domain Arabic lexicon data (e.g. 1863–1893 Lane scans) is verified.'
+            : 'Arabic root coverage is expanding carefully using verified public-domain sources only.',
           chain: chain.concat(suffixChain),
           pos: wordObj.pos || auto.pos
         };
@@ -5553,7 +5764,7 @@
           const displayNote = corpusEntry
             ? `Literal: ${corpusEntry.literal}`
             : (arAssoc
-              ? `Literal: ${arAssoc.literal}`
+              ? ((arAssoc.sourceType === 'formation' || arAssoc.sourceType === 'waqf') ? arAssoc.literal : `Literal: ${arAssoc.literal}`)
               : (wordObj.autoNote || (hebrewInfo ? hebrewInfo.etym : (greekInfo ? greekInfo.etym : ''))));
           return { arAssoc, greekInfo, hebrewInfo, corpusEntry, effectiveRoot, displayTranslit, displayGloss, displayPos, displayNote };
         },
@@ -5659,6 +5870,12 @@
                 </div>
               </div>
             ` : '';
+            const isFormationOrWaqf = arAssoc.sourceType === 'formation' || arAssoc.sourceType === 'waqf';
+            const arHeadingLabel = arAssoc.sourceType === 'lexicon'
+              ? 'Literal Associative Root Image'
+              : (arAssoc.sourceType === 'particle'
+                ? 'Function & Grammatical Force'
+                : (arAssoc.sourceType === 'waqf' ? 'Recitation Sign' : 'Curated Lexicon Status'));
             return `
               <div class="panel-card p-3.5 text-sm space-y-2.5 border-s-4 ${arBorderCls}">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -5666,17 +5883,24 @@
                   <span class="font-ar text-lg font-bold text-[var(--ink-primary)]" dir="rtl">${Sanctuary.Utils.escapeHtml(arAssoc.rootKey)}</span>
                 </div>
                 <div class="space-y-1">
-                  <div class="text-[10px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">Literal Associative Root Image</div>
+                  <div class="text-[10px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">${arHeadingLabel}</div>
                   <p class="font-serif-body text-sm leading-relaxed text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(arAssoc.literal)}</p>
                 </div>
                 ${arAssocChipsHtml}
                 ${arChainHtml}
-                <div class="grid grid-cols-1 gap-1.5 text-xs text-[var(--ink-secondary)] pt-1.5 border-t border-[var(--border-hairline)]/60">
-                  <div><strong class="text-[var(--ink-primary)]">Core Meaning:</strong> ${Sanctuary.Utils.escapeHtml(arAssoc.core)}</div>
-                  <div><strong class="text-[var(--ink-primary)]">Semantic Field:</strong> ${Sanctuary.Utils.escapeHtml(arAssoc.field)}</div>
-                  <div><strong class="text-[var(--ink-primary)]">Pattern (Wazn):</strong> ${Sanctuary.Utils.escapeHtml(arAssoc.wazn)}${arAssoc.waznForce ? ` — <span class="italic">${Sanctuary.Utils.escapeHtml(arAssoc.waznForce)}</span>` : ''}</div>
-                  ${arAssoc.related ? `<div><strong class="text-[var(--ink-primary)]">Related Words:</strong> <span class="font-ar text-sm text-[var(--ink-primary)]" dir="rtl">${Sanctuary.Utils.escapeHtml(arAssoc.related)}</span></div>` : ''}
-                </div>
+                ${isFormationOrWaqf ? `
+                  <div class="grid grid-cols-1 gap-1.5 text-xs text-[var(--ink-secondary)] pt-1.5 border-t border-[var(--border-hairline)]/60">
+                    <div><strong class="text-[var(--ink-primary)]">Status:</strong> ${Sanctuary.Utils.escapeHtml(arAssoc.core)}</div>
+                    ${arAssoc.pos ? `<div><strong class="text-[var(--ink-primary)]">Grammar / Form:</strong> ${Sanctuary.Utils.escapeHtml(arAssoc.pos)}</div>` : ''}
+                  </div>
+                ` : `
+                  <div class="grid grid-cols-1 gap-1.5 text-xs text-[var(--ink-secondary)] pt-1.5 border-t border-[var(--border-hairline)]/60">
+                    <div><strong class="text-[var(--ink-primary)]">Core Meaning:</strong> ${Sanctuary.Utils.escapeHtml(arAssoc.core)}</div>
+                    <div><strong class="text-[var(--ink-primary)]">Semantic Field:</strong> ${Sanctuary.Utils.escapeHtml(arAssoc.field)}</div>
+                    <div><strong class="text-[var(--ink-primary)]">Pattern (Wazn):</strong> ${Sanctuary.Utils.escapeHtml(arAssoc.wazn)}${arAssoc.waznForce ? ` — <span class="italic">${Sanctuary.Utils.escapeHtml(arAssoc.waznForce)}</span>` : ''}</div>
+                    ${arAssoc.related ? `<div><strong class="text-[var(--ink-primary)]">Related Words:</strong> <span class="font-ar text-sm text-[var(--ink-primary)]" dir="rtl">${Sanctuary.Utils.escapeHtml(arAssoc.related)}</span></div>` : ''}
+                  </div>
+                `}
                 ${arAssoc.note ? `<div class="pt-2 border-t border-[var(--border-hairline)]/70 text-xs italic text-[var(--ink-secondary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(arAssoc.note)}</div>` : ''}
               </div>
             `;
@@ -5976,7 +6200,7 @@
           const dockBadge = corpusEntry
             ? `<span class="inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-full text-[9px] uppercase tracking-wider font-semibold border bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30">Verified</span>`
             : (arAssoc
-              ? `<span class="inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-full text-[9px] uppercase tracking-wider font-semibold border ${arAssoc.sourceType === 'lexicon' ? 'bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30' : 'bg-[var(--accent-brass)]/15 text-[var(--accent-brass)] border-[var(--accent-brass)]/35'}">${arAssoc.sourceType === 'lexicon' ? 'Root Lexicon' : (arAssoc.sourceType === 'particle' ? 'Particle' : 'Synthesis')}</span>`
+              ? `<span class="inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-full text-[9px] uppercase tracking-wider font-semibold border ${arAssoc.sourceType === 'lexicon' ? 'bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30' : (arAssoc.sourceType === 'particle' ? 'bg-[var(--accent-brass)]/15 text-[var(--accent-brass)] border-[var(--accent-brass)]/35' : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-hairline)]')}">${arAssoc.sourceType === 'lexicon' ? 'Root Lexicon' : (arAssoc.sourceType === 'particle' ? 'Particle' : (arAssoc.sourceType === 'waqf' ? 'Waqf' : 'In Formation'))}</span>`
               : '');
 
           const tilesHtml = chars.map((ch, idx) =>
