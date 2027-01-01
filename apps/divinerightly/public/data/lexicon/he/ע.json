@@ -150,6 +150,56 @@
         }
       ]
     },
+    "he:H5668": {
+      "id": "he:H5668",
+      "script": "he",
+      "key": "עבור",
+      "lemma": "עָבוּר",
+      "transliteration": "ʻâbûwr",
+      "pos": "Preposition",
+      "pattern": null,
+      "literal": "prep; 1) for the sake of, on account of, because of, in order to; conj; 2) in order that",
+      "core": "for the sake of",
+      "assoc": [
+        "for the sake of",
+        "on account of",
+        "order that",
+        "crossed",
+        "transit"
+      ],
+      "field": null,
+      "related": [
+        "עָבַר (H5674)",
+        "מַעֲבָר (H4569)",
+        "עֵ֫בֶר (H5676)",
+        "עֲבָרָה (H5679)",
+        "עֶבְרָה (H5678)",
+        "עִבְרִי (H5680)"
+      ],
+      "note": "Etymology: or עָבֻר; passive participle of H5674",
+      "rank": 488,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.ah.am · Strong's H5668",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5668",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #488 (22×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H5674": {
       "id": "he:H5674",
       "script": "he",
@@ -188,6 +238,103 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #110 (130×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5676": {
+      "id": "he:H5676",
+      "script": "he",
+      "key": "עבר",
+      "lemma": "עֵבֶר",
+      "transliteration": "ʻêber",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "region across or beyond anything; (Opposite) side, side",
+      "core": "side: beside",
+      "assoc": [
+        "side: beside",
+        "region across",
+        "beyond",
+        "side",
+        "across"
+      ],
+      "field": null,
+      "related": [
+        "עָבַר (H5674)",
+        "מַעֲבָר (H4569)",
+        "עָבוּר (H5668)",
+        "עֲבָרָה (H5679)",
+        "עֶבְרָה (H5678)",
+        "עִבְרִי (H5680)"
+      ],
+      "note": "Etymology: from H5674",
+      "rank": 450,
+      "occurrences": 25,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.ah.ab · Strong's H5676",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5676",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #450 (25×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5680": {
+      "id": "he:H5680",
+      "script": "he",
+      "key": "עברי",
+      "lemma": "עִבְרִי",
+      "transliteration": "ʻIbrîy",
+      "pos": "People / Group",
+      "pattern": null,
+      "literal": "Someone descended from Heber (H2268)(?), first mentioned at Gen.14.13; Also named: Hebraios (Ἑβραῖος \"Hebrew\" G1445); § Hebrew = \"one from beyond\"; n pr; 1) a designation of the patriarchs and the Israelites; adj; 2) a designation of the patriarchs and the…",
+      "core": "Hebrew",
+      "assoc": [
+        "Hebrew",
+        "Eberite"
+      ],
+      "field": null,
+      "related": [
+        "עָבַר (H5674)",
+        "מַעֲבָר (H4569)",
+        "עָבוּר (H5668)",
+        "עֵ֫בֶר (H5676)",
+        "עֲבָרָה (H5679)",
+        "עֶבְרָה (H5678)"
+      ],
+      "note": "Etymology: patronymic from H5677",
+      "rank": 489,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.ah.ad · Strong's H5680",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5680",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #489 (22×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -239,6 +386,55 @@
         }
       ]
     },
+    "he:H5707": {
+      "id": "he:H5707",
+      "script": "he",
+      "key": "עד",
+      "lemma": "עֵד",
+      "transliteration": "ʻêd",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "witness, testimony, evidence, of things; witness, a person",
+      "core": "witness",
+      "assoc": [
+        "witness",
+        "reiterating",
+        "emphatically affirming",
+        "testimony",
+        "recorder"
+      ],
+      "field": null,
+      "related": [
+        "עוּד (H5749)",
+        "עֵדָה (H5713)",
+        "עֵדוּת (H5715)",
+        "עוֹד (H5750)",
+        "תְּעוּדָה (H8584)"
+      ],
+      "note": "Etymology: contracted from H5749",
+      "rank": 451,
+      "occurrences": 25,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.bc.ad · Strong's H5707",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5707",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #451 (25×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H5712": {
       "id": "he:H5712",
       "script": "he",
@@ -283,6 +479,51 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #127 (110×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5715": {
+      "id": "he:H5715",
+      "script": "he",
+      "key": "עדות",
+      "lemma": "עֵדוּת",
+      "transliteration": "ʻêdûwth",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "testimony",
+      "core": "testimony",
+      "assoc": [
+        "testimony"
+      ],
+      "field": null,
+      "related": [
+        "עוּד (H5749)",
+        "עֵד (H5707)",
+        "עֵדָה (H5713)",
+        "עוֹד (H5750)",
+        "תְּעוּדָה (H8584)"
+      ],
+      "note": "Etymology: feminine of H5707",
+      "rank": 344,
+      "occurrences": 35,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.bc.ah · Strong's H5715",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5715",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #344 (35×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -384,6 +625,98 @@
         }
       ]
     },
+    "he:H5771": {
+      "id": "he:H5771",
+      "script": "he",
+      "key": "עון",
+      "lemma": "עָוֺן",
+      "transliteration": "ʻâvôn",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": ": crime; 1) perversity, depravity, iniquity, guilt or punishment of iniquity; 1a) iniquity; 1b) guilt of iniquity, guilt (as great), guilt (of condition); 1c) consequence of or punishment for iniquity",
+      "core": "iniquity: crime",
+      "assoc": [
+        "iniquity: crime",
+        "iniquity",
+        "guilt",
+        "punishment of iniquity",
+        "perversity"
+      ],
+      "field": null,
+      "related": [
+        "עוה",
+        "עָוָה (H5753)"
+      ],
+      "note": "Etymology: or עָווֹן; (2 Kings 7:9; Psalm 51:5 [7]), from H5753",
+      "rank": 299,
+      "occurrences": 42,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.be.ab · Strong's H5771",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5771",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #299 (42×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5775": {
+      "id": "he:H5775",
+      "script": "he",
+      "key": "עוף",
+      "lemma": "עוֹף",
+      "transliteration": "ʻôwph",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "fowl, birds; winged insects",
+      "core": "bird",
+      "assoc": [
+        "bird",
+        "flying creatures",
+        "fowls",
+        "insects",
+        "fowl"
+      ],
+      "field": null,
+      "related": [
+        "עוּף (H5774)",
+        "עַפְעַף (H6079)"
+      ],
+      "note": "Etymology: from H5774",
+      "rank": 345,
+      "occurrences": 35,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.bk.ab · Strong's H5775",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5775",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #345 (35×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H5785": {
       "id": "he:H5785",
       "script": "he",
@@ -422,6 +755,92 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #177 (80×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5795": {
+      "id": "he:H5795",
+      "script": "he",
+      "key": "עז",
+      "lemma": "עֵז",
+      "transliteration": "ʻêz",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "female goat, she-goat, goat, kid; Aramaic equivalent: ez (עֵז \"goat\" H5796)",
+      "core": "goat",
+      "assoc": [
+        "goat",
+        "she-goat"
+      ],
+      "field": null,
+      "related": [
+        "ענז",
+        "עָזַז (H5810)"
+      ],
+      "note": "Etymology: from H5810",
+      "rank": 234,
+      "occurrences": 56,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.dx.ab · Strong's H5795",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5795",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #234 (56×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5800": {
+      "id": "he:H5800",
+      "script": "he",
+      "key": "עזב",
+      "lemma": "עָזַב",
+      "transliteration": "ʻâzab",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Pual",
+      "literal": "1) to leave, loose, forsake; 1a) (Qal) to leave; 1a1) to depart from, leave behind, leave, let alone; 1a2) to leave, abandon, forsake, neglect, apostatise; 1a3) to let loose, set free, let go, free; 1b) (Niphal); 1b1) to be left to; 1b2) to be forsaken; 1c)…",
+      "core": "to leave: forsake",
+      "assoc": [
+        "leave: forsake",
+        "restore",
+        "repair",
+        "loosen",
+        "relinquish"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 398,
+      "occurrences": 29,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.bw.aa · Strong's H5800",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5800a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #398 (29×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -791,6 +1210,231 @@
         }
       ]
     },
+    "he:H5982": {
+      "id": "he:H5982",
+      "script": "he",
+      "key": "עמוד",
+      "lemma": "עַמּוּד",
+      "transliteration": "ʻammûwd",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) pillar, column; 1a) pillar; 1b) column, upright; 1c) column (of smoke)",
+      "core": "pillar",
+      "assoc": [
+        "pillar",
+        "column",
+        "standing",
+        "stand"
+      ],
+      "field": null,
+      "related": [
+        "עָמַד (H5975)",
+        "מַעֲמָד (H4612)",
+        "מׇעֳמָ֑ד (H4613)",
+        "עֹ֫מֶד (H5977)",
+        "עֶמְדָּה (H5979)"
+      ],
+      "note": "Etymology: or עַמֻּד; from H5975",
+      "rank": 266,
+      "occurrences": 49,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.df.ad · Strong's H5982",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5982",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #266 (49×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6030": {
+      "id": "he:H6030",
+      "script": "he",
+      "key": "ענה",
+      "lemma": "עָנָה",
+      "transliteration": "ʻânâh",
+      "pos": "Verb",
+      "pattern": "Qal",
+      "literal": "(Qal) to dwell",
+      "core": "to dwell",
+      "assoc": [
+        "dwell",
+        "eye",
+        "heed",
+        "pay attention",
+        "respond"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 268,
+      "occurrences": 48,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.bj.aa · Strong's H6030",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6030a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #268 (48×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6031": {
+      "id": "he:H6031",
+      "script": "he",
+      "key": "ענה",
+      "lemma": "עָנָה",
+      "transliteration": "ʻânâh",
+      "pos": "Verb",
+      "pattern": "Qal",
+      "literal": "(Qal) to be occupied, be busied with",
+      "core": "be occupied",
+      "assoc": [
+        "be occupied",
+        "busied with",
+        "depress"
+      ],
+      "field": null,
+      "related": [
+        "עָנָה (H6030)"
+      ],
+      "note": "Etymology: a primitive root (possibly rather identical with H6030 through the idea of looking down or browbeating)",
+      "rank": 425,
+      "occurrences": 27,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.du.aa · Strong's H6031",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6031a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #425 (27×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6051": {
+      "id": "he:H6051",
+      "script": "he",
+      "key": "ענן",
+      "lemma": "עָנָן",
+      "transliteration": "ʻânân",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "cloud-mass; cloud of incense",
+      "core": "cloud",
+      "assoc": [
+        "cloud",
+        "cloud-mass",
+        "cloud of incense",
+        "covering",
+        "nimbus"
+      ],
+      "field": null,
+      "related": [
+        "עָנַן (H6049)",
+        "עֲנָנָה (H6053)"
+      ],
+      "note": "Etymology: from H6049",
+      "rank": 257,
+      "occurrences": 51,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.dy.ab · Strong's H6051",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6051",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #257 (51×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6083": {
+      "id": "he:H6083",
+      "script": "he",
+      "key": "עפר",
+      "lemma": "עָפָר",
+      "transliteration": "ʻâphâr",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) dry earth, dust, powder, ashes, earth, ground, mortar, rubbish; 1a) dry or loose earth; 1b) debris; 1c) mortar; 1d) ore",
+      "core": "dust",
+      "assoc": [
+        "dust",
+        "dry earth",
+        "clay",
+        "earth",
+        "mud"
+      ],
+      "field": null,
+      "related": [
+        "עָפַר (H6080)"
+      ],
+      "note": "Etymology: from H6080",
+      "rank": 475,
+      "occurrences": 23,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.eg.ab · Strong's H6083",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6083",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #475 (23×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H6086": {
       "id": "he:H6086",
       "script": "he",
@@ -837,6 +1481,55 @@
         }
       ]
     },
+    "he:H6106": {
+      "id": "he:H6106",
+      "script": "he",
+      "key": "עצם",
+      "lemma": "עֶצֶם",
+      "transliteration": "ʻetsem",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": ": bone/limb; 1) bone, essence, substance; 1a) bone; 1a1) body, limbs, members, external body; 1b) bone (of animal); 1c) substance, self",
+      "core": "bone",
+      "assoc": [
+        "bone",
+        "substance",
+        "self",
+        "strong",
+        "body"
+      ],
+      "field": null,
+      "related": [
+        "עָצֹם (H6105)",
+        "עָצוּם (H6099)",
+        "עֹ֫צֶם (H6108)",
+        "עׇצְמָה (H6109)",
+        "תַּעֲצֻמָה (H8592)"
+      ],
+      "note": "Etymology: from H6105",
+      "rank": 460,
+      "occurrences": 24,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.eq.ad · Strong's H6106",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6106",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #460 (24×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H6153": {
       "id": "he:H6153",
       "script": "he",
@@ -877,6 +1570,101 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #181 (77×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6172": {
+      "id": "he:H6172",
+      "script": "he",
+      "key": "ערוה",
+      "lemma": "עֶרְוָה",
+      "transliteration": "ʻervâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "1) nakedness, nudity, shame, pudenda; 1a) pudenda (implying shameful exposure); 1b) nakedness of a thing, indecency, improper behaviour; 1c) exposed, undefended (fig.); Aramaic equivalent: ar.vah (עַרְוָה \"dishonor\" H6173)",
+      "core": "nakedness",
+      "assoc": [
+        "nakedness",
+        "pudenda",
+        "nudity"
+      ],
+      "field": null,
+      "related": [
+        "עָרָה (H6168)",
+        "מַעַר (H4626)",
+        "מַעֲרֶה (H4629)",
+        "עֶרְיָה (H6181)",
+        "תַּ֫עַר (H8593)"
+      ],
+      "note": "Etymology: from H6168",
+      "rank": 310,
+      "occurrences": 41,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.fi.ac · Strong's H6172",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6172",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #310 (41×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6187": {
+      "id": "he:H6187",
+      "script": "he",
+      "key": "ערך",
+      "lemma": "עֵרֶךְ",
+      "transliteration": "ʻêrek",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) order, row, estimate, things that are set in order, layer, pile; 1a) order, row; 1b) estimate, valuation; Aramaic equivalent: ar.ka (אַרְכָֿא \"lengthening\" H0754)",
+      "core": "valuation",
+      "assoc": [
+        "valuation",
+        "order",
+        "row",
+        "estimate",
+        "pile"
+      ],
+      "field": null,
+      "related": [
+        "עָרַךְ (H6186)",
+        "מַעֲרָךְ (H4633)",
+        "מַעֲרָכָה (H4634)",
+        "מַעֲרֶ֫כֶת (H4635)"
+      ],
+      "note": "Etymology: from H6186",
+      "rank": 426,
+      "occurrences": 27,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.fj.ab · Strong's H6187",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6187",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #426 (27×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -966,6 +1754,52 @@
         }
       ]
     },
+    "he:H6235": {
+      "id": "he:H6235",
+      "script": "he",
+      "key": "עשר",
+      "lemma": "עֶשֶׂר",
+      "transliteration": "ʻeser",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": "1) ten; 1a) ten; 1b) with other numbers; Aramaic equivalent: a.sar (עֲשַׂר \"ten\" H6236)",
+      "core": "ten",
+      "assoc": [
+        "ten"
+      ],
+      "field": null,
+      "related": [
+        "עשׂר",
+        "מַעֲשֵׂר (H4643)",
+        "עָשׂוֹר (H6218)",
+        "עֲשִׂירִי (H6224)",
+        "עָשַׂר (H6237)",
+        "עָשָׂר (H6240)"
+      ],
+      "note": "Etymology: masculine of term עֲשָׂרָה; from H6237",
+      "rank": 262,
+      "occurrences": 50,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.gb.ab · Strong's H6235",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6235",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #262 (50×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H6240": {
       "id": "he:H6240",
       "script": "he",
@@ -1014,6 +1848,53 @@
         }
       ]
     },
+    "he:H6241": {
+      "id": "he:H6241",
+      "script": "he",
+      "key": "עשרון",
+      "lemma": "עִשָּׂרוֹן",
+      "transliteration": "ʻissârôwn",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "tenth part, tithe",
+      "core": "tenth",
+      "assoc": [
+        "tenth",
+        "tenth part"
+      ],
+      "field": null,
+      "related": [
+        "עשׂר",
+        "מַעֲשֵׂר (H4643)",
+        "עָשׂוֹר (H6218)",
+        "עֲשִׂירִי (H6224)",
+        "עֶשֶׂר (H6235)",
+        "עָשַׂר (H6237)"
+      ],
+      "note": "Etymology: or עִשָּׂרֹן; from H6235",
+      "rank": 364,
+      "occurrences": 33,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.gb.ah · Strong's H6241",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6241",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #364 (33×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H6242": {
       "id": "he:H6242",
       "script": "he",
@@ -1056,6 +1937,56 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #189 (73×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6256": {
+      "id": "he:H6256",
+      "script": "he",
+      "key": "עת",
+      "lemma": "עֵת",
+      "transliteration": "ʻêth",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": "time of an event; = usual time; proper, suitable time",
+      "core": "time",
+      "assoc": [
+        "time",
+        "usual time",
+        "proper",
+        "suitable time",
+        "now"
+      ],
+      "field": null,
+      "related": [
+        "עָנָה (H6030)",
+        "יַעַן (H3282)",
+        "מַ֫עַן (H4616)",
+        "מַעֲנֶה (H4617)",
+        "עֹנָה (H5772)",
+        "עַתָּ֫ה (H6258)"
+      ],
+      "note": "Etymology: from H5703",
+      "rank": 340,
+      "occurrences": 36,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.dt.ac · Strong's H6256",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6256",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #340 (36×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }

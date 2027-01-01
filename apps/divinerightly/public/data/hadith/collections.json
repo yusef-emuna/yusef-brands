@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "kind": "hadith-collections",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "hadeethenc"
+  ],
+  "provenance": [
+    {
+      "sourceId": "hadeethenc",
+      "entryRef": "hadeethenc:api-v1:selected-canonical-10",
+      "license": "HadeethEnc Open Terms (Verbatim, Attribution, Non-Paywalled)",
+      "url": "https://hadeethenc.com/en/api-docs"
+    }
+  ],
+  "collections": {
+    "bukhari": [
+      {
+        "id": "bukhari-1",
+        "book": "bukhari",
+        "ref": "Sahih al-Bukhari 1",
+        "topic": "Actions & Intentions",
+        "verified": true,
+        "hadeethEncId": "4560",
+        "title": "Verily, the reward of deeds depends on the intentions, and each person will be rewarded according to what he intended",
+        "text": "‘Umar ibn al-Khattāb (may Allah be pleased with him) reported: The Messenger of Allah (may Allah’s peace and blessings be upon him) said: \"Verily, the reward of deeds depends on the intention, and a person will be rewarded according to what he intended. So, he whose migration is for the sake of Allah and His Messenger, then his migration is for the sake of Allah and His Messenger, and he whose migration is to achieve some worldly gain or take some woman in marriage, then his migration is for what he migrated for.\" In a version by Al-Bukhāri: \"Verily, the reward of deeds depends on the intentions, and each person will be rewarded according to what he intended.\"",
+        "textAr": "عن عمر بن الخطاب رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «إِنَّمَا الْأَعْمَالُ بِالنِّيَّةِ، وَإِنَّمَا لِامْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ، فَهِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ، وَمَنْ كَانَتْ هِجْرَتُهُ لِدُنْيَا يُصِيبُهَا أَوِ امْرَأَةٍ يَتَزَوَّجُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ».\nوفي لفظ للبخاري: «إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى».",
+        "narratorAttribution": "Agreed upon",
+        "grade": "Authentic",
+        "referenceAr": "صحيح البخاري (9/ 22) (6953)، (1/ 6) (1). · صحيح مسلم (3/ 1515) (1907). · التحفة الربانية في شرح الأربعين حديثًا النووية (ص5).",
+        "sourceCredit": "HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths · Hadith #4560)",
+        "sourceUrl": "https://hadeethenc.com/en/browse/hadith/4560",
+        "note": null,
+        "provenance": [
+          {
+            "sourceId": "hadeethenc",
+            "entryRef": "hadeethenc:4560",
+            "license": "HadeethEnc Open Terms (Verbatim, Attribution, Non-Paywalled)",
+            "url": "https://hadeethenc.com/en/browse/hadith/4560"
+          }
+        ]
+      },
+      {
+        "id": "bukhari-13",
+        "book": "bukhari",
+        "ref": "Sahih al-Bukhari 13",
+        "topic": "Brotherhood",
+        "verified": true,
+        "hadeethEncId": "4717",
+        "title": "None of you believes until he loves for his brother what he loves for himself",
+        "text": "Anas (may Allah be pleased with him) reported: The Prophet (may Allah's peace and blessings be upon him) said: \"None of you believes until he loves for his brother what he loves for himself.\"",
+        "textAr": "عَنْ أَنَسٍ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قالَ: «لاَ يُؤْمِنُ أَحَدُكُمْ، حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ».",
+        "narratorAttribution": "Agreed upon",
+        "grade": "Authentic",
+        "referenceAr": "صحيح البخاري (1/ 12) (13). · صحيح مسلم (1/ 67) (45). · التحفة الربانية في شرح الأربعين حديثًا النووية، مطبعة دار نشر الثقافة، الإسكندرية، الطبعة: الأولى، 1380 هـ.",
+        "sourceCredit": "HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths · Hadith #4717)",
+        "sourceUrl": "https://hadeethenc.com/en/browse/hadith/4717",
+        "note": null,
+        "provenance": [
+          {
+            "sourceId": "hadeethenc",
+            "entryRef": "hadeethenc:4717",
+            "license": "HadeethEnc Open Terms (Verbatim, Attribution, Non-Paywalled)",
+            "url": "https://hadeethenc.com/en/browse/hadith/4717"
+          }
+        ]
+      },
+      {
+        "id": "bukhari-6018",
+        "book": "bukhari",
+        "ref": "Sahih al-Bukhari 6018",
+        "topic": "Good Speech & Neighbors",
+        "verified": true,
+        "hadeethEncId": "5437",
+        "title": "Whoever believes in Allah and the Last Day should say what is good or keep silent",
+        "text": "Abu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Whoever believes in Allah and the Last Day should say what is good or keep silent. Whoever believes in Allah and the Last Day should honor his neighbor. Whoever believes in Allah and the Last Day should honor his guest.\"",
+        "textAr": "عن أبي هريرة رضي الله عنه عن رسول الله صلى الله عليه وسلم قال: «مَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ، وَمَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ».",
+        "narratorAttribution": "Agreed upon",
+        "grade": "Authentic",
+        "referenceAr": "صحيح البخاري (8/ 11) (6018). · صحيح مسلم (1/ 68) (47). · التحفة الربانية في شرح الأربعين حديثًا النووية، (ص34).",
+        "sourceCredit": "HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths · Hadith #5437)",
+        "sourceUrl": "https://hadeethenc.com/en/browse/hadith/5437",
+        "note": null,
+        "provenance": [
+          {
+            "sourceId": "hadeethenc",
+            "entryRef": "hadeethenc:5437",
+            "license": "HadeethEnc Open Terms (Verbatim, Attribution, Non-Paywalled)",
+            "url": "https://hadeethenc.com/en/browse/hadith/5437"
+          }
+        ]
+      }
+    ],
+    "muslim": [
+      {
+        "id": "muslim-2564",
+        "book": "muslim",
+        "ref": "Sahih Muslim 2564",
+        "topic": "Hearts & Deeds",
+        "verified": true,
+        "hadeethEncId": "4555",
+        "title": "Indeed, Allah does not look at your appearance and wealth, but He looks at your hearts and deeds.”",
+        "text": "Abu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Indeed, Allah does not look at your appearance and wealth, but He looks at your hearts and deeds.”",
+        "textAr": "عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «إِنَّ اللهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ».",
+        "narratorAttribution": "Narrated by Muslim",
+        "grade": "Authentic",
+        "referenceAr": "صحيح مسلم (2564) (4/ 1986). · بهجة الناظرين شرح رياض الصالحين، لسليم الهلالي (1/ 40). · تطريز رياض الصالحين، لفيصل المبارك (ص14).",
+        "sourceCredit": "HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths · Hadith #4555)",
+        "sourceUrl": "https://hadeethenc.com/en/browse/hadith/4555",
+        "note": null,
+        "provenance": [
+          {
+            "sourceId": "hadeethenc",
+            "entryRef": "hadeethenc:4555",
+            "license": "HadeethEnc Open Terms (Verbatim, Attribution, Non-Paywalled)",
+            "url": "https://hadeethenc.com/en/browse/hadith/4555"
+          }
+        ]
+      },
+      {
+        "id": "muslim-2588",
+        "book": "muslim",
+        "ref": "Sahih Muslim 2588",
+        "topic": "Charity, Forgiveness & Humility",
+        "verified": true,
+        "hadeethEncId": "5512",
+        "title": "Charity does not diminish wealth, and Allah does not increase a servant, on account of his forgiveness, except in honor, and no one humbles himself seeking the pleasure of Allah except that Allah will elevate him",
+        "text": "Abu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Charity does not diminish wealth, and Allah does not increase a servant, on account of his forgiveness, except in honor, and no one humbles himself seeking the pleasure of Allah except that Allah will elevate him.\"",
+        "textAr": "عن أبي هريرة رضي الله عنه عن رسول الله صلى الله عليه وسلم قال: «مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ، وَمَا زَادَ اللهُ عَبْدًا بِعَفْوٍ إِلَّا عِزًّا، وَمَا تَوَاضَعَ أَحَدٌ لِلهِ إِلَّا رَفَعَهُ اللهُ».",
+        "narratorAttribution": "Narrated by Muslim",
+        "grade": "Authentic",
+        "referenceAr": "صحيح مسلم (4/ 2001) (2588). · توضيح الأحكام من بلوغ المرام، للبسام (7/ 501). · منحة العلام في شرح بلوغ المرام، لعبد الله الفوزان (10/ 354).",
+        "sourceCredit": "HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths · Hadith #5512)",
+        "sourceUrl": "https://hadeethenc.com/en/browse/hadith/5512",
+        "note": null,
+        "provenance": [
+          {
+            "sourceId": "hadeethenc",
+            "entryRef": "hadeethenc:5512",
+            "license": "HadeethEnc Open Terms (Verbatim, Attribution, Non-Paywalled)",
+            "url": "https://hadeethenc.com/en/browse/hadith/5512"
+          }
+        ]
+      }
+    ],
+    "nawawi": [
+      {
+        "id": "nawawi-15",
+        "book": "nawawi",
+        "ref": "40 Hadith Nawawi #15",
+        "topic": "Good Speech, Guests & Neighbors",
+        "verified": true,
+        "hadeethEncId": "5437",
+        "title": "Whoever believes in Allah and the Last Day should say what is good or keep silent",
+        "text": "Abu Hurayrah (may Allah be pleased with him) reported: The Messenger of Allah (may Allah's peace and blessings be upon him) said: \"Whoever believes in Allah and the Last Day should say what is good or keep silent. Whoever believes in Allah and the Last Day should honor his neighbor. Whoever believes in Allah and the Last Day should honor his guest.\"",
+        "textAr": "عن أبي هريرة رضي الله عنه عن رسول الله صلى الله عليه وسلم قال: «مَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ، وَمَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ».",
+        "narratorAttribution": "Agreed upon",
+        "grade": "Authentic",
+        "referenceAr": "صحيح البخاري (8/ 11) (6018). · صحيح مسلم (1/ 68) (47). · التحفة الربانية في شرح الأربعين حديثًا النووية، (ص34).",
+        "sourceCredit": "HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths · Hadith #5437)",
+        "sourceUrl": "https://hadeethenc.com/en/browse/hadith/5437",
+        "note": null,
+        "provenance": [
+          {
+            "sourceId": "hadeethenc",
+            "entryRef": "hadeethenc:5437",
+            "license": "HadeethEnc Open Terms (Verbatim, Attribution, Non-Paywalled)",
+            "url": "https://hadeethenc.com/en/browse/hadith/5437"
+          }
+        ]
+      },
+      {
+        "id": "nawawi-16",
+        "book": "nawawi",
+        "ref": "40 Hadith Nawawi #16",
+        "topic": "Controlling Anger",
+        "verified": true,
+        "hadeethEncId": "4709",
+        "title": "Do not get angry",
+        "text": "Abu Hurayrah (may Allah be pleased with him) reported: A man came to the Prophet (may Allah's peace and blessings be upon him) and said: \"Advise me.\" He said: \"Do not get angry.\" He repeated that several times, and every time, he would say: \"Do not get angry.\"",
+        "textAr": "عن أبي هريرة رضي الله عنه: أَنَّ رَجُلًا قَالَ لِلنَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: أَوْصِنِي، قَالَ: «لَا تَغْضَبْ» فَرَدَّدَ مِرَارًا قَالَ: «لَا تَغْضَبْ».",
+        "narratorAttribution": "Narrated by Al-Bukhāri",
+        "grade": "Authentic",
+        "referenceAr": "صحيح البخاري (8/ 28) (6116). · التحفة الربانية في شرح الأربعين حديثًا النووية (ص36). · شرح الأربعين النووية، لابن عثيمين (ص181).",
+        "sourceCredit": "HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths · Hadith #4709)",
+        "sourceUrl": "https://hadeethenc.com/en/browse/hadith/4709",
+        "note": null,
+        "provenance": [
+          {
+            "sourceId": "hadeethenc",
+            "entryRef": "hadeethenc:4709",
+            "license": "HadeethEnc Open Terms (Verbatim, Attribution, Non-Paywalled)",
+            "url": "https://hadeethenc.com/en/browse/hadith/4709"
+          }
+        ]
+      },
+      {
+        "id": "nawawi-32",
+        "book": "nawawi",
+        "ref": "40 Hadith Nawawi #32",
+        "topic": "No Harm",
+        "verified": true,
+        "hadeethEncId": "66531",
+        "title": "There should be no harm or reciprocal harm",
+        "text": "Abu Sa‘īd Sa‘d ibn Mālik ibn Sinān al-Khudri (may Allah be pleased with him) reported that the Messenger of Allah (ﷺ) said: \"There should be no harm or reciprocal harm.\"",
+        "textAr": "عَنْ أَبِي سَعِيدٍ سَعْدِ بْنِ مَالِكِ بْنِ سِنَانٍ الخُدْرِيّ رَضِيَ اللَّهُ عَنْهُ أَنَّ رَسُولَ اللَّهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «لَا ضَرَرَ وَلَا ضِرَارَ».",
+        "narratorAttribution": "Narrated by Ibn Mājah, Ad-Dāraquṭnī, and others with a connected chain",
+        "grade": "Hasan",
+        "referenceAr": "سنن الدارقطني (4/ 51) (3079). · التحفة الربانية في شرح الأربعين حديثًا النووية (ص74). · شرح الأربعين النووية، لابن عثيمين (ص325).",
+        "sourceCredit": "HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths · Hadith #66531)",
+        "sourceUrl": "https://hadeethenc.com/en/browse/hadith/66531",
+        "note": null,
+        "provenance": [
+          {
+            "sourceId": "hadeethenc",
+            "entryRef": "hadeethenc:66531",
+            "license": "HadeethEnc Open Terms (Verbatim, Attribution, Non-Paywalled)",
+            "url": "https://hadeethenc.com/en/browse/hadith/66531"
+          }
+        ]
+      }
+    ],
+    "riyad": [
+      {
+        "id": "riyad-46",
+        "book": "riyad",
+        "ref": "Riyad as-Salihin 46",
+        "topic": "Seeking Refuge from Anger",
+        "verified": true,
+        "hadeethEncId": "3578",
+        "title": "Verily, I know a word; if he said it, his rage would go away. If he said: I seek refuge with Allah from the devil, his rage would go away",
+        "text": "Sulaymān ibn Surad (may Allah be pleased with him) reported: I was sitting with the Prophet (may Allah's peace and blessings be upon him) when two men started to insult each other, and the face of one of them turned red and his jugular veins got swollen. The Prophet (may Allah's peace and blessings be upon him) said: \"Verily, I know a word; if he said it, his rage would go away. If he said: I seek refuge with Allah from the devil, his rage would go away.\" They said to him: The Prophet (may Allah's peace and blessings be upon him) said: \"Seek refuge with Allah from the devil.\" Thereupon he said: Am I mad?",
+        "textAr": "عَنْ سُلَيْمَانَ بْنِ صُرَدٍ رضي الله عنه قَالَ: كُنْتُ جَالِسًا مَعَ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ وَرَجُلاَنِ يَسْتَبَّانِ، فَأَحَدُهُمَا احْمَرَّ وَجْهُهُ، وَانْتَفَخَتْ أَوْدَاجُهُ، فَقَالَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «إِنِّي لَأَعْلَمُ كَلِمَةً لَوْ قَالَهَا ذَهَبَ عَنْهُ مَا يَجِدُ، لَوْ قَالَ: أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ، ذَهَبَ عَنْهُ مَا يَجِدُ» فَقَالُوا لَهُ: إِنَّ النَّبِيَّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «تَعَوَّذْ بِاللَّهِ مِنَ الشَّيْطَانِ»، فَقَالَ: وَهَلْ بِي جُنُونٌ؟",
+        "narratorAttribution": "Agreed upon",
+        "grade": "Authentic",
+        "referenceAr": "صحيح البخاري (4/ 124) (3282). · صحيح مسلم (4/ 2015) (2610). · بهجة الناظرين شرح رياض الصالحين، لسليم الهلالي (1/ 110).",
+        "sourceCredit": "HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths · Hadith #3578)",
+        "sourceUrl": "https://hadeethenc.com/en/browse/hadith/3578",
+        "note": "Canonical Riyad as-Salihin #46 (Sahih al-Bukhari 3282; Sahih Muslim 2610). Corrected from early prototype misnumbering.",
+        "provenance": [
+          {
+            "sourceId": "hadeethenc",
+            "entryRef": "hadeethenc:3578",
+            "license": "HadeethEnc Open Terms (Verbatim, Attribution, Non-Paywalled)",
+            "url": "https://hadeethenc.com/en/browse/hadith/3578"
+          }
+        ]
+      },
+      {
+        "id": "riyad-222",
+        "book": "riyad",
+        "ref": "Riyad as-Salihin 222",
+        "topic": "Unity of the Believers",
+        "verified": false,
+        "hadeethEncId": "66266",
+        "text": null,
+        "textAr": null,
+        "hiddenReason": "Canonical Riyad as-Salihin #222 (Abu Musa al-Ash'ari, Bukhari 481 / Muslim 2585) is currently available on HadeethEnc.com (ID 66266) in Arabic only without an English translation; kept hidden until a verified English translation is published."
+      }
+    ]
+  }
+}

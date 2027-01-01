@@ -8,6 +8,7 @@ import {
   AudioTimestampChunkSchema,
   ChapterMorphChunkSchema,
   CorpusManifestSchema,
+  HadithCollectionsChunkSchema,
   LexiconChunkSchema,
   LexiconIndexSchema,
 } from "../../../packages/content-schemas/dist/index.js";
@@ -26,6 +27,7 @@ const SCHEMAS = {
   "lexicon-index": LexiconIndexSchema,
   morph: ChapterMorphChunkSchema,
   timestamps: AudioTimestampChunkSchema,
+  "hadith-collections": HadithCollectionsChunkSchema,
 };
 
 function fail(msg) {
@@ -122,6 +124,11 @@ for (const script of ["ar", "he", "el"]) {
     }
   }
 }
+if (Array.isArray(manifest.hadith)) {
+  for (const name of manifest.hadith) {
+    declaredRelPaths.add(path.join("hadith", `${name}.json`));
+  }
+}
 
 for (const rel of declaredRelPaths) {
   const full = path.join(dataRoot, rel);
@@ -135,6 +142,9 @@ const lexiconChunksByKey = new Map();
 const lexiconIndexes = [];
 let validatedChunks = 0;
 let totalEntries = 0;
+let timestampChunks = 0;
+let hadithVerifiedCount = 0;
+let hadithHiddenCount = 0;
 
 for (const file of diskFiles) {
   const rel = path.relative(dataRoot, file);
@@ -161,6 +171,15 @@ for (const file of diskFiles) {
     totalEntries += Object.keys(data.entries).length;
   } else if (data.kind === "lexicon-index") {
     lexiconIndexes.push({ rel, data });
+  } else if (data.kind === "timestamps") {
+    timestampChunks++;
+  } else if (data.kind === "hadith-collections") {
+    for (const entries of Object.values(data.collections)) {
+      for (const entry of entries) {
+        if (entry.verified) hadithVerifiedCount++;
+        else hadithHiddenCount++;
+      }
+    }
   }
   validatedChunks++;
 }
@@ -179,7 +198,7 @@ for (const { rel, data } of lexiconIndexes) {
 }
 
 console.log(
-  `PASS | public/data/manifest.json valid (${validatedChunks} chunks validated, ${totalEntries} provenance-tagged lexicon entries, ${lexiconIndexes.length} surface indexes verified)`
+  `PASS | public/data/manifest.json valid (${validatedChunks} chunks validated, ${totalEntries} provenance-tagged lexicon entries, ${lexiconIndexes.length} surface indexes, ${timestampChunks} timestamp chunks, ${hadithVerifiedCount} verified / ${hadithHiddenCount} hidden Hadith refs)`
 );
 
 // 4. Verify Greek 'εν' vs 'h:εν' disambiguation & zero duplicate keys in index.html

@@ -10,6 +10,95 @@
     "stepbible-tbesh"
   ],
   "entries": {
+    "he:H6285": {
+      "id": "he:H6285",
+      "script": "he",
+      "key": "פאה",
+      "lemma": "פֵּאָה",
+      "transliteration": "pêʼâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "1) corner, edge, side, quarter, extremity; 1a) corner; 1b) side",
+      "core": "side",
+      "assoc": [
+        "side",
+        "corner",
+        "part cut off",
+        "mouth",
+        "direction"
+      ],
+      "field": null,
+      "related": [
+        "פָּאָה (H6284)",
+        "פֹּה (H6311)"
+      ],
+      "note": "Etymology: feminine of H6311",
+      "rank": 427,
+      "occurrences": 27,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.ab.ab · Strong's H6285",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6285",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #427 (27×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6299": {
+      "id": "he:H6299",
+      "script": "he",
+      "key": "פדה",
+      "lemma": "פָּדָה",
+      "transliteration": "pâdâh",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Hiphil / Hophal",
+      "literal": "Qal ransom; Niph. she hath not been at all ransomed (from bondage); Hiph. he shall let her be ransomed.",
+      "core": "to ransom",
+      "assoc": [
+        "ransom",
+        "she hath not been at all ransomed",
+        "he shall let her be ransomed",
+        "sever",
+        "release"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 461,
+      "occurrences": 24,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.aj.aa · Strong's H6299",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6299",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #461 (24×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H6310": {
       "id": "he:H6310",
       "script": "he",
@@ -50,6 +139,90 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #112 (124×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6435": {
+      "id": "he:H6435",
+      "script": "he",
+      "key": "פן",
+      "lemma": "פֵּן",
+      "transliteration": "pên",
+      "pos": "Conjunction",
+      "pattern": null,
+      "literal": "with impf.; with Pf., the result feared being conceived as having possibly already taken place",
+      "core": "lest",
+      "assoc": [
+        "lest",
+        "removal"
+      ],
+      "field": null,
+      "related": [
+        "פָּנָה (H6437)"
+      ],
+      "note": "Etymology: from H6437",
+      "rank": 218,
+      "occurrences": 62,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.bt.af · Strong's H6435",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6435",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #218 (62×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6437": {
+      "id": "he:H6437",
+      "script": "he",
+      "key": "פנה",
+      "lemma": "פָּנָה",
+      "transliteration": "pânâh",
+      "pos": "Verb",
+      "pattern": "Qal / Piel / Hiphil / Hophal",
+      "literal": "Qal 117 turn toward; turn from; turn and do a thing",
+      "core": "to turn",
+      "assoc": [
+        "turn",
+        "face",
+        "appear",
+        "look"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 341,
+      "occurrences": 36,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.bu.aa · Strong's H6437",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6437",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #341 (36×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -98,6 +271,97 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #19 (627×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6453": {
+      "id": "he:H6453",
+      "script": "he",
+      "key": "פסח",
+      "lemma": "פֶּסַח",
+      "transliteration": "peçach",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "sacrifice of passover, involving communion meal, hence a species of peace-offering; the animal victim of the passover; festival of the passover",
+      "core": "Passover",
+      "assoc": [
+        "Passover",
+        "sacrifice of passover",
+        "animal victim of the passover",
+        "festival of the passover",
+        "pretermission"
+      ],
+      "field": null,
+      "related": [
+        "פָּסַח (H6452)"
+      ],
+      "note": "Etymology: from H6452",
+      "rank": 490,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.by.ab · Strong's H6453",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6453",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #490 (22×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6471": {
+      "id": "he:H6471",
+      "script": "he",
+      "key": "פעם",
+      "lemma": "פַּעַם",
+      "transliteration": "paʻam",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "1) stroke, beat, foot, step, anvil, occurrence; 1a) foot, hoof-beat, footfall, footstep; 1b) anvil; 1c) occurrence, time, stroke, beat; 1c1) one time, once, twice, thrice, as time on time, at this repetition, this once, now at length, now...now, at one…",
+      "core": "beat",
+      "assoc": [
+        "beat",
+        "foot",
+        "anvil",
+        "occurrence",
+        "stroke"
+      ],
+      "field": null,
+      "related": [
+        "פָּעַם (H6470)",
+        "פַּעֲמֹן (H6472)"
+      ],
+      "note": "Etymology: or (feminine) פַּעֲמָה; from H6470",
+      "rank": 325,
+      "occurrences": 39,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.cf.ab · Strong's H6471",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6471",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #325 (39×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -193,6 +457,95 @@
         }
       ]
     },
+    "he:H6529": {
+      "id": "he:H6529",
+      "script": "he",
+      "key": "פרי",
+      "lemma": "פְּרִי",
+      "transliteration": "pᵉrîy",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "fruit of the ground, of produce in gen.; = offspring, fruit of womb; fig. of fruit of actions, i.e. their consequences",
+      "core": "fruit",
+      "assoc": [
+        "fruit",
+        "fruit of the ground",
+        "offspring"
+      ],
+      "field": null,
+      "related": [
+        "פָּרָה (H6509)",
+        "פָּרָא (H6500)"
+      ],
+      "note": "Etymology: from H6509",
+      "rank": 300,
+      "occurrences": 42,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.cv.ab · Strong's H6529",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6529",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #300 (42×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6532": {
+      "id": "he:H6532",
+      "script": "he",
+      "key": "פרכת",
+      "lemma": "פֹּרֶכֶת",
+      "transliteration": "pôreketh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "curtain, veil",
+      "core": "curtain",
+      "assoc": [
+        "curtain",
+        "that which habitually shuts off",
+        "separatrix",
+        "screen"
+      ],
+      "field": null,
+      "related": [
+        "פרך",
+        "פֶּרֶךְ (H6531)"
+      ],
+      "note": "Etymology: feminine active participle of the same as H6531",
+      "rank": 462,
+      "occurrences": 24,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.dc.ab · Strong's H6532",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6532",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #462 (24×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H6547": {
       "id": "he:H6547",
       "script": "he",
@@ -228,6 +581,88 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #58 (216×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6581": {
+      "id": "he:H6581",
+      "script": "he",
+      "key": "פשה",
+      "lemma": "פָּשָׂה",
+      "transliteration": "pâsâh",
+      "pos": "Verb",
+      "pattern": "Qal",
+      "literal": "(Qal) to spread",
+      "core": "to spread",
+      "assoc": [
+        "spread"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 491,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.dt.aa · Strong's H6581",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6581",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #491 (22×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6605": {
+      "id": "he:H6605",
+      "script": "he",
+      "key": "פתח",
+      "lemma": "פָּתַח",
+      "transliteration": "pâthach",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Hithpael",
+      "literal": "Qal open sack; Niph. be opened; Pi. be opened free, i.e. ungird, camels",
+      "core": "to open",
+      "assoc": [
+        "open",
+        "be opened",
+        "free",
+        "open wide",
+        "loosen"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 452,
+      "occurrences": 25,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB q.ea.aa · Strong's H6605",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6605a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #452 (25×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }

@@ -58,6 +58,94 @@
         }
       ]
     },
+    "he:H1008": {
+      "id": "he:H1008",
+      "script": "he",
+      "key": "ביתאל",
+      "lemma": "בֵּית־אֵל",
+      "transliteration": "Bêyth-ʼÊl",
+      "pos": "Place Name",
+      "pattern": null,
+      "literal": "ancient place and seat of worship in Ephraim on border of Benjamin, identif. with Luz (former name); place in south country of Judah, not far from Beersheba & Ziklag",
+      "core": "Bethel",
+      "assoc": [
+        "Bethel",
+        "Beth-El"
+      ],
+      "field": null,
+      "related": [
+        "בַּ֫יִת (H1004)",
+        "בֵּית לֶ֫חֶם (H1035)",
+        "בִּיתָן (H1055)",
+        "אֵל (H410)"
+      ],
+      "note": "Etymology: from H1004 and H410; house of God",
+      "rank": 435,
+      "occurrences": 26,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.bp.ad · Strong's H1008",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1008",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #435 (26×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1058": {
+      "id": "he:H1058",
+      "script": "he",
+      "key": "בכה",
+      "lemma": "בָּכָה",
+      "transliteration": "bâkâh",
+      "pos": "Verb",
+      "pattern": "Qal / Piel",
+      "literal": "Qal weep; weep bitterly; weep upon",
+      "core": "to weep",
+      "assoc": [
+        "weep",
+        "bewail",
+        "weep bitterly",
+        "weep upon",
+        "bemoan"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 395,
+      "occurrences": 29,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.bq.aa · Strong's H1058",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1058",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #395 (29×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H1060": {
       "id": "he:H1060",
       "script": "he",
@@ -108,6 +196,190 @@
         }
       ]
     },
+    "he:H1101": {
+      "id": "he:H1101",
+      "script": "he",
+      "key": "בלל",
+      "lemma": "בָּלַל",
+      "transliteration": "bâlal",
+      "pos": "Verb",
+      "pattern": "Qal / Hiphil",
+      "literal": "1) to mix, mingle, confuse, confound; 1a) (Qal); 1a1) to mingle, confuse; 1a2) to mix; 1b) (Hithpoel) to mix oneself (among others); 1c) (Hiphil) to fade away",
+      "core": "to mix",
+      "assoc": [
+        "mix",
+        "give provender",
+        "overflow",
+        "fodder"
+      ],
+      "field": null,
+      "related": [
+        "בְּלִיל (H1098)",
+        "שַׁבְּלוּל (H7642)",
+        "תֶּ֫בֶל (H8397)",
+        "תְּבַלֻּל (H8400)"
+      ],
+      "note": "Etymology: a primitive root; (also denominatively from H1098) to fodder",
+      "rank": 312,
+      "occurrences": 40,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.bv.ac · Strong's H1101",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1101a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #312 (40×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1109": {
+      "id": "he:H1109",
+      "script": "he",
+      "key": "בלעם",
+      "lemma": "בִּלְעָם",
+      "transliteration": "Bilʻâm",
+      "pos": "Proper Name · Masculine",
+      "pattern": null,
+      "literal": "A man living at the time of Egypt and Wilderness, first mentioned at Num.22.5;; son of: Beor (H1160H); Also named: Balaam (Βαλαάμ \"Balaam\" G0903); § Balaam = \"not of the people\"; the son of Beor, a man endowed with the gift of prophecy",
+      "core": "Balaam",
+      "assoc": [
+        "Balaam",
+        "Bilam"
+      ],
+      "field": null,
+      "related": [
+        "בָּלַע (H1104)",
+        "בֶ֫לַע (H1105)",
+        "בַּל (H1077)",
+        "עַם (H5971)"
+      ],
+      "note": "Etymology: probably from H1077 and H5971; not (of the) people, i.e. foreigner",
+      "rank": 238,
+      "occurrences": 55,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.by.ag · Strong's H1109",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1109a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #238 (55×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1111": {
+      "id": "he:H1111",
+      "script": "he",
+      "key": "בלק",
+      "lemma": "בָּלָק",
+      "transliteration": "Bâlâq",
+      "pos": "Proper Name · Masculine",
+      "pattern": null,
+      "literal": "A man of the Moabites living at the time of Egypt and Wilderness, first mentioned at Num.22.2;; son of: Zippor (H6834); Also named: Balak (Βαλάκ \"Balak\" G0904); § Balak = \"devastator\"; a king of Moab who hired Balaam to curse Israel;",
+      "core": "Balak",
+      "assoc": [
+        "Balak",
+        "devastator"
+      ],
+      "field": null,
+      "related": [
+        "בָּלַק (H1110)"
+      ],
+      "note": "Etymology: from H1110; waster",
+      "rank": 313,
+      "occurrences": 40,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.bz.ab · Strong's H1111",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1111",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #313 (40×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1115": {
+      "id": "he:H1115",
+      "script": "he",
+      "key": "בלתי",
+      "lemma": "בִּלְתִּי",
+      "transliteration": "biltîy",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": "adv. not; after a preceding negation, not = except; conj. (likewise after a neg., expressed or implied)",
+      "core": "lest",
+      "assoc": [
+        "lest",
+        "failure",
+        "not",
+        "except",
+        "failure of"
+      ],
+      "field": null,
+      "related": [
+        "בָּלָה (H1086)",
+        "בַּל (H1077)",
+        "בָּלֶה (H1087)",
+        "בְּלוֹא (H1094)",
+        "בְּלִי (H1097)",
+        "בְּלִימָה (H1099)"
+      ],
+      "note": "Etymology: constructive feminine of H1086 (equivalent to H1097)",
+      "rank": 387,
+      "occurrences": 30,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.bt.aj · Strong's H1115",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1115",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #387 (30×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H1121": {
       "id": "he:H1121",
       "script": "he",
@@ -148,6 +420,187 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #7 (1498×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1129": {
+      "id": "he:H1129",
+      "script": "he",
+      "key": "בנה",
+      "lemma": "בָּנָה",
+      "transliteration": "bânâh",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal",
+      "literal": "Qal build; Niph. be built; be rebuilt",
+      "core": "to build",
+      "assoc": [
+        "build",
+        "be built",
+        "be rebuilt",
+        "established"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 304,
+      "occurrences": 41,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.cb.aa · Strong's H1129",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1129",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #304 (41×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1144": {
+      "id": "he:H1144",
+      "script": "he",
+      "key": "בנימין",
+      "lemma": "בִּנְיָמִין",
+      "transliteration": "Binyâmîyn",
+      "pos": "Proper Name · Masculine",
+      "pattern": null,
+      "literal": "youngest son of Jacob, so called by him, but Rachel, the mother, who died at Benjamin's birth, called בֶּן־אוֹנִ֑י (q.v.); son of Bilhan and great-grandson of Benjamin; a Jew of Ezra's time",
+      "core": "Benjamin",
+      "assoc": [
+        "Benjamin",
+        "son of",
+        "the",
+        "right hand",
+        "Binjamin"
+      ],
+      "field": null,
+      "related": [
+        "בֵּן (H1121)",
+        "בַּת (H1323)",
+        "יָמִין (H3225)"
+      ],
+      "note": "Etymology: from H1121 and H3225; son of (the) right hand",
+      "rank": 374,
+      "occurrences": 31,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.ca.aq · Strong's H1144",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1144",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #374 (31×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1167": {
+      "id": "he:H1167",
+      "script": "he",
+      "key": "בעל",
+      "lemma": "בַּעַל",
+      "transliteration": "baʻal",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "owner; husband; citizens, inhabitants",
+      "core": "master",
+      "assoc": [
+        "master",
+        "owner",
+        "lord",
+        "husband",
+        "citizens"
+      ],
+      "field": null,
+      "related": [
+        "בָּעַל (H1166)",
+        "בֵּל (H1078)",
+        "בַּעֲלָה (H1172)"
+      ],
+      "note": "Etymology: from H1166",
+      "rank": 465,
+      "occurrences": 23,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.ci.ab · Strong's H1167",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1167",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #465 (23×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1197": {
+      "id": "he:H1197",
+      "script": "he",
+      "key": "בער",
+      "lemma": "בָּעַר",
+      "transliteration": "bâʻar",
+      "pos": "Verb",
+      "pattern": "Qal / Piel / Pual / Hiphil",
+      "literal": "Qal be stupid, dull-hearted, unreceptive; Niph. brutish, stupid; Pi. feed, graze",
+      "core": "to burn: burn",
+      "assoc": [
+        "burn: burn",
+        "be brutish",
+        "be stupid",
+        "dull-hearted",
+        "unreceptive"
+      ],
+      "field": null,
+      "related": [
+        "בַּעַר (H1198)"
+      ],
+      "note": "Etymology: a primitive root; also as denominative from H1198",
+      "rank": 436,
+      "occurrences": 26,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.cj.ae · Strong's H1197",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1197a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #436 (26×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -340,6 +793,52 @@
         }
       ]
     },
+    "he:H1293": {
+      "id": "he:H1293",
+      "script": "he",
+      "key": "ברכה",
+      "lemma": "בְּרָכָה",
+      "transliteration": "Bᵉrâkâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "blessing; source of blessing; blessing, prosperity",
+      "core": "blessing",
+      "assoc": [
+        "blessing",
+        "source of blessing",
+        "prosperity",
+        "benediction"
+      ],
+      "field": null,
+      "related": [
+        "בָּרַךְ (H1288)",
+        "בֶּ֫רֶךְ (H1290)",
+        "בְּרֵכָה (H1295)"
+      ],
+      "note": "Etymology: from H1288",
+      "rank": 388,
+      "occurrences": 30,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.dd.ac · Strong's H1293",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1293",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #388 (30×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H1320": {
       "id": "he:H1320",
       "script": "he",
@@ -427,6 +926,99 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #65 (204×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H875": {
+      "id": "he:H875",
+      "script": "he",
+      "key": "באר",
+      "lemma": "בְּאֵר",
+      "transliteration": "bᵉʼêr",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "a well, often as made by digging; pit; as n.pr.loc. a station of Isr. in desert",
+      "core": "well",
+      "assoc": [
+        "well",
+        "pit"
+      ],
+      "field": null,
+      "related": [
+        "בָּאַר (H874)",
+        "בֹּאר (H877)",
+        "בְּאֵר לַחַי רֹאִי (H883)",
+        "בְּאֵר שֶׁ֫בַע (H884)",
+        "בּוֹר (H953)"
+      ],
+      "note": "Etymology: from H874",
+      "rank": 394,
+      "occurrences": 29,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.ac.ab · Strong's H875",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0875",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #394 (29×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H884": {
+      "id": "he:H884",
+      "script": "he",
+      "key": "בארשבע",
+      "lemma": "בְּאֵר שֶׁבַע",
+      "transliteration": "Bᵉʼêr Shebaʻ",
+      "pos": "Place Name",
+      "pattern": null,
+      "literal": "; § Beer-sheba = \"well of the sevenfold oath\"; a city at the south edge of Israel;",
+      "core": "Beersheba",
+      "assoc": [
+        "Beersheba",
+        "Beer-Sheba"
+      ],
+      "field": null,
+      "related": [
+        "בָּאַר (H874)",
+        "בְּאֵר (H875)",
+        "בֹּאר (H877)",
+        "בְּאֵר לַחַי רֹאִי (H883)",
+        "בּוֹר (H953)",
+        "שֶׁבַע (H7651)"
+      ],
+      "note": "Etymology: from H875 and H7651 (in the sense of H7650); well of an oath",
+      "rank": 480,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.ac.ae · Strong's H884",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0884",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #480 (22×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -525,6 +1117,47 @@
         }
       ]
     },
+    "he:H914": {
+      "id": "he:H914",
+      "script": "he",
+      "key": "בדל",
+      "lemma": "בָּדַל",
+      "transliteration": "bâdal",
+      "pos": "Verb",
+      "pattern": "Niphal / Hiphil",
+      "literal": "Hiph. divide, separate divide, separate, subj. God; separate, set apart; make a distinction between clean and unclean, holy and profane",
+      "core": "to separate",
+      "assoc": [
+        "separate",
+        "be divided",
+        "divide"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 481,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.ah.aa · Strong's H914",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0914",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #481 (22×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H929": {
       "id": "he:H929",
       "script": "he",
@@ -609,6 +1242,49 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #20 (619×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H977": {
+      "id": "he:H977",
+      "script": "he",
+      "key": "בחר",
+      "lemma": "בָּחַר",
+      "transliteration": "bâchar",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Pual",
+      "literal": "Qal with בְּ, divine choice; man’s choice; with אֲשֶׁר: divine choice",
+      "core": "to choose",
+      "assoc": [
+        "choose",
+        "divine choice",
+        "man’s choice",
+        "try",
+        "select"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 318,
+      "occurrences": 39,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.bg.aa · Strong's H977",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H0977",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #318 (39×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }

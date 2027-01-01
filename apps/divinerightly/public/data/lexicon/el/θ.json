@@ -59,6 +59,205 @@
         }
       ]
     },
+    "el:G2288": {
+      "id": "el:G2288",
+      "script": "el",
+      "key": "θανατοσ",
+      "lemma": "θάνατος",
+      "transliteration": "thánatos",
+      "pos": "Noun · Masculine",
+      "pattern": "-ου, ὁ",
+      "literal": "death",
+      "core": "death",
+      "assoc": [
+        "death"
+      ],
+      "field": null,
+      "related": [
+        "LXX: מָוֶת,מוּת, דֶּבֶר",
+        "Strong's G2348"
+      ],
+      "note": "[in LXX chiefly for מָוֶת,מוּת, sometimes דֶּבֶר;]",
+      "rank": 281,
+      "occurrences": 28,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith θάνατος (G2288)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2288",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2288",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #281 (28×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2296": {
+      "id": "el:G2296",
+      "script": "el",
+      "key": "θαυμαζω",
+      "lemma": "θαυμάζω",
+      "transliteration": "thaumázō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to marvel; wonder; wonder at",
+      "core": "to marvel",
+      "assoc": [
+        "marvel",
+        "wonder",
+        "wonder at"
+      ],
+      "field": null,
+      "related": [
+        "LXX: נשׂא",
+        "Strong's G2295"
+      ],
+      "note": "[in LXX for נשׂא, etc.;]",
+      "rank": 266,
+      "occurrences": 30,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith θαυμάζω (G2296)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2296",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2296",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #266 (30×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2300": {
+      "id": "el:G2300",
+      "script": "el",
+      "key": "θεαομαι",
+      "lemma": "θεάομαι",
+      "transliteration": "theáomai",
+      "pos": "Verb",
+      "pattern": "-ῶμαι",
+      "literal": "to behold; look upon; contemplate; view; wondering",
+      "core": "to look at",
+      "assoc": [
+        "look at",
+        "behold",
+        "look upon",
+        "contemplate",
+        "view"
+      ],
+      "field": null,
+      "related": [
+        "LXX: ראה",
+        "SYN.: v.s. θεωρέω."
+      ],
+      "note": "[in LXX: (ראה); *;]",
+      "rank": 412,
+      "occurrences": 16,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith θεάομαι (G2300)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2300",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2300",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #412 (16×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2307": {
+      "id": "el:G2307",
+      "script": "el",
+      "key": "θελημα",
+      "lemma": "θέλημα",
+      "transliteration": "thélēma",
+      "pos": "Noun · Neuter",
+      "pattern": "†, -τος, τό",
+      "literal": "will",
+      "core": "will/desire",
+      "assoc": [
+        "will",
+        "desire"
+      ],
+      "field": null,
+      "related": [
+        "LXX: חָפֶץ, רָצוֹן",
+        "Strong's G2309"
+      ],
+      "note": "(< θέλω), [in LXX chiefly for חָפֶץ, also for רָצוֹן, etc.;]",
+      "rank": 328,
+      "occurrences": 23,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith θέλημα (G2307)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2307",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2307",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #328 (23×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G2309": {
       "id": "el:G2309",
       "script": "el",
@@ -154,6 +353,257 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #29 (312×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2323": {
+      "id": "el:G2323",
+      "script": "el",
+      "key": "θεραπευω",
+      "lemma": "θεραπεύω",
+      "transliteration": "therapeúō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to do service, serve: c. acc. pers., pass.,.",
+      "core": "to serve/heal",
+      "assoc": [
+        "serve",
+        "heal",
+        "do service",
+        "treat",
+        "cure"
+      ],
+      "field": null,
+      "related": [
+        "LXX: ישׁב",
+        "Strong's G2324"
+      ],
+      "note": "[in LXX for ישׁב, etc.;]",
+      "rank": 244,
+      "occurrences": 33,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith θεραπεύω (G2323)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2323",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2323",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #244 (33×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2334": {
+      "id": "el:G2334",
+      "script": "el",
+      "key": "θεωρεω",
+      "lemma": "θεωρέω",
+      "transliteration": "theōréō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "(cl.), to look at, gaze, behold: absol., seq. πῶς, ποῦ, c. acc. pers., id. c. ptcp., c. acc. rei, id. c. ptcp., seq. ὅτι,.",
+      "core": "to see/experience",
+      "assoc": [
+        "see",
+        "experience",
+        "look at",
+        "gaze",
+        "behold"
+      ],
+      "field": null,
+      "related": [
+        "LXX: ראה, חזה",
+        "Strong's G2300",
+        "Strong's G3708"
+      ],
+      "note": "(< θεωρός, a spectator, < θεάομαι), [in LXX chiefly for ראה, חזה;] (pres. and impf. only, exc. (fut.); (aor.); Bl., §24);",
+      "rank": 227,
+      "occurrences": 36,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith θεωρέω (G2334)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2334",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2334",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #227 (36×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2344": {
+      "id": "el:G2344",
+      "script": "el",
+      "key": "θησαυροσ",
+      "lemma": "θησαυρός",
+      "transliteration": "thēsaurós",
+      "pos": "Noun · Masculine",
+      "pattern": "-οῦ, ὁ",
+      "literal": "a place of safe keeping; a casket",
+      "core": "treasure",
+      "assoc": [
+        "treasure",
+        "place of safe keeping",
+        "casket",
+        "treasury",
+        "storehouse"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אוֹצָר",
+        "Strong's G5087"
+      ],
+      "note": "(< τίθημι), [in LXX chiefly for אוֹצָר;]",
+      "rank": 430,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith θησαυρός (G2344)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2344",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2344",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #430 (15×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2364": {
+      "id": "el:G2364",
+      "script": "el",
+      "key": "θυγατηρ",
+      "lemma": "θυγάτηρ",
+      "transliteration": "thygátēr",
+      "pos": "Noun · Feminine",
+      "pattern": "-τρός, ἡ",
+      "literal": "a daughter:, (LXX),. In NT, as in OT, not in cl.; as a form of friendly address (cf., al.)",
+      "core": "daughter",
+      "assoc": [
+        "daughter"
+      ],
+      "field": null,
+      "related": [
+        "LXX: בַּת, אִשָּׁה"
+      ],
+      "note": "(for use of vocat., cf. M, Pr., 71; WH, App, 158), [in LXX for בַּת (, al.), exc. B, (אִשָּׁה);]",
+      "rank": 363,
+      "occurrences": 20,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith θυγάτηρ (G2364)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2364",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2364",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #363 (20×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2374": {
+      "id": "el:G2374",
+      "script": "el",
+      "key": "θυρα",
+      "lemma": "θύρα",
+      "transliteration": "thýra",
+      "pos": "Noun · Feminine",
+      "pattern": "-ας, ἡ",
+      "literal": "a door",
+      "core": "door",
+      "assoc": [
+        "door"
+      ],
+      "field": null,
+      "related": [
+        "LXX: פֶּתַח, דַּל, דֶּלֶת"
+      ],
+      "note": "[in LXX chiefly for פֶּתַח, also for דַּל, דֶּלֶת, etc.;]",
+      "rank": 350,
+      "occurrences": 21,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith θύρα (G2374)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2374",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2374",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #350 (21×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }

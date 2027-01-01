@@ -58,6 +58,104 @@
         }
       ]
     },
+    "el:G1060": {
+      "id": "el:G1060",
+      "script": "el",
+      "key": "γαμεω",
+      "lemma": "γαμέω",
+      "transliteration": "gaméō",
+      "pos": "Verb",
+      "pattern": "*, -ῶ",
+      "literal": "to marry; of the man, to marry, take to wife (ducere): absol., c. acc.:,.",
+      "core": "to marry",
+      "assoc": [
+        "marry",
+        "take to wife",
+        "give oneself in marriage"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G1062"
+      ],
+      "note": "[in LXX:; *;]",
+      "rank": 407,
+      "occurrences": 16,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γαμέω (G1060)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1060",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1060",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #407 (16×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1062": {
+      "id": "el:G1062",
+      "script": "el",
+      "key": "γαμοσ",
+      "lemma": "γάμος",
+      "transliteration": "gámos",
+      "pos": "Noun · Masculine",
+      "pattern": "-ου, ὁ",
+      "literal": "a wedding, esp. a wedding-feast:, pl. (Field, Notes, 16),.",
+      "core": "wedding",
+      "assoc": [
+        "wedding",
+        "wedding-feast",
+        "marriage"
+      ],
+      "field": null,
+      "related": [
+        "LXX: מִשְׁתֶּה"
+      ],
+      "note": "[in LXX for מִשְׁתֶּה;]",
+      "rank": 469,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γάμος (G1062)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1062",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1062",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #469 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G1063": {
       "id": "el:G1063",
       "script": "el",
@@ -102,6 +200,104 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #25 (358×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1065": {
+      "id": "el:G1065",
+      "script": "el",
+      "key": "γε",
+      "lemma": "γε",
+      "transliteration": "gé",
+      "pos": "Particle",
+      "pattern": null,
+      "literal": "indeed, at least, even (but not always translatable into English); used alone:.",
+      "core": "indeed",
+      "assoc": [
+        "indeed",
+        "at least",
+        "even"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary particle of emphasis or qualification (often used with other particles prefixed)",
+      "rank": 470,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γε (G1065)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1065",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1065",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #470 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1074": {
+      "id": "el:G1074",
+      "script": "el",
+      "key": "γενεα",
+      "lemma": "γενεά",
+      "transliteration": "geneá",
+      "pos": "Noun · Feminine",
+      "pattern": "-ᾶς, ἡ",
+      "literal": "race, stock, family (in NT, γέννημα, q.v.).",
+      "core": "generation",
+      "assoc": [
+        "generation",
+        "race",
+        "stock",
+        "family"
+      ],
+      "field": null,
+      "related": [
+        "LXX: דּוֹר, דֹּר",
+        "Strong's G1085"
+      ],
+      "note": "(< γίγνομαι), [in LXX chiefly for דּוֹר, דֹּר (Cremer, 148);]",
+      "rank": 253,
+      "occurrences": 31,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γενεά (G1074)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1074",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1074",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #253 (31×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -154,6 +350,57 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #121 (68×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1092": {
+      "id": "el:G1092",
+      "script": "el",
+      "key": "γεωργοσ",
+      "lemma": "γεωργός",
+      "transliteration": "geōrgós",
+      "pos": "Noun · Masculine",
+      "pattern": "-οῦ, ὁ",
+      "literal": "a husbandman; a vine-dresser",
+      "core": "farmer",
+      "assoc": [
+        "farmer",
+        "husbandman",
+        "vine-dresser"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אִכָּר",
+        "Strong's G1093",
+        "Strong's G2041"
+      ],
+      "note": "(<, =, to do), [in LXX for אִכָּר, etc.;]",
+      "rank": 389,
+      "occurrences": 17,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γεωργός (G1092)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1092",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1092",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #389 (17×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -306,6 +553,56 @@
         }
       ]
     },
+    "el:G1118": {
+      "id": "el:G1118",
+      "script": "el",
+      "key": "γονευσ",
+      "lemma": "γονεύς",
+      "transliteration": "goneús",
+      "pos": "Noun · Masculine",
+      "pattern": "-έως, ὁ",
+      "literal": "a begetter, a father; mostly in pl., οἱ γ., parents:, acc. pl. (Hellenistic, v. Thackeray, Gr., i, 148), γονεῖς,.†",
+      "core": "parent",
+      "assoc": [
+        "parent",
+        "begetter",
+        "a father"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אָב, אֵם",
+        "Strong's G1096"
+      ],
+      "note": "(< γίγνομαι), [in LXX for אָב, אֵם;]",
+      "rank": 471,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γονεύς (G1118)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1118",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1118",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #471 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G1122": {
       "id": "el:G1122",
       "script": "el",
@@ -357,6 +654,58 @@
         }
       ]
     },
+    "el:G1124": {
+      "id": "el:G1124",
+      "script": "el",
+      "key": "γραφη",
+      "lemma": "γραφή",
+      "transliteration": "graphḗ",
+      "pos": "Noun · Feminine",
+      "pattern": "-ῆς, ἡ",
+      "literal": "a drawing, painting; writing; that which is written, a writing",
+      "core": "a writing",
+      "assoc": [
+        "writing",
+        "drawing",
+        "painting",
+        "that which is written",
+        "a writing"
+      ],
+      "field": null,
+      "related": [
+        "LXX: כְּתָב",
+        "Strong's G1125"
+      ],
+      "note": "(< γράφω), [in LXX chiefly for כְּתָב;]",
+      "rank": 313,
+      "occurrences": 24,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γραφή (G1124)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1124",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1124",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #313 (24×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G1125": {
       "id": "el:G1125",
       "script": "el",
@@ -401,6 +750,57 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #129 (64×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1127": {
+      "id": "el:G1127",
+      "script": "el",
+      "key": "γρηγορεω",
+      "lemma": "γρηγορέω",
+      "transliteration": "grēgoreúō",
+      "pos": "Verb",
+      "pattern": "-ῶ, = Attic ἐργήγορα, pf. of ἐγείρω, q.v.",
+      "literal": "to be awake; metaph., of being alive,.",
+      "core": "to keep watch",
+      "assoc": [
+        "keep watch",
+        "awake",
+        "watch"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שׁקד",
+        "SYN.: v.s. ἀγρθπνέω.",
+        "Strong's G1453"
+      ],
+      "note": "[in LXX (later bks. only) chiefly for שׁקד;]",
+      "rank": 447,
+      "occurrences": 14,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith γρηγορέω (G1127)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1127",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1127",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #447 (14×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }

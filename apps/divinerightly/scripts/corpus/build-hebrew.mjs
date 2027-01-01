@@ -13,7 +13,7 @@ import {
 } from "./sources.mjs";
 
 const TORAH_BOOKS = ["Gen", "Exod", "Lev", "Num", "Deut"];
-const TOP_COUNT = 200;
+const TOP_COUNT = 500;
 
 /**
  * Strip Hebrew cantillation + vowel marks (niqqud) WITHOUT running Unicode NFC normalization

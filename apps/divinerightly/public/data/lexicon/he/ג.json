@@ -10,6 +10,142 @@
     "stepbible-tbesh"
   ],
   "entries": {
+    "he:H1350": {
+      "id": "he:H1350",
+      "script": "he",
+      "key": "גאל",
+      "lemma": "גָּאַל",
+      "transliteration": "gâʼal",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal",
+      "literal": ": redeem; 1) to redeem, act as kinsman-redeemer, avenge, revenge, ransom, do the part of a kinsman; 1a) (Qal); 1a1) to act as kinsman, do the part of next of kin, act as kinsman-redeemer; 1a1a) by marrying brother's widow to beget a child for him, to redeem…",
+      "core": "to redeem: redeem",
+      "assoc": [
+        "redeem: redeem",
+        "redemption",
+        "redeem",
+        "be the next of kin",
+        "buy back"
+      ],
+      "field": null,
+      "related": [
+        "גְּאֻלָּה (H1353)"
+      ],
+      "note": "Etymology: a primitive root,",
+      "rank": 343,
+      "occurrences": 35,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB c.ac.ab · Strong's H1350",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1350a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #343 (35×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1366": {
+      "id": "he:H1366",
+      "script": "he",
+      "key": "גבול",
+      "lemma": "גְּבוּל",
+      "transliteration": "gᵉbûwl",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "border, boundary; territory (enclosed within boundary)",
+      "core": "border: boundary",
+      "assoc": [
+        "border: boundary",
+        "border",
+        "boundary",
+        "territory",
+        "cord"
+      ],
+      "field": null,
+      "related": [
+        "גבל",
+        "גְּבוּלָה (H1367)",
+        "גָּבַל (H1379)",
+        "גַּבְלֻת (H1383)",
+        "מִגְבָּלֹת (H4020)"
+      ],
+      "note": "Etymology: or גְּבֻל; (shortened) from H1379",
+      "rank": 251,
+      "occurrences": 53,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB c.aj.ab · Strong's H1366",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1366",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #251 (53×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1410": {
+      "id": "he:H1410",
+      "script": "he",
+      "key": "גד",
+      "lemma": "גָּד",
+      "transliteration": "Gâd",
+      "pos": "Proper Name · Masculine",
+      "pattern": null,
+      "literal": "son of Jacob and Zilpah; a prophet in David's time",
+      "core": "Gad",
+      "assoc": [
+        "Gad",
+        "fortunatus"
+      ],
+      "field": null,
+      "related": [
+        "גּוּד (H1464)"
+      ],
+      "note": "Etymology: from H1464",
+      "rank": 404,
+      "occurrences": 28,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB c.ao.af · Strong's H1410",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1410",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #404 (28×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H1419": {
       "id": "he:H1419",
       "script": "he",
@@ -109,6 +245,134 @@
         }
       ]
     },
+    "he:H1481": {
+      "id": "he:H1481",
+      "script": "he",
+      "key": "גור",
+      "lemma": "גּוּר",
+      "transliteration": "gûwr",
+      "pos": "Verb",
+      "pattern": "Qal / Hithpolel",
+      "literal": "Qal be afraid of; stand in awe of",
+      "core": "to sojourn",
+      "assoc": [
+        "sojourn",
+        "dread",
+        "be afraid",
+        "stand in awe",
+        "turn"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 333,
+      "occurrences": 37,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB c.bh.aa · Strong's H1481",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1481a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #333 (37×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1540": {
+      "id": "he:H1540",
+      "script": "he",
+      "key": "גלה",
+      "lemma": "גָּלָה",
+      "transliteration": "gâlâh",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "Qal uncover the ear of one, i.e. reveal to him; intr. remove, depart; go into exile",
+      "core": "Heglam",
+      "assoc": [
+        "Heglam",
+        "uncover",
+        "remove",
+        "uncover the ear",
+        "reveal"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 359,
+      "occurrences": 33,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB c.ca.aa · Strong's H1540",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1540",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #359 (33×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1568": {
+      "id": "he:H1568",
+      "script": "he",
+      "key": "גלעד",
+      "lemma": "גִּלְעָד",
+      "transliteration": "Gilʻâd",
+      "pos": "Place Name",
+      "pattern": null,
+      "literal": "territory S. of Jabboḳ; Northern Gilead; more generally, of all Gilead",
+      "core": "Gilead",
+      "assoc": [
+        "Gilead",
+        "Gilad"
+      ],
+      "field": null,
+      "related": [
+        "גַּלְעֵד (H1567)"
+      ],
+      "note": "Etymology: probably from H1567",
+      "rank": 482,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB c.cf.ac · Strong's H1568",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1568",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #482 (22×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H1571": {
       "id": "he:H1571",
       "script": "he",
@@ -150,6 +414,93 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #81 (177×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1581": {
+      "id": "he:H1581",
+      "script": "he",
+      "key": "גמל",
+      "lemma": "גָּמָל",
+      "transliteration": "gâmâl",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": "as property; as beasts of burden; for riding",
+      "core": "camel",
+      "assoc": [
+        "camel"
+      ],
+      "field": null,
+      "related": [
+        "גָּמַל (H1580)",
+        "גְּמוּל (H1576)",
+        "גְּמוּלָה (H1578)",
+        "תַּגְמוּל (H8408)"
+      ],
+      "note": "Etymology: apparently from H1580 (in the sense of labor or burden-bearing)",
+      "rank": 405,
+      "occurrences": 28,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB c.cj.ag · Strong's H1581",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1581",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #405 (28×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1589": {
+      "id": "he:H1589",
+      "script": "he",
+      "key": "גנב",
+      "lemma": "גָּנַב",
+      "transliteration": "gânab",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual / Hithpael",
+      "literal": "Qal steal; Niph. be stolen; Pi. steal away (trans.)",
+      "core": "to steal",
+      "assoc": [
+        "steal",
+        "be stolen",
+        "steal away",
+        "be stolen away",
+        "thieve"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 500,
+      "occurrences": 21,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB c.cn.aa · Strong's H1589",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1589",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #500 (21×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -197,6 +548,49 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #199 (68×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1644": {
+      "id": "he:H1644",
+      "script": "he",
+      "key": "גרש",
+      "lemma": "גָּרַשׁ",
+      "transliteration": "gârash",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual",
+      "literal": "Qal cast out, thrust out; Niph. be driven away; Pi. drive out, away",
+      "core": "to drive out: drive out",
+      "assoc": [
+        "drive out: drive out",
+        "drive out",
+        "cast out",
+        "thrust out",
+        "be driven away"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 483,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB c.di.aa · Strong's H1644",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1644",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #483 (22×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }

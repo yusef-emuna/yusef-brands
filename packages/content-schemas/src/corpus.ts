@@ -96,6 +96,13 @@ export const APPROVED_CORPUS_SOURCES = {
     attribution: "Generated offline via Montreal Forced Aligner (MIT) on verified/PD audio",
     scripts: ["ar", "he", "el"] as const,
   },
+  "hadeethenc": {
+    name: "HadeethEnc.com Encyclopedia of Translated Prophetic Hadiths",
+    license: "HadeethEnc Open Terms (Verbatim, Attribution, Non-Paywalled)",
+    url: "https://hadeethenc.com/en/api-docs",
+    attribution: "HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths)",
+    scripts: ["ar"] as const,
+  },
 } as const;
 
 export type ApprovedCorpusSourceId = keyof typeof APPROVED_CORPUS_SOURCES;
@@ -293,6 +300,100 @@ export const AudioTimestampChunkSchema = z
   .strict();
 export type AudioTimestampChunk = z.infer<typeof AudioTimestampChunkSchema>;
 
+/**
+ * Verified or hidden-flagged Hadith collection entry (`public/data/hadith/collections.json`).
+ * Structurally guarantees:
+ * - Verified entries carry verbatim text, visible attribution credit, and approved provenance.
+ * - Unverified/unavailable entries stay hidden (`verified: false`, `text: null`, `hiddenReason`).
+ */
+export const HadithVerifiedEntrySchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    book: z.enum(["bukhari", "muslim", "nawawi", "riyad"]),
+    ref: z.string().min(1),
+    topic: z.string().min(1),
+    verified: z.literal(true),
+    hadeethEncId: z.string().regex(/^\d+$/),
+    title: z.string().min(1),
+    text: z.string().min(1),
+    textAr: z.string().min(1),
+    narratorAttribution: z.string().min(1),
+    grade: z.string().min(1),
+    referenceAr: z.string().min(1),
+    sourceCredit: z.string().includes("HadeethEnc.com"),
+    sourceUrl: z.string().url(),
+    note: z.string().min(1).nullable().optional(),
+    provenance: z.array(ProvenanceRecordSchema).min(1),
+  })
+  .strict();
+
+export const HadithHiddenEntrySchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    book: z.enum(["bukhari", "muslim", "nawawi", "riyad"]),
+    ref: z.string().min(1),
+    topic: z.string().min(1),
+    verified: z.literal(false),
+    hadeethEncId: z.string().regex(/^\d+$/).nullable(),
+    text: z.null(),
+    textAr: z.null(),
+    hiddenReason: z.string().min(1),
+  })
+  .strict();
+
+export const HadithEntrySchema = z.discriminatedUnion("verified", [
+  HadithVerifiedEntrySchema,
+  HadithHiddenEntrySchema,
+]);
+export type HadithEntry = z.infer<typeof HadithEntrySchema>;
+
+/** Lazy-loaded attributed Hadith collections chunk (`public/data/hadith/collections.json`). */
+export const HadithCollectionsChunkSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    kind: z.literal("hadith-collections"),
+    generatedAt: z.string().datetime(),
+    sources: z.array(ApprovedCorpusSourceIdSchema).min(1),
+    provenance: z.array(ProvenanceRecordSchema).min(1),
+    collections: z
+      .object({
+        bukhari: z.array(HadithEntrySchema),
+        muslim: z.array(HadithEntrySchema),
+        nawawi: z.array(HadithEntrySchema),
+        riyad: z.array(HadithEntrySchema),
+      })
+      .strict(),
+  })
+  .strict()
+  .superRefine((chunk, ctx) => {
+    const declared = new Set(chunk.sources);
+    for (const [book, entries] of Object.entries(chunk.collections)) {
+      for (let i = 0; i < entries.length; i++) {
+        const entry = entries[i];
+        if (!entry) continue;
+        if (entry.book !== book) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ["collections", book, i, "book"],
+            message: `Hadith entry book "${entry.book}" does not match collection key "${book}"`,
+          });
+        }
+        if (entry.verified === true) {
+          for (const p of entry.provenance) {
+            if (!declared.has(p.sourceId)) {
+              ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: ["collections", book, i, "provenance"],
+                message: `Hadith entry cites sourceId "${p.sourceId}" not listed in chunk.sources`,
+              });
+            }
+          }
+        }
+      }
+    }
+  });
+export type HadithCollectionsChunk = z.infer<typeof HadithCollectionsChunkSchema>;
+
 /** Static index manifest (`public/data/manifest.json`) so MorphStore never fires 404s for unpopulated chunks. */
 export const CorpusManifestSchema = z
   .object({
@@ -321,6 +422,7 @@ export const CorpusManifestSchema = z
       he: z.record(z.string().min(1), z.array(z.string().min(1))),
       el: z.record(z.string().min(1), z.array(z.string().min(1))),
     }).strict(),
+    hadith: z.array(z.string().min(1)).optional(),
     sources: z.array(ApprovedCorpusSourceIdSchema),
   })
   .strict();

@@ -10,6 +10,51 @@
     "stepbible-tbesh"
   ],
   "entries": {
+    "he:H2885": {
+      "id": "he:H2885",
+      "script": "he",
+      "key": "טבעת",
+      "lemma": "טַבַּעַת",
+      "transliteration": "ṭabbaʻath",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "signet-ring; ring, as ornament; most often (only in Ex.) of rings for staves of ark, for curtains, for ephod, and other sacred furniture",
+      "core": "ring",
+      "assoc": [
+        "ring",
+        "signet",
+        "signet-ring",
+        "seal",
+        "sunk"
+      ],
+      "field": null,
+      "related": [
+        "טָבַע (H2883)"
+      ],
+      "note": "Etymology: from H2883",
+      "rank": 291,
+      "occurrences": 43,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB i.af.ab · Strong's H2885",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2885",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #291 (43×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H2889": {
       "id": "he:H2889",
       "script": "he",
@@ -50,6 +95,49 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #197 (69×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2891": {
+      "id": "he:H2891",
+      "script": "he",
+      "key": "טהר",
+      "lemma": "טָהֵר",
+      "transliteration": "ṭâhêr",
+      "pos": "Verb",
+      "pattern": "Qal / Piel / Pual / Hithpael",
+      "literal": "Qal be clean, i.e. (miraculously) freed from leprosy by washing in the Jordan; be clean ceremonially; be clean morally",
+      "core": "be pure",
+      "assoc": [
+        "be pure",
+        "be clean",
+        "pure",
+        "be clean ceremonially",
+        "be clean morally"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root; properly, to be bright; i.e. (by implication)",
+      "rank": 246,
+      "occurrences": 54,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB i.ah.aa · Strong's H2891",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2891",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #246 (54×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -139,6 +227,94 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #122 (114×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2931": {
+      "id": "he:H2931",
+      "script": "he",
+      "key": "טמא",
+      "lemma": "טָמֵא",
+      "transliteration": "ṭâmêʼ",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "1) unclean, impure; 1a) ethically and religiously; 1b) ritually; 1c) of places",
+      "core": "unclean",
+      "assoc": [
+        "unclean",
+        "foul"
+      ],
+      "field": null,
+      "related": [
+        "טָמְאָה (H2930)",
+        "טֻמְאָה (H2932)"
+      ],
+      "note": "Etymology: from H2930",
+      "rank": 203,
+      "occurrences": 66,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB i.ay.ab · Strong's H2931",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2931",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #203 (66×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2945": {
+      "id": "he:H2945",
+      "script": "he",
+      "key": "טף",
+      "lemma": "טַף",
+      "transliteration": "ṭaph",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "children, little children, little ones",
+      "core": "child",
+      "assoc": [
+        "child",
+        "children",
+        "quick",
+        "tripping",
+        "family"
+      ],
+      "field": null,
+      "related": [
+        "טָפַף (H2952)"
+      ],
+      "note": "Etymology: from H2952 (perhaps referring to the tripping gait of children)",
+      "rank": 406,
+      "occurrences": 28,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB i.bj.ab · Strong's H2945",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2945",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #406 (28×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }

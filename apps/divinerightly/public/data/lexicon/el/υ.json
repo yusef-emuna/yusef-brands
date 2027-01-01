@@ -11,6 +11,54 @@
     "strongs-greek-1890-cc0"
   ],
   "entries": {
+    "el:G5204": {
+      "id": "el:G5204",
+      "script": "el",
+      "key": "h:υδωρ",
+      "lemma": "ὕδωρ",
+      "transliteration": "hýdōr",
+      "pos": "Noun · Neuter",
+      "pattern": "gen., ὕδατος, τό",
+      "literal": "water (as if rainy) literally or figuratively",
+      "core": "water",
+      "assoc": [
+        "water"
+      ],
+      "field": null,
+      "related": [
+        "LXX: מַיִם",
+        "Strong's G5205"
+      ],
+      "note": "[in LXX chiefly for מַיִם;]",
+      "rank": 201,
+      "occurrences": 42,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ὕδωρ (G5204)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5204",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5204",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #201 (42×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G5207": {
       "id": "el:G5207",
       "script": "el",
@@ -110,6 +158,161 @@
         }
       ]
     },
+    "el:G5225": {
+      "id": "el:G5225",
+      "script": "el",
+      "key": "h:υπαρχω",
+      "lemma": "ὑπάρχω",
+      "transliteration": "hypárchō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to begin, make a beginning (Hom., Hdt., al.).",
+      "core": "be already",
+      "assoc": [
+        "be already",
+        "begin",
+        "make a beginning",
+        "in existence",
+        "be ready"
+      ],
+      "field": null,
+      "related": [
+        "LXX: הָיָה, יֵשׁ, לוּן",
+        "Strong's G5259",
+        "Strong's G756"
+      ],
+      "note": "[in LXX for הָיָה, יֵשׁ, לוּן, etc.; τ. ὑπάρχοντα for מִקְנֶה, רְכוּשׁ, etc.;]",
+      "rank": 385,
+      "occurrences": 18,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ὑπάρχω (G5225)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5225",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5225",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #385 (18×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5228": {
+      "id": "el:G5228",
+      "script": "el",
+      "key": "h:υπερ",
+      "lemma": "ὑπέρ",
+      "transliteration": "hypér",
+      "pos": "Preposition",
+      "pattern": null,
+      "literal": "C. gen., primarily of place (rest or motion), over, above, across, beyond, hence, metaph., for, on behalf of: of prayer, al.; of laying down life, al.; esp. of Christ giving his life for man's redemption, al.; opp. to κατά,.",
+      "core": "above/for",
+      "assoc": [
+        "above",
+        "for",
+        "over",
+        "across",
+        "beyond"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary preposition",
+      "rank": 325,
+      "occurrences": 24,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ὑπέρ (G5228)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5228",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5228",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #325 (24×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5257": {
+      "id": "el:G5257",
+      "script": "el",
+      "key": "h:υπηρετησ",
+      "lemma": "ὑπηρέτης",
+      "transliteration": "hypērétēs",
+      "pos": "Noun · Masculine",
+      "pattern": "-ου, ὁ",
+      "literal": "a rower; an under rower; a servant, attendant, minister",
+      "core": "servant",
+      "assoc": [
+        "servant",
+        "rower",
+        "under rower",
+        "attendant",
+        "minister"
+      ],
+      "field": null,
+      "related": [
+        "LXX: עֶבֶד",
+        "SYN.: v.s. διάκονος",
+        "Strong's G5259"
+      ],
+      "note": "(< ὑπό + ἐρέτης, a rower) [in LXX: (עֶבֶד); al.;]",
+      "rank": 443,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ὑπηρέτης (G5257)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5257",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5257",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #443 (15×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G5259": {
       "id": "el:G5259",
       "script": "el",
@@ -154,6 +357,109 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #109 (77×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5273": {
+      "id": "el:G5273",
+      "script": "el",
+      "key": "h:υποκριτησ",
+      "lemma": "ὑπο-κριτής",
+      "transliteration": "hypokritḗs",
+      "pos": "Noun · Masculine",
+      "pattern": "-οῦ, ὁ",
+      "literal": "one who answers, an interpreter (Plat.).",
+      "core": "hypocrite",
+      "assoc": [
+        "hypocrite",
+        "one who answers",
+        "an interpreter",
+        "stage player",
+        "actor"
+      ],
+      "field": null,
+      "related": [
+        "LXX: חָנֵף",
+        "Strong's G5271"
+      ],
+      "note": "(< ὑποκρίνομαι, q.v.) [in LXX (חָנֵף) *;]",
+      "rank": 368,
+      "occurrences": 20,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ὑπο-κριτής (G5273)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5273",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5273",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #368 (20×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5290": {
+      "id": "el:G5290",
+      "script": "el",
+      "key": "h:υποστρεφω",
+      "lemma": "ὑπο-στρέφω",
+      "transliteration": "hypostréphō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "trans., to turn back or about (Hom.).",
+      "core": "to return",
+      "assoc": [
+        "return",
+        "turn back",
+        "about"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שׁוּב",
+        "Strong's G5259",
+        "Strong's G4762"
+      ],
+      "note": "[in LXX chiefly for שׁוּב ],",
+      "rank": 374,
+      "occurrences": 19,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ὑπο-στρέφω (G5290)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5290",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5290",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #374 (19×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }

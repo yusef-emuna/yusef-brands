@@ -60,6 +60,206 @@
         }
       ]
     },
+    "el:G2232": {
+      "id": "el:G2232",
+      "script": "el",
+      "key": "h:ηγεμων",
+      "lemma": "ἡγεμών",
+      "transliteration": "hēgemṓn",
+      "pos": "Noun · Masculine",
+      "pattern": "-όνος, ὁ",
+      "literal": "a leader; guide; a commander; a governor; leaders",
+      "core": "ruler",
+      "assoc": [
+        "ruler",
+        "leader",
+        "guide",
+        "commander",
+        "governor"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אַלּוּף, שַׂר",
+        "Strong's G2233"
+      ],
+      "note": "(ἡγέομαι), [in LXX for אַלּוּף, שַׂר, etc.;]",
+      "rank": 450,
+      "occurrences": 14,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἡγεμών (G2232)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2232",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2232",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #450 (14×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2235": {
+      "id": "el:G2235",
+      "script": "el",
+      "key": "ηδη",
+      "lemma": "ἤδη",
+      "transliteration": "ḗdē",
+      "pos": "Adverb",
+      "pattern": null,
+      "literal": "in NT, always of time; now, already:, al.; νῦν... ἤ., now already, ἤ. ποτέ, now at length, c. fut., (cf. ἄρτι).",
+      "core": "already",
+      "assoc": [
+        "already",
+        "now",
+        "now already",
+        "now at length"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G2228",
+        "Strong's G2229",
+        "Strong's G1211"
+      ],
+      "note": "Derivation: apparently from G2228 (or possibly G2229) and G1211",
+      "rank": 210,
+      "occurrences": 39,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἤδη (G2235)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2235",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2235",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #210 (39×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2240": {
+      "id": "el:G2240",
+      "script": "el",
+      "key": "h:ηκω",
+      "lemma": "ἥκω",
+      "transliteration": "hḗkō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to have come; be present",
+      "core": "to come/be present",
+      "assoc": [
+        "come",
+        "be present",
+        "have come"
+      ],
+      "field": null,
+      "related": [
+        "LXX: בּוא"
+      ],
+      "note": "[in LXX chiefly for בּוא;]",
+      "rank": 477,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ἥκω (G2240)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2240",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2240",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #477 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2243": {
+      "id": "el:G2243",
+      "script": "el",
+      "key": "ηλειασ",
+      "lemma": "Ἠλείας",
+      "transliteration": "Hēlías",
+      "pos": "Koine Greek Lexeme",
+      "pattern": "-ου , ὁ",
+      "literal": "Elijah (, al.):, ἐν Ἠ., in the portion concerning E.,.†",
+      "core": "Elijah",
+      "assoc": [
+        "Elijah"
+      ],
+      "field": null,
+      "related": [
+        "Strong's H452"
+      ],
+      "note": "Derivation: of Hebrew origin (H452)",
+      "rank": 280,
+      "occurrences": 28,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith Ἠλείας (G2243)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2243",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2243",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #280 (28×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G2250": {
       "id": "el:G2250",
       "script": "el",
@@ -108,6 +308,103 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #50 (180×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2264": {
+      "id": "el:G2264",
+      "script": "el",
+      "key": "h:ηρωδησ",
+      "lemma": "Ἡρῴδης",
+      "transliteration": "Hērṓdēs",
+      "pos": "Koine Greek Lexeme",
+      "pattern": "-ου, ὁ",
+      "literal": "Herod; Herod the Great:,.",
+      "core": "Herod",
+      "assoc": [
+        "Herod",
+        "Herod the Great",
+        "Herod Antipas",
+        "Herod Agrippa I"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G1491"
+      ],
+      "note": "Derivation: compound of (a \"hero\") and G1491",
+      "rank": 232,
+      "occurrences": 35,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith Ἡρῴδης (G2264)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2264",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2264",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #232 (35×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2268": {
+      "id": "el:G2268",
+      "script": "el",
+      "key": "ησαιασ",
+      "lemma": "Ἠσαίας",
+      "transliteration": "Hēsaḯas",
+      "pos": "Koine Greek Lexeme",
+      "pattern": "-ου, ο",
+      "literal": "Isaiah, the prophet:, ἀνεγίνωσκεν τ. προφήτην Ἠ., ἐν τ. Ἠ.,.†",
+      "core": "Isaiah",
+      "assoc": [
+        "Isaiah"
+      ],
+      "field": null,
+      "related": [
+        "Strong's H3470"
+      ],
+      "note": "Derivation: of Hebrew origin (H3470)",
+      "rank": 478,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith Ἠσαίας (G2268)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2268",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2268",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #478 (13×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }

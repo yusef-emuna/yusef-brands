@@ -10,6 +10,47 @@
     "stepbible-tbesh"
   ],
   "entries": {
+    "he:H8392": {
+      "id": "he:H8392",
+      "script": "he",
+      "key": "תבה",
+      "lemma": "תֵּבָה",
+      "transliteration": "têbâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "1) ark; 1a) vessel which Noah built; 1b) basket vessel in which Moses was placed",
+      "core": "ark",
+      "assoc": [
+        "ark",
+        "chest",
+        "box"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: perhaps of foreign derivation",
+      "rank": 415,
+      "occurrences": 28,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB w.ae.af · Strong's H8392",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8392",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #415 (28×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H8432": {
       "id": "he:H8432",
       "script": "he",
@@ -46,6 +87,198 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #109 (133×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8435": {
+      "id": "he:H8435",
+      "script": "he",
+      "key": "תולדה",
+      "lemma": "תּוֹלְדָה",
+      "transliteration": "tôwlᵉdâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "1) descendants, results, proceedings, generations, genealogies; 1a) account of men and their descendants; 1a1) genealogical list of one's descendants; 1a2) one's contemporaries; 1a3) course of history (of creation etc); 1b) begetting or account of heaven…",
+      "core": "generation",
+      "assoc": [
+        "generation",
+        "generations",
+        "account of a man and his descendants",
+        "descent",
+        "family"
+      ],
+      "field": null,
+      "related": [
+        "יָלַד (H3205)",
+        "וָלָד (H2056)",
+        "יֶ֫לֶד (H3206)",
+        "יַלְדָּה (H3207)",
+        "יַלְדוּת (H3208)",
+        "יִלּוֹד (H3209)"
+      ],
+      "note": "Etymology: or תֹּלְדָה; from H3205",
+      "rank": 401,
+      "occurrences": 29,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB j.bn.al · Strong's H8435",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8435",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #401 (29×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8438": {
+      "id": "he:H8438",
+      "script": "he",
+      "key": "תולע",
+      "lemma": "תּוֹלָע",
+      "transliteration": "tôwlâʻ",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) worm, scarlet stuff, crimson; 1a) worm-the female 'coccus ilicis'; 1b) scarlet stuff, crimson, scarlet; 1b1) the dye made from the dried body of the female of the worm \"coccus ilicis\"; Also means: to.le.ah (תּוֹלֵעָה \"worm\" H8438B)",
+      "core": "worm",
+      "assoc": [
+        "worm",
+        "scarlet stuff",
+        "maggot",
+        "voracious",
+        "grub"
+      ],
+      "field": null,
+      "related": [
+        "תלע",
+        "מַלְתָּעָה (H4459)",
+        "מְתַלְּעוֹת (H4973)",
+        "תָּלַע (H8529)",
+        "יָלַע (H3216)"
+      ],
+      "note": "Etymology: and (feminine) תּוֹלֵעָה; or תּוֹלַעַת; or תֹּלַעַת; from H3216",
+      "rank": 349,
+      "occurrences": 35,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB w.aw.ab · Strong's H8438",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8438a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #349 (35×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8441": {
+      "id": "he:H8441",
+      "script": "he",
+      "key": "תועבה",
+      "lemma": "תּוֹעֵבַה",
+      "transliteration": "tôwʻêbah",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "1) a disgusting thing, abomination, abominable; 1a) in ritual sense (of unclean food, idols, mixed marriages); 1b) in ethical sense (of wickedness etc)",
+      "core": "abomination",
+      "assoc": [
+        "abomination",
+        "disgusting",
+        "abhorrence",
+        "idolatry",
+        "idol"
+      ],
+      "field": null,
+      "related": [
+        "תעב",
+        "תַּעָב (H8581)"
+      ],
+      "note": "Etymology: or תֹּעֵבַה; feminine active participle of H8581",
+      "rank": 433,
+      "occurrences": 27,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB w.bg.ab · Strong's H8441",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8441",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #433 (27×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8451": {
+      "id": "he:H8451",
+      "script": "he",
+      "key": "תורה",
+      "lemma": "תּוֹרָה",
+      "transliteration": "tôwrâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "instruction; law (prop. direction ); custom, manner",
+      "core": "instruction",
+      "assoc": [
+        "instruction",
+        "direction",
+        "law",
+        "precept",
+        "statute"
+      ],
+      "field": null,
+      "related": [
+        "יָרָה (H3384)",
+        "יוֹרֶה (H3138)",
+        "מוֹרֶה (H4175)"
+      ],
+      "note": "Etymology: or תֹּרָה; from H3384",
+      "rank": 236,
+      "occurrences": 56,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB j.di.af · Strong's H8451",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8451",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #236 (56×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -91,6 +324,241 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #104 (137×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8504": {
+      "id": "he:H8504",
+      "script": "he",
+      "key": "תכלת",
+      "lemma": "תְּכֵלֶת",
+      "transliteration": "tᵉkêleth",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "1) violet, violet stuff; 1a) violet thread; 1b) violet stuff or fabric; 2) (TWOT) blue (covering spectrum from brilliant red through deep purple)",
+      "core": "blue",
+      "assoc": [
+        "blue",
+        "violet",
+        "violet thread",
+        "stuff",
+        "mussel"
+      ],
+      "field": null,
+      "related": [
+        "שְׁחֵלֶת (H7827)"
+      ],
+      "note": "Etymology: probably for H7827",
+      "rank": 315,
+      "occurrences": 40,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB w.ap.ae · Strong's H8504",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8504",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #315 (40×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8548": {
+      "id": "he:H8548",
+      "script": "he",
+      "key": "תמיד",
+      "lemma": "תָּמִיד",
+      "transliteration": "tâmîyd",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "earliest and oftenest as adv., continually; as subst.",
+      "core": "continually",
+      "assoc": [
+        "continually",
+        "continuity",
+        "continuance",
+        "extension",
+        "constant"
+      ],
+      "field": null,
+      "related": [
+        "מוד"
+      ],
+      "note": "Etymology: from an unused root meaning to stretch",
+      "rank": 350,
+      "occurrences": 35,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB m.au.ab · Strong's H8548",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8548",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #350 (35×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8549": {
+      "id": "he:H8549",
+      "script": "he",
+      "key": "תמים",
+      "lemma": "תָּמִים",
+      "transliteration": "tâmîym",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "complete, whole, entire; whole, sound, healthful; complete, entire, of time",
+      "core": "unblemished",
+      "assoc": [
+        "unblemished",
+        "complete",
+        "sound",
+        "whole",
+        "entire"
+      ],
+      "field": null,
+      "related": [
+        "תָּמַם (H8552)",
+        "מְתֹם (H4974)",
+        "תָּם (H8535)",
+        "תֹּם (H8537)",
+        "תֻּמָּה (H8538)"
+      ],
+      "note": "Etymology: from H8552",
+      "rank": 277,
+      "occurrences": 47,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB w.az.ae · Strong's H8549",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8549",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #277 (47×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8573": {
+      "id": "he:H8573",
+      "script": "he",
+      "key": "תנופה",
+      "lemma": "תְּנוּפָה",
+      "transliteration": "tᵉnûwphâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "1) swinging, waving, wave offering, offering; 1a) a swinging, brandishing; 1a1) of God's hand, weapons; 1b) waving, wave-offering (technical term of sacrifice); 1c) offering (of gold or brass)",
+      "core": "wave offering",
+      "assoc": [
+        "wave offering",
+        "swinging",
+        "waving",
+        "wave-offering",
+        "offering"
+      ],
+      "field": null,
+      "related": [
+        "נוּף (H5130)",
+        "נָפָה (H5299)"
+      ],
+      "note": "Etymology: from H5130",
+      "rank": 416,
+      "occurrences": 28,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB n.ce.ac · Strong's H8573",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8573",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #416 (28×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H8641": {
+      "id": "he:H8641",
+      "script": "he",
+      "key": "תרומה",
+      "lemma": "תְּרוּמָה",
+      "transliteration": "tᵉrûwmâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "1) contribution, offering; 1a) a heave offering; 1b) any offering; 1c) an offering to God; 1d) an offering (of grain, money, etc); 1e) contribution",
+      "core": "contribution",
+      "assoc": [
+        "contribution",
+        "offering",
+        "lifted off",
+        "separated",
+        "present"
+      ],
+      "field": null,
+      "related": [
+        "רוּם (H7311)",
+        "מָרוֹם (H4791)",
+        "רוֹם (H7315)",
+        "רוֹמָה (H7317)",
+        "רוֹמָם (H7318)",
+        "רוֹמְמָה (H7319)"
+      ],
+      "note": "Etymology: or תְּרֻמָה; (Deuteronomy 12:11), from H7311",
+      "rank": 289,
+      "occurrences": 44,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.bm.as · Strong's H8641",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H8641",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #289 (44×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }

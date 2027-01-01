@@ -162,6 +162,152 @@
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
       ]
+    },
+    "el:G5616": {
+      "id": "el:G5616",
+      "script": "el",
+      "key": "h:ωσει",
+      "lemma": "ὡσεί",
+      "transliteration": "hōseí",
+      "pos": "Preposition",
+      "pattern": null,
+      "literal": "as if",
+      "core": "like/as/about",
+      "assoc": [
+        "like",
+        "as",
+        "about"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G5613",
+        "Strong's G1487"
+      ],
+      "note": "Derivation: from G5613 and G1487",
+      "rank": 492,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ὡσεί (G5616)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5616",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5616",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #492 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5618": {
+      "id": "el:G5618",
+      "script": "el",
+      "key": "h:ωσπερ",
+      "lemma": "ὥσ-περ",
+      "transliteration": "hṓsper",
+      "pos": "Conjunction",
+      "pattern": null,
+      "literal": "just as, i.e. exactly like",
+      "core": "just as",
+      "assoc": [
+        "just as"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G5613",
+        "Strong's G4007"
+      ],
+      "note": "Derivation: from G5613 and G4007",
+      "rank": 464,
+      "occurrences": 14,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ὥσ-περ (G5618)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5618",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5618",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #464 (14×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5620": {
+      "id": "el:G5620",
+      "script": "el",
+      "key": "h:ωστε",
+      "lemma": "ὥσ-τε",
+      "transliteration": "hṓste",
+      "pos": "Conjunction",
+      "pattern": null,
+      "literal": "so too, i.e. thus therefore (in various relations of consecution, as follow)",
+      "core": "so",
+      "assoc": [
+        "so"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G5613",
+        "Strong's G5037"
+      ],
+      "note": "Derivation: from G5613 and G5037",
+      "rank": 260,
+      "occurrences": 31,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ὥσ-τε (G5620)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5620",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5620",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #260 (31×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
     }
   }
 }

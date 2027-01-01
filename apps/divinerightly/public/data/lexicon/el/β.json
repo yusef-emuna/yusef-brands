@@ -114,6 +114,102 @@
         }
       ]
     },
+    "el:G908": {
+      "id": "el:G908",
+      "script": "el",
+      "key": "βαπτισμα",
+      "lemma": "βάπτισμα",
+      "transliteration": "báptisma",
+      "pos": "Noun · Neuter",
+      "pattern": "*†, -τος, τό",
+      "literal": "immersion, baptism; metaph., of affliction:,.",
+      "core": "baptism",
+      "assoc": [
+        "baptism",
+        "immersion"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G907"
+      ],
+      "note": "(<), prop., the result of the act, τὸ βαπτίζειν, as distinct from, the act itself,",
+      "rank": 498,
+      "occurrences": 12,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith βάπτισμα (G908)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G908",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G0908",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #498 (12×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G910": {
+      "id": "el:G910",
+      "script": "el",
+      "key": "βαπτιστησ",
+      "lemma": "βαπτιστής",
+      "transliteration": "Baptistḗs",
+      "pos": "Noun · Masculine",
+      "pattern": "*†, -ου, ὁ",
+      "literal": "a baptizer: of John the Baptist,.†",
+      "core": "one who baptizes",
+      "assoc": [
+        "one who baptizes",
+        "baptizer"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G907"
+      ],
+      "note": "(<),",
+      "rank": 499,
+      "occurrences": 12,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith βαπτιστής (G910)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G910",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G0910",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #499 (12×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G932": {
       "id": "el:G932",
       "script": "el",
@@ -209,6 +305,58 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #137 (60×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G941": {
+      "id": "el:G941",
+      "script": "el",
+      "key": "βασταζω",
+      "lemma": "βαστάζω",
+      "transliteration": "bastázō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to take up with the hands, to lift: λίθους,.",
+      "core": "to carry",
+      "assoc": [
+        "carry",
+        "take up",
+        "lift",
+        "bear",
+        "endure"
+      ],
+      "field": null,
+      "related": [
+        "LXX: נטה, נשׂא",
+        "Strong's G939"
+      ],
+      "note": "[in LXX: (נטה); and (נשׂא); *;]",
+      "rank": 446,
+      "occurrences": 14,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith βαστάζω (G941)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G941",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G0941",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #446 (14×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }

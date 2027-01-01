@@ -50,6 +50,52 @@
         }
       ]
     },
+    "he:H7205": {
+      "id": "he:H7205",
+      "script": "he",
+      "key": "ראובן",
+      "lemma": "רְאוּבֵן",
+      "transliteration": "Rᵉʼûwbên",
+      "pos": "Proper Name · Masculine",
+      "pattern": null,
+      "literal": "eldest son of Jacob and Leah; as name of clan or tribe",
+      "core": "Reuben",
+      "assoc": [
+        "Reuben"
+      ],
+      "field": null,
+      "related": [
+        "רָאָה (H7200)",
+        "יְהֹוָה יִרְאֶה (H3070)",
+        "מַרְאֶה (H4758)",
+        "מַרְאָה (H4759)",
+        "רָאֶה (H7202)",
+        "רֹאֶה (H7203)"
+      ],
+      "note": "Etymology: from the imperative of H7200 and H1121; see ye a son",
+      "rank": 326,
+      "occurrences": 39,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.ab.ap · Strong's H7205",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7205",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #326 (39×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H7218": {
       "id": "he:H7218",
       "script": "he",
@@ -85,6 +131,537 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #96 (144×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7223": {
+      "id": "he:H7223",
+      "script": "he",
+      "key": "ראשון",
+      "lemma": "רִאשׁוֹן",
+      "transliteration": "riʼshôwn",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": ": first; adj; 1) first, primary, former; 1a) former (of time); 1a1) ancestors; 1a2) former things; 1b) foremost (of location); 1c) first (in time); 1d) first, chief (in degree); adv; 2) first, before, formerly, at first",
+      "core": "first",
+      "assoc": [
+        "first",
+        "former",
+        "chief"
+      ],
+      "field": null,
+      "related": [
+        "רֹאשׁ (H7218)",
+        "מְרַאֲשָׁוֹת (H4761)",
+        "רִאשָׁה (H7221)",
+        "רֹאשָׁה (H7222)",
+        "רֵאשִׁית (H7225)",
+        "רִאשֹׁנִי (H7224)"
+      ],
+      "note": "Etymology: or רִאשֹׁן; from H7221",
+      "rank": 244,
+      "occurrences": 55,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.ad.ad · Strong's H7223",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7223",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #244 (55×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7227": {
+      "id": "he:H7227",
+      "script": "he",
+      "key": "רב",
+      "lemma": "רַב",
+      "transliteration": "rab",
+      "pos": "Noun",
+      "pattern": null,
+      "literal": "adj; 1) much, many, great; 1a) much; 1b) many; 1c) abounding in; 1d) more numerous than; 1e) abundant, enough; 1f) great; 1g) strong; 1h) greater than; adv; 1i) much, exceedingly",
+      "core": "many",
+      "assoc": [
+        "many",
+        "chief",
+        "abundant"
+      ],
+      "field": null,
+      "related": [
+        "רָבַב (H7231)",
+        "רֹב (H7230)",
+        "רְבָבָה (H7233)",
+        "רִבּוֹ (H7239)",
+        "רְבִיבִים (H7241)"
+      ],
+      "note": "Etymology: by contracted from H7231",
+      "rank": 205,
+      "occurrences": 66,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.ae.ac · Strong's H7227",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7227a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #205 (66×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7235": {
+      "id": "he:H7235",
+      "script": "he",
+      "key": "רבה",
+      "lemma": "רָבָה",
+      "transliteration": "râbâh",
+      "pos": "Verb",
+      "pattern": "Qal / Piel / Hiphil",
+      "literal": "Qal 59 become many, numerous; be great; grow great (Aramaism)",
+      "core": "to multiply",
+      "assoc": [
+        "multiply",
+        "be",
+        "become",
+        "much",
+        "many"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 206,
+      "occurrences": 66,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.ai.aa · Strong's H7235",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7235a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #206 (66×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7259": {
+      "id": "he:H7259",
+      "script": "he",
+      "key": "רבקה",
+      "lemma": "רִבְקָה",
+      "transliteration": "Ribqâh",
+      "pos": "Proper Name · Feminine",
+      "pattern": null,
+      "literal": "A woman living at the time of the Patriarchs, first mentioned at Gen.22.23;; daughter of: Bethuel (H1328A);; sister of: Laban (H3837A); married to Isaac (H3327);; mother of: Esau (H6215) and Israel (H3478); Also named: Rhebekka (Ῥεβέκκα \"Rebekah\" G4479); §…",
+      "core": "Rebekah",
+      "assoc": [
+        "Rebekah",
+        "Ribkah"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: from an unused root probably meaning to clog by tying up the fetlock; fettering (by beauty)",
+      "rank": 393,
+      "occurrences": 30,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.ao.ac · Strong's H7259",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7259",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #393 (30×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7272": {
+      "id": "he:H7272",
+      "script": "he",
+      "key": "רגל",
+      "lemma": "רֶגֶל",
+      "transliteration": "regel",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "foot; three times (feet, paces)",
+      "core": "foot",
+      "assoc": [
+        "foot",
+        "three times",
+        "step",
+        "pudenda"
+      ],
+      "field": null,
+      "related": [
+        "רָגַל (H7270)"
+      ],
+      "note": "Etymology: from H7270",
+      "rank": 224,
+      "occurrences": 60,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.ar.aa · Strong's H7272",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7272",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #224 (60×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7291": {
+      "id": "he:H7291",
+      "script": "he",
+      "key": "רדף",
+      "lemma": "רָדַף",
+      "transliteration": "râdaph",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual / Hiphil",
+      "literal": "Qal 128 pursue; lit. put to flight, chase; lit., the pursuers",
+      "core": "to pursue",
+      "assoc": [
+        "pursue",
+        "chase",
+        "persecute",
+        "put to flight",
+        "run after"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 454,
+      "occurrences": 25,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.bc.aa · Strong's H7291",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7291",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #454 (25×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7307": {
+      "id": "he:H7307",
+      "script": "he",
+      "key": "רוח",
+      "lemma": "רוּחַ",
+      "transliteration": "rûwach",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "breath of mouth or nostrils (33 t.); wind (117 t.); spirit, as that which breathes quickly in animation or agitation = temper, disposition (76 t.)",
+      "core": "spirit",
+      "assoc": [
+        "spirit",
+        "breath",
+        "wind",
+        "exhalation",
+        "life"
+      ],
+      "field": null,
+      "related": [
+        "רִיחַ (H7306)",
+        "רֵיחַ (H7381)"
+      ],
+      "note": "Etymology: from H7306",
+      "rank": 331,
+      "occurrences": 38,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.bk.ab · Strong's H7307",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7307",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #331 (38×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7311": {
+      "id": "he:H7311",
+      "script": "he",
+      "key": "רום",
+      "lemma": "רוּם",
+      "transliteration": "rûwm",
+      "pos": "Verb",
+      "pattern": "Qal / Hiphil / Hophal / Polel / Hithpolel",
+      "literal": "Qal be high, lit. rock (in fig.); esp. of י׳; be raised, uplifted",
+      "core": "to exalt",
+      "assoc": [
+        "exalt",
+        "be high",
+        "exalted",
+        "rise",
+        "be raised"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 280,
+      "occurrences": 46,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.bm.aa · Strong's H7311",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7311a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #280 (46×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7341": {
+      "id": "he:H7341",
+      "script": "he",
+      "key": "רחב",
+      "lemma": "רֹחַב",
+      "transliteration": "rôchab",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "breadth, width, expanse",
+      "core": "width",
+      "assoc": [
+        "width",
+        "breadth"
+      ],
+      "field": null,
+      "related": [
+        "רָחַב (H7337)",
+        "מֶרְחָב (H4800)",
+        "רַ֫חַב (H7338)",
+        "רָחָב (H7342)",
+        "רְחוֹב (H7339)"
+      ],
+      "note": "Etymology: from H7337",
+      "rank": 455,
+      "occurrences": 25,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.bw.ac · Strong's H7341",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7341",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #455 (25×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7354": {
+      "id": "he:H7354",
+      "script": "he",
+      "key": "רחל",
+      "lemma": "רָחֵל",
+      "transliteration": "Râchêl",
+      "pos": "Proper Name · Feminine",
+      "pattern": null,
+      "literal": "A woman living at the time of the Patriarchs, first mentioned at Gen.29.6;; daughter of: Laban (H3837A);; sister of: Leah (H3812); married to Israel (H3478);; mother of: Joseph (H3130) and Benjamin (H1144); Also named: Rhachēl (Ῥαχήλ \"Rachel\" G4478); §…",
+      "core": "Rachel",
+      "assoc": [
+        "Rachel"
+      ],
+      "field": null,
+      "related": [
+        "רָחֵל (H7353)"
+      ],
+      "note": "Etymology: the same as H7353",
+      "rank": 288,
+      "occurrences": 44,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.by.ac · Strong's H7354",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7354",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #288 (44×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7364": {
+      "id": "he:H7364",
+      "script": "he",
+      "key": "רחץ",
+      "lemma": "רָחַץ",
+      "transliteration": "râchats",
+      "pos": "Verb",
+      "pattern": "Qal / Pual / Hithpael",
+      "literal": "Qal 69 trans. wash (with water); intrans. wash, bathe (oneself); Pu. be washed",
+      "core": "to wash: wash",
+      "assoc": [
+        "wash: wash",
+        "wash",
+        "wash off",
+        "away",
+        "bathe"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 273,
+      "occurrences": 47,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.ce.aa · Strong's H7364",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7364",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #273 (47×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7381": {
+      "id": "he:H7381",
+      "script": "he",
+      "key": "ריח",
+      "lemma": "רֵיחַ",
+      "transliteration": "rêyach",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) scent, fragrance, aroma, odour; 1a) scent, odour; 1b) odour of soothing (technical term for sacrifice to God); Aramaic equivalent: re.ach (רֵיחַ \"smell\" H7382)",
+      "core": "aroma",
+      "assoc": [
+        "aroma",
+        "scent",
+        "odour",
+        "breath",
+        "odor"
+      ],
+      "field": null,
+      "related": [
+        "רוח",
+        "רוּחַ (H7307)",
+        "רִיחַ (H7306)"
+      ],
+      "note": "Etymology: from H7306",
+      "rank": 292,
+      "occurrences": 43,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.bk.ac · Strong's H7381",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7381",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #292 (43×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -133,6 +710,280 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #150 (96×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7453": {
+      "id": "he:H7453",
+      "script": "he",
+      "key": "רע",
+      "lemma": "רֵעַ",
+      "transliteration": "rêaʻ",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) friend, companion, fellow, another person; 1a) friend, intimate; 1b) fellow, fellow-citizen, another person (weaker sense); 1c) other, another (reciprocal phrase)",
+      "core": "neighbor",
+      "assoc": [
+        "neighbor",
+        "friend",
+        "companion",
+        "fellow",
+        "associate"
+      ],
+      "field": null,
+      "related": [
+        "רָעָה (H7462)",
+        "מֵרֵעַ (H4828)",
+        "רֵעֶה (H7463)",
+        "רֵעָה (H7464)",
+        "רְעוּת (H7468)",
+        "רַעְיָה (H7474)"
+      ],
+      "note": "Etymology: or רֵיעַ; from H7462",
+      "rank": 253,
+      "occurrences": 52,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.dl.ab · Strong's H7453",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7453",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #253 (52×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7458": {
+      "id": "he:H7458",
+      "script": "he",
+      "key": "רעב",
+      "lemma": "רָעָב",
+      "transliteration": "râʻâb",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) famine, hunger; 1a) famine (in land, nation); 1a1) of Jehovah's word (fig); 1b) hunger (of individuals)",
+      "core": "famine",
+      "assoc": [
+        "famine",
+        "hunger"
+      ],
+      "field": null,
+      "related": [
+        "רָעֵב (H7456)",
+        "רְעָבוֹן (H7459)"
+      ],
+      "note": "Etymology: from H7456",
+      "rank": 429,
+      "occurrences": 27,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.di.ab · Strong's H7458",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7458",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #429 (27×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7462": {
+      "id": "he:H7462",
+      "script": "he",
+      "key": "רעה",
+      "lemma": "רָעָה",
+      "transliteration": "râʻâh",
+      "pos": "Place Name",
+      "pattern": null,
+      "literal": "Ra'ah = \"pasturing\"; perh. \"binding-house of the shepherds\"",
+      "core": "House of Shepherds",
+      "assoc": [
+        "House of Shepherds",
+        "binding-house of the shepherds",
+        "tend",
+        "pasture",
+        "graze"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 476,
+      "occurrences": 23,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB b.bp.bn · Strong's H7462",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7462a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #476 (23×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7489": {
+      "id": "he:H7489",
+      "script": "he",
+      "key": "רעע",
+      "lemma": "רָעַע",
+      "transliteration": "râʻaʻ",
+      "pos": "Verb",
+      "pattern": "Qal / Hiphil",
+      "literal": "Qal be displeasing; be sad; be injurious, evil",
+      "core": "be evil",
+      "assoc": [
+        "be evil",
+        "bad",
+        "be displeasing",
+        "be sad",
+        "be injurious"
+      ],
+      "field": null,
+      "related": [
+        "מֵרַע (H4827)",
+        "רַע (H7451)",
+        "רֹעַ (H7455)"
+      ],
+      "note": "Etymology: a primitive root",
+      "rank": 492,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.dq.af · Strong's H7489",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7489a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #492 (22×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7523": {
+      "id": "he:H7523",
+      "script": "he",
+      "key": "רצח",
+      "lemma": "רָצַח",
+      "transliteration": "râtsach",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual",
+      "literal": "Qal murder, slay, with premeditation; Niph. I shall be slain; Pi. (intens.) murder, assassinate",
+      "core": "to murder",
+      "assoc": [
+        "murder",
+        "slay",
+        "I shall be slain",
+        "dash",
+        "kill"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 411,
+      "occurrences": 28,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.ef.aa · Strong's H7523",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7523",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #411 (28×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7535": {
+      "id": "he:H7535",
+      "script": "he",
+      "key": "רק",
+      "lemma": "רַק",
+      "transliteration": "raq",
+      "pos": "Preposition",
+      "pattern": null,
+      "literal": "adj. thin; adv. with restrictive force, only, altogether, surely",
+      "core": "except",
+      "assoc": [
+        "except",
+        "thin",
+        "only",
+        "altogether",
+        "surely"
+      ],
+      "field": null,
+      "related": [
+        "רקק",
+        "רַקָּה (H7541)",
+        "רָקִיק (H7550)",
+        "רַק (H7534)"
+      ],
+      "note": "Etymology: the same as H7534 as a noun",
+      "rank": 314,
+      "occurrences": 40,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.ep.ab · Strong's H7535",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7535",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #314 (40×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }

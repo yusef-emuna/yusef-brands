@@ -11,6 +11,309 @@
     "strongs-greek-1890-cc0"
   ],
   "entries": {
+    "el:G5007": {
+      "id": "el:G5007",
+      "script": "el",
+      "key": "ταλαντον",
+      "lemma": "τάλαντον",
+      "transliteration": "tálanton",
+      "pos": "Noun · Neuter",
+      "pattern": "-ου, τό",
+      "literal": "a balance; that which is weighed, a talent",
+      "core": "talent",
+      "assoc": [
+        "talent",
+        "balance",
+        "that which is weighed",
+        "a talent"
+      ],
+      "field": null,
+      "related": [
+        "LXX: כִּכָּר",
+        "Strong's G5342"
+      ],
+      "note": "[in LXX for כִּכָּר;]",
+      "rank": 441,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τάλαντον (G5007)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5007",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5007",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #441 (15×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5037": {
+      "id": "el:G5037",
+      "script": "el",
+      "key": "τε",
+      "lemma": "τέ",
+      "transliteration": "té",
+      "pos": "Conjunction",
+      "pattern": null,
+      "literal": "τέ solitarium, and, denoting a closer affinity than καί between words and sentences which it connects (Bl., §77, 8)",
+      "core": "and/both",
+      "assoc": [
+        "and",
+        "both",
+        "as well... as also",
+        "both... and",
+        "and... and"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary particle (enclitic) of connection or addition",
+      "rank": 460,
+      "occurrences": 14,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τέ (G5037)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5037",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5037",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #460 (14×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5043": {
+      "id": "el:G5043",
+      "script": "el",
+      "key": "τεκνον",
+      "lemma": "τέκνον",
+      "transliteration": "téknon",
+      "pos": "Noun · Neuter",
+      "pattern": "-ου, τό",
+      "literal": "a child",
+      "core": "child",
+      "assoc": [
+        "child"
+      ],
+      "field": null,
+      "related": [
+        "LXX: בֵּן, יֶלֶד",
+        "SYN.: v.s. παῖς.",
+        "Strong's G5088"
+      ],
+      "note": "(< τίκτω), [in LXX chiefly for בֵּן, also for יֶלֶד, etc.;]",
+      "rank": 212,
+      "occurrences": 39,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τέκνον (G5043)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5043",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5043",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #212 (39×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5056": {
+      "id": "el:G5056",
+      "script": "el",
+      "key": "τελοσ",
+      "lemma": "τέλος",
+      "transliteration": "télos",
+      "pos": "Noun · Neuter",
+      "pattern": "-ους, τό",
+      "literal": "end; to; at the end; to the uttermost; finally",
+      "core": "goal/tax",
+      "assoc": [
+        "goal",
+        "tax",
+        "end",
+        "to",
+        "at the end"
+      ],
+      "field": null,
+      "related": [
+        "LXX: קֵץ, לָנֶצַח"
+      ],
+      "note": "[in LXX for קֵץ, etc.; εἰς τὸ τ., chiefly for לָנֶצַח and cognate forms;]",
+      "rank": 461,
+      "occurrences": 14,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τέλος (G5056)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5056",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5056",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #461 (14×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5057": {
+      "id": "el:G5057",
+      "script": "el",
+      "key": "τελωνησ",
+      "lemma": "τελώνης",
+      "transliteration": "telṓnēs",
+      "pos": "Noun · Masculine",
+      "pattern": "*, -ου, ὁ",
+      "literal": "a farmer of taxes (Lat. publicanus).",
+      "core": "tax collector",
+      "assoc": [
+        "tax collector",
+        "farmer of taxes",
+        "tax-gatherer",
+        "publican"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G5056",
+        "Strong's G5608"
+      ],
+      "note": "(< τέλος, ὠνέομαι)",
+      "rank": 355,
+      "occurrences": 21,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τελώνης (G5057)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5057",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5057",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #355 (21×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5083": {
+      "id": "el:G5083",
+      "script": "el",
+      "key": "τηρεω",
+      "lemma": "τηρέω",
+      "transliteration": "tēréō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to watch over, guard, keep, preserve:, al.; ἑαυτόν, seq. εἰς, ἐν, ἐκ, τ. πίστιν, τ. ἑνότητα τ. πνεύματος,.",
+      "core": "to keep: observe",
+      "assoc": [
+        "keep: observe",
+        "watch over",
+        "guard",
+        "keep",
+        "preserve"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שָׁמַר, נָצַר",
+        "Strong's G2334"
+      ],
+      "note": "[in LXX for שָׁמַר, נָצַר, etc.;]",
+      "rank": 334,
+      "occurrences": 23,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τηρέω (G5083)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5083",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5083",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #334 (23×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G5087": {
       "id": "el:G5087",
       "script": "el",
@@ -57,6 +360,57 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #195 (43×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5091": {
+      "id": "el:G5091",
+      "script": "el",
+      "key": "τιμαω",
+      "lemma": "τιμάω",
+      "transliteration": "timáō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to fix the value, price: c. acc pers., of Christ, (LXX).",
+      "core": "to honor",
+      "assoc": [
+        "honor",
+        "fix the value",
+        "price",
+        "honour"
+      ],
+      "field": null,
+      "related": [
+        "LXX: כָּבַד, עָרַךְ",
+        "Strong's G5093"
+      ],
+      "note": "(< τιμή), [in LXX for כָּבַד pi., עָרַךְ hi., etc.;]",
+      "rank": 442,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τιμάω (G5091)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5091",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5091",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #442 (15×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -162,6 +516,57 @@
         }
       ]
     },
+    "el:G5108": {
+      "id": "el:G5108",
+      "script": "el",
+      "key": "τοιουτοσ",
+      "lemma": "τοιοῦτος",
+      "transliteration": "toioûtos",
+      "pos": "Pronoun",
+      "pattern": "-αύτη, -οῦτο",
+      "literal": "correlat. of οἷος, ὁποῖος, ὥς",
+      "core": "such as this",
+      "assoc": [
+        "such as this",
+        "of such a kind",
+        "such",
+        "such a one"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G5104",
+        "Strong's G3778"
+      ],
+      "note": "(as usually in Att.. prose. Ep. and Ion. neut. -οῦτον in Al.; Rec. only),",
+      "rank": 462,
+      "occurrences": 14,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τοιοῦτος (G5108)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5108",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5108",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #462 (14×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G5117": {
       "id": "el:G5117",
       "script": "el",
@@ -257,6 +662,102 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #70 (120×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5140": {
+      "id": "el:G5140",
+      "script": "el",
+      "key": "τρεισ",
+      "lemma": "τρεῖς",
+      "transliteration": "treîs",
+      "pos": "Adjective",
+      "pattern": "οἱ, αἱ, τρία, τά",
+      "literal": "three:, al.; μετὰ τ. ἡμέρας = τῇ τρίτῃ ἡ., al. (cf. Field, Notes, 11 ff.)",
+      "core": "Three",
+      "assoc": [
+        "Three"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary (plural) number",
+      "rank": 259,
+      "occurrences": 31,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τρεῖς (G5140)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5140",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5140",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #259 (31×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5154": {
+      "id": "el:G5154",
+      "script": "el",
+      "key": "τριτοσ",
+      "lemma": "τρίτος",
+      "transliteration": "trítos",
+      "pos": "Adjective",
+      "pattern": "-η, -ον",
+      "literal": "the third; the next day but one; a third; the third part of; the third time",
+      "core": "third",
+      "assoc": [
+        "third",
+        "next day but one",
+        "third part of",
+        "third time",
+        "thirdly"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G5140"
+      ],
+      "note": "Derivation: ordinal from G5140",
+      "rank": 324,
+      "occurrences": 24,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith τρίτος (G5154)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5154",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5154",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #324 (24×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }

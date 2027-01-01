@@ -11,6 +11,105 @@
     "strongs-greek-1890-cc0"
   ],
   "entries": {
+    "el:G3483": {
+      "id": "el:G3483",
+      "script": "el",
+      "key": "ναι",
+      "lemma": "ναί",
+      "transliteration": "naí",
+      "pos": "Particle",
+      "pattern": null,
+      "literal": "yea; verily; even so",
+      "core": "yes",
+      "assoc": [
+        "yes",
+        "yea",
+        "verily",
+        "even so"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary particle of strong affirmation",
+      "rank": 394,
+      "occurrences": 17,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ναί (G3483)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3483",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3483",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #394 (17×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3485": {
+      "id": "el:G3485",
+      "script": "el",
+      "key": "ναοσ",
+      "lemma": "ναός",
+      "transliteration": "naós",
+      "pos": "Noun · Masculine",
+      "pattern": "-οῦ, ὁ",
+      "literal": "a temple (Hom., Pind., al.).",
+      "core": "temple",
+      "assoc": [
+        "temple",
+        "inhabit",
+        "shrine",
+        "sanctuary"
+      ],
+      "field": null,
+      "related": [
+        "LXX: הֵיכָל",
+        "SYN.: ἱερόν."
+      ],
+      "note": "(Att. νεώς; < ναίω, to inhabit), [in LXX (νεώς; al.) chiefly for הֵיכָל;]",
+      "rank": 381,
+      "occurrences": 18,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ναός (G3485)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3485",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3485",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #381 (18×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G3498": {
       "id": "el:G3498",
       "script": "el",
@@ -53,6 +152,300 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #200 (42×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3501": {
+      "id": "el:G3501",
+      "script": "el",
+      "key": "νεοσ",
+      "lemma": "νέος",
+      "transliteration": "néos",
+      "pos": "Adjective",
+      "pattern": "-α, -ον",
+      "literal": "young; youthful; new; younger; Neapolis",
+      "core": "new",
+      "assoc": [
+        "new",
+        "young",
+        "youthful",
+        "younger",
+        "Neapolis"
+      ],
+      "field": null,
+      "related": [
+        "LXX: נַעַר, חָדָשׁ, קָטֹן",
+        "SYN.: καινός, q.v."
+      ],
+      "note": "[in LXX for נַעַר (; al.), חָדָשׁ (; al.), etc.; compar. -ώτερος for קָטֹן, צָעִיר, etc.;]",
+      "rank": 482,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith νέος (G3501)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3501",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3501",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #482 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3507": {
+      "id": "el:G3507",
+      "script": "el",
+      "key": "νεφελη",
+      "lemma": "νεφέλη",
+      "transliteration": "nephélē",
+      "pos": "Noun · Feminine",
+      "pattern": "-ης, ἡ",
+      "literal": "a cloud (single and specific as opp. to νέφος, a great indefinite mass of vapour):, of the pillar of cloud in the wilderness (, al.):,.†",
+      "core": "cloud",
+      "assoc": [
+        "cloud"
+      ],
+      "field": null,
+      "related": [
+        "LXX: עָנָן, עָב",
+        "Strong's G3509"
+      ],
+      "note": "(< νέφος), [in LXX chiefly for עָנָן, also for עָב, etc.;]",
+      "rank": 483,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith νεφέλη (G3507)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3507",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3507",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #483 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3522": {
+      "id": "el:G3522",
+      "script": "el",
+      "key": "νηστευω",
+      "lemma": "νηστεύω",
+      "transliteration": "nēsteúō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to fast (Arist., Aristoph., al.):,.†",
+      "core": "to fast",
+      "assoc": [
+        "fast"
+      ],
+      "field": null,
+      "related": [
+        "LXX: צוּם",
+        "Strong's G3523"
+      ],
+      "note": "(< νῆστις), [in LXX for צוּם;]",
+      "rank": 395,
+      "occurrences": 17,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith νηστεύω (G3522)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3522",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3522",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #395 (17×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3538": {
+      "id": "el:G3538",
+      "script": "el",
+      "key": "νιπτω",
+      "lemma": "νίπτω",
+      "transliteration": "níptō",
+      "pos": "Verb",
+      "pattern": "late form of νίζω",
+      "literal": "to wash, usually of a part of the body: c. acc. pers., τ. πόδας, mid., reflexive, to wash oneself:, τ. χεῖρας, τ. πόδας, τ. πρόσωπον, (in cl. Att. prose, used only in compounds; cf. ἀπο-νίπτω).†",
+      "core": "to wash",
+      "assoc": [
+        "wash",
+        "wash oneself"
+      ],
+      "field": null,
+      "related": [
+        "LXX: רחץ",
+        "SYN.: λούω (q.v.), πλύνω."
+      ],
+      "note": "[in LXX chiefly for רחץ;]",
+      "rank": 417,
+      "occurrences": 16,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith νίπτω (G3538)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3538",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3538",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #417 (16×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3551": {
+      "id": "el:G3551",
+      "script": "el",
+      "key": "νομοσ",
+      "lemma": "νόμος",
+      "transliteration": "nómos",
+      "pos": "Noun · Masculine",
+      "pattern": "-ου, ὁ",
+      "literal": "that which is assigned, hence, usage, custom, then law; in NT (only in Mt, Jo, Ja, and the Lucan and Pauline bks.); of law in general:; pl., of divine laws, ὁ ν. τ. Χριστοῦ, (τ.) ἐλευθερίας, βασιλικιός (Hort., in l.; Deiss., LAE, 367 3),.",
+      "core": "law",
+      "assoc": [
+        "law",
+        "usage",
+        "custom"
+      ],
+      "field": null,
+      "related": [
+        "LXX: תּוֹרָה, חֻקָּה"
+      ],
+      "note": "(< νέμω, to deal out, distribute), [in LXX chiefly for תּוֹרָה, also for חֻקָּה, etc.;]",
+      "rank": 248,
+      "occurrences": 32,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith νόμος (G3551)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3551",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3551",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #248 (32×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3566": {
+      "id": "el:G3566",
+      "script": "el",
+      "key": "νυμφιοσ",
+      "lemma": "νυμφίος",
+      "transliteration": "nymphíos",
+      "pos": "Noun · Masculine",
+      "pattern": "-ου, ὁ",
+      "literal": "a bridegroom",
+      "core": "bridegroom",
+      "assoc": [
+        "bridegroom"
+      ],
+      "field": null,
+      "related": [
+        "LXX: חָתָן",
+        "Strong's G3565"
+      ],
+      "note": "(< νύμφη), [in LXX for חָתָן;]",
+      "rank": 435,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith νυμφίος (G3566)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3566",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3566",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #435 (15×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -104,6 +497,54 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #170 (47×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3571": {
+      "id": "el:G3571",
+      "script": "el",
+      "key": "νυξ",
+      "lemma": "νύξ",
+      "transliteration": "nýx",
+      "pos": "Noun · Feminine",
+      "pattern": "gen. νυκτός, ἡ",
+      "literal": "night; by night",
+      "core": "night",
+      "assoc": [
+        "night",
+        "by night"
+      ],
+      "field": null,
+      "related": [
+        "LXX: לַיְלָה"
+      ],
+      "note": "[in LXX chiefly for לַיְלָה;]",
+      "rank": 275,
+      "occurrences": 29,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith νύξ (G3571)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3571",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3571",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #275 (29×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }

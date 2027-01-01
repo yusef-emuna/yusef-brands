@@ -58,6 +58,59 @@
         }
       ]
     },
+    "el:G5316": {
+      "id": "el:G5316",
+      "script": "el",
+      "key": "φαινω",
+      "lemma": "φαίνω",
+      "transliteration": "phaínō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to bring to light, cause to appear; to give light, shine; to come to light, appear, be manifest",
+      "core": "to shine/appear",
+      "assoc": [
+        "shine",
+        "appear",
+        "bring to light",
+        "cause to appear",
+        "give light"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אור, ראה",
+        "SYN.: v.s. δοκέω",
+        "Strong's G5457"
+      ],
+      "note": "[in LXX for אור hi., ראה ni., etc.;]",
+      "rank": 375,
+      "occurrences": 19,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith φαίνω (G5316)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5316",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5316",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #375 (19×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G5330": {
       "id": "el:G5330",
       "script": "el",
@@ -100,6 +153,306 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #96 (88×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5342": {
+      "id": "el:G5342",
+      "script": "el",
+      "key": "φερω",
+      "lemma": "φέρω",
+      "transliteration": "phérō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to bear; to bear, carry; to bear, endure; to bring, bring forward; to bear, produce, bring forth",
+      "core": "to bear/lead",
+      "assoc": [
+        "bear",
+        "lead",
+        "carry",
+        "endure",
+        "bring"
+      ],
+      "field": null,
+      "related": [
+        "LXX: בּוֹא, נשׂא"
+      ],
+      "note": "[in LXX chiefly for בּוֹא. hi., also for נשׂא, etc.;]",
+      "rank": 228,
+      "occurrences": 36,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith φέρω (G5342)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5342",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5342",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #228 (36×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5343": {
+      "id": "el:G5343",
+      "script": "el",
+      "key": "φευγω",
+      "lemma": "φεύγω",
+      "transliteration": "pheúgō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to flee from; away, take flight",
+      "core": "to flee",
+      "assoc": [
+        "flee",
+        "flee from",
+        "away",
+        "take flight"
+      ],
+      "field": null,
+      "related": [
+        "LXX: נוּס, בּרח"
+      ],
+      "note": "[in LXX chiefly for נוּס, also for בּרח, etc.;]",
+      "rank": 386,
+      "occurrences": 18,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith φεύγω (G5343)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5343",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5343",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #386 (18×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5346": {
+      "id": "el:G5346",
+      "script": "el",
+      "key": "φημι",
+      "lemma": "φημί",
+      "transliteration": "phēmí",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to declare, say",
+      "core": "to assert",
+      "assoc": [
+        "assert",
+        "declare",
+        "say"
+      ],
+      "field": null,
+      "related": [
+        "LXX: נאם, אמר",
+        "Strong's G5457",
+        "Strong's G5316"
+      ],
+      "note": "[in LXX chiefly for נאם, also for אמר; freq. in II-IV Mac;]",
+      "rank": 342,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith φημί (G5346)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5346",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5346",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #342 (22×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5368": {
+      "id": "el:G5368",
+      "script": "el",
+      "key": "φιλεω",
+      "lemma": "φιλέω",
+      "transliteration": "philéō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to love (with the love of emotion and friendship, Lat, amare; v. SYN.): c. acc. pers., ἐν πίστει, c. acc. rei, c. inf. (; cf. Bl., § 69, 4),.",
+      "core": "to love",
+      "assoc": [
+        "love",
+        "kiss"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אהב, נשׁק, רֵעַ",
+        "Strong's G5384"
+      ],
+      "note": "(<), [in LXX:; al. (אהב); al. (נשׁק), (רֵעַ), al.;]",
+      "rank": 356,
+      "occurrences": 21,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith φιλέω (G5368)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5368",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5368",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #356 (21×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5376": {
+      "id": "el:G5376",
+      "script": "el",
+      "key": "φιλιπποσ",
+      "lemma": "φίλιππος",
+      "transliteration": "Phílippos",
+      "pos": "Koine Greek Lexeme",
+      "pattern": "-ου, ὁ",
+      "literal": "Philip",
+      "core": "Philip",
+      "assoc": [
+        "Philip"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G5384",
+        "Strong's G2462"
+      ],
+      "note": "Derivation: from G5384 and G2462",
+      "rank": 357,
+      "occurrences": 21,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith φίλιππος (G5376)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5376",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5376",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #357 (21×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5384": {
+      "id": "el:G5384",
+      "script": "el",
+      "key": "φιλοσ",
+      "lemma": "φίλος",
+      "transliteration": "phílos",
+      "pos": "Adjective",
+      "pattern": "-η, -ον",
+      "literal": "pass., beloved, dear (Hom., Eur., al.).",
+      "core": "friendly/friend",
+      "assoc": [
+        "friendly",
+        "friend",
+        "beloved",
+        "dear",
+        "loving"
+      ],
+      "field": null,
+      "related": [
+        "LXX: רֵעַ, אֹהֵב"
+      ],
+      "note": "[in LXX chiefly for רֵעַ, אֹהֵב;]",
+      "rank": 343,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith φίλος (G5384)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5384",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5384",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #343 (22×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -157,6 +510,161 @@
         }
       ]
     },
+    "el:G5401": {
+      "id": "el:G5401",
+      "script": "el",
+      "key": "φοβοσ",
+      "lemma": "φόβος",
+      "transliteration": "phóbos",
+      "pos": "Noun · Masculine",
+      "pattern": "-ου, ὁ",
+      "literal": "flight; fear, dread, terror",
+      "core": "fear",
+      "assoc": [
+        "fear",
+        "flight",
+        "dread",
+        "terror"
+      ],
+      "field": null,
+      "related": [
+        "LXX: יִרְאָה, פַּחַד, אֵימָה",
+        "SYN.: v.s. δειλία (and of. DCG, i, 381)"
+      ],
+      "note": "[in LXX chiefly for יִרְאָה, also for פַּחַד, אֵימָה, etc.;]",
+      "rank": 463,
+      "occurrences": 14,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith φόβος (G5401)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5401",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5401",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #463 (14×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5438": {
+      "id": "el:G5438",
+      "script": "el",
+      "key": "φυλακη",
+      "lemma": "φυλακή",
+      "transliteration": "phylakḗ",
+      "pos": "Noun · Feminine",
+      "pattern": "-ῆς, ἡ",
+      "literal": "actively, a guarding, guard, watch (Hom., Plat., Xen., al.): cogn. acc., φυλάσσειν φυλακάς, to keep watch",
+      "core": "prison/watch: prison",
+      "assoc": [
+        "prison",
+        "watch: prison",
+        "guarding",
+        "guard",
+        "watch"
+      ],
+      "field": null,
+      "related": [
+        "LXX: מִשְׁמֶרֶת, כֶּלֶא",
+        "Strong's G5442"
+      ],
+      "note": "(<) [in LXX chiefly for מִשְׁמֶרֶת and cogn. forms, also for כֶּלֶא etc.;]",
+      "rank": 344,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith φυλακή (G5438)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5438",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5438",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #344 (22×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5455": {
+      "id": "el:G5455",
+      "script": "el",
+      "key": "φωνεω",
+      "lemma": "φωνέω",
+      "transliteration": "phōnéō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to call out, cry out, speak aloud; to crow; to call, summon, invite; to address, call",
+      "core": "to call",
+      "assoc": [
+        "call",
+        "call out",
+        "cry out",
+        "speak aloud",
+        "crow"
+      ],
+      "field": null,
+      "related": [
+        "LXX: קרא",
+        "Strong's G5456"
+      ],
+      "note": "(<), [in LXX for קרא (, al.), etc.;]",
+      "rank": 246,
+      "occurrences": 33,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith φωνέω (G5455)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5455",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5455",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #246 (33×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G5456": {
       "id": "el:G5456",
       "script": "el",
@@ -203,6 +711,56 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #189 (44×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5457": {
+      "id": "el:G5457",
+      "script": "el",
+      "key": "φωσ",
+      "lemma": "φῶς",
+      "transliteration": "phōs",
+      "pos": "Noun · Neuter",
+      "pattern": "gen., φωτός, τό",
+      "literal": "light",
+      "core": "light",
+      "assoc": [
+        "light"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אוֹר",
+        "SYN.: v.s. φέγγος",
+        "Strong's G5316",
+        "Strong's G5346"
+      ],
+      "note": "[in LXX chiefly for אוֹר;]",
+      "rank": 224,
+      "occurrences": 37,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith φῶς (G5457)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5457",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5457",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #224 (37×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }

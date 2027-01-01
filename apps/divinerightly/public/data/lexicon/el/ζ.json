@@ -11,6 +11,56 @@
     "strongs-greek-1890-cc0"
   ],
   "entries": {
+    "el:G2198": {
+      "id": "el:G2198",
+      "script": "el",
+      "key": "ζαω",
+      "lemma": "ζάω",
+      "transliteration": "záō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to live; be alive; as I live; to live; pass one's life",
+      "core": "to live",
+      "assoc": [
+        "live",
+        "be alive",
+        "as I live",
+        "pass one's life"
+      ],
+      "field": null,
+      "related": [
+        "LXX: חיה, חַי"
+      ],
+      "note": "[in LXX chiefly for חיה (most freq. ptcp., ζῶν, inf., ζῆν, for חַי);]",
+      "rank": 272,
+      "occurrences": 29,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ζάω (G2198)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2198",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2198",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #272 (29×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G2212": {
       "id": "el:G2212",
       "script": "el",

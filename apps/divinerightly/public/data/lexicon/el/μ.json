@@ -58,6 +58,152 @@
         }
       ]
     },
+    "el:G3107": {
+      "id": "el:G3107",
+      "script": "el",
+      "key": "μακαριοσ",
+      "lemma": "μακάριος",
+      "transliteration": "makários",
+      "pos": "Adjective",
+      "pattern": "-α, -ον",
+      "literal": "blessed; happy",
+      "core": "blessed",
+      "assoc": [
+        "blessed",
+        "happy"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אַשְׁרֵי",
+        "SYN.: εὐλογητός, q.v."
+      ],
+      "note": "(collat. form of poët. μάκαρ, in Hom., Hes., chiefly of the gods and the departed), [in LXX for אַשְׁרֵי;]",
+      "rank": 269,
+      "occurrences": 30,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μακάριος (G3107)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3107",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3107",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #269 (30×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3123": {
+      "id": "el:G3123",
+      "script": "el",
+      "key": "μαλα",
+      "lemma": "μάλα",
+      "transliteration": "mâllon",
+      "pos": "Adverb",
+      "pattern": null,
+      "literal": "Pos., very, very much, exceedingly (cl.; LXX ut supr.; in NT its place is taken by λίαν, σφόδρα, etc.).",
+      "core": "more",
+      "assoc": [
+        "more",
+        "very",
+        "very much",
+        "exceedingly",
+        "rather"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אֲבָל, מ, מ",
+        "Strong's G3122"
+      ],
+      "note": "[in LXX for אֲבָל; al.; compar. for מ; al.; μᾶλλον ἠ (מ); al.; superlat.;]",
+      "rank": 310,
+      "occurrences": 25,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μάλα (G3123)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3123",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3123",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #310 (25×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3136": {
+      "id": "el:G3136",
+      "script": "el",
+      "key": "μαρθα",
+      "lemma": "Μάρθα",
+      "transliteration": "Mártha",
+      "pos": "Koine Greek Lexeme",
+      "pattern": "-ας , ἡ",
+      "literal": "Martha",
+      "core": "Martha",
+      "assoc": [
+        "Martha"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: probably of Chaldee origin (meaning mistress)",
+      "rank": 479,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith Μάρθα (G3136)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3136",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3136",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #479 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G3137": {
       "id": "el:G3137",
       "script": "el",
@@ -101,6 +247,160 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #158 (50×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3140": {
+      "id": "el:G3140",
+      "script": "el",
+      "key": "μαρτυρεω",
+      "lemma": "μαρτυρέω",
+      "transliteration": "martyréō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to be a witness; bear witness; testify; to witness favourably; give a good report",
+      "core": "to testify",
+      "assoc": [
+        "testify",
+        "a witness",
+        "bear witness",
+        "witness favourably",
+        "give a good report"
+      ],
+      "field": null,
+      "related": [
+        "LXX: עֵד, עוּד, ענה",
+        "Strong's G3144"
+      ],
+      "note": "(< μάρτυς), [in LXX chiefly for עֵד (; al.), also for עוּד hi. , ענה ;]",
+      "rank": 233,
+      "occurrences": 35,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μαρτυρέω (G3140)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3140",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3140",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #233 (35×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3141": {
+      "id": "el:G3141",
+      "script": "el",
+      "key": "μαρτυρια",
+      "lemma": "μαρτυρία",
+      "transliteration": "martyría",
+      "pos": "Noun · Feminine",
+      "pattern": "-ας, ἡ",
+      "literal": "witness, testimony, evidence:, c. gen. subj., (LXX aliter), seq. κατά, c. gen. pers., esp. of witness concerning Christ and divine things, c. gen. subj., c. gen. obj., μ. ἔχειν,.†",
+      "core": "testimony",
+      "assoc": [
+        "testimony",
+        "witness",
+        "evidence"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שָׂהֲדוּתָא, עֵד, עֵדוּת",
+        "Strong's G3144"
+      ],
+      "note": "(< μαρτυρέω), [in LXX: R (שָׂהֲדוּתָא); ; (עֵד, עֵדוּת); *;]",
+      "rank": 380,
+      "occurrences": 18,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μαρτυρία (G3141)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3141",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3141",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #380 (18×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3162": {
+      "id": "el:G3162",
+      "script": "el",
+      "key": "μαχαιρα",
+      "lemma": "μάχαιρα",
+      "transliteration": "máchaira",
+      "pos": "Noun · Feminine",
+      "pattern": "-ης",
+      "literal": "(in Hom., al.) a large knife or dirk, for sacrificial purposes (, A).",
+      "core": "sword",
+      "assoc": [
+        "sword",
+        "large knife",
+        "dirk",
+        "short sword",
+        "dagger"
+      ],
+      "field": null,
+      "related": [
+        "LXX: חֶרֶב, מַאֲכֶלֶת",
+        "Strong's G3163"
+      ],
+      "note": "(Att. -ας; v. WH, App., 156 a; Bl., § 7, 1), ἡ, [in LXX chiefly for חֶרֶב; also for מַאֲכֶלֶת, etc.;]",
+      "rank": 393,
+      "occurrences": 17,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μάχαιρα (G3162)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3162",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3162",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #393 (17×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -150,6 +450,55 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #90 (95×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3195": {
+      "id": "el:G3195",
+      "script": "el",
+      "key": "μελλω",
+      "lemma": "μέλλω",
+      "transliteration": "méllō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to be about to be or do; c. inf. (Bl., § 62, 4; 68, 2; M, Pr., 114); of intending or being about to do of one's own free will: c. inf. praes., (Field, Notes, 240), al.; c. inf. aor. (Bl., § 58, 3)",
+      "core": "to ensue",
+      "assoc": [
+        "ensue",
+        "about"
+      ],
+      "field": null,
+      "related": [
+        "LXX: עָתִיד, אַחֲרוֹן",
+        "Strong's G3199"
+      ],
+      "note": "[in LXX: (עָתִיד) (אַחֲרוֹן); elsewhere for fut., and freq. in Wi, II, IV Mac;]",
+      "rank": 234,
+      "occurrences": 35,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μέλλω (G3195)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3195",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3195",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #234 (35×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -253,6 +602,109 @@
         }
       ]
     },
+    "el:G3313": {
+      "id": "el:G3313",
+      "script": "el",
+      "key": "μεροσ",
+      "lemma": "μέρος",
+      "transliteration": "méros",
+      "pos": "Noun · Neuter",
+      "pattern": "-ους, τό",
+      "literal": "a part, share, portion:, (Page, in l.), hence (cl.), lot, destiny,.",
+      "core": "part",
+      "assoc": [
+        "part",
+        "share",
+        "portion",
+        "lot",
+        "destiny"
+      ],
+      "field": null,
+      "related": [
+        "LXX: קָצֶה"
+      ],
+      "note": "(< μείρομαι), [in LXX chiefly for קָצֶה;]",
+      "rank": 480,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μέρος (G3313)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3313",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3313",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #480 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3319": {
+      "id": "el:G3319",
+      "script": "el",
+      "key": "μεσοσ",
+      "lemma": "μέσος",
+      "transliteration": "mésos",
+      "pos": "Adjective",
+      "pattern": "-η, -ον",
+      "literal": "middle, in the middle or midst; prop., as an adj.:, c. gen. pl., gen. temp. (Bl., § 36, 13), μέσης νυκτός, μ. ἡμέρας,.",
+      "core": "midst",
+      "assoc": [
+        "midst",
+        "middle",
+        "the middle",
+        "between",
+        "among"
+      ],
+      "field": null,
+      "related": [
+        "LXX: תָּוֶךְ",
+        "Strong's G3326"
+      ],
+      "note": "[in LXX chiefly for תָּוֶךְ;]",
+      "rank": 257,
+      "occurrences": 31,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μέσος (G3319)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3319",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3319",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #257 (31×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G3326": {
       "id": "el:G3326",
       "script": "el",
@@ -299,6 +751,58 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #37 (246×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3340": {
+      "id": "el:G3340",
+      "script": "el",
+      "key": "μετανοεω",
+      "lemma": "μετα-νοέω",
+      "transliteration": "metanoéō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to change one's mind or purpose, hence, to repent; in NT (exc.,), of repentance from sin, involving amendment: seq. ἀπό, ἔκ, (מִן שׁוּב); ἐπί, absol., c. inf., ἐν σάκκῳ κ. σποδῷ,.†",
+      "core": "to repent",
+      "assoc": [
+        "repent",
+        "change one's mind",
+        "purpose"
+      ],
+      "field": null,
+      "related": [
+        "LXX: נחם",
+        "SYN.: μεταμέλομαι, q.v.",
+        "Strong's G3326",
+        "Strong's G3539"
+      ],
+      "note": "[in LXX for נחם ni.; al.;]",
+      "rank": 433,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μετα-νοέω (G3340)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3340",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3340",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #433 (15×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -355,6 +859,110 @@
         }
       ]
     },
+    "el:G3366": {
+      "id": "el:G3366",
+      "script": "el",
+      "key": "μηδε",
+      "lemma": "μηδέ",
+      "transliteration": "mēdé",
+      "pos": "Particle",
+      "pattern": null,
+      "literal": "as conjc., continuing a negation or prohibition, but not, and not, nor: preceded by μή, al.; ἵνα μή, ὅπως μή, μηδέ... μηδέ, neither... nor,.",
+      "core": "nor",
+      "assoc": [
+        "nor",
+        "but not",
+        "and not",
+        "neither... nor",
+        "not even"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G3361",
+        "Strong's G1161"
+      ],
+      "note": "related to οὐδέ as μή to οὐ,",
+      "rank": 293,
+      "occurrences": 27,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μηδέ (G3366)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3366",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3366",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #293 (27×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3367": {
+      "id": "el:G3367",
+      "script": "el",
+      "key": "μηδεισ",
+      "lemma": "μηδείς",
+      "transliteration": "mēdeís",
+      "pos": "Adjective",
+      "pattern": "-δεμία, -δέν",
+      "literal": "no; none; no one; nothing; in no respect",
+      "core": "nothing",
+      "assoc": [
+        "nothing",
+        "no",
+        "none",
+        "no one",
+        "no respect"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G3361",
+        "Strong's G1520"
+      ],
+      "note": "(and -θέν; a Hellenistic form; v. Bl., § 6, 7; Thackeray, Gr., 58), related to οὐδείς as μή to οὐ,",
+      "rank": 318,
+      "occurrences": 24,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μηδείς (G3367)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3367",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3367",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #318 (24×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G3384": {
       "id": "el:G3384",
       "script": "el",
@@ -397,6 +1005,205 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #119 (71×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3398": {
+      "id": "el:G3398",
+      "script": "el",
+      "key": "μικροσ",
+      "lemma": "μικρός",
+      "transliteration": "mikrós",
+      "pos": "Adjective",
+      "pattern": "-ά, -όν",
+      "literal": "small, little; of persons; lit., of stature: (MM, iii, xvi; on the view that age is meant, v. Deiss., BS, 144), οἱ μ., the little ones",
+      "core": "small",
+      "assoc": [
+        "small",
+        "little",
+        "little ones"
+      ],
+      "field": null,
+      "related": [
+        "LXX: קָטֹן, מְעָט"
+      ],
+      "note": "[in LXX chiefly for קָטֹן, מְעָט;]",
+      "rank": 283,
+      "occurrences": 28,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μικρός (G3398)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3398",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3398",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #283 (28×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3404": {
+      "id": "el:G3404",
+      "script": "el",
+      "key": "μισεω",
+      "lemma": "μισέω",
+      "transliteration": "miséō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to hate: c. acc. pers., pass., c. acc. rei, pass.,. As the Heb. שָׂנֵא is sometimes found with the modified sense of indifference to or relative disregard for one thing in comparison with another (cf.,) so prob. μ. in the foll.:, (LXX).†",
+      "core": "to hate",
+      "assoc": [
+        "hate"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שָׂנֵא"
+      ],
+      "note": "[in LXX chiefly for שָׂנֵא;]",
+      "rank": 299,
+      "occurrences": 26,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μισέω (G3404)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3404",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3404",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #299 (26×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3408": {
+      "id": "el:G3408",
+      "script": "el",
+      "key": "μισθοσ",
+      "lemma": "μισθός",
+      "transliteration": "misthós",
+      "pos": "Noun · Masculine",
+      "pattern": "-οῦ, ὁ",
+      "literal": "prop., wages, hire:, μ. ἀδικίας, (but v. Mayor and ICC, in l.),.",
+      "core": "wage",
+      "assoc": [
+        "wage",
+        "wages",
+        "hire",
+        "reward"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שָׂכָר"
+      ],
+      "note": "[in LXX chiefly for שָׂכָר;]",
+      "rank": 434,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μισθός (G3408)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3408",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3408",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #434 (15×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3419": {
+      "id": "el:G3419",
+      "script": "el",
+      "key": "μνημειον",
+      "lemma": "μνημεῖον",
+      "transliteration": "mnēmeîon",
+      "pos": "Noun · Neuter",
+      "pattern": "-ου, τό",
+      "literal": "a memorial, record (cl., cf.).",
+      "core": "grave",
+      "assoc": [
+        "grave",
+        "memorial",
+        "record",
+        "monument",
+        "sepulchre"
+      ],
+      "field": null,
+      "related": [
+        "LXX: קֶבֶר, קְבוּרָה",
+        "SYN.: μνῆμα.",
+        "Strong's G3420"
+      ],
+      "note": "[in LXX for קֶבֶר, קְבוּרָה;]",
+      "rank": 211,
+      "occurrences": 39,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μνημεῖον (G3419)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3419",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3419",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #211 (39×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -448,6 +1255,103 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #193 (43×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3464": {
+      "id": "el:G3464",
+      "script": "el",
+      "key": "μυρον",
+      "lemma": "μύρον",
+      "transliteration": "mýron",
+      "pos": "Noun · Neuter",
+      "pattern": "-ου, τό",
+      "literal": "ointment",
+      "core": "ointment",
+      "assoc": [
+        "ointment"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שֶׁמֶן",
+        "SYN.: ἔλαιον, q.v.",
+        "Strong's H4753",
+        "Strong's G4666"
+      ],
+      "note": "[in LXX chiefly for שֶׁמֶן; al.;]",
+      "rank": 481,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith μύρον (G3464)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3464",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3464",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #481 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3475": {
+      "id": "el:G3475",
+      "script": "el",
+      "key": "μωυσησ",
+      "lemma": "Μωυσῆς",
+      "transliteration": "Mōseús",
+      "pos": "Koine Greek Lexeme",
+      "pattern": "-έως, dat. -ῆ , and -εῖ, acc. -ῆν  and -έα",
+      "literal": "Moses:, al.; νόμος Μωυσέως, by meton., of the books of Moses,.",
+      "core": "Moses",
+      "assoc": [
+        "Moses"
+      ],
+      "field": null,
+      "related": [
+        "Strong's H4872"
+      ],
+      "note": "Derivation: of Hebrew origin; (H4872)",
+      "rank": 218,
+      "occurrences": 38,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith Μωυσῆς (G3475)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3475",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3475",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #218 (38×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }

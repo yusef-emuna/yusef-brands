@@ -47,6 +47,16 @@ export const UPSTREAM_PINS = {
     license: "CC0 1.0",
     url: "https://github.com/morphgnt/strongs-dictionary-xml",
   },
+  quranAlign: {
+    repo: "cpfair/quran-align",
+    tag: "release-2016-11-24",
+    assetName: "quran-align-data-2016-11-24.zip",
+    assetUrl:
+      "https://github.com/cpfair/quran-align/releases/download/release-2016-11-24/quran-align-data-2016-11-24.zip",
+    sourceId: "cpfair-quran-align",
+    license: "CC BY 4.0",
+    url: "https://github.com/cpfair/quran-align",
+  },
 };
 
 export async function ensureSourceFile(relCachePath, repo, sha, repoPath) {
@@ -57,6 +67,21 @@ export async function ensureSourceFile(relCachePath, repo, sha, repoPath) {
   fs.mkdirSync(path.dirname(fullPath), { recursive: true });
   const encodedPath = repoPath.split("/").map(encodeURIComponent).join("/");
   const url = `https://raw.githubusercontent.com/${repo}/${sha}/${encodedPath}`;
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch ${url}: HTTP ${res.status}`);
+  }
+  const buf = Buffer.from(await res.arrayBuffer());
+  fs.writeFileSync(fullPath, buf);
+  return fullPath;
+}
+
+export async function ensureDownloadedFile(relCachePath, url) {
+  const fullPath = path.join(CACHE_ROOT, relCachePath);
+  if (fs.existsSync(fullPath)) {
+    return fullPath;
+  }
+  fs.mkdirSync(path.dirname(fullPath), { recursive: true });
   const res = await fetch(url);
   if (!res.ok) {
     throw new Error(`Failed to fetch ${url}: HTTP ${res.status}`);

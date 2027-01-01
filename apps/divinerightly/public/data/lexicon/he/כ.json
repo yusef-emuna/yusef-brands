@@ -10,6 +10,189 @@
     "stepbible-tbesh"
   ],
   "entries": {
+    "he:H3513": {
+      "id": "he:H3513",
+      "script": "he",
+      "key": "כבד",
+      "lemma": "כָּבַד",
+      "transliteration": "kâbad",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual / Hiphil / Hithpael",
+      "literal": "Qal be heavy, in weight; heavy, insensible, dull; be honoured",
+      "core": "to honor: honour",
+      "assoc": [
+        "honor: honour",
+        "be heavy",
+        "weighty",
+        "burdensome",
+        "honoured"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: or כָּבֵד; a primitive root",
+      "rank": 470,
+      "occurrences": 23,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.af.aa · Strong's H3513",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3513",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #470 (23×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3515": {
+      "id": "he:H3515",
+      "script": "he",
+      "key": "כבד",
+      "lemma": "כָּבֵד",
+      "transliteration": "kâbêd",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "1) heavy, great; 1a) heavy; 1b) massive, abundant, numerous; 1c) heavy, dull; 1d) hard, difficult, burdensome; 1e) very oppressive, numerous, rich",
+      "core": "heavy",
+      "assoc": [
+        "heavy",
+        "numerous",
+        "severe",
+        "difficult",
+        "stupid"
+      ],
+      "field": null,
+      "related": [
+        "כֹּ֫בֶד (H3514)",
+        "כְּבֵדֻת (H3517)",
+        "כָּבוֹד (H3519)",
+        "כְּבוּדָּ֯ה (H3520)",
+        "כָּבַד (H3513)"
+      ],
+      "note": "Etymology: from H3513",
+      "rank": 486,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.af.ab · Strong's H3515",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3515",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #486 (22×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3519": {
+      "id": "he:H3519",
+      "script": "he",
+      "key": "כבוד",
+      "lemma": "כָּבוֹד",
+      "transliteration": "kâbôwd",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "abundance, riches; honour, splendor, glory, of external condition and circumstances; honour, dignity of position",
+      "core": "glory",
+      "assoc": [
+        "glory",
+        "abundance",
+        "honour",
+        "riches",
+        "weight"
+      ],
+      "field": null,
+      "related": [
+        "כָּבֵד (H3513)",
+        "כֹּ֫בֶד (H3514)",
+        "כְּבֵדֻת (H3517)",
+        "כְּבוּדָּ֯ה (H3520)"
+      ],
+      "note": "Etymology: rarely כָּבֹד; from H3513",
+      "rank": 457,
+      "occurrences": 24,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.af.af · Strong's H3519",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3519",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #457 (24×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3526": {
+      "id": "he:H3526",
+      "script": "he",
+      "key": "כבס",
+      "lemma": "כָּבַס",
+      "transliteration": "kâbaç",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "Qal highway of fuller’s (= treader’s, washer’s ) field; Pi. wash garments (i.e. by treading); wash person",
+      "core": "Washer's",
+      "assoc": [
+        "Washer's",
+        "tread",
+        "wash",
+        "highway of fuller’s",
+        "treader’s"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 297,
+      "occurrences": 42,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.aj.aa · Strong's H3526",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3526",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #297 (42×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H3532": {
       "id": "he:H3532",
       "script": "he",
@@ -45,6 +228,51 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #161 (87×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3541": {
+      "id": "he:H3541",
+      "script": "he",
+      "key": "כה",
+      "lemma": "כֹּה",
+      "transliteration": "kôh",
+      "pos": "Adverb",
+      "pattern": null,
+      "literal": "of manner, thus; of place, here; of time, hitherto",
+      "core": "thus",
+      "assoc": [
+        "thus",
+        "here",
+        "hitherto",
+        "like this",
+        "so"
+      ],
+      "field": null,
+      "related": [
+        "הוּא (H1931)"
+      ],
+      "note": "Etymology: from the prefix k and H1931",
+      "rank": 298,
+      "occurrences": 42,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.ap.aa · Strong's H3541",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3541",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #298 (42×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -185,6 +413,49 @@
         }
       ]
     },
+    "he:H3615": {
+      "id": "he:H3615",
+      "script": "he",
+      "key": "כלה",
+      "lemma": "כָּלָה",
+      "transliteration": "kâlâh",
+      "pos": "Verb",
+      "pattern": "Qal / Piel / Pual",
+      "literal": "Qal be complete, at an end, of a period of time; be completed, finished, of a work; be accomplished, fulfilled",
+      "core": "to end: finish",
+      "assoc": [
+        "end: finish",
+        "be complete",
+        "at an end",
+        "finished",
+        "accomplished"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 278,
+      "occurrences": 46,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.bk.aa · Strong's H3615",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3615",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #278 (46×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H3627": {
       "id": "he:H3627",
       "script": "he",
@@ -235,6 +506,51 @@
         }
       ]
     },
+    "he:H3644": {
+      "id": "he:H3644",
+      "script": "he",
+      "key": "כמו",
+      "lemma": "כְּמוֹ",
+      "transliteration": "kᵉmôw",
+      "pos": "Conjunction",
+      "pattern": null,
+      "literal": "adv; 1) like, as, the like of which; conj; 2) when, according as, as it were",
+      "core": "like",
+      "assoc": [
+        "like",
+        "as",
+        "when",
+        "like of what",
+        "thus"
+      ],
+      "field": null,
+      "related": [
+        "כֵּן (H3651)"
+      ],
+      "note": "Etymology: or כָּמוֹ; a form of the prefix k, but used separately [compare H3651]",
+      "rank": 407,
+      "occurrences": 28,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.ab.ac · Strong's H3644",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3644",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #407 (28×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H3651": {
       "id": "he:H3651",
       "script": "he",
@@ -280,6 +596,137 @@
         }
       ]
     },
+    "he:H3667": {
+      "id": "he:H3667",
+      "script": "he",
+      "key": "כנען",
+      "lemma": "כְּנַעַן",
+      "transliteration": "Kᵉnaʻan",
+      "pos": "Place Name",
+      "pattern": null,
+      "literal": "; § Canaan = \"lowland\"; the land west of the Jordan peopled by the descendants of Canaan and subsequently conquered by the Israelites under Joshua",
+      "core": "Canaan",
+      "assoc": [
+        "Canaan",
+        "merchant",
+        "Kenaan"
+      ],
+      "field": null,
+      "related": [
+        "כְּנַ֫עַן (H3667)",
+        "כְּנַעֲנִי (H3669)",
+        "כָּנַע (H3665)"
+      ],
+      "note": "Etymology: from H3665; humiliated",
+      "rank": 208,
+      "occurrences": 65,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.cd.ad · Strong's H3667",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3667a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #208 (65×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3669": {
+      "id": "he:H3669",
+      "script": "he",
+      "key": "כנעני",
+      "lemma": "כְּנַעַנִי",
+      "transliteration": "Kᵉnaʻanîy",
+      "pos": "Place Name",
+      "pattern": null,
+      "literal": "; Group of ke.na.an (כְּנַ֫עַן \"Canaan\" H3667A); § Canaanite, of Cana \"zealous\"; adj; descendant or inhabitant of Canaan",
+      "core": "Canaanite",
+      "assoc": [
+        "Canaanite",
+        "Kenaanite",
+        "pedlar"
+      ],
+      "field": null,
+      "related": [
+        "כְּנַ֫עַן (H3667)"
+      ],
+      "note": "Etymology: patrial from H3667",
+      "rank": 380,
+      "occurrences": 31,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.cd.ae · Strong's H3669",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3669a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #380 (31×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3680": {
+      "id": "he:H3680",
+      "script": "he",
+      "key": "כסה",
+      "lemma": "כָּסָה",
+      "transliteration": "kâçâh",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual / Hithpael",
+      "literal": "Qal conceal; pass. (cstr.) covered in respect of sin (by God, which he thus puts out of sight); Niph. covered",
+      "core": "to cover",
+      "assoc": [
+        "cover",
+        "conceal",
+        "covered",
+        "plump",
+        "fill up"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 271,
+      "occurrences": 47,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.cg.aa · Strong's H3680",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3680",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #271 (47×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H3701": {
       "id": "he:H3701",
       "script": "he",
@@ -319,6 +766,52 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #94 (146×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3709": {
+      "id": "he:H3709",
+      "script": "he",
+      "key": "כף",
+      "lemma": "כַּף",
+      "transliteration": "kaph",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": ": palm/hand; 1) palm, hand, sole, palm of the hand, hollow or flat of the hand; 1a) palm, hollow or flat of the hand; 1b) power; 1c) sole (of the foot); 1d) hollow, objects, bending objects, bent objects; 1d1) of thigh-joint; 1d2) pan, vessel (as hollow)…",
+      "core": "palm",
+      "assoc": [
+        "palm",
+        "hollow",
+        "flat of the hand",
+        "sole of foot",
+        "hand"
+      ],
+      "field": null,
+      "related": [
+        "כָּפַף (H3721)",
+        "כִּפָּה (H3712)"
+      ],
+      "note": "Etymology: from H3721",
+      "rank": 227,
+      "occurrences": 58,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.cs.ab · Strong's H3709",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3709",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #227 (58×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -371,6 +864,54 @@
         }
       ]
     },
+    "he:H3727": {
+      "id": "he:H3727",
+      "script": "he",
+      "key": "כפרת",
+      "lemma": "כַּפֹּרֶת",
+      "transliteration": "kappôreth",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "1) mercy-seat, place of atonement; 1a) the golden plate of propitiation on which the High Priest sprinkled the seat 7 times on the Day of Atonement symbolically reconciling Jehovah and His chosen people; 1a1) the slab of gold on top of the ark of the…",
+      "core": "mercy seat",
+      "assoc": [
+        "mercy seat",
+        "propitiatory",
+        "cover over sin",
+        "cover",
+        "lid"
+      ],
+      "field": null,
+      "related": [
+        "כפר",
+        "כִּפֶּר (H3722)",
+        "כֹּפֶר (H3724)",
+        "כִּפֻּרִים (H3725)"
+      ],
+      "note": "Etymology: from H3722",
+      "rank": 438,
+      "occurrences": 26,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.ct.ae · Strong's H3727",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3727",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #438 (26×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H3772": {
       "id": "he:H3772",
       "script": "he",
@@ -409,6 +950,49 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #198 (69×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3789": {
+      "id": "he:H3789",
+      "script": "he",
+      "key": "כתב",
+      "lemma": "כָּתַב",
+      "transliteration": "kâthab",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel",
+      "literal": "Qal write; = write down, describe in writing; = register, enroll",
+      "core": "to write",
+      "assoc": [
+        "write",
+        "write down",
+        "describe in writing",
+        "register",
+        "grave"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 329,
+      "occurrences": 38,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB k.dn.aa · Strong's H3789",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3789",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #329 (38×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }

@@ -50,6 +50,399 @@
         }
       ]
     },
+    "he:H3812": {
+      "id": "he:H3812",
+      "script": "he",
+      "key": "לאה",
+      "lemma": "לֵאָה",
+      "transliteration": "Lêʼâh",
+      "pos": "Proper Name · Feminine",
+      "pattern": null,
+      "literal": "A woman living at the time of the Patriarchs, first mentioned at Gen.29.16;; daughter of: Laban (H3837A);; sister of: Rachel (H7354); married to Israel (H3478);; mother of: Reuben (H7205), Simeon (H8095), Levi (H3878), Judah (H3063), Issachar (H3485)…",
+      "core": "Leah",
+      "assoc": [
+        "Leah"
+      ],
+      "field": null,
+      "related": [
+        "לָאָה (H3811)"
+      ],
+      "note": "Etymology: from H3811; weary",
+      "rank": 362,
+      "occurrences": 33,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB l.ad.ac · Strong's H3812",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3812",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #362 (33×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3820": {
+      "id": "he:H3820",
+      "script": "he",
+      "key": "לב",
+      "lemma": "לֵב",
+      "transliteration": "lêb",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "seldom of things in the midst of the sea; elsewhere of men the inner man in contrast with the outer; the inner man, indef., soul, comprehending mind, affections and will",
+      "core": "heart",
+      "assoc": [
+        "heart",
+        "inner man",
+        "mind",
+        "will",
+        "the midst of the sea"
+      ],
+      "field": null,
+      "related": [
+        "לבב",
+        "לִבֵּב (H3823)",
+        "לֵבָב (H3824)",
+        "לְבִבָה (H3834)",
+        "לִבָּה (H3826)"
+      ],
+      "note": "Etymology: a form of H3824",
+      "rank": 201,
+      "occurrences": 67,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB l.ai.ac · Strong's H3820",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3820a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #201 (67×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3824": {
+      "id": "he:H3824",
+      "script": "he",
+      "key": "לבב",
+      "lemma": "לֵבָב",
+      "transliteration": "lêbâb",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "seldom of things in the midst of the seas; usu. of men the inner man in contrast with the outer; the inner man, indef. the soul, comprehending mind, affections and will",
+      "core": "heart",
+      "assoc": [
+        "heart",
+        "inner man",
+        "mind",
+        "will",
+        "the midst of the seas"
+      ],
+      "field": null,
+      "related": [
+        "לֵב (H3820)",
+        "לִבֵּב (H3823)",
+        "לְבִבָה (H3834)",
+        "לִבָּה (H3826)"
+      ],
+      "note": "Etymology: from H3823; used also like H3820",
+      "rank": 239,
+      "occurrences": 55,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB l.ai.ab · Strong's H3824",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3824",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #239 (55×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3836": {
+      "id": "he:H3836",
+      "script": "he",
+      "key": "לבן",
+      "lemma": "לָבָן",
+      "transliteration": "lâbân",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "white",
+      "core": "white",
+      "assoc": [
+        "white"
+      ],
+      "field": null,
+      "related": [
+        "לָבֵן (H3835)",
+        "לְבֵנָה (H3843)",
+        "לְבָנָה (H3842)",
+        "לְבֹנָה (H3828)",
+        "לִבְנֶה (H3839)",
+        "לְבָנוֹן (H3844)"
+      ],
+      "note": "Etymology: or (Genesis 49:12) לָבֵן; from H3835",
+      "rank": 446,
+      "occurrences": 25,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB l.ak.ab · Strong's H3836",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3836",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #446 (25×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3837": {
+      "id": "he:H3837",
+      "script": "he",
+      "key": "לבן",
+      "lemma": "לָבָן",
+      "transliteration": "Lâbân",
+      "pos": "Proper Name · Masculine",
+      "pattern": null,
+      "literal": "A man living at the time of the Patriarchs, first mentioned at Gen.24.29;; son of: Bethuel (H1328A);; brother of: Rebekah (H7259);; father of: Rachel (H7354) and Leah (H3812); § Laban = \"white\"; son of Bethuel, brother of Rebekah, and father of Leah and Rachel",
+      "core": "Laban",
+      "assoc": [
+        "Laban"
+      ],
+      "field": null,
+      "related": [
+        "לָבָן (H3836)"
+      ],
+      "note": "Etymology: the same as H3836",
+      "rank": 240,
+      "occurrences": 55,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB l.ak.ae · Strong's H3837",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3837a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #240 (55×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3847": {
+      "id": "he:H3847",
+      "script": "he",
+      "key": "לבש",
+      "lemma": "לָבַשׁ",
+      "transliteration": "lâbash",
+      "pos": "Verb",
+      "pattern": "Qal / Pual / Hiphil",
+      "literal": "Qal lit. put on (one’s own) garment; = wear (more or less habitually); very oft. fig., put on, be clothed with; lit. put on",
+      "core": "to clothe",
+      "assoc": [
+        "clothe",
+        "put on",
+        "wear",
+        "be clothed",
+        "wrap around"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: or לָבֵשׁ; a primitive root",
+      "rank": 423,
+      "occurrences": 27,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB l.al.aa · Strong's H3847",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3847",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #423 (27×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3871": {
+      "id": "he:H3871",
+      "script": "he",
+      "key": "לוח",
+      "lemma": "לוּחַ",
+      "transliteration": "lûwach",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "chiefly of stone tablets on which ten words were written; wooden boards; planks; (metal) plates on bases of lavers in Solomon’s temple",
+      "core": "tablet",
+      "assoc": [
+        "tablet",
+        "board",
+        "plank",
+        "plate",
+        "boards"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: or לֻחַ; from a primitive root",
+      "rank": 363,
+      "occurrences": 33,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB l.aw.ab · Strong's H3871",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3871",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #363 (33×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3876": {
+      "id": "he:H3876",
+      "script": "he",
+      "key": "לוט",
+      "lemma": "לוֹט",
+      "transliteration": "Lôwṭ",
+      "pos": "Proper Name · Masculine",
+      "pattern": null,
+      "literal": "A man living at the time of the Patriarchs, first mentioned at Gen.11.27;; son of: Haran (H2039);; brother of: Milcah (H4435) and Iscah (H3252);; father of: daughter1_of_Lot (H3876H), daughter2_of_Lot (H3876I), Moab (H4124H), Ben-ammi (H1151); Also named…",
+      "core": "Lot",
+      "assoc": [
+        "Lot"
+      ],
+      "field": null,
+      "related": [
+        "לוֹט (H3875)"
+      ],
+      "note": "Etymology: the same as H3875",
+      "rank": 367,
+      "occurrences": 32,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB l.ax.ad · Strong's H3876",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3876",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #367 (32×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3878": {
+      "id": "he:H3878",
+      "script": "he",
+      "key": "לוי",
+      "lemma": "לֵוִי",
+      "transliteration": "Lêvîy",
+      "pos": "Proper Name · Masculine",
+      "pattern": null,
+      "literal": "A man of the tribe of Levi living at the time of the Patriarchs, first mentioned at Gen.29.34;; son of: Israel (H3478) and Leah (H3812);; brother of: Reuben (H7205), Simeon (H8095), Judah (H3063), Issachar (H3485), Zebulun (H2074) and Dinah (H1783)…",
+      "core": "Levi",
+      "assoc": [
+        "Levi"
+      ],
+      "field": null,
+      "related": [
+        "לָוָה (H3867)"
+      ],
+      "note": "Etymology: from H3867; attached",
+      "rank": 338,
+      "occurrences": 36,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB l.ax.af · Strong's H3878",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3878",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #338 (36×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H3881": {
       "id": "he:H3881",
       "script": "he",
@@ -87,6 +480,49 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #165 (86×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3885": {
+      "id": "he:H3885",
+      "script": "he",
+      "key": "לון",
+      "lemma": "לוּן",
+      "transliteration": "lûwn",
+      "pos": "Verb",
+      "pattern": "Qal / Hiphil",
+      "literal": "Niph. murmur against; Hiph. murmur; cause to murmur",
+      "core": "to lodge",
+      "assoc": [
+        "lodge",
+        "murmur",
+        "cause to murmur",
+        "stop",
+        "stay permanently"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: or לִין; a primitive root",
+      "rank": 381,
+      "occurrences": 31,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB l.ba.aa · Strong's H3885",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3885a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #381 (31×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -131,6 +567,49 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #167 (84×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H3915": {
+      "id": "he:H3915",
+      "script": "he",
+      "key": "ליל",
+      "lemma": "לַיִל",
+      "transliteration": "layil",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) night; 1a) night (as opposed to day); 1b) of gloom, protective shadow (fig.)",
+      "core": "night",
+      "assoc": [
+        "night",
+        "twist",
+        "adversity"
+      ],
+      "field": null,
+      "related": [
+        "לוּל (H3883)"
+      ],
+      "note": "Etymology: or (Isaiah 21:11) לֵיל; also לַיְלָה; from the same as H3883",
+      "rank": 215,
+      "occurrences": 63,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB l.bm.ad · Strong's H3915",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H3915",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #215 (63×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }

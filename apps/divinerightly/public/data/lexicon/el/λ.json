@@ -65,6 +65,105 @@
         }
       ]
     },
+    "el:G2046": {
+      "id": "el:G2046",
+      "script": "el",
+      "key": "λεγω",
+      "lemma": "λέγω",
+      "transliteration": "eréō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "in Hom., to pick out, gather, reckon, recount.",
+      "core": "to say",
+      "assoc": [
+        "say",
+        "pick out",
+        "gather",
+        "reckon",
+        "recount"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אמר, נְאֻם",
+        "Strong's G4483"
+      ],
+      "note": "[in LXX very freq., chiefly for אמר; λέγει for נְאֻם; al.;]",
+      "rank": 271,
+      "occurrences": 29,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith λέγω (G2046)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2046",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2046",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #271 (29×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2976": {
+      "id": "el:G2976",
+      "script": "el",
+      "key": "λαζαροσ",
+      "lemma": "Λάζαρος",
+      "transliteration": "Lázaros",
+      "pos": "Koine Greek Lexeme",
+      "pattern": "-ου, ὁ",
+      "literal": "colloquial abbreviation of Ἐλεαζάρ (άζαρος), q.v.), Lazarus; of Bethany: ff.,.",
+      "core": "Lazarus",
+      "assoc": [
+        "Lazarus"
+      ],
+      "field": null,
+      "related": [
+        "Strong's H499"
+      ],
+      "note": "Derivation: probably of Hebrew origin (H499)",
+      "rank": 432,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith Λάζαρος (G2976)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2976",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2976",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #432 (15×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G2980": {
       "id": "el:G2980",
       "script": "el",
@@ -265,6 +364,103 @@
         }
       ]
     },
+    "el:G3027": {
+      "id": "el:G3027",
+      "script": "el",
+      "key": "ληστησ",
+      "lemma": "λῃστής",
+      "transliteration": "lēistḗs",
+      "pos": "Noun · Masculine",
+      "pattern": "-οῦ, ὁ",
+      "literal": "a robber, brigand: (LXX),.†",
+      "core": "robber/rebel",
+      "assoc": [
+        "robber",
+        "rebel",
+        "brigand"
+      ],
+      "field": null,
+      "related": [
+        "LXX: גְּדוּד",
+        "SYN.: κλέπτης, q.v."
+      ],
+      "note": "(< Ep. ληίς = λεία, booty), [in LXX for גְּדוּד, etc.;]",
+      "rank": 456,
+      "occurrences": 14,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith λῃστής (G3027)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3027",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3027",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #456 (14×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3037": {
+      "id": "el:G3037",
+      "script": "el",
+      "key": "λιθοσ",
+      "lemma": "λίθος",
+      "transliteration": "líthos",
+      "pos": "Noun · Masculine",
+      "pattern": "-ου, ὁ",
+      "literal": "a stone",
+      "core": "stone",
+      "assoc": [
+        "stone"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אֶבֶן, פָּז"
+      ],
+      "note": "(and, in Att., of precious stones, ἡ.), [in LXX for אֶבֶן; al.; λ. τίμιος, for פָּז; al.;]",
+      "rank": 217,
+      "occurrences": 38,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith λίθος (G3037)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3037",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3037",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #217 (38×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G3056": {
       "id": "el:G3056",
       "script": "el",
@@ -313,6 +509,109 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #65 (125×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3089": {
+      "id": "el:G3089",
+      "script": "el",
+      "key": "λυω",
+      "lemma": "λύω",
+      "transliteration": "lýō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to loose, unbind, release: of things, al.; of beasts, al.; of persons, of Satan, metaph., of the marriage tie, of one diseased, of release from sin, WH, R, txt. (v.s. λούω).",
+      "core": "to loose",
+      "assoc": [
+        "loose",
+        "unbind",
+        "release",
+        "loosen",
+        "dissolve"
+      ],
+      "field": null,
+      "related": [
+        "LXX: פּתח, נתר"
+      ],
+      "note": "[in LXX for פּתח, נתר hi., etc.;]",
+      "rank": 330,
+      "occurrences": 23,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith λύω (G3089)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3089",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3089",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #330 (23×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4483": {
+      "id": "el:G4483",
+      "script": "el",
+      "key": "λεγω",
+      "lemma": "λέγω",
+      "transliteration": "rhéō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "in Hom., to pick out, gather, reckon, recount.",
+      "core": "to say",
+      "assoc": [
+        "say",
+        "pick out",
+        "gather",
+        "reckon",
+        "recount"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אמר, נְאֻם",
+        "Strong's G4482"
+      ],
+      "note": "[in LXX very freq., chiefly for אמר; λέγει for נְאֻם; al.;]",
+      "rank": 296,
+      "occurrences": 27,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith λέγω (G4483)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4483",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4483",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #296 (27×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }

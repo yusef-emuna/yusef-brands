@@ -139,6 +139,94 @@
           "url": "https://github.com/openscriptures/morphhb"
         }
       ]
+    },
+    "he:H6823": {
+      "id": "he:H6823",
+      "script": "he",
+      "key": "צפה",
+      "lemma": "צָפָה",
+      "transliteration": "tsâphâh",
+      "pos": "Verb",
+      "pattern": "Piel / Pual",
+      "literal": "Qal they lay out the rug!; Pi. overlay, plate; Pu. impure silver laid over a sherd; pillars overlaid with gold.",
+      "core": "to overlay",
+      "assoc": [
+        "overlay",
+        "lay out",
+        "lay over",
+        "they lay out the rug",
+        "plate"
+      ],
+      "field": null,
+      "related": [
+        "צָפָה (H6822)"
+      ],
+      "note": "Etymology: a primitive root (probably identical with H6822 through the idea of expansion in outlook, transferring to action)",
+      "rank": 440,
+      "occurrences": 26,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB r.dg.aa · Strong's H6823",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6823",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #440 (26×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6883": {
+      "id": "he:H6883",
+      "script": "he",
+      "key": "צרעת",
+      "lemma": "צָרַעַת",
+      "transliteration": "tsâraʻath",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "1) leprosy; 1a) in people, malignant skin disease ( Le 13:1-14:57 ); 1b) in clothing, a mildew or mould ( Le 13:47-52 ); 1c) in buildings, a mildew or mould ( Le 14:34-53 )",
+      "core": "leprosy",
+      "assoc": [
+        "leprosy"
+      ],
+      "field": null,
+      "related": [
+        "צרע",
+        "צָרַע (H6879)",
+        "צִרְעָה (H6880)"
+      ],
+      "note": "Etymology: from H6879",
+      "rank": 392,
+      "occurrences": 30,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB r.dx.ab · Strong's H6883",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6883",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #392 (30×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
     }
   }
 }

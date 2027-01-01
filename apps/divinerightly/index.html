@@ -331,6 +331,7 @@
     .sync-estimate-badge {
       display: inline-flex;
       align-items: center;
+      gap: 0.3rem;
       padding: 0.1rem 0.45rem;
       border-radius: 9999px;
       font-size: 10px;
@@ -340,6 +341,20 @@
       color: var(--accent-olive);
       border: 1px solid color-mix(in srgb, var(--accent-olive) 32%, transparent);
       white-space: nowrap;
+    }
+    .sync-estimate-badge.is-word-synced {
+      background: color-mix(in srgb, var(--accent-olive) 22%, var(--bg-canvas));
+      color: var(--ink-primary);
+      border-color: var(--accent-olive);
+    }
+    .sync-estimate-badge.is-word-synced::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: var(--accent-olive);
+      display: inline-block;
+      flex-shrink: 0;
     }
 
     /* Minimized Audio Corner FAB */
@@ -2515,6 +2530,37 @@
             return null;
           });
           this._inflight.set(`ts:${cacheKey}`, p);
+          return p;
+        },
+
+        getCachedAudioTimestamps(script, reciterId, chapterKey) {
+          if (!script || !reciterId || !chapterKey) return null;
+          return this._timestampCache.get(`${script}:${reciterId}:${chapterKey}`) || null;
+        },
+
+        _hadithCache: null,
+        _hadithFailed: false,
+        async loadHadithCollections(opts) {
+          const force = Boolean(opts && opts.forceRetry);
+          if (this._hadithCache && !force) return this._hadithCache;
+          if (this._inflight.has('hadith:collections')) return this._inflight.get('hadith:collections');
+          this._hadithFailed = false;
+          await this.init();
+          if (this.manifest && Array.isArray(this.manifest.hadith) && !this.manifest.hadith.includes('collections')) {
+            return null;
+          }
+          const url = `${this.baseUrl}/hadith/collections.json`;
+          const p = this._fetchJson(url, 6000).then(chunk => {
+            this._inflight.delete('hadith:collections');
+            if (chunk && chunk.schemaVersion === 1 && chunk.kind === 'hadith-collections' && chunk.collections) {
+              this._hadithCache = chunk;
+              this._hadithFailed = false;
+              return chunk;
+            }
+            this._hadithFailed = true;
+            return null;
+          });
+          this._inflight.set('hadith:collections', p);
           return p;
         },
 
@@ -6112,7 +6158,57 @@
             Sanctuary.AudioEngine.updateScrubberForWord(vidx, widx);
           }
         },
-        startAudioSyncLoop(vidx, script) {
+        getActiveVerseTimestamps(vidx) {
+          if (Sanctuary.AppState.activeTab !== 'quran' || !Sanctuary.MorphStore) return null;
+          const reciterId = Sanctuary.AppState.audio.reciter || 'ar.alafasy';
+          const surahNum = Sanctuary.AppState.quran.surah;
+          const chunk = Sanctuary.MorphStore.getCachedAudioTimestamps('ar', reciterId, surahNum);
+          if (!chunk || !chunk.verses) return null;
+          const verses = Sanctuary.AudioEngine.getCurrentVerses();
+          const idx = typeof vidx === 'number' ? vidx : (Sanctuary.AppState.activeVerseIdx || 0);
+          const v = Array.isArray(verses) ? verses[idx] : null;
+          const ayahNum = (v && v.num) ? String(v.num) : String(idx + 1);
+          const segs = chunk.verses[ayahNum];
+          return Array.isArray(segs) && segs.length ? segs : null;
+        },
+
+        resolveTimedWord(segments, ms, wordCount) {
+          if (!Array.isArray(segments) || !segments.length || !wordCount) return null;
+          let active = null;
+          for (let i = 0; i < segments.length; i++) {
+            const seg = segments[i];
+            if (ms >= seg[2] && ms <= seg[3]) {
+              active = seg;
+              break;
+            }
+            if (ms >= seg[2]) {
+              active = seg;
+            } else {
+              if (!active) active = seg;
+              break;
+            }
+          }
+          if (!active) active = segments[0];
+          const widx = Math.min(wordCount - 1, Math.max(0, active[0]));
+          const spanMs = Math.max(1, active[3] - active[2]);
+          const localProgress = Math.max(0, Math.min(0.999, (ms - active[2]) / spanMs));
+          return { widx, localProgress, segment: active };
+        },
+
+        updateSyncBadge() {
+          const badge = document.getElementById('audioSyncBadge');
+          if (!badge) return;
+          const segs = this.getActiveVerseTimestamps(Sanctuary.AppState.activeVerseIdx || 0);
+          const isWordSynced = Boolean(segs && segs.length);
+          badge.textContent = isWordSynced ? 'Word-synced' : 'Estimated sync';
+          badge.classList.toggle('is-word-synced', isWordSynced);
+          badge.setAttribute('data-sync-mode', isWordSynced ? 'word-synced' : 'estimated');
+          badge.title = isWordSynced
+            ? 'Per-word timestamps loaded from cpfair/quran-align (CC BY 4.0). Underlying reciter MP3 stream rights remain to-verify before public launch.'
+            : 'Word highlight timing is estimated from grapheme length or speech progress when per-word timestamps are unavailable for this reciter or tradition.';
+        },
+
+        startAudioSyncLoop(vidx, script, segments) {
           this.stopAudioSyncLoop();
           this.lastWordIdx = -1;
           this.lastLetterIdx = -1;
@@ -6121,8 +6217,10 @@
           if (!v || !v.words || !v.words.length) return;
           const audioEl = Sanctuary.AudioEngine.audioEl;
           const locale = script === 'ar' ? 'ar' : (script === 'he' ? 'he' : 'el');
+          const activeSegs = Array.isArray(segments) && segments.length ? segments : this.getActiveVerseTimestamps(vidx);
+          this.updateSyncBadge();
 
-          // Pre-compute weighted grapheme ranges per word (estimated sync until Track 2 timestamps land)
+          // Pre-compute grapheme counts per word (used for letter-tile progress and estimated fallback)
           let totalChars = 0;
           const ranges = v.words.map(w => {
             const gs = Sanctuary.Utils.segmentGraphemes(w.t, locale);
@@ -6144,11 +6242,20 @@
                   Sanctuary.AudioEngine.formatTime(dur)
                 );
               }
-              const targetPos = progress * totalChars;
-              let widx = ranges.findIndex(r => targetPos >= r.start && targetPos < r.end);
-              if (widx < 0) widx = ranges.length - 1;
-              const r = ranges[widx];
-              const localProgress = (targetPos - r.start) / Math.max(1, r.end - r.start);
+              let widx = 0;
+              let localProgress = 0;
+              if (activeSegs && activeSegs.length) {
+                const resolved = this.resolveTimedWord(activeSegs, cur * 1000, v.words.length);
+                widx = resolved ? resolved.widx : 0;
+                localProgress = resolved ? resolved.localProgress : 0;
+              } else {
+                const targetPos = progress * totalChars;
+                widx = ranges.findIndex(r => targetPos >= r.start && targetPos < r.end);
+                if (widx < 0) widx = ranges.length - 1;
+                const r = ranges[widx];
+                localProgress = (targetPos - r.start) / Math.max(1, r.end - r.start);
+              }
+              const r = ranges[widx] || { count: 1 };
               const lidx = Math.min(r.count - 1, Math.max(0, Math.floor(localProgress * r.count)));
 
               if (widx !== this.lastWordIdx) {
@@ -6245,7 +6352,14 @@
             try { this.audioEl.currentTime = targetTime; } catch (e) {}
             this.setScrubberVisual(clamped, this.formatTime(targetTime), this.formatTime(dur));
             if (words.length) {
-              const widx = Math.min(words.length - 1, Math.floor(clamped * words.length));
+              const segs = Sanctuary.SyncEngine.getActiveVerseTimestamps(vidx);
+              let widx;
+              if (segs && segs.length) {
+                const resolved = Sanctuary.SyncEngine.resolveTimedWord(segs, targetTime * 1000, words.length);
+                widx = resolved ? resolved.widx : 0;
+              } else {
+                widx = Math.min(words.length - 1, Math.floor(clamped * words.length));
+              }
               Sanctuary.SyncEngine.lastWordIdx = widx;
               Sanctuary.SyncEngine.highlightWord(vidx, widx, { fromAudioLoop: true });
             }
@@ -6305,9 +6419,12 @@
           this.updateBarUI();
           const dur = this.audioEl && this.audioEl.duration;
           if (Sanctuary.AppState.audio.playing && dur && isFinite(dur) && dur > 0 && words.length > 0) {
-            const frac = nextW / words.length;
-            try { this.audioEl.currentTime = frac * dur; } catch (e) {}
-            this.setScrubberVisual(frac, this.formatTime(frac * dur), this.formatTime(dur));
+            const segs = Sanctuary.SyncEngine.getActiveVerseTimestamps(vidx);
+            const matchedSeg = segs && segs.find(s => nextW >= s[0] && nextW < s[1]);
+            const targetSec = matchedSeg ? Math.min(dur, matchedSeg[2] / 1000) : (nextW / words.length) * dur;
+            const frac = dur > 0 ? targetSec / dur : 0;
+            try { this.audioEl.currentTime = targetSec; } catch (e) {}
+            this.setScrubberVisual(frac, this.formatTime(targetSec), this.formatTime(dur));
           }
         },
 
@@ -6388,6 +6505,7 @@
             this.updateScrubberForWord(Sanctuary.AppState.activeVerseIdx || 0, Sanctuary.SyncEngine.activeWordIdx || 0);
           }
           this.updateHifzLoopBadge();
+          Sanctuary.SyncEngine.updateSyncBadge();
         },
 
         updateHifzLoopBadge() {
@@ -6762,13 +6880,24 @@
 
             if (mode === 'original' || mode === 'bilingual') {
               if (tab === 'quran' && v.globalNum) {
+                const reciterId = Sanctuary.AppState.audio.reciter || 'ar.alafasy';
+                const surahNum = Sanctuary.AppState.quran.surah;
+                let verseSegs = null;
+                if (Sanctuary.MorphStore) {
+                  const tsChunk = await Sanctuary.MorphStore.loadAudioTimestamps('ar', reciterId, surahNum);
+                  if (isStale()) break;
+                  if (tsChunk && tsChunk.verses) {
+                    const segs = tsChunk.verses[String(v.num || (idx + 1))];
+                    if (Array.isArray(segs) && segs.length) verseSegs = segs;
+                  }
+                }
                 // Preload the next ayah in the background while the current ayah plays
                 this.preloadNextAyah(idx);
-                Sanctuary.SyncEngine.startAudioSyncLoop(idx, 'ar');
+                Sanctuary.SyncEngine.startAudioSyncLoop(idx, 'ar', verseSegs);
                 const ok = await this.playReciterAyah(
-                  Sanctuary.AppState.audio.reciter,
+                  reciterId,
                   v.globalNum,
-                  Sanctuary.AppState.quran.surah,
+                  surahNum,
                   v.num,
                   sessionId
                 );
@@ -7766,30 +7895,10 @@
             ['632 CE', 'Farewell Pilgrimage & Legacy', 'Delivered the Farewell Sermon affirming universal human dignity, equality, and preservation of life, honor, and property.']
           ];
 
-          // Fortification Pass (2027-01-01): Every Hadith card requires a verified public-domain or
-          // licensed English translation logged in DECISIONS.md. All 10 prototype paraphrases below
-          // have unverified translator/license provenance and are intentionally flagged `verified: false`
-          // so no unattributed Hadith text is rendered in the UI.
-          const hadithSamples = {
-            bukhari: [
-              { ref: 'Sahih al-Bukhari 1', topic: 'Actions & Intentions', verified: false, attribution: null },
-              { ref: 'Sahih al-Bukhari 13', topic: 'Brotherhood', verified: false, attribution: null },
-              { ref: 'Sahih al-Bukhari 6018', topic: 'Good Speech & Neighbors', verified: false, attribution: null }
-            ],
-            muslim: [
-              { ref: 'Sahih Muslim 2564', topic: 'Mercy & Character', verified: false, attribution: null },
-              { ref: 'Sahih Muslim 2588', topic: 'Humility & Forgiveness', verified: false, attribution: null }
-            ],
-            nawawi: [
-              { ref: '40 Hadith Nawawi #15', topic: 'Hospitality & Kindness', verified: false, attribution: null },
-              { ref: '40 Hadith Nawawi #16', topic: 'Self-Control', verified: false, attribution: null },
-              { ref: '40 Hadith Nawawi #32', topic: 'No Harm', verified: false, attribution: null }
-            ],
-            riyad: [
-              { ref: 'Riyad as-Salihin 46', topic: 'Smiles as Charity', verified: false, attribution: null },
-              { ref: 'Riyad as-Salihin 222', topic: 'Mercy to Creation', verified: false, attribution: null }
-            ]
-          };
+          // HadeethEnc.com attributed Hadith collections are lazily fetched from
+          // public/data/hadith/collections.json (validated by pnpm check/build provenance gate).
+          const hadithData = (Sanctuary.MorphStore && Sanctuary.MorphStore._hadithCache && Sanctuary.MorphStore._hadithCache.collections) || null;
+          const hadithFailed = Boolean(Sanctuary.MorphStore && Sanctuary.MorphStore._hadithFailed);
 
           const fiqhTopics = [
             ['Purification (Taharah) & Wudu', 'Washing hands, rinsing mouth/nose, washing face, arms to elbows, wiping head, and washing feet—preparing both body and heart before standing in Salah.'],
@@ -7844,62 +7953,100 @@
               ['nawawi', '40 Hadith Nawawi'],
               ['riyad', 'Riyad as-Salihin']
             ];
-            const bookList = hadithSamples[st.hadithBook] || hadithSamples.bukhari;
-            const verifiedItems = bookList
-              .filter(item => item.verified === true && item.text && item.attribution)
-              .filter(item => !q || `${item.ref} ${item.topic} ${item.text} ${item.attribution}`.toLowerCase().includes(q));
-            const hiddenRefs = bookList
-              .filter(item => !item.verified)
-              .filter(item => !q || `${item.ref} ${item.topic}`.toLowerCase().includes(q));
             const activeBookLabel = (books.find(([k]) => k === st.hadithBook) || books[0])[1];
+            let cardsHtml = '';
+            if (!hadithData && !hadithFailed) {
+              if (Sanctuary.MorphStore) {
+                Sanctuary.MorphStore.loadHadithCollections().then(() => {
+                  if (Sanctuary.AppState.activeTab === 'library' && Sanctuary.AppState.library.section === 'hadith') {
+                    Sanctuary.Views.renderLibrary();
+                  }
+                });
+              }
+              cardsHtml = `
+                <div class="panel-card p-5 text-center space-y-1.5">
+                  <div class="text-sm font-semibold text-[var(--ink-primary)]">Loading attributed Hadith collections…</div>
+                  <p class="text-xs text-[var(--ink-secondary)]">Fetching verified verbatim entries from the bundled HadeethEnc.com dataset.</p>
+                </div>
+              `;
+            } else if (!hadithData && hadithFailed) {
+              cardsHtml = `
+                <div class="panel-card p-5 space-y-3 border-s-4 border-s-[var(--accent-crimson)]" role="alert">
+                  <div class="font-semibold text-sm text-[var(--ink-primary)]">Could not load Hadith collections right now</div>
+                  <p class="text-xs text-[var(--ink-secondary)]">The verified HadeethEnc.com dataset could not be fetched. Unattributed fallback texts are never displayed.</p>
+                  <button type="button" id="libHadithRetryBtn" class="btn-primary px-3 py-1.5 text-xs">Retry</button>
+                </div>
+              `;
+            } else {
+              const bookList = hadithData[st.hadithBook] || hadithData.bukhari || [];
+              const verifiedItems = bookList
+                .filter(item => item.verified === true && item.text && item.sourceCredit)
+                .filter(item => !q || `${item.ref} ${item.topic} ${item.title || ''} ${item.text} ${item.textAr || ''} ${item.narratorAttribution || ''} ${item.sourceCredit}`.toLowerCase().includes(q));
+              const hiddenRefs = bookList
+                .filter(item => item.verified === false)
+                .filter(item => !q || `${item.ref} ${item.topic} ${item.hiddenReason || ''}`.toLowerCase().includes(q));
+
+              cardsHtml = `
+                ${verifiedItems.map(item => `
+                  <article class="panel-card p-4 space-y-2.5 border-s-4 border-s-[var(--accent-brass)] hadith-verified-card" data-hadeethenc-id="${Sanctuary.Utils.escapeHtml(item.hadeethEncId)}">
+                    <div class="flex items-center justify-between gap-2 flex-wrap text-[11px]">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-bold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(item.ref)}</span>
+                        <span class="rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(item.grade)}</span>
+                      </div>
+                      <span class="rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(item.topic)}</span>
+                    </div>
+                    ${item.textAr ? `<p dir="rtl" lang="ar" class="font-ar text-lg sm:text-xl leading-loose text-[var(--ink-primary)] text-start">${Sanctuary.Utils.escapeHtml(item.textAr)}</p>` : ''}
+                    <p class="font-serif-body text-sm sm:text-base text-[var(--ink-primary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(item.text)}</p>
+                    ${item.note ? `<p class="text-[11px] italic text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(item.note)}</p>` : ''}
+                    <div class="pt-2 border-t border-[var(--border-hairline)]/60 text-[11px] text-[var(--ink-secondary)] space-y-1">
+                      <div>
+                        <strong class="text-[var(--ink-primary)]">Source &amp; Attribution:</strong>
+                        <a href="${Sanctuary.Utils.escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)] hover:opacity-80">${Sanctuary.Utils.escapeHtml(item.sourceCredit)}</a>
+                        · ${Sanctuary.Utils.escapeHtml(item.narratorAttribution)} · Verbatim translation (free access)
+                      </div>
+                      ${item.referenceAr ? `<div dir="rtl" lang="ar" class="text-[10px] text-[var(--ink-secondary)] text-start opacity-90">${Sanctuary.Utils.escapeHtml(item.referenceAr)}</div>` : ''}
+                    </div>
+                  </article>
+                `).join('')}
+                ${hiddenRefs.length ? `
+                  <div class="panel-card p-4 space-y-2.5 border-s-4 border-s-[var(--accent-olive)] hadith-hidden-gate">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                      <span class="font-semibold text-sm text-[var(--ink-primary)]">Hidden &amp; Flagged References in ${Sanctuary.Utils.escapeHtml(activeBookLabel)}</span>
+                      <span class="rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]">Attribution Gate</span>
+                    </div>
+                    <ul class="space-y-2">
+                      ${hiddenRefs.map(item => `
+                        <li class="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3 space-y-1">
+                          <div class="flex items-center gap-2 flex-wrap text-xs">
+                            <span class="font-bold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(item.ref)}</span>
+                            <span class="text-[var(--ink-secondary)]">· ${Sanctuary.Utils.escapeHtml(item.topic)}</span>
+                          </div>
+                          <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(item.hiddenReason)}</p>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+                ${!verifiedItems.length && !hiddenRefs.length ? `
+                  <p class="text-xs italic text-[var(--ink-secondary)] px-1">No matching references in ${Sanctuary.Utils.escapeHtml(activeBookLabel)}.</p>
+                ` : ''}
+              `;
+            }
+
             contentHtml = `
               <div class="surface-card p-5 space-y-4">
                 <div>
                   <h3 class="font-display text-2xl font-bold leading-none">Hadith Collections</h3>
-                  <p class="text-xs text-[var(--ink-secondary)] mt-1">Only public-domain or verifiably licensed translations with explicit source attribution are displayed here.</p>
+                  <p class="text-xs text-[var(--ink-secondary)] mt-1">Verbatim attributed translations from <a href="https://hadeethenc.com/en/home" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">HadeethEnc.com</a> (free access, preserved verbatim). References without a verified English translation remain hidden and flagged.</p>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
                   ${books.map(([k, lbl]) =>
                     `<button type="button" class="btn-outline px-3 py-1 text-xs lib-hbook-btn ${st.hadithBook === k ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : ''}" data-hbook="${k}">${lbl}</button>`
                   ).join('')}
                 </div>
-                <div class="space-y-2.5">
-                  ${verifiedItems.map(item => `
-                    <div class="panel-card p-4 space-y-2 border-s-4 border-s-[var(--accent-brass)]">
-                      <div class="flex items-center justify-between gap-2 text-[11px]">
-                        <span class="font-bold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(item.ref)}</span>
-                        <span class="rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(item.topic)}</span>
-                      </div>
-                      <p class="font-serif-body text-sm sm:text-base text-[var(--ink-primary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(item.text)}</p>
-                      <div class="pt-1.5 border-t border-[var(--border-hairline)]/60 text-[10px] text-[var(--ink-secondary)]">
-                        <strong class="text-[var(--ink-primary)]">Source &amp; Translation:</strong> ${Sanctuary.Utils.escapeHtml(item.attribution)}
-                      </div>
-                    </div>
-                  `).join('')}
-                  ${!verifiedItems.length ? `
-                    <div class="panel-card p-4 space-y-2.5 border-s-4 border-s-[var(--accent-olive)]">
-                      <div class="flex items-center justify-between gap-2 flex-wrap">
-                        <span class="font-semibold text-sm text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(activeBookLabel)} — Licensed Translations In Formation</span>
-                        <span class="rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]">Attribution Gate</span>
-                      </div>
-                      <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">
-                        Unattributed English summaries from the early prototype have been hidden rather than shown without verified translator provenance. Canonical references queued for verified licensed translation import:
-                      </p>
-                      ${hiddenRefs.length ? `
-                        <ul class="flex flex-wrap gap-1.5 pt-0.5">
-                          ${hiddenRefs.map(item => `
-                            <li class="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-2.5 py-1 text-[11px] text-[var(--ink-primary)]">
-                              <span class="font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(item.ref)}</span>
-                              <span class="text-[var(--ink-secondary)]">· ${Sanctuary.Utils.escapeHtml(item.topic)}</span>
-                            </li>
-                          `).join('')}
-                        </ul>
-                      ` : `<p class="text-xs italic text-[var(--ink-secondary)]">No matching references in ${Sanctuary.Utils.escapeHtml(activeBookLabel)}.</p>`}
-                      <p class="text-[11px] text-[var(--ink-secondary)] pt-1 border-t border-[var(--border-hairline)]/60">
-                        Open-license candidate logged in <code class="text-[10px]">DECISIONS.md</code>: <strong>HadeethEnc.com</strong> (pending approval for verbatim attributed import).
-                      </p>
-                    </div>
-                  ` : ''}
+                <div class="space-y-3">
+                  ${cardsHtml}
                 </div>
               </div>
             `;
@@ -7978,6 +8125,18 @@
           vp.querySelectorAll('.lib-hbook-btn').forEach(btn => {
             btn.addEventListener('click', () => { st.hadithBook = btn.dataset.hbook; this.renderLibrary(); });
           });
+          const hadithRetry = document.getElementById('libHadithRetryBtn');
+          if (hadithRetry && Sanctuary.MorphStore) {
+            hadithRetry.addEventListener('click', () => {
+              Sanctuary.MorphStore._hadithFailed = false;
+              this.renderLibrary();
+              Sanctuary.MorphStore.loadHadithCollections({ forceRetry: true }).then(() => {
+                if (Sanctuary.AppState.activeTab === 'library' && Sanctuary.AppState.library.section === 'hadith') {
+                  this.renderLibrary();
+                }
+              });
+            });
+          }
           const sInput = document.getElementById('libSearchInput');
           if (sInput) {
             sInput.addEventListener('input', (e) => {
@@ -9455,6 +9614,7 @@
           // Settings bindings
           document.getElementById('settingReciter').addEventListener('change', (e) => {
             Sanctuary.AppState.audio.reciter = e.target.value;
+            Sanctuary.SyncEngine.updateSyncBadge();
             Sanctuary.Utils.toast('Reciter updated');
           });
           document.getElementById('settingAudioTranslation').addEventListener('change', (e) => {

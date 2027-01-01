@@ -11,6 +11,105 @@
     "strongs-greek-1890-cc0"
   ],
   "entries": {
+    "el:G2511": {
+      "id": "el:G2511",
+      "script": "el",
+      "key": "καθαριζω",
+      "lemma": "καθαρίζω",
+      "transliteration": "katharízō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to cleanse, make clean. In physical sense: c. acc. rei, fig., of disease (leprosy), c. acc. pers., ἡ λέπρα ἐκαθερίσθη (on the spelling v. supr.),.",
+      "core": "to clean",
+      "assoc": [
+        "clean",
+        "cleanse",
+        "make clean"
+      ],
+      "field": null,
+      "related": [
+        "LXX: טָהֵר",
+        "Strong's G2513"
+      ],
+      "note": "(Hellenistic-FlJ, Inscr.-for Attic καθαίρω, q.v., on the vulgar -ερ-; v. Bl., § 6, 1; Thackeray, Gr., 74), [in LXX chiefly for טָהֵר;]",
+      "rank": 391,
+      "occurrences": 17,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith καθαρίζω (G2511)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2511",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2511",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #391 (17×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2518": {
+      "id": "el:G2518",
+      "script": "el",
+      "key": "καθευδω",
+      "lemma": "καθεύδω",
+      "transliteration": "katheúdō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to sleep:,. Metaph., of death (as,): (cf., and v. Swete,)",
+      "core": "to sleep",
+      "assoc": [
+        "sleep"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שׁכב, יָשֵׁן, ישׁב",
+        "SYN.: κοιμάω.",
+        "Strong's G2596"
+      ],
+      "note": "[in LXX chiefly for שׁכב; al.; also for יָשֵׁן; al.; for ישׁב;]",
+      "rank": 392,
+      "occurrences": 17,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith καθεύδω (G2518)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2518",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2518",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #392 (17×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G2521": {
       "id": "el:G2521",
       "script": "el",
@@ -55,6 +154,58 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #182 (44×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2523": {
+      "id": "el:G2523",
+      "script": "el",
+      "key": "καθιζω",
+      "lemma": "καθ-ίζω",
+      "transliteration": "kathízō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "causal, to make to sit down, set, appoint:,.",
+      "core": "to seat",
+      "assoc": [
+        "seat",
+        "make to sit down",
+        "set",
+        "appoint",
+        "sit down"
+      ],
+      "field": null,
+      "related": [
+        "LXX: ישׁב",
+        "Strong's G2516"
+      ],
+      "note": "[in LXX chiefly for ישׁב;]",
+      "rank": 307,
+      "occurrences": 25,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith καθ-ίζω (G2523)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2523",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2523",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #307 (25×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -160,6 +311,203 @@
         }
       ]
     },
+    "el:G2537": {
+      "id": "el:G2537",
+      "script": "el",
+      "key": "καινοσ",
+      "lemma": "καινός",
+      "transliteration": "kainós",
+      "pos": "Adjective",
+      "pattern": "-ή, -όν",
+      "literal": "new; fresh; unused; novel",
+      "core": "new",
+      "assoc": [
+        "new",
+        "fresh",
+        "unused",
+        "novel"
+      ],
+      "field": null,
+      "related": [
+        "LXX: חָדָשׁ, אַחֵר"
+      ],
+      "note": "[in LXX (, al.) for חָדָשׁ, exc. (אַחֵר);]",
+      "rank": 377,
+      "occurrences": 18,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith καινός (G2537)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2537",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2537",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #377 (18×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2540": {
+      "id": "el:G2540",
+      "script": "el",
+      "key": "καιροσ",
+      "lemma": "καιρός",
+      "transliteration": "kairós",
+      "pos": "Noun · Masculine",
+      "pattern": "-οῦ, ὁ",
+      "literal": "due measure, fitness, proportion (Eur., Xen., al.).",
+      "core": "time/right time",
+      "assoc": [
+        "time",
+        "right time",
+        "due measure",
+        "fitness",
+        "proportion"
+      ],
+      "field": null,
+      "related": [
+        "LXX: עֵת, מוֹעֵד"
+      ],
+      "note": "[in LXX chiefly for עֵת, also for מוֹעֵד, etc.;]",
+      "rank": 247,
+      "occurrences": 32,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith καιρός (G2540)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2540",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2540",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #247 (32×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2541": {
+      "id": "el:G2541",
+      "script": "el",
+      "key": "καισαρ",
+      "lemma": "Καῖσαρ",
+      "transliteration": "Kaîsar",
+      "pos": "Koine Greek Lexeme",
+      "pattern": "-αρος, ὁ",
+      "literal": "Cæsar, a title of the Roman emperor",
+      "core": "Caesar",
+      "assoc": [
+        "Caesar"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: of Latin origin",
+      "rank": 378,
+      "occurrences": 18,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith Καῖσαρ (G2541)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2541",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2541",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #378 (18×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2560": {
+      "id": "el:G2560",
+      "script": "el",
+      "key": "κακωσ",
+      "lemma": "κακῶς",
+      "transliteration": "kakōs",
+      "pos": "Adverb",
+      "pattern": null,
+      "literal": "badly, ill; in physical sense: κ. ἔχειν, to be ill, πάσχειν, (WH, mg.); δαιμονίζεσθαι, κακοὺς κ. ἀπολέσει (as freq. in cl., v. LS, s.v.; MM, Exp., xv), evil that they are, he will evilly",
+      "core": "badly",
+      "assoc": [
+        "badly",
+        "ill",
+        "evil that they are",
+        "he will evilly",
+        "wrongly"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G2556"
+      ],
+      "note": "(< κακός),",
+      "rank": 453,
+      "occurrences": 14,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κακῶς (G2560)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2560",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2560",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #453 (14×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G2564": {
       "id": "el:G2564",
       "script": "el",
@@ -259,6 +607,105 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #164 (48×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2573": {
+      "id": "el:G2573",
+      "script": "el",
+      "key": "καλωσ",
+      "lemma": "καλῶς",
+      "transliteration": "kalōs",
+      "pos": "Adverb",
+      "pattern": null,
+      "literal": "finely; rightly; well; to be well; very well",
+      "core": "well",
+      "assoc": [
+        "well",
+        "finely",
+        "rightly",
+        "very well"
+      ],
+      "field": null,
+      "related": [
+        "LXX: יטב",
+        "Strong's G2570"
+      ],
+      "note": "(< καλός), [in LXX for parts and derivatives of יטב;]",
+      "rank": 415,
+      "occurrences": 16,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith καλῶς (G2573)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2573",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2573",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #415 (16×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2584": {
+      "id": "el:G2584",
+      "script": "el",
+      "key": "καφαρναουμ",
+      "lemma": "Καφαρναούμ",
+      "transliteration": "Kapernaoúm",
+      "pos": "Proper / Place Name",
+      "pattern": null,
+      "literal": "Capernaum",
+      "core": "Capernaum",
+      "assoc": [
+        "Capernaum"
+      ],
+      "field": null,
+      "related": [
+        "Strong's H3723",
+        "Strong's H5151"
+      ],
+      "note": "Derivation: of Hebrew origin (probably H3723 and H5151)",
+      "rank": 416,
+      "occurrences": 16,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith Καφαρναούμ (G2584)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2584",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2584",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #416 (16×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -461,6 +908,254 @@
         }
       ]
     },
+    "el:G2749": {
+      "id": "el:G2749",
+      "script": "el",
+      "key": "κειμαι",
+      "lemma": "κεῖμαι",
+      "transliteration": "keîmai",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "used as passive of τίθημι (LS, s.v.), to be laid, to lie; of persons: an infant, a dead body",
+      "core": "to lay/be appointed",
+      "assoc": [
+        "lay",
+        "be appointed",
+        "laid",
+        "lie",
+        "be laid"
+      ],
+      "field": null,
+      "related": [
+        "LXX: יעד"
+      ],
+      "note": "[in LXX: (יעד hoph.), al.;]",
+      "rank": 379,
+      "occurrences": 18,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κεῖμαι (G2749)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2749",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2749",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #379 (18×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2776": {
+      "id": "el:G2776",
+      "script": "el",
+      "key": "κεφαλη",
+      "lemma": "κεφαλή",
+      "transliteration": "kephalḗ",
+      "pos": "Noun · Feminine",
+      "pattern": "-ῆς, ἡ",
+      "literal": "the head:, al. mult.; fig., ἄνθρακες ἐπὶ τὴν κ., (LXX); αἷμα, metaph., of a husband, c. gen., of Christ, of things, κ. γωνίας, (LXX).",
+      "core": "head",
+      "assoc": [
+        "head"
+      ],
+      "field": null,
+      "related": [
+        "LXX: רֹאשׁ"
+      ],
+      "note": "[in LXX nearly always for רֹאשׁ;]",
+      "rank": 254,
+      "occurrences": 31,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κεφαλή (G2776)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2776",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2776",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #254 (31×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2784": {
+      "id": "el:G2784",
+      "script": "el",
+      "key": "κηρυσσω",
+      "lemma": "κηρύσσω",
+      "transliteration": "kērýssō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to be a herald, to proclaim:, (LXX) (but v. Field, Notes, 174), al.; in NT, chiefly of the proclamation of the Gospel, to proclaim, preach: τὸ εὐαγέλιον, seq. εἰς, ἵνα, c. inf., κ. Χριστόν, Ἰησοῦν, (cf. προ-κηρύσσω).",
+      "core": "to preach",
+      "assoc": [
+        "preach",
+        "a herald",
+        "proclaim"
+      ],
+      "field": null,
+      "related": [
+        "LXX: קרא"
+      ],
+      "note": "[in LXX chiefly for קרא;]",
+      "rank": 255,
+      "occurrences": 31,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κηρύσσω (G2784)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2784",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2784",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #255 (31×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2799": {
+      "id": "el:G2799",
+      "script": "el",
+      "key": "κλαιω",
+      "lemma": "κλαίω",
+      "transliteration": "klaíō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "of any loud expression of pain or sorrow, esp. for the dead, to weep, lament; intrans.:, (M, Pr., 131), πολύ, πολλά, (WH, mg.); πικρῶς, opp. to γελάω, χαίρω, seq. ἐπί, c. acc.",
+      "core": "to weep",
+      "assoc": [
+        "weep",
+        "lament",
+        "lament for",
+        "bewail"
+      ],
+      "field": null,
+      "related": [
+        "LXX: בּכה",
+        "SYN.: v.s. δακρύω."
+      ],
+      "note": "[in LXX chiefly for בּכה;]",
+      "rank": 308,
+      "occurrences": 25,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κλαίω (G2799)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2799",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2799",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #308 (25×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2836": {
+      "id": "el:G2836",
+      "script": "el",
+      "key": "κοιλια",
+      "lemma": "κοιλία",
+      "transliteration": "koilía",
+      "pos": "Noun · Feminine",
+      "pattern": "-ας, ἡ",
+      "literal": "the belly (stomach or intestines or both):,.",
+      "core": "belly/womb/stomach",
+      "assoc": [
+        "belly",
+        "womb",
+        "stomach",
+        "heart"
+      ],
+      "field": null,
+      "related": [
+        "LXX: בֶּטֶן, מֵעִים, קֶרֶב"
+      ],
+      "note": "(< κοῖλος, hollow), [in LXX chiefly for בֶּטֶן, מֵעִים, קֶרֶב; al.; also  for רֶחֶם;]",
+      "rank": 454,
+      "occurrences": 14,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κοιλία (G2836)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2836",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2836",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #454 (14×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G2889": {
       "id": "el:G2889",
       "script": "el",
@@ -513,6 +1208,213 @@
         }
       ]
     },
+    "el:G2896": {
+      "id": "el:G2896",
+      "script": "el",
+      "key": "κραζω",
+      "lemma": "κράζω",
+      "transliteration": "krázō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "prop. onomatop., of the raven, to croak, hence generally, of inartic. cries, to scream, cry out (Æsch., al.): (Rec., R, mg.), al.; of crying for vengeance (cf.),.",
+      "core": "to cry",
+      "assoc": [
+        "cry",
+        "croak",
+        "scream",
+        "cry out",
+        "call"
+      ],
+      "field": null,
+      "related": [
+        "LXX: זעק, צעק, קרא",
+        "SYN.: v.s. βοάω."
+      ],
+      "note": "[in LXX for זעק, צעק, קרא, etc.;]",
+      "rank": 309,
+      "occurrences": 25,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κράζω (G2896)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2896",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2896",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #309 (25×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2902": {
+      "id": "el:G2902",
+      "script": "el",
+      "key": "κρατεω",
+      "lemma": "κρατέω",
+      "transliteration": "kratéō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to be strong, mighty, hence, to rule, be master, prevail (so chiefly in cl.; in LXX:, al.).",
+      "core": "to grasp/seize",
+      "assoc": [
+        "grasp",
+        "seize",
+        "strong",
+        "mighty",
+        "rule"
+      ],
+      "field": null,
+      "related": [
+        "LXX: חזק, אחז",
+        "Strong's G2904"
+      ],
+      "note": "(< κράτος), [in LXX chiefly for חזק hi., also for אחז, etc.;]",
+      "rank": 256,
+      "occurrences": 31,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κρατέω (G2902)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2902",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2902",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #256 (31×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2919": {
+      "id": "el:G2919",
+      "script": "el",
+      "key": "κρινω",
+      "lemma": "κρίνω",
+      "transliteration": "krínō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to separate, select, choose (cl.; in LXX:).",
+      "core": "to judge",
+      "assoc": [
+        "judge",
+        "to",
+        "separate",
+        "select",
+        "choose"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שׁפט, דּין, ריב",
+        "SYN.: v.s. δικάστης."
+      ],
+      "note": "[in LXX chiefly for שׁפט, also for דּין, ריב, etc.;]",
+      "rank": 268,
+      "occurrences": 30,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κρίνω (G2919)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2919",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2919",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #268 (30×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2920": {
+      "id": "el:G2920",
+      "script": "el",
+      "key": "κρισισ",
+      "lemma": "κρίσις",
+      "transliteration": "krísis",
+      "pos": "Noun · Feminine",
+      "pattern": "-εως, ἡ",
+      "literal": "a seperating, selection (Arist., al.)",
+      "core": "judgment",
+      "assoc": [
+        "judgment",
+        "seperating",
+        "selection",
+        "decision",
+        "right"
+      ],
+      "field": null,
+      "related": [
+        "LXX: מִשְׁפָּט, רִיב"
+      ],
+      "note": "(< κρίνω), [in LXX chiefly for מִשְׁפָּט, also for רִיב, etc.;]",
+      "rank": 282,
+      "occurrences": 28,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κρίσις (G2920)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2920",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2920",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #282 (28×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G2962": {
       "id": "el:G2962",
       "script": "el",
@@ -560,6 +1462,107 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #35 (261×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2968": {
+      "id": "el:G2968",
+      "script": "el",
+      "key": "κωμη",
+      "lemma": "κώμη",
+      "transliteration": "kṓmē",
+      "pos": "Noun · Feminine",
+      "pattern": "-ης, ἡ",
+      "literal": "a village or country town, prop, as opp. to a walled city:, al.; πόλεις καὶ κ., al.; with the name added, Βηθλεέμ, Βηθανΐα, with the name of the district, τὰς κ. Καισαρίας, Σαμαρειτῶν,.",
+      "core": "village",
+      "assoc": [
+        "village",
+        "country town"
+      ],
+      "field": null,
+      "related": [
+        "LXX: בַּת, חָצֵר, עִיר",
+        "Strong's G2749"
+      ],
+      "note": "[in LXX for בַּת, חָצֵר, עִיר, etc.;]",
+      "rank": 292,
+      "occurrences": 27,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κώμη (G2968)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2968",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2968",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #292 (27×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G2974": {
+      "id": "el:G2974",
+      "script": "el",
+      "key": "κωφοσ",
+      "lemma": "κωφός",
+      "transliteration": "kōphós",
+      "pos": "Adjective",
+      "pattern": "-ή, -όν",
+      "literal": "blunt, dull. Metaph., of the senses, esp. of speech, dumb",
+      "core": "deaf/mute",
+      "assoc": [
+        "deaf",
+        "mute",
+        "blunt",
+        "dull",
+        "dumb"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אִלֵּם, חֵרֵשׁ",
+        "Strong's G2875"
+      ],
+      "note": "(< κόπτω), [in LXX chiefly (, al.) for אִלֵּם; for חֵרֵשׁ;]",
+      "rank": 455,
+      "occurrences": 14,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith κωφός (G2974)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G2974",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G2974",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #455 (14×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }

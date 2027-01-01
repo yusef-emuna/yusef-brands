@@ -103,6 +103,52 @@
         }
       ]
     },
+    "he:H1755": {
+      "id": "he:H1755",
+      "script": "he",
+      "key": "דור",
+      "lemma": "דּוֹר",
+      "transliteration": "dôwr",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "period, age, generation, mostly poet.; of men living at a particular time (period, age), generation, as transitory; generation characterized by quality or condition, class of men",
+      "core": "generation",
+      "assoc": [
+        "generation",
+        "period",
+        "dwelling",
+        "age",
+        "revolution"
+      ],
+      "field": null,
+      "related": [
+        "דּוּר (H1752)",
+        "מְדוּרָה (H4071)"
+      ],
+      "note": "Etymology: or (shortened) דֹּר; from H1752",
+      "rank": 222,
+      "occurrences": 61,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB d.az.ac · Strong's H1755",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1755",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #222 (61×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H1818": {
       "id": "he:H1818",
       "script": "he",
@@ -142,6 +188,48 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #86 (166×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1835": {
+      "id": "he:H1835",
+      "script": "he",
+      "key": "דן",
+      "lemma": "דָּן",
+      "transliteration": "Dân",
+      "pos": "Place Name",
+      "pattern": null,
+      "literal": "son of Jacob and Bilhah; the tribe of Dan; a city on northern frontier of Israel at one of the sources of the Jordan",
+      "core": "Dan",
+      "assoc": [
+        "Dan",
+        "judge"
+      ],
+      "field": null,
+      "related": [
+        "דִּין (H1777)"
+      ],
+      "note": "Etymology: from H1777; judge",
+      "rank": 419,
+      "occurrences": 27,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB d.bh.ad · Strong's H1835",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1835",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #419 (27×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -189,6 +277,49 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #119 (116×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H1875": {
+      "id": "he:H1875",
+      "script": "he",
+      "key": "דרש",
+      "lemma": "דָּרַשׁ",
+      "transliteration": "dârash",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal",
+      "literal": "Qal ( tread a place,) resort to, frequent; seek, consult, inquire of; seek deity in prayer and worship",
+      "core": "to seek",
+      "assoc": [
+        "seek",
+        "resort to",
+        "tread",
+        "frequent",
+        "follow"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 484,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB d.cm.aa · Strong's H1875",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H1875",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #484 (22×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }

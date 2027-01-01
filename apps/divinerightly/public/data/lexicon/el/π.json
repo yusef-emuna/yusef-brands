@@ -62,6 +62,58 @@
         }
       ]
     },
+    "el:G3816": {
+      "id": "el:G3816",
+      "script": "el",
+      "key": "παισ",
+      "lemma": "παῖς",
+      "transliteration": "paîs",
+      "pos": "Noun",
+      "pattern": "gen., παιδός, ὁ, ἡ",
+      "literal": "a child, boy, youth, maiden: ὁ π., ἡ π., (on the artic. nom, of address, v. M, Pr., 70 f., 235; Bl., § 33, 4); pl., of parentage, c. gen.,.",
+      "core": "child",
+      "assoc": [
+        "child",
+        "boy",
+        "youth",
+        "maiden",
+        "servant"
+      ],
+      "field": null,
+      "related": [
+        "LXX: עֶבֶד, נַעַר, נַעֲרָה",
+        "Strong's G3817"
+      ],
+      "note": "[in LXX chiefly for עֶבֶד, also for נַעַר, נַעֲרָה, etc.;]",
+      "rank": 383,
+      "occurrences": 18,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith παῖς (G3816)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3816",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3816",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #383 (18×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G3825": {
       "id": "el:G3825",
       "script": "el",
@@ -109,6 +161,55 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #93 (92×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3842": {
+      "id": "el:G3842",
+      "script": "el",
+      "key": "παντοτε",
+      "lemma": "πάντοτε",
+      "transliteration": "pántote",
+      "pos": "Adverb",
+      "pattern": null,
+      "literal": "at all times, always:, and freq. in Paul. Epp.",
+      "core": "always",
+      "assoc": [
+        "always",
+        "at all times"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G3956",
+        "Strong's G3753"
+      ],
+      "note": "(< πᾶς), [in LXX: *;] in late writers (once in Arist.) for διαπαντός, ἑκάστοτε,",
+      "rank": 485,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πάντοτε (G3842)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3842",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3842",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #485 (13×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -215,6 +316,59 @@
         }
       ]
     },
+    "el:G3854": {
+      "id": "el:G3854",
+      "script": "el",
+      "key": "παραγινομαι",
+      "lemma": "παρα-γίνομαι",
+      "transliteration": "paragínomai",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to be beside or at hand (Hom., Hdt., al.), hence, to stand by, support (Æsch., Thuc., al.): c. dat. pers.,.",
+      "core": "to come",
+      "assoc": [
+        "come",
+        "beside",
+        "at hand",
+        "stand by",
+        "support"
+      ],
+      "field": null,
+      "related": [
+        "LXX: בּוֹא",
+        "Strong's G3844",
+        "Strong's G1096"
+      ],
+      "note": "(Ion. and late for -γίγν-), [in LXX chiefly for בּוֹא;]",
+      "rank": 486,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith παρα-γίνομαι (G3854)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3854",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3854",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #486 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G3860": {
       "id": "el:G3860",
       "script": "el",
@@ -263,6 +417,166 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #105 (81×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3870": {
+      "id": "el:G3870",
+      "script": "el",
+      "key": "παρακαλεω",
+      "lemma": "παρα-καλέω",
+      "transliteration": "parakaléō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to call to; call for; summon; to invoke; call on",
+      "core": "to plead/comfort",
+      "assoc": [
+        "plead",
+        "comfort",
+        "call to",
+        "call for",
+        "summon"
+      ],
+      "field": null,
+      "related": [
+        "LXX: נחם",
+        "SYN.: παραμυθέω (cf. M, Th., 25).",
+        "Strong's G3844",
+        "Strong's G2564"
+      ],
+      "note": "[in LXX chiefly for נחם ni., pi.;]",
+      "rank": 339,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith παρα-καλέω (G3870)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3870",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3870",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #339 (22×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3880": {
+      "id": "el:G3880",
+      "script": "el",
+      "key": "παραλαμβανω",
+      "lemma": "παρα-λαμβάνω",
+      "transliteration": "paralambánō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "c. acc. rei, like παραδέχομαι, correl. to παραδίδωμι, to receive from another:, of the mind, c. inf., seq. παρά, c. gen., τ. Χριστόν (Lft., in l.),.",
+      "core": "to take",
+      "assoc": [
+        "take",
+        "receive",
+        "take to",
+        "with oneself"
+      ],
+      "field": null,
+      "related": [
+        "LXX: לקח, ירשׁ",
+        "Strong's G3844",
+        "Strong's G2983"
+      ],
+      "note": "[in LXX chiefly for לקח, also for ירשׁ, etc.;]",
+      "rank": 249,
+      "occurrences": 32,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith παρα-λαμβάνω (G3880)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3880",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3880",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #249 (32×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3928": {
+      "id": "el:G3928",
+      "script": "el",
+      "key": "παρερχομαι",
+      "lemma": "παρ-έρχομαι",
+      "transliteration": "parérchomai",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to pass, pass by; of persons: absol., c. acc. pers., c. acc. lot., seq. διά, c. gen.",
+      "core": "to pass by",
+      "assoc": [
+        "pass by",
+        "pass",
+        "pass away",
+        "perish",
+        "neglect"
+      ],
+      "field": null,
+      "related": [
+        "LXX: עבר",
+        "SYN.: παραβαίνω.",
+        "Strong's G3844",
+        "Strong's G2064"
+      ],
+      "note": "[in LXX chiefly for עבר;]",
+      "rank": 365,
+      "occurrences": 20,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith παρ-έρχομαι (G3928)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3928",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3928",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #365 (20×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -317,6 +631,105 @@
         }
       ]
     },
+    "el:G3957": {
+      "id": "el:G3957",
+      "script": "el",
+      "key": "πασχα",
+      "lemma": "πάσχα",
+      "transliteration": "páscha",
+      "pos": "Koine Greek Lexeme",
+      "pattern": "†, τό, indecl.",
+      "literal": "the festival of the Passover:,. ἡ ἐορτὴ τοῦ π.,.",
+      "core": "Passover lamb",
+      "assoc": [
+        "Passover lamb",
+        "Passover",
+        "paschal supper",
+        "pasohal lamb"
+      ],
+      "field": null,
+      "related": [
+        "LXX: פֶּסַח",
+        "Strong's H6453"
+      ],
+      "note": "[in LXX for פֶּסַח;]",
+      "rank": 301,
+      "occurrences": 26,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πάσχα (G3957)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3957",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3957",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #301 (26×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3958": {
+      "id": "el:G3958",
+      "script": "el",
+      "key": "πασχω",
+      "lemma": "πάσχω",
+      "transliteration": "páschō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to suffer; be acted on",
+      "core": "to suffer",
+      "assoc": [
+        "suffer",
+        "be acted on"
+      ],
+      "field": null,
+      "related": [
+        "LXX: חלה"
+      ],
+      "note": "[in LXX: (חלה ni.); al.;]",
+      "rank": 487,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πάσχω (G3958)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3958",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3958",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #487 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G3962": {
       "id": "el:G3962",
       "script": "el",
@@ -359,6 +772,108 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #34 (273×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3983": {
+      "id": "el:G3983",
+      "script": "el",
+      "key": "πειναω",
+      "lemma": "πεινάω",
+      "transliteration": "peináō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to hunger, be hungry:, (LXX), metaph.,.†",
+      "core": "to hunger",
+      "assoc": [
+        "hunger",
+        "be hungry"
+      ],
+      "field": null,
+      "related": [
+        "LXX: רָעֵב",
+        "Strong's G3993"
+      ],
+      "note": "[in LXX chiefly for = רָעֵב;]",
+      "rank": 397,
+      "occurrences": 17,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πεινάω (G3983)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3983",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3983",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #397 (17×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G3985": {
+      "id": "el:G3985",
+      "script": "el",
+      "key": "πειραζω",
+      "lemma": "πειράζω",
+      "transliteration": "peirázō",
+      "pos": "Verb",
+      "pattern": "poët. and late prose form of πειράω, q.v.",
+      "literal": "to make proof of (Hom.).",
+      "core": "to test/tempt: tempt",
+      "assoc": [
+        "test",
+        "tempt: tempt",
+        "make proof of",
+        "try",
+        "attempt"
+      ],
+      "field": null,
+      "related": [
+        "LXX: נסה",
+        "SYN.: δοκιμάζω, q.v.",
+        "Strong's G3984"
+      ],
+      "note": "[in LXX for נסה pi.;]",
+      "rank": 437,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πειράζω (G3985)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G3985",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G3985",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #437 (15×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -412,6 +927,101 @@
         }
       ]
     },
+    "el:G4002": {
+      "id": "el:G4002",
+      "script": "el",
+      "key": "πεντε",
+      "lemma": "πέντε",
+      "transliteration": "pénte",
+      "pos": "Adjective",
+      "pattern": "indecl., οἱ, αἱ, τά",
+      "literal": "five",
+      "core": "five",
+      "assoc": [
+        "five"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary number",
+      "rank": 276,
+      "occurrences": 29,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πέντε (G4002)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4002",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4002",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #276 (29×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4008": {
+      "id": "el:G4008",
+      "script": "el",
+      "key": "περαν",
+      "lemma": "πέραν",
+      "transliteration": "péran",
+      "pos": "Preposition",
+      "pattern": null,
+      "literal": "on the other side, across (usually with the idea of water lying between); as in the older poets, as prep. c. gen.: τ. θαλάσσης, τ. Ἰορδάνου, (LXX), τ. χειμάρρου τ. Κέδρων",
+      "core": "other side",
+      "assoc": [
+        "other side",
+        "on the other side",
+        "across",
+        "region beyond"
+      ],
+      "field": null,
+      "related": [
+        "LXX: עֵבֶר"
+      ],
+      "note": "[in LXX for עֵבֶר and cognate forms;]",
+      "rank": 331,
+      "occurrences": 23,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πέραν (G4008)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4008",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4008",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #331 (23×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G4012": {
       "id": "el:G4012",
       "script": "el",
@@ -458,6 +1068,55 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #52 (161×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4043": {
+      "id": "el:G4043",
+      "script": "el",
+      "key": "περιπατεω",
+      "lemma": "περι-πατέω",
+      "transliteration": "peripatéō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to walk",
+      "core": "to walk",
+      "assoc": [
+        "walk"
+      ],
+      "field": null,
+      "related": [
+        "LXX: הלךְ",
+        "Strong's G4012",
+        "Strong's G3961"
+      ],
+      "note": "[in LXX chiefly for הלךְ pi., hith.;]",
+      "rank": 223,
+      "occurrences": 37,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith περι-πατέω (G4043)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4043",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4043",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #223 (37×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -706,6 +1365,259 @@
         }
       ]
     },
+    "el:G4102": {
+      "id": "el:G4102",
+      "script": "el",
+      "key": "πιστισ",
+      "lemma": "πίστις",
+      "transliteration": "pístis",
+      "pos": "Noun · Feminine",
+      "pattern": "-εως, ἡ",
+      "literal": "faith; belief; trust; confidence; the faith",
+      "core": "faith",
+      "assoc": [
+        "faith",
+        "belief",
+        "trust",
+        "confidence",
+        "fidelity"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אֱמוּנָה",
+        "Strong's G3982"
+      ],
+      "note": "(< πείθω), [in LXX chiefly for אֱמוּנָה;]",
+      "rank": 321,
+      "occurrences": 24,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πίστις (G4102)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4102",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4102",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #321 (24×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4105": {
+      "id": "el:G4105",
+      "script": "el",
+      "key": "πλαναω",
+      "lemma": "πλανάω",
+      "transliteration": "planáō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to cause to wander, lead astray. Pass., to go astray, wander:, (cf.). Metaph., to lead astray, deceive: c. acc. pers., pass., to be led astray, to err:, τ. καρδίᾳ, ἀπὸ τ. ἀληθείας, μὴ πλανᾶσθε, (cf. ἀπο-πλανάω).†",
+      "core": "to lead astray",
+      "assoc": [
+        "lead astray",
+        "cause to wander",
+        "go astray",
+        "wander",
+        "deceive"
+      ],
+      "field": null,
+      "related": [
+        "LXX: תּעה",
+        "Strong's G4106"
+      ],
+      "note": "(< πλάνη), [in LXX chiefly for תּעה;]",
+      "rank": 438,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πλανάω (G4105)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4105",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4105",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #438 (15×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4119": {
+      "id": "el:G4119",
+      "script": "el",
+      "key": "πλεον",
+      "lemma": "πλέον",
+      "transliteration": "pleíōn",
+      "pos": "Adjective",
+      "pattern": "v.s. πολύς.",
+      "literal": "more in quantity, number, or quality; also (in plural) the major portion",
+      "core": "greater",
+      "assoc": [
+        "greater"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G4183"
+      ],
+      "note": "Derivation: comparative of G4183",
+      "rank": 373,
+      "occurrences": 19,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πλέον (G4119)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4119",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4119",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #373 (19×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4130": {
+      "id": "el:G4130",
+      "script": "el",
+      "key": "πιμπλημι",
+      "lemma": "πίμπλημι",
+      "transliteration": "plḗthō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to fill: c. acc., c. acc. et gen., pass., of that which fills or takes possession of the mind: pass., c. gen.,. Metaph. (as in LXX for מלא:,), to complete, fulfil: pass., of prophecy, of time, (cf. ἐμ-πίμπλημι).†",
+      "core": "to fill",
+      "assoc": [
+        "fill",
+        "complete",
+        "fulfil"
+      ],
+      "field": null,
+      "related": [
+        "LXX: מלא, שׂבע",
+        "SYN.: πληροφορέω, πληρόω."
+      ],
+      "note": "[in LXX chiefly for מלא, also for שׂבע;] trans. form in pres. and impf. of πλήθω (intrans. in these tenses), which supplies the other tense forms;",
+      "rank": 458,
+      "occurrences": 14,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πίμπλημι (G4130)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4130",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4130",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #458 (14×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4133": {
+      "id": "el:G4133",
+      "script": "el",
+      "key": "πλην",
+      "lemma": "πλήν",
+      "transliteration": "plḗn",
+      "pos": "Conjunction",
+      "pattern": null,
+      "literal": "introducing a clause (= ἀλλά, δέ; \"it is obvious that πλήν was the regular word in the vulgar language\": Bl., § 77, 13), yet, howbeit, only:, (M, Pr., 86), (WH, mg. om.), π. ὅτι (Hdt., Plat., al.), except that, save that,.",
+      "core": "but/however",
+      "assoc": [
+        "but",
+        "however",
+        "yet",
+        "howbeit",
+        "only"
+      ],
+      "field": null,
+      "related": [
+        "LXX: רַק, לְבַד, אַךְ",
+        "Strong's G4119"
+      ],
+      "note": "[in LXX for רַק, לְבַד, אַךְ, etc.;]",
+      "rank": 353,
+      "occurrences": 21,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πλήν (G4133)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4133",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4133",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #353 (21×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G4137": {
       "id": "el:G4137",
       "script": "el",
@@ -807,6 +1719,56 @@
         }
       ]
     },
+    "el:G4145": {
+      "id": "el:G4145",
+      "script": "el",
+      "key": "πλουσιοσ",
+      "lemma": "πλούσιος",
+      "transliteration": "ploúsios",
+      "pos": "Adjective",
+      "pattern": "-α, -ον",
+      "literal": "rich, wealthy:,. Substantively, ὁ π., οἱ π., anarth., a rich man,. Metaph., of God, ἐν ἐλέει (= cl., c. gen., dat.), of Christ, of Christians, ἐν πίστει,.†",
+      "core": "rich",
+      "assoc": [
+        "rich",
+        "wealthy",
+        "rich man"
+      ],
+      "field": null,
+      "related": [
+        "LXX: עָשִׁיר",
+        "Strong's G4149"
+      ],
+      "note": "(< πλοῦτος), [in LXX chiefly for עָשִׁיר;]",
+      "rank": 419,
+      "occurrences": 16,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πλούσιος (G4145)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4145",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4145",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #419 (16×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G4151": {
       "id": "el:G4151",
       "script": "el",
@@ -858,6 +1820,53 @@
         }
       ]
     },
+    "el:G4159": {
+      "id": "el:G4159",
+      "script": "el",
+      "key": "ποθεν",
+      "lemma": "πόθεν",
+      "transliteration": "póthen",
+      "pos": "Adverb",
+      "pattern": null,
+      "literal": "whence; of place:, metaph., of condition",
+      "core": "whence",
+      "assoc": [
+        "whence"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G4213"
+      ],
+      "note": "Derivation: from the base of G4213 with enclitic adverb of origin",
+      "rank": 311,
+      "occurrences": 25,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πόθεν (G4159)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4159",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4159",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #311 (25×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G4160": {
       "id": "el:G4160",
       "script": "el",
@@ -904,6 +1913,104 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #28 (317×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4166": {
+      "id": "el:G4166",
+      "script": "el",
+      "key": "ποιμην",
+      "lemma": "ποιμήν",
+      "transliteration": "poimḗn",
+      "pos": "Noun · Masculine",
+      "pattern": "-ένος, ὁ",
+      "literal": "a shepherd: (LXX),. Metaph., of Christ, of Christian pastors, (cf. Hom., Il., i, 263, ποιμένα λαῶν).†",
+      "core": "shepherd",
+      "assoc": [
+        "shepherd"
+      ],
+      "field": null,
+      "related": [
+        "LXX: רֹעֶה"
+      ],
+      "note": "[in LXX for רֹעֶה;]",
+      "rank": 439,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ποιμήν (G4166)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4166",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4166",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #439 (15×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4169": {
+      "id": "el:G4169",
+      "script": "el",
+      "key": "ποιοσ",
+      "lemma": "ποῖος",
+      "transliteration": "poîos",
+      "pos": "Pronoun",
+      "pattern": "-α, -ον",
+      "literal": "of what quality or sort: absol., n. pl., c. subst.; prop., in direct questions:, (but v.s. ποία)",
+      "core": "what?",
+      "assoc": [
+        "what",
+        "what quality",
+        "sort"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אֵי־זֶה",
+        "Strong's G4226",
+        "Strong's G3634"
+      ],
+      "note": "(corresponding to the demonstr. τοῖος and the relat. οἷος), [in LXX chiefly for אֵי־זֶה;]",
+      "rank": 332,
+      "occurrences": 23,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ποῖος (G4169)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4169",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4169",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #332 (23×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -1113,6 +2220,203 @@
         }
       ]
     },
+    "el:G4214": {
+      "id": "el:G4214",
+      "script": "el",
+      "key": "ποσοσ",
+      "lemma": "πόσος",
+      "transliteration": "pósos",
+      "pos": "Pronoun",
+      "pattern": "-η, -ον",
+      "literal": "how much, how great, how many:, of time, neut., absol., dat., πόσῳ, adverbially, how much, id. seq. μᾶλλον, π. χείρονος τιμωρίας, pl.,.†",
+      "core": "how much/many?",
+      "assoc": [
+        "how much",
+        "many",
+        "how great",
+        "how many"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G3739"
+      ],
+      "note": "Derivation: from an absolute (who, what) and G3739",
+      "rank": 366,
+      "occurrences": 20,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πόσος (G4214)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4214",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4214",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #366 (20×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4219": {
+      "id": "el:G4219",
+      "script": "el",
+      "key": "ποτε",
+      "lemma": "πότε",
+      "transliteration": "póte",
+      "pos": "Particle",
+      "pattern": null,
+      "literal": "when?:, ἕως π., how long:,. In indir. questions, = ὁπότε, (v. Bl., § 25, 4).†",
+      "core": "when?",
+      "assoc": [
+        "when",
+        "how long"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G4226",
+        "Strong's G5037"
+      ],
+      "note": "Derivation: from the base of G4226 and G5037",
+      "rank": 384,
+      "occurrences": 18,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πότε (G4219)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4219",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4219",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #384 (18×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4221": {
+      "id": "el:G4221",
+      "script": "el",
+      "key": "ποτηριον",
+      "lemma": "ποτήριον",
+      "transliteration": "potḗrion",
+      "pos": "Noun · Neuter",
+      "pattern": "-ου, τό, dimin. of ποτήρ",
+      "literal": "a wine cup",
+      "core": "cup",
+      "assoc": [
+        "cup",
+        "wine cup"
+      ],
+      "field": null,
+      "related": [
+        "LXX: כּוֹס",
+        "Strong's G4095"
+      ],
+      "note": "(< πίνω), [in LXX chiefly for כּוֹס;]",
+      "rank": 354,
+      "occurrences": 21,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ποτήριον (G4221)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4221",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4221",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #354 (21×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4226": {
+      "id": "el:G4226",
+      "script": "el",
+      "key": "που",
+      "lemma": "ποῦ",
+      "transliteration": "poû",
+      "pos": "Adverb",
+      "pattern": null,
+      "literal": "prop., where?:, ποῦ (ἐστιν), indicating that the subject in question is not to be found, ποῦ φανεῖται,.",
+      "core": "where?",
+      "assoc": [
+        "where",
+        "whither"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אַי, אַיֵּה, אָנָה",
+        "Strong's G4225"
+      ],
+      "note": "[in LXX for אַי, אַיֵּה, אָנָה;]",
+      "rank": 245,
+      "occurrences": 33,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ποῦ (G4226)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4226",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4226",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #245 (33×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G4228": {
       "id": "el:G4228",
       "script": "el",
@@ -1155,6 +2459,154 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #160 (49×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4245": {
+      "id": "el:G4245",
+      "script": "el",
+      "key": "πρεσβυσ",
+      "lemma": "πρέσβυς",
+      "transliteration": "presbýteros",
+      "pos": "Noun",
+      "pattern": "-εως, ὁ, poët. form of πρεσβύτης",
+      "literal": "an old man. Compar., πρεσβύτερος, -α, -ον, [in LXX chiefly for זָקֵן;] of age, elder: ὁ νἱὸς ὁ π., as subst., opp. to νεανίσκοι, to νεώτερος, of the religious leaders of the past, (= οἱ πατέρες,).",
+      "core": "elder: Elder",
+      "assoc": [
+        "elder: Elder",
+        "old man",
+        "elder"
+      ],
+      "field": null,
+      "related": [
+        "LXX: מַלְאָךְ, צִיר"
+      ],
+      "note": "[in LXX (= πρεσβευτής, an ambassador): , al. (מַלְאָךְ), (צִיר); al.;]",
+      "rank": 302,
+      "occurrences": 26,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πρέσβυς (G4245)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4245",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4245",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #302 (26×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4253": {
+      "id": "el:G4253",
+      "script": "el",
+      "key": "προ",
+      "lemma": "πρό",
+      "transliteration": "pró",
+      "pos": "Preposition",
+      "pattern": null,
+      "literal": "before; of place:, π. προσώπου (= Heb. לִפְנֵי, al.; Bl., § 40, 9)",
+      "core": "before",
+      "assoc": [
+        "before",
+        "fourteen years ago",
+        "on the sixth day bef. the Passover"
+      ],
+      "field": null,
+      "related": [
+        "LXX: לִפְנֵי"
+      ],
+      "note": "[in LXX chiefly for לִפְנֵי;]",
+      "rank": 340,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πρό (G4253)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4253",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4253",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #340 (22×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4263": {
+      "id": "el:G4263",
+      "script": "el",
+      "key": "προβατον",
+      "lemma": "πρόβατον",
+      "transliteration": "próbaton",
+      "pos": "Noun · Neuter",
+      "pattern": "-ου, τό",
+      "literal": "in Hom., Hdt., cattle, esp. of small cattle, sheep and goats.",
+      "core": "sheep",
+      "assoc": [
+        "sheep",
+        "cattle",
+        "goats"
+      ],
+      "field": null,
+      "related": [
+        "LXX: צֹאן, שֶׂה, כֶּבֶשׂ",
+        "Strong's G4260"
+      ],
+      "note": "(< προβαίνω), [in LXX chiefly for צֹאן, also for שֶׂה, more rarely for כֶּבֶשׂ (כֶּשֶׂב), רָחֵל;]",
+      "rank": 235,
+      "occurrences": 35,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πρόβατον (G4263)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4263",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4263",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #235 (35×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -1313,6 +2765,213 @@
         }
       ]
     },
+    "el:G4341": {
+      "id": "el:G4341",
+      "script": "el",
+      "key": "προσκαλεω",
+      "lemma": "προσ-καλέω",
+      "transliteration": "proskaléomai",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to call to. Mid., to call to oneself (v. M, Pr., 157): c. acc. pers., al. Metaph., of the Divine call:; c. inf., (v. Bl., § 69, 4); seq. εἰς,.†",
+      "core": "to call to/summon",
+      "assoc": [
+        "call to",
+        "summon",
+        "call to oneself"
+      ],
+      "field": null,
+      "related": [
+        "LXX: קרא",
+        "Strong's G4314",
+        "Strong's G2564"
+      ],
+      "note": "[in LXX chiefly for קרא;]",
+      "rank": 398,
+      "occurrences": 17,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith προσ-καλέω (G4341)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4341",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4341",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #398 (17×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4352": {
+      "id": "el:G4352",
+      "script": "el",
+      "key": "προσκυνεω",
+      "lemma": "προσ-κυνέω",
+      "transliteration": "proskynéō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to make obeisance; do reverence to; worship",
+      "core": "to worship",
+      "assoc": [
+        "worship",
+        "make obeisance",
+        "do reverence to"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שׁחה",
+        "Strong's G4314",
+        "Strong's G2965"
+      ],
+      "note": "(< κυνέω, to kiss), [in LXX chiefly for שׁחה hith.;]",
+      "rank": 277,
+      "occurrences": 29,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith προσ-κυνέω (G4352)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4352",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4352",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #277 (29×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4374": {
+      "id": "el:G4374",
+      "script": "el",
+      "key": "προσφερω",
+      "lemma": "προσ-φέρω",
+      "transliteration": "prosphérō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to bring to, lead to: c. acc. et dat. pers., (WH, R, txt.; sc. αὐτόν), pass., (act., WH, txt.) (προσήχθη, WH); c. acc. rei, id. c. dat. pers., τ. στόματι, metaph., c. dat pers., to deal with, (cl.).",
+      "core": "to bring to",
+      "assoc": [
+        "bring to",
+        "lead to",
+        "deal with",
+        "offer"
+      ],
+      "field": null,
+      "related": [
+        "LXX: קרב",
+        "Strong's G4314",
+        "Strong's G5342"
+      ],
+      "note": "[in LXX chiefly for קרב hi.;]",
+      "rank": 333,
+      "occurrences": 23,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith προσ-φέρω (G4374)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4374",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4374",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #333 (23×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4383": {
+      "id": "el:G4383",
+      "script": "el",
+      "key": "προσωπον",
+      "lemma": "πρόσωπον",
+      "transliteration": "prósōpon",
+      "pos": "Noun · Neuter",
+      "pattern": "-ου, τό",
+      "literal": "the face; countenance; when present; face to face; in the presence of",
+      "core": "face",
+      "assoc": [
+        "face",
+        "countenance",
+        "when present",
+        "face to face",
+        "the presence of"
+      ],
+      "field": null,
+      "related": [
+        "LXX: פָּנִים",
+        "Strong's G4314",
+        "Strong's G3700"
+      ],
+      "note": "(< πρός, ὤψ), [in LXX chiefly and very freq. for פָּנִים;]",
+      "rank": 295,
+      "occurrences": 27,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πρόσωπον (G4383)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4383",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4383",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #295 (27×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G4396": {
       "id": "el:G4396",
       "script": "el",
@@ -1408,6 +3067,152 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #108 (77×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4434": {
+      "id": "el:G4434",
+      "script": "el",
+      "key": "πτωχοσ",
+      "lemma": "πτωχός",
+      "transliteration": "ptōchós",
+      "pos": "Noun",
+      "pattern": "-ή, -όν",
+      "literal": "of one who crouches and cowers, hence, as subst., a beggar:,.",
+      "core": "poor",
+      "assoc": [
+        "poor",
+        "beggar",
+        "beggarly"
+      ],
+      "field": null,
+      "related": [
+        "LXX: עָנִי, דַּל, רָשׁ",
+        "SYN.: πένης, q.v."
+      ],
+      "note": "(< πτώσσω, to crouch, cower), [in LXX for עָנִי, דַּל, רָשׁ, etc.;]",
+      "rank": 322,
+      "occurrences": 24,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πτωχός (G4434)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4434",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4434",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #322 (24×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4442": {
+      "id": "el:G4442",
+      "script": "el",
+      "key": "πυρ",
+      "lemma": "πῦρ",
+      "transliteration": "pŷr",
+      "pos": "Noun · Neuter",
+      "pattern": "gen., πυρός, τό",
+      "literal": "fire",
+      "core": "fire",
+      "assoc": [
+        "fire"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אֵשׁ"
+      ],
+      "note": "[in LXX chiefly and very freq. for אֵשׁ;]",
+      "rank": 285,
+      "occurrences": 28,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πῦρ (G4442)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4442",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4442",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #285 (28×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4453": {
+      "id": "el:G4453",
+      "script": "el",
+      "key": "πωλεω",
+      "lemma": "πωλέω",
+      "transliteration": "pōléō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to exchange; barter; to sell",
+      "core": "to sell",
+      "assoc": [
+        "sell",
+        "exchange",
+        "barter"
+      ],
+      "field": null,
+      "related": [
+        "LXX: מכר"
+      ],
+      "note": "[in LXX chiefly for מכר;]",
+      "rank": 420,
+      "occurrences": 16,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith πωλέω (G4453)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4453",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4453",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #420 (16×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }

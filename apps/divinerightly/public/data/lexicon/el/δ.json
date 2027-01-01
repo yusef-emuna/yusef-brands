@@ -11,6 +11,102 @@
     "strongs-greek-1890-cc0"
   ],
   "entries": {
+    "el:G1138": {
+      "id": "el:G1138",
+      "script": "el",
+      "key": "δαυειδ",
+      "lemma": "Δαυείδ",
+      "transliteration": "Dabíd",
+      "pos": "Koine Greek Lexeme",
+      "pattern": null,
+      "literal": "David, King of Israel:, et al.; σκηνὴ Δ., κλεὶς Δ., θρόνος Δ., ῥίζα Δ., βασιλεία Δ., υἱὸς Δ., the Messiah (; for other reff. in Jewish lit., v. Dalman, Words, 317), et al.; ἐν Δ., i.e. the Psalter",
+      "core": "David",
+      "assoc": [
+        "David"
+      ],
+      "field": null,
+      "related": [
+        "Strong's H1732"
+      ],
+      "note": "Derivation: of Hebrew origin (H1732)",
+      "rank": 208,
+      "occurrences": 39,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith Δαυείδ (G1138)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1138",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1138",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #208 (39×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1139": {
+      "id": "el:G1139",
+      "script": "el",
+      "key": "δαιμονιζομαι",
+      "lemma": "δαιμονίζομαι",
+      "transliteration": "daimonízomai",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to be under the power of a δαίμων (δαιμόνιον, q.v.), to be possessed:; elsewhere always ptcp., -ιζόμενος, -ισθείς:, (Cremer, 171).†",
+      "core": "be demonised",
+      "assoc": [
+        "be demonised",
+        "under the power of a δαίμων",
+        "possessed"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G1142"
+      ],
+      "note": "(in cl. also δαιμονάω; < δαίμων), [in Aq.: *;]",
+      "rank": 472,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δαιμονίζομαι (G1139)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1139",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1139",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #472 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G1140": {
       "id": "el:G1140",
       "script": "el",
@@ -164,6 +260,442 @@
         }
       ]
     },
+    "el:G1166": {
+      "id": "el:G1166",
+      "script": "el",
+      "key": "δεικνυμι",
+      "lemma": "δείκνυμι",
+      "transliteration": "deiknýō",
+      "pos": "Verb",
+      "pattern": "δεικνύω",
+      "literal": "to show, c. acc rei (pers.), dat. pers.",
+      "core": "to show",
+      "assoc": [
+        "show",
+        "exhibit",
+        "make known",
+        "prove"
+      ],
+      "field": null,
+      "related": [
+        "LXX: רָאָה"
+      ],
+      "note": "[in LXX chiefly for רָאָה hi.;]",
+      "rank": 423,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δείκνυμι (G1166)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1166",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1166",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #423 (15×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1173": {
+      "id": "el:G1173",
+      "script": "el",
+      "key": "δειπνον",
+      "lemma": "δεῖπνον",
+      "transliteration": "deîpnon",
+      "pos": "Noun · Neuter",
+      "pattern": "-ου, τό",
+      "literal": "the chief meal of the day, dinner, supper:, δ. ποιεῖν, κυριακὸν (q.v.) δ., metaph. (Dalman, Words, 118), δ. τ. γάμου τ. ἀρνίου, δ. τ. μέγα τ. Θεοῦ,.†",
+      "core": "dinner",
+      "assoc": [
+        "dinner",
+        "supper"
+      ],
+      "field": null,
+      "related": [
+        "LXX: פַּת־בַּג",
+        "Strong's G1160"
+      ],
+      "note": "[in LXX chiefly for פַּת־בַּג (Da);]",
+      "rank": 500,
+      "occurrences": 12,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δεῖπνον (G1173)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1173",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1173",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #500 (12×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1176": {
+      "id": "el:G1176",
+      "script": "el",
+      "key": "δεκα",
+      "lemma": "δέκα",
+      "transliteration": "déka",
+      "pos": "Adjective",
+      "pattern": "οἱ, αἱ, τά",
+      "literal": "ten:, al.; θλίψις ἡμερῶν δ., i.e. of brief duration:.†",
+      "core": "ten",
+      "assoc": [
+        "ten"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: a primary number",
+      "rank": 424,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δέκα (G1176)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1176",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1176",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #424 (15×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1186": {
+      "id": "el:G1186",
+      "script": "el",
+      "key": "δενδρον",
+      "lemma": "δένδρον",
+      "transliteration": "déndron",
+      "pos": "Noun · Neuter",
+      "pattern": "-ου, τό",
+      "literal": "a tree:, al.; δ. ἀγαθόν, δ. καλόν, δ. σαπρόν, γίνεσθαι δ., γ. εἰς δ.,.",
+      "core": "tree",
+      "assoc": [
+        "tree"
+      ],
+      "field": null,
+      "related": [
+        "LXX: עֵץ"
+      ],
+      "note": "[in LXX for עֵץ, etc.;]",
+      "rank": 362,
+      "occurrences": 20,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δένδρον (G1186)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1186",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1186",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #362 (20×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1188": {
+      "id": "el:G1188",
+      "script": "el",
+      "key": "δεξιοσ",
+      "lemma": "δεξιός",
+      "transliteration": "dexiós",
+      "pos": "Adjective",
+      "pattern": "-ά, -όν",
+      "literal": "the right; in the right hand; the right side; on the right hand",
+      "core": "right",
+      "assoc": [
+        "right",
+        "the right hand",
+        "right side",
+        "on the right hand"
+      ],
+      "field": null,
+      "related": [
+        "LXX: יָמִין",
+        "Strong's G1209"
+      ],
+      "note": "[in LXX chiefly for יָמִין;]",
+      "rank": 297,
+      "occurrences": 26,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δεξιός (G1188)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1188",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1188",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #297 (26×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1208": {
+      "id": "el:G1208",
+      "script": "el",
+      "key": "δευτεροσ",
+      "lemma": "δεῦτερος",
+      "transliteration": "deúteros",
+      "pos": "Adjective",
+      "pattern": "-α, -ον",
+      "literal": "second in order, with or without idea of time:, al.; θάνατος, χάρις,. In neut. as adv., secondly, a second time; opp. to πρῶτον:, τὸ δ., ἐν τ. δ., at the second time:; in later usage (as), ἐκ δ.,.",
+      "core": "secondly",
+      "assoc": [
+        "secondly",
+        "second",
+        "a second time",
+        "at the second time"
+      ],
+      "field": null,
+      "related": [
+        "Strong's G1417"
+      ],
+      "note": "Derivation: as the comparative of G1417",
+      "rank": 473,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δεῦτερος (G1208)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1208",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1208",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #473 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1209": {
+      "id": "el:G1209",
+      "script": "el",
+      "key": "δεχομαι",
+      "lemma": "δέχομαι",
+      "transliteration": "déchomai",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to receive, accept",
+      "core": "to receive",
+      "assoc": [
+        "receive",
+        "accept"
+      ],
+      "field": null,
+      "related": [
+        "LXX: לקח"
+      ],
+      "note": "[in LXX chiefly for לקח;]",
+      "rank": 263,
+      "occurrences": 30,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δέχομαι (G1209)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1209",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1209",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #263 (30×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1210": {
+      "id": "el:G1210",
+      "script": "el",
+      "key": "δεω",
+      "lemma": "δέω",
+      "transliteration": "déō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to tie, bind, fasten; c. acc. rei, seq. εἰς δεσμάς, of an ass,.",
+      "core": "to bind",
+      "assoc": [
+        "bind",
+        "tie",
+        "fasten",
+        "forbid",
+        "declare forbidden"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אסר"
+      ],
+      "note": "[in LXX chiefly for אסר;]",
+      "rank": 314,
+      "occurrences": 24,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δέω (G1210)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1210",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1210",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #314 (24×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1220": {
+      "id": "el:G1220",
+      "script": "el",
+      "key": "δηναριον",
+      "lemma": "δηνάριον",
+      "transliteration": "dēnárion",
+      "pos": "Noun · Neuter",
+      "pattern": "*†, -ου, τό",
+      "literal": "a denarius (or ten asses)",
+      "core": "denarius",
+      "assoc": [
+        "denarius"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Derivation: of Latin origin",
+      "rank": 448,
+      "occurrences": 14,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δηνάριον (G1220)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1220",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1220",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #448 (14×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G1223": {
       "id": "el:G1223",
       "script": "el",
@@ -208,6 +740,162 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #47 (189×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1228": {
+      "id": "el:G1228",
+      "script": "el",
+      "key": "διαβολοσ",
+      "lemma": "διάβολος",
+      "transliteration": "diábolos",
+      "pos": "Adjective",
+      "pattern": "-ον",
+      "literal": "slanderous, accusing falsely. As subst., ὁ, ἡ, δ.",
+      "core": "devilish/the Devil",
+      "assoc": [
+        "devilish",
+        "Devil",
+        "slanderous",
+        "accusing falsely",
+        "slanderer"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שָׂטָן, צַר, צָרַר",
+        "Strong's G1225"
+      ],
+      "note": "(< διαβάλλω, q.v.) [in LXX for שָׂטָן (as), exc. (צַר, צָרַר);]",
+      "rank": 425,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith διάβολος (G1228)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1228",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1228",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #425 (15×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1247": {
+      "id": "el:G1247",
+      "script": "el",
+      "key": "διακονεω",
+      "lemma": "διακονέω",
+      "transliteration": "diakonéō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "generally, to minister, serve, wait upon, especially at table, to do one a service, care for one's needs: absol., ὅσα διηκόνησεν, c. dat. pers.,.",
+      "core": "to serve",
+      "assoc": [
+        "serve",
+        "minister",
+        "wait upon",
+        "do one a service",
+        "care for one's needs"
+      ],
+      "field": null,
+      "related": [
+        "SYN.: λειτουργέω, q.v. (Cremer, 179).",
+        "Strong's G1249"
+      ],
+      "note": "(< δίακονος);",
+      "rank": 336,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith διακονέω (G1247)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1247",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1247",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #336 (22×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1260": {
+      "id": "el:G1260",
+      "script": "el",
+      "key": "διαλογιζομαι",
+      "lemma": "δια-λογίζομαι",
+      "transliteration": "dialogízomai",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to balance accounts (Dem.).",
+      "core": "to discuss",
+      "assoc": [
+        "discuss",
+        "balance accounts",
+        "consider",
+        "reason"
+      ],
+      "field": null,
+      "related": [
+        "LXX: חשׁב",
+        "Strong's G1223",
+        "Strong's G3049"
+      ],
+      "note": "[in LXX chiefly for חשׁב, freq. in Pss.;]",
+      "rank": 426,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δια-λογίζομαι (G1260)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1260",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1260",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #426 (15×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -362,6 +1050,160 @@
         }
       ]
     },
+    "el:G1330": {
+      "id": "el:G1330",
+      "script": "el",
+      "key": "διερχομαι",
+      "lemma": "δι-έρχομαι",
+      "transliteration": "diérchomai",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to go through, pass through",
+      "core": "to pass through",
+      "assoc": [
+        "pass through",
+        "go through",
+        "go about",
+        "spread",
+        "go abroad"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אבר, הלךְ, בּוֹא",
+        "Strong's G1223",
+        "Strong's G2064"
+      ],
+      "note": "[in LXX for אבר, הלךְ, בּוֹא, etc.;]",
+      "rank": 427,
+      "occurrences": 15,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δι-έρχομαι (G1330)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1330",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1330",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #427 (15×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1342": {
+      "id": "el:G1342",
+      "script": "el",
+      "key": "δικαιοσ",
+      "lemma": "δίκαιος",
+      "transliteration": "díkaios",
+      "pos": "Adjective",
+      "pattern": "-α, -ον",
+      "literal": "in early Gk. writers of persons, observant of δίκη, custom, rule, right, righteous in performing duties to gods and men",
+      "core": "just",
+      "assoc": [
+        "just",
+        "correct",
+        "righteous"
+      ],
+      "field": null,
+      "related": [
+        "LXX: צַדִּיק, צַדִּיק, נָקִי",
+        "Strong's G1349"
+      ],
+      "note": "(< δίκη), [in LXX chiefly for צַדִּיק (for rendering of צַדִּיק in sense of correct, v. Deiss., BS, 115 f.); sometimes for נָקִי as, al.;]",
+      "rank": 230,
+      "occurrences": 35,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δίκαιος (G1342)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1342",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1342",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #230 (35×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1380": {
+      "id": "el:G1380",
+      "script": "el",
+      "key": "δοκεω",
+      "lemma": "δοκέω",
+      "transliteration": "dokéō",
+      "pos": "Verb",
+      "pattern": "-ῶ",
+      "literal": "to be of opinion, suppose:, c. inf., c. acc et inf., seq. ὅτι,.",
+      "core": "to think",
+      "assoc": [
+        "think",
+        "opinion",
+        "of opinion",
+        "suppose",
+        "seem"
+      ],
+      "field": null,
+      "related": [
+        "LXX: טוֹב, נָדַב"
+      ],
+      "note": "(< δόκος, opinion, < δέκομαι, Ion, form of δέχ-), [in LXX for טוֹב, נָדַב, etc.;]",
+      "rank": 264,
+      "occurrences": 30,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δοκέω (G1380)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1380",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1380",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #264 (30×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G1391": {
       "id": "el:G1391",
       "script": "el",
@@ -409,6 +1251,58 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #191 (43×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1392": {
+      "id": "el:G1392",
+      "script": "el",
+      "key": "δοξαζω",
+      "lemma": "δοξάζω",
+      "transliteration": "doxázō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to think, suppose, hold an opinion (Æsch., Plat., al.).",
+      "core": "to glorify",
+      "assoc": [
+        "glorify",
+        "think",
+        "suppose",
+        "hold an opinion",
+        "bestow"
+      ],
+      "field": null,
+      "related": [
+        "LXX: כּבד, פּאר",
+        "Strong's G1391"
+      ],
+      "note": "(< δόξα), [in LXX chiefly for כּבד ni., pi., also for פּאר, etc.;]",
+      "rank": 231,
+      "occurrences": 35,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δοξάζω (G1392)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1392",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1392",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #231 (35×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -512,6 +1406,58 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #69 (121×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G1411": {
+      "id": "el:G1411",
+      "script": "el",
+      "key": "δυναμισ",
+      "lemma": "δύναμις",
+      "transliteration": "dýnamis",
+      "pos": "Noun · Feminine",
+      "pattern": "-εως, ἡ",
+      "literal": "power, might, strength; ability, power; power, might; force; meaning",
+      "core": "power",
+      "assoc": [
+        "power",
+        "might",
+        "strength",
+        "ability",
+        "force"
+      ],
+      "field": null,
+      "related": [
+        "LXX: חַיִל, חֵיל, ץָבָא",
+        "Strong's G1410"
+      ],
+      "note": "(< δύναμαι), [in LXX chiefly for חַיִל (חֵיל), ץָבָא, גְּבוּרָה, עֹו, etc.; 35 words in all;]",
+      "rank": 213,
+      "occurrences": 38,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith δύναμις (G1411)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G1411",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G1411",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #213 (38×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }

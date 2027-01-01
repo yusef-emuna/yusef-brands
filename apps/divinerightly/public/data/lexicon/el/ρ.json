@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "kind": "lexicon",
+  "script": "el",
+  "letter": "ρ",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
+  "sources": [
+    "abbott-smith-1922-pd",
+    "stepbible-tagnt",
+    "stepbible-tbesg",
+    "strongs-greek-1890-cc0"
+  ],
+  "entries": {
+    "el:G4461": {
+      "id": "el:G4461",
+      "script": "el",
+      "key": "h:ραββει",
+      "lemma": "ῥαββεί",
+      "transliteration": "rhabbí",
+      "pos": "Koine Greek Lexeme",
+      "pattern": null,
+      "literal": "a title of respectful address to Jewish teachers, Rabbi:, of John, of Christ, κύριε ῥ., (WH, mg., v.s. ῥαββουνεί).†",
+      "core": "Rabbi",
+      "assoc": [
+        "Rabbi"
+      ],
+      "field": null,
+      "related": [
+        "LXX: רַבִּי",
+        "Strong's H7227"
+      ],
+      "note": "(Heb. and Aram. רַבִּי, my master; v. Dalman, Words, 327, 331 ff.),",
+      "rank": 399,
+      "occurrences": 17,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ῥαββεί (G4461)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4461",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4461",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #399 (17×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G4487": {
+      "id": "el:G4487",
+      "script": "el",
+      "key": "h:ρημα",
+      "lemma": "ῥῆμα",
+      "transliteration": "rhēma",
+      "pos": "Noun · Neuter",
+      "pattern": "-τος, τό",
+      "literal": "prop., of that which is said or spoken",
+      "core": "declaration",
+      "assoc": [
+        "declaration",
+        "word",
+        "saying",
+        "statement",
+        "thing"
+      ],
+      "field": null,
+      "related": [
+        "LXX: דָּבָר, פֶּה, פִּתְגָּם",
+        "Strong's G4483"
+      ],
+      "note": "[in LXX chiefly for דָּבָר, also for פֶּה, and Aram. פִּתְגָּם, etc.;]",
+      "rank": 219,
+      "occurrences": 38,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith ῥῆμα (G4487)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G4487",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G4487",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #219 (38×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    }
+  }
+}

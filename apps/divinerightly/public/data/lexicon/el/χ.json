@@ -11,6 +11,106 @@
     "strongs-greek-1890-cc0"
   ],
   "entries": {
+    "el:G5463": {
+      "id": "el:G5463",
+      "script": "el",
+      "key": "χαιρω",
+      "lemma": "χαίρω",
+      "transliteration": "chaírō",
+      "pos": "Verb",
+      "pattern": null,
+      "literal": "to rejoice, be glad; hail; to give greeting; greeting; farewell",
+      "core": "to rejoice",
+      "assoc": [
+        "rejoice",
+        "be glad",
+        "hail",
+        "give greeting",
+        "greeting"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שָׂמַח, גִּיל, שָׁלוֹם"
+      ],
+      "note": "[in LXX for שָׂמַח (, al.), גִּיל (, al.), etc.; inf., as greeting (v. infr.), שָׁלוֹם); and freq. in these books;]",
+      "rank": 286,
+      "occurrences": 28,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith χαίρω (G5463)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5463",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5463",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #286 (28×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5479": {
+      "id": "el:G5479",
+      "script": "el",
+      "key": "χαρα",
+      "lemma": "χαρά",
+      "transliteration": "chará",
+      "pos": "Noun · Feminine",
+      "pattern": "-ᾶς, ἡ",
+      "literal": "joy, delight",
+      "core": "joy",
+      "assoc": [
+        "joy",
+        "delight"
+      ],
+      "field": null,
+      "related": [
+        "LXX: שִׂמְחָה, שָׂשׂוֹן",
+        "Strong's G5463"
+      ],
+      "note": "(<), [in LXX for שִׂמְחָה, שָׂשׂוֹן, etc.;]",
+      "rank": 326,
+      "occurrences": 24,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith χαρά (G5479)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5479",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5479",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #326 (24×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
     "el:G5495": {
       "id": "el:G5495",
       "script": "el",
@@ -55,6 +155,153 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #95 (90×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5503": {
+      "id": "el:G5503",
+      "script": "el",
+      "key": "χηρα",
+      "lemma": "χήρα",
+      "transliteration": "chḗra",
+      "pos": "Noun · Feminine",
+      "pattern": "-ας, ἡ",
+      "literal": "a widow: (Rec., R, mg.), γυνὴ χ., of one of an ordo viduarum (v. CGT, in l.), metaph., of a city forsaken,.†",
+      "core": "widow",
+      "assoc": [
+        "widow"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אַלְמָנָה",
+        "Strong's G5490"
+      ],
+      "note": "[in LXX chiefly for אַלְמָנָה;]",
+      "rank": 489,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith χήρα (G5503)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5503",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5503",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #489 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5519": {
+      "id": "el:G5519",
+      "script": "el",
+      "key": "χοιροσ",
+      "lemma": "χοῖρος",
+      "transliteration": "choîros",
+      "pos": "Noun · Masculine",
+      "pattern": "**, -ου, ὁ",
+      "literal": "a swine",
+      "core": "pig",
+      "assoc": [
+        "pig",
+        "swine"
+      ],
+      "field": null,
+      "related": [],
+      "note": "[in Sm.:;]",
+      "rank": 490,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith χοῖρος (G5519)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5519",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5519",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #490 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5532": {
+      "id": "el:G5532",
+      "script": "el",
+      "key": "χρεια",
+      "lemma": "χρεία",
+      "transliteration": "chreía",
+      "pos": "Noun · Feminine",
+      "pattern": "-ας, ἡ",
+      "literal": "need, necessity:; for edifying as the need may be; matter, business",
+      "core": "need",
+      "assoc": [
+        "need",
+        "necessity",
+        "for edifying as the need may be",
+        "matter",
+        "business"
+      ],
+      "field": null,
+      "related": [
+        "LXX: צֹרֶךְ, חַשְׁחוּת",
+        "Strong's G5530",
+        "Strong's G5534"
+      ],
+      "note": "[in LXX: (צֹרֶךְ), (חַשְׁחוּת) freq. in Si, I-II Mac;]",
+      "rank": 358,
+      "occurrences": 21,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith χρεία (G5532)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5532",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5532",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #358 (21×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }
@@ -107,6 +354,106 @@
         {
           "sourceId": "stepbible-tagnt",
           "entryRef": "TAGNT Gospels TR rank #143 (58×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5550": {
+      "id": "el:G5550",
+      "script": "el",
+      "key": "χρονοσ",
+      "lemma": "χρόνος",
+      "transliteration": "chrónos",
+      "pos": "Noun · Masculine",
+      "pattern": "-ου, ὁ",
+      "literal": "time",
+      "core": "time",
+      "assoc": [
+        "time"
+      ],
+      "field": null,
+      "related": [
+        "LXX: יוֹם, עֵת",
+        "SYN.: v.s. καιρός"
+      ],
+      "note": "[in LXX chiefly for יוֹם, also for עֵת, etc.;]",
+      "rank": 491,
+      "occurrences": 13,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith χρόνος (G5550)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5550",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5550",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #491 (13×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        }
+      ]
+    },
+    "el:G5561": {
+      "id": "el:G5561",
+      "script": "el",
+      "key": "χωρα",
+      "lemma": "χώρα",
+      "transliteration": "chṓra",
+      "pos": "Noun · Feminine",
+      "pattern": "-ας, ἡ",
+      "literal": "most freq. in cl., a space, place.",
+      "core": "country",
+      "assoc": [
+        "country",
+        "space",
+        "place",
+        "land",
+        "region"
+      ],
+      "field": null,
+      "related": [
+        "LXX: אֶרֶץ, מְדִינָה",
+        "Strong's G5490"
+      ],
+      "note": "[in LXX for אֶרֶץ, מְדִינָה, etc.;]",
+      "rank": 387,
+      "occurrences": 18,
+      "provenance": [
+        {
+          "sourceId": "abbott-smith-1922-pd",
+          "entryRef": "Abbott-Smith χώρα (G5561)",
+          "license": "Public Domain",
+          "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+        },
+        {
+          "sourceId": "strongs-greek-1890-cc0",
+          "entryRef": "Strong's G5561",
+          "license": "CC0 1.0",
+          "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+        },
+        {
+          "sourceId": "stepbible-tbesg",
+          "entryRef": "STEPBible TBESG G5561",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "stepbible-tagnt",
+          "entryRef": "TAGNT Gospels TR rank #387 (18×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/STEPBible/STEPBible-Data"
         }

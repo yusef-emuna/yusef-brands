@@ -59,6 +59,259 @@
           "url": "https://github.com/openscriptures/morphhb"
         }
       ]
+    },
+    "he:H5467": {
+      "id": "he:H5467",
+      "script": "he",
+      "key": "סדם",
+      "lemma": "סְדֹם",
+      "transliteration": "Çᵉdôm",
+      "pos": "Place Name",
+      "pattern": null,
+      "literal": "Sodom = \"burning\"; a Canaanite city, usually paired with Gomorrah, located in the area of the Dead Sea and the Jordan river; both cities destroyed by God in judgment; Also named: Sodoma (Σόδομα \"Sodom\" G4670)",
+      "core": "Sodom",
+      "assoc": [
+        "Sodom",
+        "Sedom"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: from an unused root meaning to scorch; burnt (i.e. volcanic or bituminous) district",
+      "rank": 473,
+      "occurrences": 23,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB o.aj.ad · Strong's H5467",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5467",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #473 (23×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5493": {
+      "id": "he:H5493",
+      "script": "he",
+      "key": "סור",
+      "lemma": "סוּר",
+      "transliteration": "çûwr",
+      "pos": "Verb",
+      "pattern": "Qal / Hiphil / Hophal / Polel",
+      "literal": "Qal turn aside, out of one's course; depart; of lifeless things = be removed",
+      "core": "to turn aside: remove",
+      "assoc": [
+        "turn aside: remove",
+        "turn aside",
+        "depart",
+        "be removed",
+        "come to an end"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: or שׂוּר; (Hosea 9:12), a primitive root",
+      "rank": 243,
+      "occurrences": 55,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB o.au.aa · Strong's H5493",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5493",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #243 (55×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5514": {
+      "id": "he:H5514",
+      "script": "he",
+      "key": "סיני",
+      "lemma": "סִינַי",
+      "transliteration": "Çîynay",
+      "pos": "Place Name",
+      "pattern": null,
+      "literal": "; § Sinai = \"thorny\"; the mountain where Moses received the Law from Jehovah; located at the southern end of the Sinai peninsula between the horns of the Red Sea; exact",
+      "core": "Sinai",
+      "assoc": [
+        "Sinai"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: of uncertain derivation",
+      "rank": 383,
+      "occurrences": 31,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB o.az.am · Strong's H5514",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5514",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #383 (31×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5560": {
+      "id": "he:H5560",
+      "script": "he",
+      "key": "סלת",
+      "lemma": "סֹלֶת",
+      "transliteration": "çôleth",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "fine flour",
+      "core": "fine flour",
+      "assoc": [
+        "fine flour",
+        "flour"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: from an unused root meaning to strip",
+      "rank": 286,
+      "occurrences": 44,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB o.bs.ab · Strong's H5560",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5560",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #286 (44×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5564": {
+      "id": "he:H5564",
+      "script": "he",
+      "key": "סמך",
+      "lemma": "סָמַךְ",
+      "transliteration": "çâmak",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel",
+      "literal": "Qal 41 lean or lay hand upon; intrans. thy wrath hath rested upon me; support, uphold, sustain",
+      "core": "to support",
+      "assoc": [
+        "support",
+        "lean",
+        "lay",
+        "rest",
+        "prop"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 474,
+      "occurrences": 23,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB o.bt.aa · Strong's H5564",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5564",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #474 (23×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H5608": {
+      "id": "he:H5608",
+      "script": "he",
+      "key": "ספר",
+      "lemma": "סָפַר",
+      "transliteration": "çâphar",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual",
+      "literal": "Qal 27 count things, to learn their number; number = take account of, carefully observe and consider, reckon; Niph. be counted, numbered",
+      "core": "to recount",
+      "assoc": [
+        "recount",
+        "count",
+        "relate",
+        "number",
+        "score"
+      ],
+      "field": null,
+      "related": [
+        "סֵ֫פֶר (H5612)",
+        "מִסְפָּר (H4557)",
+        "סְפָר (H5610)",
+        "סְפֹרָה (H5615)"
+      ],
+      "note": "Etymology: a primitive root",
+      "rank": 449,
+      "occurrences": 25,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB o.ck.ac · Strong's H5608",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H5608a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #449 (25×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
     }
   }
 }

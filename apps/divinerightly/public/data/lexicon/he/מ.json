@@ -187,6 +187,47 @@
         }
       ]
     },
+    "he:H4124": {
+      "id": "he:H4124",
+      "script": "he",
+      "key": "מואב",
+      "lemma": "מוֹאָב",
+      "transliteration": "Môwʼâb",
+      "pos": "Place Name",
+      "pattern": null,
+      "literal": "Moab as son of Lot by his elder daughter; Moab: = nation of which Lot’s son is represented as ancestor; = territory of Moab",
+      "core": "Moab",
+      "assoc": [
+        "Moab"
+      ],
+      "field": null,
+      "related": [
+        "אָב (H1)"
+      ],
+      "note": "Etymology: from a prolonged form of the prepositional prefix m- and H1; from (her [the mother's]) father",
+      "rank": 272,
+      "occurrences": 47,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB m.as.ac · Strong's H4124",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4124",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #272 (47×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H4150": {
       "id": "he:H4150",
       "script": "he",
@@ -271,6 +312,53 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #41 (303×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4194": {
+      "id": "he:H4194",
+      "script": "he",
+      "key": "מות",
+      "lemma": "מָוֶת",
+      "transliteration": "mâveth",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "death, opp. life; death by violence; state of death or place of death",
+      "core": "death",
+      "assoc": [
+        "death",
+        "death by violence",
+        "state of death",
+        "place of death",
+        "dead"
+      ],
+      "field": null,
+      "related": [
+        "מוּת (H4191)",
+        "מָמוֹת (H4463)",
+        "תְּמוּתָה (H8546)"
+      ],
+      "note": "Etymology: from H4191",
+      "rank": 396,
+      "occurrences": 29,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB m.be.ab · Strong's H4194",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4194",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #396 (29×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -415,6 +503,51 @@
         }
       ]
     },
+    "he:H4310": {
+      "id": "he:H4310",
+      "script": "he",
+      "key": "מי",
+      "lemma": "מִי",
+      "transliteration": "mîy",
+      "pos": "Biblical Hebrew Lexeme",
+      "pattern": null,
+      "literal": "מִי is rarely used of things, and usually where persons are understood or implied; in the gen. whose; in an indirect qu.",
+      "core": "who?",
+      "assoc": [
+        "who",
+        "whose",
+        "who among",
+        "whosoever",
+        "whoever"
+      ],
+      "field": null,
+      "related": [
+        "מָה (H4100)"
+      ],
+      "note": "Etymology: an interrogative pronoun of persons, as H4100 is of things,",
+      "rank": 241,
+      "occurrences": 55,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB m.bu.aa · Strong's H4310",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4310",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #241 (55×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H4325": {
       "id": "he:H4325",
       "script": "he",
@@ -453,6 +586,320 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #62 (207×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4327": {
+      "id": "he:H4327",
+      "script": "he",
+      "key": "מין",
+      "lemma": "מִין",
+      "transliteration": "mîyn",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "kind, sometimes a species (usually of animals)",
+      "core": "kind",
+      "assoc": [
+        "kind",
+        "species",
+        "sort"
+      ],
+      "field": null,
+      "related": [
+        "תְּמוּנָה (H8544)"
+      ],
+      "note": "Etymology: from an unused root meaning to portion out",
+      "rank": 390,
+      "occurrences": 30,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB m.bv.ab · Strong's H4327",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4327",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #390 (30×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4376": {
+      "id": "he:H4376",
+      "script": "he",
+      "key": "מכר",
+      "lemma": "מָכַר",
+      "transliteration": "mâkar",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Hithpael",
+      "literal": "Qal sell; Niph. be sold; Hithp. sell oneself as slave",
+      "core": "to sell",
+      "assoc": [
+        "sell",
+        "be sold",
+        "sell oneself",
+        "surrender"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 320,
+      "occurrences": 39,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB m.by.aa · Strong's H4376",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4376",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #320 (39×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4390": {
+      "id": "he:H4390",
+      "script": "he",
+      "key": "מלא",
+      "lemma": "מָלֵא",
+      "transliteration": "mâlêʼ",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual / Hithpael",
+      "literal": "Qal 99 be full, usu. c. acc. material; trans. fill; Niph. be filled",
+      "core": "to fill",
+      "assoc": [
+        "fill",
+        "be full",
+        "be filled",
+        "be full of"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: or מָלָא; (Esther 7:5), a primitive root",
+      "rank": 229,
+      "occurrences": 57,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB m.bz.aa · Strong's H4390",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4390",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #229 (57×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4392": {
+      "id": "he:H4392",
+      "script": "he",
+      "key": "מלא",
+      "lemma": "מָלֵא",
+      "transliteration": "mâlêʼ",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "1) full, fulness, that which fills; 1a) fully (adv)",
+      "core": "full",
+      "assoc": [
+        "full",
+        "filling",
+        "fulness",
+        "fully"
+      ],
+      "field": null,
+      "related": [
+        "מְלֹא (H4393)",
+        "מִלֻּא (H4394)",
+        "מְלֵאָה (H4395)",
+        "מִלֻּאָה (H4396)",
+        "מִלֵּאת (H4402)",
+        "מָלֵא (H4390)"
+      ],
+      "note": "Etymology: from H4390",
+      "rank": 382,
+      "occurrences": 31,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB m.bz.ab · Strong's H4392",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4392",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #382 (31×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4397": {
+      "id": "he:H4397",
+      "script": "he",
+      "key": "מלאך",
+      "lemma": "מַלְאָךְ",
+      "transliteration": "malʼâk",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "messenger; angel, as messenger of God; the theophanic angel",
+      "core": "messenger",
+      "assoc": [
+        "messenger",
+        "angel",
+        "theophanic angel"
+      ],
+      "field": null,
+      "related": [
+        "לאך",
+        "מְלָאכָה (H4399)",
+        "מַלְאָכוּת (H4400)"
+      ],
+      "note": "Etymology: from an unused root meaning to despatch as a deputy",
+      "rank": 321,
+      "occurrences": 39,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB l.af.ab · Strong's H4397",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4397",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #321 (39×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4399": {
+      "id": "he:H4399",
+      "script": "he",
+      "key": "מלאכה",
+      "lemma": "מְלָאכָה",
+      "transliteration": "mᵉlâʼkâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "occupation, business; property in which one is occupied; work as something done or made",
+      "core": "work",
+      "assoc": [
+        "work",
+        "occupation",
+        "business",
+        "property",
+        "deputyship"
+      ],
+      "field": null,
+      "related": [
+        "לאך",
+        "מַלְאָךְ (H4397)",
+        "מַלְאָכוּת (H4400)"
+      ],
+      "note": "Etymology: from the same as H4397",
+      "rank": 209,
+      "occurrences": 65,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB l.af.ac · Strong's H4399",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4399",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #209 (65×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4421": {
+      "id": "he:H4421",
+      "script": "he",
+      "key": "מלחמה",
+      "lemma": "מִלְחָמָה",
+      "transliteration": "milchâmâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "battle, war",
+      "core": "battle",
+      "assoc": [
+        "battle",
+        "war",
+        "engagement",
+        "war-fare"
+      ],
+      "field": null,
+      "related": [
+        "לָחַם (H3898)",
+        "לְחוּם (H3894)",
+        "לָחֶם (H3901)"
+      ],
+      "note": "Etymology: from H3898 (in the sense of fighting )",
+      "rank": 335,
+      "occurrences": 37,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB l.bh.ad · Strong's H4421",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4421",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #335 (37×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -549,6 +996,51 @@
         }
       ]
     },
+    "he:H4501": {
+      "id": "he:H4501",
+      "script": "he",
+      "key": "מנורה",
+      "lemma": "מְנוֹרָה",
+      "transliteration": "mᵉnôwrâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "in private house; ten lampstands in temple; seven-branched lampstand in tabern.",
+      "core": "lampstand",
+      "assoc": [
+        "lampstand",
+        "lampstands",
+        "chandelier"
+      ],
+      "field": null,
+      "related": [
+        "נור",
+        "נִיר (H5216)",
+        "מָנוֹר (H4500)"
+      ],
+      "note": "Etymology: or מְנֹרָה; feminine of H4500 (in the original sense of H5216)",
+      "rank": 424,
+      "occurrences": 27,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB n.ch.af · Strong's H4501",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4501",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #424 (27×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H4503": {
       "id": "he:H4503",
       "script": "he",
@@ -589,6 +1081,235 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #124 (113×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4519": {
+      "id": "he:H4519",
+      "script": "he",
+      "key": "מנשה",
+      "lemma": "מְנַשֶּׁה",
+      "transliteration": "Mᵉnashsheh",
+      "pos": "Proper Name · Masculine",
+      "pattern": null,
+      "literal": "Manasseh, eldest son of Joseph; of tribe; son of Hezekiah",
+      "core": "Manasseh",
+      "assoc": [
+        "Manasseh",
+        "Menashsheh"
+      ],
+      "field": null,
+      "related": [
+        "נָשָׁה (H5382)"
+      ],
+      "note": "Etymology: from H5382; causing to forget",
+      "rank": 339,
+      "occurrences": 36,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB m.cp.aj · Strong's H4519",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4519",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #339 (36×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4539": {
+      "id": "he:H4539",
+      "script": "he",
+      "key": "מסך",
+      "lemma": "מָסָךְ",
+      "transliteration": "mâçâk",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) covering, rag, screen; 1a) covering; 1b) screen (of the tabernacle)",
+      "core": "covering",
+      "assoc": [
+        "covering",
+        "screen",
+        "cover",
+        "veil"
+      ],
+      "field": null,
+      "related": [
+        "סָכַךְ (H5526)",
+        "מוּסָךְ (H4329)",
+        "מְסֻכָֿה (H4540)"
+      ],
+      "note": "Etymology: from H5526",
+      "rank": 487,
+      "occurrences": 22,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB o.ba.ab · Strong's H4539",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4539",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #487 (22×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4557": {
+      "id": "he:H4557",
+      "script": "he",
+      "key": "מספר",
+      "lemma": "מִסְפָּר",
+      "transliteration": "miçpâr",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) number, tale; 1a) number; 1a1) number; 1a2) innumerable (with negative); 1a3) few, numerable (alone); 1a4) by count, in number, according to number (with prep); 1b) recounting, relation",
+      "core": "number",
+      "assoc": [
+        "number",
+        "tale",
+        "innumerable",
+        "few",
+        "narration"
+      ],
+      "field": null,
+      "related": [
+        "סֵ֫פֶר (H5612)",
+        "סְפָר (H5610)",
+        "סָפַר (H5608)",
+        "סְפֹרָה (H5615)"
+      ],
+      "note": "Etymology: from H5608",
+      "rank": 279,
+      "occurrences": 46,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB o.ck.ah · Strong's H4557",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4557",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #279 (46×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4592": {
+      "id": "he:H4592",
+      "script": "he",
+      "key": "מעט",
+      "lemma": "מְעַט",
+      "transliteration": "mᵉʻaṭ",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) littleness, few, a little, fewness; 1a) little, small, littleness, fewness, too little, yet a little; 1b) like a little, within a little, almost, just, hardly, shortly, little worth",
+      "core": "little",
+      "assoc": [
+        "little",
+        "fewness",
+        "few"
+      ],
+      "field": null,
+      "related": [
+        "מָעַט (H4591)"
+      ],
+      "note": "Etymology: or מְעָט; from H4591",
+      "rank": 408,
+      "occurrences": 28,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB m.cx.ab · Strong's H4592",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4592",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #408 (28×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4605": {
+      "id": "he:H4605",
+      "script": "he",
+      "key": "מעל",
+      "lemma": "מַעַל",
+      "transliteration": "maʻal",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "subst; 1) higher part, upper part; adv; 1a) above; prep; 1b) on the top of, above, on higher ground than; with locative; 1c) upwards, higher, above",
+      "core": "above",
+      "assoc": [
+        "above",
+        "higher part",
+        "upward",
+        "upper part",
+        "overhead"
+      ],
+      "field": null,
+      "related": [
+        "עָלָה (H5927)",
+        "מֹ֫עַל (H4607)",
+        "מַעֲלֶה (H4608)",
+        "מַעֲלָה (H4609)",
+        "מַעֲלֵה עַקְרַבִּים (H4610)",
+        "עַל (H5921)"
+      ],
+      "note": "Etymology: from H5927",
+      "rank": 223,
+      "occurrences": 60,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.cs.am · Strong's H4605",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4605",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #223 (60×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -644,6 +1365,51 @@
         }
       ]
     },
+    "he:H4639": {
+      "id": "he:H4639",
+      "script": "he",
+      "key": "מעשה",
+      "lemma": "מַעֲשֶׂה",
+      "transliteration": "maʻăseh",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": ": work/product; 1) deed, work; 1a) deed, thing done, act; 1b) work, labour; 1c) business, pursuit; 1d) undertaking, enterprise; 1e) achievement; 1f) deeds, works (of deliverance and judgment); 1g) work, thing made; 1h) work (of God); 1i) product",
+      "core": "deed: work",
+      "assoc": [
+        "deed: work",
+        "deed",
+        "work",
+        "action",
+        "transaction"
+      ],
+      "field": null,
+      "related": [
+        "עָשָׂה (H6213)"
+      ],
+      "note": "Etymology: from H6213",
+      "rank": 210,
+      "occurrences": 65,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB p.fy.ag · Strong's H4639",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4639",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #210 (65×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H4672": {
       "id": "he:H4672",
       "script": "he",
@@ -682,6 +1448,138 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #114 (122×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4682": {
+      "id": "he:H4682",
+      "script": "he",
+      "key": "מצה",
+      "lemma": "מַצָּה",
+      "transliteration": "matstsâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "unleavened (bread, cake), without leaven.",
+      "core": "unleavened bread",
+      "assoc": [
+        "unleavened bread",
+        "cake",
+        "sweetness",
+        "sweet",
+        "unfermented cake"
+      ],
+      "field": null,
+      "related": [
+        "מָצַץ (H4711)"
+      ],
+      "note": "Etymology: from H4711 in the sense of greedily devouring for sweetness",
+      "rank": 322,
+      "occurrences": 39,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB m.de.ab · Strong's H4682",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4682",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #322 (39×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4687": {
+      "id": "he:H4687",
+      "script": "he",
+      "key": "מצוה",
+      "lemma": "מִצְוָה",
+      "transliteration": "mitsvâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "1) commandment; 1a) commandment (of man); 1b) the commandment (of God); 1c) commandment (of code of wisdom)",
+      "core": "commandment",
+      "assoc": [
+        "commandment",
+        "command",
+        "Law"
+      ],
+      "field": null,
+      "related": [
+        "צָוָה (H6680)",
+        "צַו (H6673)",
+        "צִיּוּן (H6725)"
+      ],
+      "note": "Etymology: from H6680",
+      "rank": 204,
+      "occurrences": 66,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB r.az.ac · Strong's H4687",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4687",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #204 (66×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4713": {
+      "id": "he:H4713",
+      "script": "he",
+      "key": "מצרי",
+      "lemma": "מִצְרִי",
+      "transliteration": "Mitsrîy",
+      "pos": "Place Name",
+      "pattern": null,
+      "literal": "; Group of mits.ra.yim (מִצְרַ֫יִם \"Egypt\" H4714G); § Egyptian, of Egypt \"double straits\"; Egyptian-an inhabitant or citizen of Egypt; an Egyptian",
+      "core": "Egyptian",
+      "assoc": [
+        "Egyptian",
+        "Mitsrite"
+      ],
+      "field": null,
+      "related": [
+        "מִצְרַיִם (H4714)"
+      ],
+      "note": "Etymology: from H4714",
+      "rank": 217,
+      "occurrences": 62,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB m.df.ad · Strong's H4713",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4713",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #217 (62×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -781,6 +1679,103 @@
         }
       ]
     },
+    "he:H4735": {
+      "id": "he:H4735",
+      "script": "he",
+      "key": "מקנה",
+      "lemma": "מִקְנֶה",
+      "transliteration": "miqneh",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) cattle, livestock; 1a) cattle, livestock; 1a1) in general of a purchasable domestic animal; 1b) cows, sheep, goats (in herds and flocks)",
+      "core": "livestock",
+      "assoc": [
+        "livestock",
+        "cattle",
+        "bought",
+        "property",
+        "stock"
+      ],
+      "field": null,
+      "related": [
+        "קָנָה (H7069)",
+        "מִקְנָה (H4736)",
+        "קִנְיָן (H7075)"
+      ],
+      "note": "Etymology: from H7069",
+      "rank": 256,
+      "occurrences": 51,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.cb.ac · Strong's H4735",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4735",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #256 (51×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4758": {
+      "id": "he:H4758",
+      "script": "he",
+      "key": "מראה",
+      "lemma": "מַרְאֶה",
+      "transliteration": "marʼeh",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "sight, phenomenon, spectacle; appearance; appearance, sight, vision",
+      "core": "appearance",
+      "assoc": [
+        "appearance",
+        "sight",
+        "vision",
+        "phenomenon",
+        "view"
+      ],
+      "field": null,
+      "related": [
+        "רָאָה (H7200)",
+        "יְהֹוָה יִרְאֶה (H3070)",
+        "מַרְאָה (H4759)",
+        "רָאֶה (H7202)",
+        "רֹאֶה (H7203)",
+        "רְאוּבֵן (H7205)"
+      ],
+      "note": "Etymology: from 7200a (H7200)",
+      "rank": 391,
+      "occurrences": 30,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB t.ab.am · Strong's H4758",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4758",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #391 (30×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H4872": {
       "id": "he:H4872",
       "script": "he",
@@ -818,6 +1813,96 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #16 (647×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4886": {
+      "id": "he:H4886",
+      "script": "he",
+      "key": "משח",
+      "lemma": "מָשַׁח",
+      "transliteration": "mâshach",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal",
+      "literal": "Qal smear, house with colour (paint); anoint, as consecration, solemn setting apart to an office, always by use of oil poured on the head; anoint, consecrate to religious service",
+      "core": "to anoint",
+      "assoc": [
+        "anoint",
+        "smear",
+        "rub with oil",
+        "consecrate",
+        "paint"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 397,
+      "occurrences": 29,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB m.dt.aa · Strong's H4886",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4886",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #397 (29×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4888": {
+      "id": "he:H4888",
+      "script": "he",
+      "key": "משחה",
+      "lemma": "מִשְׁחָה",
+      "transliteration": "mishchâh",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "ointment; consecrated portion",
+      "core": "anointing",
+      "assoc": [
+        "anointing",
+        "ointment",
+        "consecrated portion",
+        "unction",
+        "gift"
+      ],
+      "field": null,
+      "related": [
+        "מָשַׁח (H4886)",
+        "מִמְשַׁח (H4473)",
+        "מָשִׁיחַ (H4899)"
+      ],
+      "note": "Etymology: or מׇשְׁחָה; from H4886",
+      "rank": 439,
+      "occurrences": 26,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB m.dt.ab · Strong's H4888",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4888a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #439 (26×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -865,6 +1950,56 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #136 (104×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H4931": {
+      "id": "he:H4931",
+      "script": "he",
+      "key": "משמרת",
+      "lemma": "מִשְׁמֶרֶת",
+      "transliteration": "mishmereth",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "1) guard, charge, function, obligation, service, watch; 1a) guard, watch, house of detention or confinement; 1b) keeping, preserving; 1c) charge, injunction; 1d) office, function (ceremonial)",
+      "core": "charge",
+      "assoc": [
+        "charge",
+        "guard",
+        "watch",
+        "function",
+        "custody"
+      ],
+      "field": null,
+      "related": [
+        "שָׁמַר (H8104)",
+        "אַשְׁמוּרָה (H821)",
+        "מִשְׁמָר (H4929)",
+        "שִׁמֻּר (H8107)",
+        "שְׁמֻרָה (H8109)",
+        "שׇׁמְרָה (H8108)"
+      ],
+      "note": "Etymology: feminine of H4929",
+      "rank": 323,
+      "occurrences": 39,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB v.ef.as · Strong's H4931",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H4931",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #323 (39×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }

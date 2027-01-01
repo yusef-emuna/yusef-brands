@@ -184,6 +184,48 @@
         }
       ]
     },
+    "he:H2005": {
+      "id": "he:H2005",
+      "script": "he",
+      "key": "הן",
+      "lemma": "הֵן",
+      "transliteration": "hên",
+      "pos": "Interjection",
+      "pattern": null,
+      "literal": "interj; 1) behold, lo, though hypothetical part; 2) if; Aramaic equivalent: hen (הֵן \"look!\" H2006A)",
+      "core": "look!",
+      "assoc": [
+        "look",
+        "lo",
+        "behold",
+        "if"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive particle",
+      "rank": 281,
+      "occurrences": 45,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB e.bz.aa · Strong's H2005",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2005",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #281 (45×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H2009": {
       "id": "he:H2009",
       "script": "he",
@@ -268,6 +310,91 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #91 (150×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2026": {
+      "id": "he:H2026",
+      "script": "he",
+      "key": "הרג",
+      "lemma": "הָרַג",
+      "transliteration": "hârag",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Pual",
+      "literal": "Qal kill, slay, implying ruthless violence; hence of wholesale slaughter after battle; of God’s slaying in judgment",
+      "core": "to kill",
+      "assoc": [
+        "kill",
+        "slay",
+        "destroy",
+        "smite"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 295,
+      "occurrences": 42,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB e.cc.aa · Strong's H2026",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2026",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #295 (42×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2029": {
+      "id": "he:H2029",
+      "script": "he",
+      "key": "הרה",
+      "lemma": "הָרָה",
+      "transliteration": "hârâh",
+      "pos": "Verb",
+      "pattern": "Qal / Pual",
+      "literal": "Qal lit. conceive, become pregnant; metaph.; Pu. a man hath been conceived",
+      "core": "to conceive",
+      "assoc": [
+        "conceive",
+        "become pregnant",
+        "man hath been conceived",
+        "be",
+        "become"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 466,
+      "occurrences": 23,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB e.cd.aa · Strong's H2029",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2029",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #466 (23×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }

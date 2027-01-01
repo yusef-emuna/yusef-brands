@@ -52,6 +52,49 @@
         }
       ]
     },
+    "he:H2076": {
+      "id": "he:H2076",
+      "script": "he",
+      "key": "זבח",
+      "lemma": "זָבַח",
+      "transliteration": "zâbach",
+      "pos": "Verb",
+      "pattern": "Qal / Piel",
+      "literal": "Qal 112 slaughter for sacrifice; slaughter for eating; slaughter for divine judgment",
+      "core": "to sacrifice",
+      "assoc": [
+        "sacrifice",
+        "slaughter for sacrifice",
+        "slaughter for eating",
+        "slaughter for divine judgment",
+        "slaughter"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 305,
+      "occurrences": 41,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB g.ae.aa · Strong's H2076",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2076",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #305 (41×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H2077": {
       "id": "he:H2077",
       "script": "he",
@@ -179,6 +222,232 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #97 (143×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2100": {
+      "id": "he:H2100",
+      "script": "he",
+      "key": "זוב",
+      "lemma": "זוּב",
+      "transliteration": "zûwb",
+      "pos": "Verb",
+      "pattern": "Qal",
+      "literal": ": flowing; 1) to flow, gush, issue, discharge; 1a) (Qal); 1a1) to flow, gush; 1a2) to die, pine away (fig.); 1a3) to flow (of issue from woman), have an issue, flux; 1a4) flowing (participle)",
+      "core": "to flow: flowing",
+      "assoc": [
+        "flow: flowing",
+        "flow",
+        "gush",
+        "have",
+        "flux"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 375,
+      "occurrences": 31,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB g.aq.aa · Strong's H2100",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2100",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #375 (31×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2142": {
+      "id": "he:H2142",
+      "script": "he",
+      "key": "זכר",
+      "lemma": "זָכַר",
+      "transliteration": "zâkar",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Hiphil",
+      "literal": "Qal Human subj. remember, recall, call to mind, usu. as affecting present feeling, thought or action; remember persons (human subj.); remember י׳",
+      "core": "to remember",
+      "assoc": [
+        "remember",
+        "recall",
+        "call to mind",
+        "mark",
+        "mention"
+      ],
+      "field": null,
+      "related": [
+        "זָכָר (H2145)"
+      ],
+      "note": "Etymology: a primitive root; also as denominative from H2145",
+      "rank": 296,
+      "occurrences": 42,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB g.bh.aa · Strong's H2142",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2142",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #296 (42×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2145": {
+      "id": "he:H2145",
+      "script": "he",
+      "key": "זכר",
+      "lemma": "זָכָר",
+      "transliteration": "zâkâr",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "subst. male, offspring of men and animals; adj. sg. male (only human beings)",
+      "core": "male",
+      "assoc": [
+        "male",
+        "remembered"
+      ],
+      "field": null,
+      "related": [
+        "זָכַר (H2142)",
+        "אַזְכָּרָה (H234)",
+        "זָכוּר (H2138)",
+        "זֵ֫כֶר (H2143)",
+        "זִכָּרוֹן (H2146)",
+        "זְכַרְיָהוּ (H2148)"
+      ],
+      "note": "Etymology: from H2142",
+      "rank": 232,
+      "occurrences": 56,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB g.bh.ae · Strong's H2145",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2145",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #232 (56×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2205": {
+      "id": "he:H2205",
+      "script": "he",
+      "key": "זקן",
+      "lemma": "זָקֵן",
+      "transliteration": "zâqên",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "old, of human beings; usu. as subst. old man (or woman); elder",
+      "core": "old: elder",
+      "assoc": [
+        "old: elder",
+        "old",
+        "old man",
+        "elder"
+      ],
+      "field": null,
+      "related": [
+        "זָקָן (H2206)",
+        "זֹ֫קֶן (H2207)",
+        "זִקְנָה (H2209)",
+        "זְקֻנִים (H2208)",
+        "זָקֵן (H2204)"
+      ],
+      "note": "Etymology: from H2204",
+      "rank": 245,
+      "occurrences": 54,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB g.cd.ad · Strong's H2205",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2205",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #245 (54×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H2232": {
+      "id": "he:H2232",
+      "script": "he",
+      "key": "זרע",
+      "lemma": "זָרַע",
+      "transliteration": "zâraʻ",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Pual / Hiphil",
+      "literal": "Qal lit. sow; of shrub and tree producing, yielding seed; fig.",
+      "core": "to sow",
+      "assoc": [
+        "sow",
+        "scatter seed",
+        "producing",
+        "yielding seed",
+        "disseminate"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 467,
+      "occurrences": 23,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB g.cl.aa · Strong's H2232",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H2232",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #467 (23×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }

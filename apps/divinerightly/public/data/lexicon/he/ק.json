@@ -10,6 +10,147 @@
     "stepbible-tbesh"
   ],
   "entries": {
+    "he:H6912": {
+      "id": "he:H6912",
+      "script": "he",
+      "key": "קבר",
+      "lemma": "קָבַר",
+      "transliteration": "qâbar",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Piel / Pual",
+      "literal": "Qal 86 bury; Niph. 39 be buried; Pi. bury (in masses)",
+      "core": "to bury",
+      "assoc": [
+        "bury",
+        "be buried",
+        "inter"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 346,
+      "occurrences": 35,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.ah.aa · Strong's H6912",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6912",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #346 (35×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6918": {
+      "id": "he:H6918",
+      "script": "he",
+      "key": "קדוש",
+      "lemma": "קָדוֹשׁ",
+      "transliteration": "qâdôwsh",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": ": holy; sacred, holy, Holy One, saint, set apart",
+      "core": "holy",
+      "assoc": [
+        "holy",
+        "sacred",
+        "God",
+        "angel",
+        "saint"
+      ],
+      "field": null,
+      "related": [
+        "קדשׁ",
+        "מִקְדָּשׁ (H4720)",
+        "קֶ֫דֶשׁ (H6943)",
+        "קָדֵשׁ (H6945)",
+        "קָדַשׁ (H6942)",
+        "קֹ֫דֶשׁ (H6944)"
+      ],
+      "note": "Etymology: or קָדֹשׁ; from H6942",
+      "rank": 330,
+      "occurrences": 38,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.an.ac · Strong's H6918",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6918",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #330 (38×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6924": {
+      "id": "he:H6924",
+      "script": "he",
+      "key": "קדם",
+      "lemma": "קֶדֶם",
+      "transliteration": "qedem",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "; This name means east, antiquity, front",
+      "core": "East",
+      "assoc": [
+        "East",
+        "eastward",
+        "front",
+        "fore part",
+        "antiquity"
+      ],
+      "field": null,
+      "related": [
+        "קָדוּם (H6917)",
+        "קָדִים (H6921)",
+        "קָדַם (H6923)",
+        "קִדְמָה (H6926)",
+        "קַדְמָה (H6927)",
+        "קַדְמוֹן (H6930)"
+      ],
+      "note": "Etymology: or קֵדְמָה; from H6923",
+      "rank": 410,
+      "occurrences": 28,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.al.ad · Strong's H6924",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6924a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #410 (28×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H6942": {
       "id": "he:H6942",
       "script": "he",
@@ -110,6 +251,54 @@
         }
       ]
     },
+    "he:H6951": {
+      "id": "he:H6951",
+      "script": "he",
+      "key": "קהל",
+      "lemma": "קָהָל",
+      "transliteration": "qâhâl",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) assembly, company, congregation, convocation; 1a) assembly; 1a1) for evil counsel, war or invasion, religious purposes; 1b) company (of returning exiles); 1c) congregation; 1c1) as organised body",
+      "core": "assembly",
+      "assoc": [
+        "assembly",
+        "convocation",
+        "congregation",
+        "assemblage"
+      ],
+      "field": null,
+      "related": [
+        "מַקְהֵל (H4721)",
+        "קָהַל (H6950)",
+        "קְהִלָּה (H6952)",
+        "קֹהֶ֫לֶת (H6953)",
+        "קָלַהּ (H7035)"
+      ],
+      "note": "Etymology: from H6950",
+      "rank": 354,
+      "occurrences": 34,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.ap.ab · Strong's H6951",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6951",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #354 (34×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H6963": {
       "id": "he:H6963",
       "script": "he",
@@ -190,6 +379,285 @@
         }
       ]
     },
+    "he:H6996": {
+      "id": "he:H6996",
+      "script": "he",
+      "key": "קטן",
+      "lemma": "קָטָן",
+      "transliteration": "qâṭân",
+      "pos": "Adjective",
+      "pattern": null,
+      "literal": "young, small, unimportant; Another spelling of qa.ton (קָטֹן \": small\" H6996B)",
+      "core": "small",
+      "assoc": [
+        "small",
+        "young",
+        "unimportant",
+        "abbreviated",
+        "diminutive"
+      ],
+      "field": null,
+      "related": [
+        "קָטֹן (H6994)",
+        "קְטֹן (H6995)",
+        "קוּט (H6962)"
+      ],
+      "note": "Etymology: or קָטֹן; from H6962",
+      "rank": 441,
+      "occurrences": 26,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.be.ab · Strong's H6996",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6996a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #441 (26×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H6999": {
+      "id": "he:H6999",
+      "script": "he",
+      "key": "קטר",
+      "lemma": "קָטַר",
+      "transliteration": "qâṭar",
+      "pos": "Verb",
+      "pattern": "Piel / Pual / Hiphil / Hophal",
+      "literal": ": burn; v; 1) to sacrifice, burn incense, burn sacrifices, make sacrifices smoke; 1a) (Piel); 1a1) to make sacrifices smoke; 1a2) to sacrifice; 1b) (Pual) to smoke a sacrifice; 1c) (Hiphil); 1c1) to make sacrifices smoke; 1c2) to cause incense to smoke…",
+      "core": "to offer: burn",
+      "assoc": [
+        "offer: burn",
+        "incense",
+        "smoke",
+        "turn into fragrance by fire"
+      ],
+      "field": null,
+      "related": [
+        "מִקְטָר (H4729)",
+        "מִקְטֶ֫רֶת (H4730)",
+        "קְטוֹרָה (H6988)",
+        "קִטֵּר (H7002)",
+        "קְטֹ֫רֶת (H7004)",
+        "קִיטוֹר (H7008)"
+      ],
+      "note": "Etymology: a primitive root (identical with through the idea of fumigation in a close place and perhaps thus driving out the occupants)",
+      "rank": 287,
+      "occurrences": 44,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.bg.ai · Strong's H6999",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H6999a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #287 (44×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7004": {
+      "id": "he:H7004",
+      "script": "he",
+      "key": "קטרת",
+      "lemma": "קְטֹרֶת",
+      "transliteration": "qᵉṭôreth",
+      "pos": "Noun · Feminine",
+      "pattern": null,
+      "literal": "1) incense, smoke, odour of (burning) sacrifice; 1a) sweet smoke of sacrifice; 1b) incense; 1c) perfume",
+      "core": "incense",
+      "assoc": [
+        "incense",
+        "smoke",
+        "odour of",
+        "sacrifice",
+        "fumigation"
+      ],
+      "field": null,
+      "related": [
+        "קטר",
+        "מִקְטָר (H4729)",
+        "מֻקְטָר (H6999)",
+        "מִקְטֶ֫רֶת (H4730)",
+        "קְטוֹרָה (H6988)",
+        "קִטֵּר (H7002)"
+      ],
+      "note": "Etymology: from H6999",
+      "rank": 284,
+      "occurrences": 45,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.bg.ae · Strong's H7004",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7004",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #284 (45×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7069": {
+      "id": "he:H7069",
+      "script": "he",
+      "key": "קנה",
+      "lemma": "קָנָה",
+      "transliteration": "qânâh",
+      "pos": "Verb",
+      "pattern": "Qal / Niphal / Hiphil",
+      "literal": "Qal 81 get, acquire (all poet.); elsewhere buy; Niph. be bought",
+      "core": "to buy",
+      "assoc": [
+        "buy",
+        "get",
+        "acquire",
+        "erect",
+        "create"
+      ],
+      "field": null,
+      "related": [],
+      "note": "Etymology: a primitive root",
+      "rank": 453,
+      "occurrences": 25,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.cb.aa · Strong's H7069",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7069",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #453 (25×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7070": {
+      "id": "he:H7070",
+      "script": "he",
+      "key": "קנה",
+      "lemma": "קָנֶה",
+      "transliteration": "qâneh",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "stalk of grain; water-plant, reed; calamus, aromatic reed",
+      "core": "branch",
+      "assoc": [
+        "branch",
+        "stalk",
+        "reed",
+        "water-plant",
+        "erect"
+      ],
+      "field": null,
+      "related": [
+        "קָנָה (H7069)"
+      ],
+      "note": "Etymology: from H7069",
+      "rank": 428,
+      "occurrences": 27,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.cc.ab · Strong's H7070",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7070",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #428 (27×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7097": {
+      "id": "he:H7097",
+      "script": "he",
+      "key": "קצה",
+      "lemma": "קָצֶה",
+      "transliteration": "qâtseh",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) end, extremity; 1a) end, mouth, extremity; 1b) border, outskirts; 1c) the whole (condensed term for what is included within extremities); 1d) at the end of (a certain time); Also means: qe.tseh (קֵ֫צֶה \"end\" H7097B)",
+      "core": "end",
+      "assoc": [
+        "end",
+        "extremity"
+      ],
+      "field": null,
+      "related": [
+        "קָצָה (H7096)",
+        "קָ֫צוּ (H7099)",
+        "קְצָת (H7117)",
+        "קֵץ (H7093)"
+      ],
+      "note": "Etymology: or (negative only) קֵצֶה; from H7096; (used in a great variety of applications and idioms; compare H7093)",
+      "rank": 369,
+      "occurrences": 32,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.co.ad · Strong's H7097",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7097a",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #369 (32×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
     "he:H7121": {
       "id": "he:H7121",
       "script": "he",
@@ -230,6 +698,51 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #73 (193×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7125": {
+      "id": "he:H7125",
+      "script": "he",
+      "key": "קראה",
+      "lemma": "קִרְאָה",
+      "transliteration": "qirʼâh",
+      "pos": "Verb",
+      "pattern": "Qal",
+      "literal": "Qal 131 meet, encounter; fig. befall; Niph. meet unexpectedly",
+      "core": "befall",
+      "assoc": [
+        "befall",
+        "encounter",
+        "meet",
+        "encountering",
+        "opposite"
+      ],
+      "field": null,
+      "related": [
+        "קָרָא (H7122)"
+      ],
+      "note": "Etymology: from H7122",
+      "rank": 384,
+      "occurrences": 31,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.cz.aa · Strong's H7125",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7125",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #384 (31×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }
@@ -365,6 +878,50 @@
         {
           "sourceId": "openscriptures-morphhb",
           "entryRef": "OSHB Torah rank #180 (78×)",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/morphhb"
+        }
+      ]
+    },
+    "he:H7175": {
+      "id": "he:H7175",
+      "script": "he",
+      "key": "קרש",
+      "lemma": "קֶרֶשׁ",
+      "transliteration": "qeresh",
+      "pos": "Noun · Masculine",
+      "pattern": null,
+      "literal": "1) board, boards, plank; 1a) board; 1b) boards",
+      "core": "board",
+      "assoc": [
+        "board",
+        "boards",
+        "slab",
+        "deck"
+      ],
+      "field": null,
+      "related": [
+        "קרשׁ"
+      ],
+      "note": "Etymology: from an unused root meaning to split off",
+      "rank": 263,
+      "occurrences": 50,
+      "provenance": [
+        {
+          "sourceId": "openscriptures-bdb",
+          "entryRef": "BDB s.dm.ab · Strong's H7175",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/openscriptures/HebrewLexicon"
+        },
+        {
+          "sourceId": "stepbible-tbesh",
+          "entryRef": "STEPBible TBESH H7175",
+          "license": "CC BY 4.0",
+          "url": "https://github.com/STEPBible/STEPBible-Data"
+        },
+        {
+          "sourceId": "openscriptures-morphhb",
+          "entryRef": "OSHB Torah rank #263 (50×)",
           "license": "CC BY 4.0",
           "url": "https://github.com/openscriptures/morphhb"
         }

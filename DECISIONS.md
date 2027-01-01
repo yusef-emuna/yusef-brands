@@ -157,17 +157,24 @@ Any corpus JSON file whose `sourceId` is not listed below fails both `pnpm check
 - `macula-greek-ccby4` — Clear-Bible MACULA Greek CC BY 4.0 / PD columns only (**CC BY 4.0**)
 - `cpfair-quran-align` — `cpfair/quran-align` per-word Quran timing JSONs (**CC BY 4.0**)
 - `offline-forced-align-mfa` — Offline Montreal Forced Aligner pipeline on verified/PD audio (**MIT**)
+- `hadeethenc` — `HadeethEnc.com` Encyclopedia of Translated Prophetic Hadiths (**HadeethEnc Open Terms (Verbatim, Attribution, Non-Paywalled)**)
 
-## 2027-01-01 — Fortification Pass (`track2-fortify`): Library Hadith Attribution Audit
+## 2027-01-01 — Fortification Pass & HadeethEnc Approved Hadith Import (`track2-fortify`)
 
 1. **Audit of prototype Library Hadith cards (10 cards total):**
    - Checked all embedded Hadith cards in `apps/divinerightly/index.html` (`Sahih al-Bukhari` 1, 13, 6018; `Sahih Muslim` 2564, 2588; `40 Hadith Nawawi` #15, #16, #32; `Riyad as-Salihin` 46, 222).
-   - **Finding:** All 10 English strings are unattributed prototype summaries/paraphrases whose translator and copyright status **cannot be verified**. Standard published English translations of *40 Hadith Nawawi* (Ibrahim & Johnson-Davies, 1976), *Riyad as-Salihin* (Darussalam / Tughra Books / Zam Zam), *Sahih al-Bukhari* (M. Muhsin Khan), and *Sahih Muslim* (Abdul Hamid Siddiqi) are modern copyrighted editions, not Public Domain; third-party GitHub aggregators (`fawazahmed0/hadith-api`, `AhmedBaset/hadith-json`) do not hold upstream translator permissions.
-   - **Action taken:** Per the no-unattributed-text rule, all 10 unverified cards are **flagged (`verified: false`) and hidden from the Library UI** rather than shipping unattributed or mislabeled `"Verified Excerpts"`. The Library Hadith section now displays only canonical book/number references under an honest "in formation" notice until verified licensed translations are approved and imported.
-2. **Verified Open-License Candidate Logged for Future Import (`HadeethEnc.com`):**
+   - **Finding:** All 10 prototype English strings were unattributed summaries/paraphrases (modern published editions are copyrighted). Furthermore, canonical verification caught **two misnumbered prototype references**:
+     - The prototype labeled *"Do not belittle any good deed..."* (actually *Riyad as-Salihin* #121 / *Sahih Muslim* 2626) as `Riyad as-Salihin 46`. Canonical **Riyad as-Salihin 46** is Sulayman ibn Surad's hadith on seeking refuge with Allah from Shaytan when angry (*Sahih al-Bukhari* 3282 / *Sahih Muslim* 2610).
+     - The prototype labeled *"The merciful are shown mercy..."* (actually *Sunan Abi Dawud* 4941 / *Jami' at-Tirmidhi* 1924) as `Riyad as-Salihin 222`. Canonical **Riyad as-Salihin 222** is Abu Musa al-Ash'ari's hadith *"The believer to another believer is like a building..."* (*Sahih al-Bukhari* 481 / *Sahih Muslim* 2585).
+2. **Owner-Approved Attributed Source — `HadeethEnc.com` (`sourceId: "hadeethenc"`):**
    - **Source:** Encyclopedia of Translated Prophetic Hadiths ([`https://hadeethenc.com/en/api-docs`](https://hadeethenc.com/en/api-docs)).
-   - **Verified Terms of Use:** Free REST/JSON API and offline dataset downloads; permits offline bundling and commercial apps provided (a) translated text integrity is preserved verbatim without altering meaning, (b) **`HadeethEnc.com`** is clearly credited as source, (c) hadith translations remain free to access (never paywalled), and (d) no inappropriate ads appear alongside the content.
-   - **Status:** Logged as **candidate — awaiting explicit owner approval** before importing verbatim HadeethEnc translations into Library.
+   - **Exact Verified Terms of Use (checked 2027-01-01 on `/en/api-docs`):**
+     - **Required:** (a) Preserve the integrity of the translated text **verbatim** without any modifications that alter its intended meaning; (b) clearly credit **`HadeethEnc.com`** as the source; (c) do not display inappropriate ads alongside the content.
+     - **Allowed usage:** Download and store content for offline usage within applications or platforms; commercial use in paid apps is permitted provided the hadith translations remain **free to access and are not placed behind a paywall**.
+     - **Recommended:** Display version/source metadata where applicable and report any translation notes to `HadeethEnc.com`.
+   - **Import result (9/10 restored verbatim, 1/10 hidden & flagged):**
+     - **Restored verbatim from HadeethEnc API v1 (`en` + `ar`):** `Sahih al-Bukhari 1` (ID `4560`), `Sahih al-Bukhari 13` (ID `4717`), `Sahih al-Bukhari 6018` (ID `5437`), `Sahih Muslim 2564` (ID `4555`), `Sahih Muslim 2588` (ID `5512`), `40 Hadith Nawawi #15` (ID `5437`), `40 Hadith Nawawi #16` (ID `4709`), `40 Hadith Nawawi #32` (ID `66531`), and canonical `Riyad as-Salihin 46` (ID `3578`, corrected from prototype misnumbering).
+     - **Kept hidden & flagged:** Canonical `Riyad as-Salihin 222` (Abu Musa al-Ash'ari, *Bukhari* 481 / *Muslim* 2585) exists on HadeethEnc (`ID 66266`) in **Arabic only** with no English translation yet — stays hidden and flagged in the Attribution Gate rather than displaying unverified English text.
 
 ---
 
@@ -188,7 +195,7 @@ Any corpus JSON file whose `sourceId` is not listed below fails both `pnpm check
 | Hadith — Prototype Library cards (Bukhari 1, 13, 6018; Muslim 2564, 2588) | Islam | Hadith Summaries | Unattributed prototype paraphrases | **Unverified — FLAGGED & HIDDEN** | Source/translator unverifiable; hidden from UI on `track2-fortify` pending verified licensed translation | 2026-12-29 (hidden 2027-01-01) |
 | Hadith — Prototype Library cards (`40 Hadith Nawawi` #15, #16, #32) | Islam | Hadith Summaries | Unattributed prototype paraphrases | **Unverified — FLAGGED & HIDDEN** | Source/translator unverifiable (modern published editions are copyrighted); hidden from UI on `track2-fortify` | 2026-12-30 (hidden 2027-01-01) |
 | Hadith — Prototype Library cards (`Riyad as-Salihin` 46, 222) | Islam | Hadith Summaries | Unattributed prototype paraphrases | **Unverified — FLAGGED & HIDDEN** | Source/translator unverifiable (modern published editions are copyrighted); hidden from UI on `track2-fortify` | 2026-12-30 (hidden 2027-01-01) |
-| Hadith — `HadeethEnc.com` Encyclopedia of Translated Prophetic Hadiths | Islam | Hadith Translations (EN/AR) | `https://hadeethenc.com/en/api-docs` | **Custom Open Terms (Candidate — Awaiting Approval)** | Free offline/commercial use if verbatim, attributed to `HadeethEnc.com`, non-paywalled, no inappropriate ads; not yet imported | 2027-01-01 |
+| Hadith — `HadeethEnc.com` Encyclopedia of Translated Prophetic Hadiths (`hadeethenc`) | Islam | Hadith Translations (EN/AR) | `https://hadeethenc.com/en/api-docs` | **HadeethEnc Open Terms (Verbatim, Attribution, Non-Paywalled) — APPROVED** | Free offline/commercial use if verbatim, credited to `HadeethEnc.com`, non-paywalled, no inappropriate ads; 9/10 canonical references imported verbatim (`collections.json`), `Riyad as-Salihin 222` (ID `66266`, AR-only) stays hidden & flagged | 2027-01-01 |
 | Torah — Masoretic Text (WLC) | Judaism | Original Text | Westminster Leningrad Codex / Sefaria API | Public Domain (WLC text) | Verify Sefaria API attribution terms before public launch | 2026-12-29 |
 | Torah — JPS 1917 (`en`) | Judaism | Translation | Jewish Publication Society (1917) / Sefaria API | Public Domain | Published 1917; PD in US | 2026-12-29 |
 | Gospels — Textus Receptus (`TR`) | Christianity | Original Text | Bolls.life API (`TR`) | Public Domain | Historical Greek text (1516–1894); verify Bolls.life API terms | 2026-12-29 |

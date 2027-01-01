@@ -12,7 +12,7 @@ import {
   writeDeterministicJson,
 } from "./sources.mjs";
 
-const TOP_COUNT = 200;
+const TOP_COUNT = 500;
 
 /**
  * Breathing-aware Koine Greek normalization:
