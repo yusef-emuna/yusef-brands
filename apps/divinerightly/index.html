@@ -2302,31 +2302,48 @@
         _entryById: new Map(),
         _entryByKey: new Map(),
 
-        async _fetchJson(url, timeoutMs = 5000) {
-          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-          const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
-          try {
-            const res = await fetch(url, {
-              cache: 'force-cache',
-              signal: ctrl ? ctrl.signal : undefined
-            });
-            if (!res.ok) return null;
-            return await res.json();
-          } catch (e) {
-            return null;
-          } finally {
-            if (timer) clearTimeout(timer);
+        async _fetchJson(url, timeoutMs = 15000, allowCacheReload = true) {
+          const attempt = async (cacheMode) => {
+            const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+            try {
+              const res = await fetch(url, {
+                cache: cacheMode,
+                signal: ctrl ? ctrl.signal : undefined
+              });
+              if (!res.ok) return { ok: false, retryReload: false, data: null };
+              const text = await res.text();
+              if (!text || text.trimStart().startsWith('<')) {
+                return { ok: false, retryReload: true, data: null };
+              }
+              return { ok: true, retryReload: false, data: JSON.parse(text) };
+            } catch (e) {
+              return { ok: false, retryReload: false, data: null };
+            } finally {
+              if (timer) clearTimeout(timer);
+            }
+          };
+          const first = await attempt('default');
+          if (first.ok) return first.data;
+          if (first.retryReload && allowCacheReload) {
+            const second = await attempt('reload');
+            if (second.ok) return second.data;
           }
+          return null;
         },
 
         init() {
           if (this.manifest) return Promise.resolve(this.manifest);
           if (this._manifestPromise) return this._manifestPromise;
-          this._manifestPromise = this._fetchJson(`${this.baseUrl}/manifest.json`, 4000).then(data => {
+          this._manifestPromise = this._fetchJson(`${this.baseUrl}/manifest.json`, 8000).then(data => {
             if (data && data.schemaVersion === 1 && data.lexicon && data.morph && data.timestamps) {
               this.manifest = data;
               return data;
             }
+            this._manifestPromise = null;
+            return null;
+          }).catch(() => {
+            this._manifestPromise = null;
             return null;
           });
           return this._manifestPromise;
@@ -2447,20 +2464,32 @@
         resolveSurfaceMeta(script, rawWord) {
           const idx = this._indexCache.get(script);
           if (!idx || !idx.forms) return null;
-          const surface = this.normalizeSurfaceKey(script, rawWord);
-          if (!surface) return null;
-          if (idx.forms[surface]) return idx.forms[surface];
-          if (script === 'el') {
-            if (surface.startsWith('h:') && idx.forms[surface.slice(2)]) {
-              return idx.forms[surface.slice(2)];
+          const lookupSingle = (candidate) => {
+            const surface = this.normalizeSurfaceKey(script, candidate);
+            if (!surface) return null;
+            if (idx.forms[surface]) return idx.forms[surface];
+            if (script === 'el') {
+              if (surface.startsWith('h:') && idx.forms[surface.slice(2)]) {
+                return idx.forms[surface.slice(2)];
+              }
+              if (!surface.startsWith('h:') && idx.forms['h:' + surface]) {
+                return idx.forms['h:' + surface];
+              }
             }
-            if (!surface.startsWith('h:') && idx.forms['h:' + surface]) {
-              return idx.forms['h:' + surface];
+            if (script === 'he' && surface.length > 3 && /^[והבכלמש]/.test(surface)) {
+              const stripped = surface.slice(1);
+              if (idx.forms[stripped]) return idx.forms[stripped];
             }
-          }
-          if (script === 'he' && surface.length > 3 && /^[והבכלמש]/.test(surface)) {
-            const stripped = surface.slice(1);
-            if (idx.forms[stripped]) return idx.forms[stripped];
+            return null;
+          };
+          const direct = lookupSingle(rawWord);
+          if (direct) return direct;
+          if (script === 'he' && String(rawWord || '').includes('־')) {
+            const parts = String(rawWord).split('־').filter(Boolean);
+            for (const part of parts) {
+              const hit = lookupSingle(part);
+              if (hit) return hit;
+            }
           }
           return null;
         },
@@ -5355,7 +5384,7 @@
                   orig,
                   en,
                   translit: Sanctuary.Utils.transliterateHebrew(orig),
-                  words: orig.split(/\s+/).filter(Boolean).map(w => {
+                  words: orig.replace(/־/g, '־ ').split(/\s+/).filter(Boolean).map(w => {
                     const hInfo = Sanctuary.Utils.analyzeHebrewWord(w);
                     return { t: w, tr: hInfo.tr, g: hInfo.g, root: hInfo.root, pos: hInfo.pos, autoNote: hInfo.etym };
                   })
@@ -5515,15 +5544,34 @@
               : ((wordObj.root && wordObj.root !== '—')
                   ? wordObj.root
                   : (greekInfo ? greekInfo.root : (hebrewInfo ? hebrewInfo.root : '—'))));
+          const isGenericPos = (p) => !p || p === '—' || /(Biblical Hebrew Token|Koine Greek Token|Hebrew Token|Greek Token)$/i.test(String(p).trim());
           const displayTranslit = wordObj.tr || (corpusEntry ? corpusEntry.transliteration : '') || (greekInfo ? greekInfo.tr : (hebrewInfo ? hebrewInfo.tr : ''));
-          const displayGloss = wordObj.g || (corpusEntry ? corpusEntry.core : '') || (greekInfo ? greekInfo.g : (hebrewInfo ? hebrewInfo.g : ''));
-          const displayPos = wordObj.pos || (corpusEntry ? corpusEntry.pos : '') || (arAssoc ? arAssoc.pos : (greekInfo ? greekInfo.pos : (hebrewInfo ? hebrewInfo.pos : '—')));
+          const displayGloss = (corpusEntry && corpusEntry.core) ? corpusEntry.core : (wordObj.g || (greekInfo ? greekInfo.g : (hebrewInfo ? hebrewInfo.g : '')));
+          const displayPos = (corpusEntry && corpusEntry.pos && isGenericPos(wordObj.pos))
+            ? corpusEntry.pos
+            : (wordObj.pos || (corpusEntry ? corpusEntry.pos : '') || (arAssoc ? arAssoc.pos : (greekInfo ? greekInfo.pos : (hebrewInfo ? hebrewInfo.pos : '—'))));
           const displayNote = corpusEntry
             ? `Literal: ${corpusEntry.literal}`
             : (arAssoc
               ? `Literal: ${arAssoc.literal}`
               : (wordObj.autoNote || (hebrewInfo ? hebrewInfo.etym : (greekInfo ? greekInfo.etym : ''))));
           return { arAssoc, greekInfo, hebrewInfo, corpusEntry, effectiveRoot, displayTranslit, displayGloss, displayPos, displayNote };
+        },
+
+        buildCorpusSummaryBadges(entry, scriptType) {
+          if (!entry) return { badgeHtml: '', attributionHtml: '' };
+          const esc = Sanctuary.Utils.escapeHtml;
+          const scriptBadge = scriptType === 'he'
+            ? 'Verified Hebrew Lexicon'
+            : (scriptType === 'el' ? 'Verified Greek Lexicon' : 'Verified Lexicon');
+          const freqText = (entry.rank && entry.occurrences)
+            ? `${scriptType === 'he' ? 'Tanakh' : (scriptType === 'el' ? 'NT TR' : 'Corpus')} #${entry.rank} · ${entry.occurrences.toLocaleString()}×`
+            : '';
+          const badgeHtml = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] uppercase tracking-wider font-semibold border bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30">${esc(scriptBadge)}${freqText ? ` · ${esc(freqText)}` : ''}</span>`;
+          const attributionHtml = (entry.provenance && entry.provenance.length)
+            ? `<div class="text-[10px] text-[var(--ink-secondary)] leading-snug"><strong class="text-[var(--ink-primary)]">Sources:</strong> ${entry.provenance.map(p => `${esc(p.entryRef)} (${esc(p.license)})`).join(' · ')}</div>`
+            : '';
+          return { badgeHtml, attributionHtml };
         },
 
         buildCorpusCardHtml(entry, scriptType) {
@@ -5684,9 +5732,12 @@
 
           if (Sanctuary.MorphStore) {
             Sanctuary.MorphStore.ensureLexiconForWord(scriptType, wordObj.t).then(loaded => {
-              if (loaded && this.currentWord === wordObj && this.currentScript === scriptType) {
-                this.currentMeta = this.computeWordMeta(wordObj, scriptType);
-                this.renderCurrent();
+              if (this.currentWord === wordObj && this.currentScript === scriptType) {
+                const refreshed = this.computeWordMeta(wordObj, scriptType);
+                if (loaded || (refreshed.corpusEntry && !this.currentMeta?.corpusEntry)) {
+                  this.currentMeta = refreshed;
+                  this.renderCurrent();
+                }
               }
             }).catch(() => {});
           }
@@ -5766,10 +5817,12 @@
           ).join('');
 
           if (state === 'expanded') {
+            const corpSummary = this.buildCorpusSummaryBadges(meta.corpusEntry, scriptType);
             container.innerHTML = `
               <div class="panel-card p-3.5 flex items-center gap-3">
                 <div class="${fontSm} text-[var(--accent-crimson)] font-bold leading-none shrink-0" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
                 <div class="min-w-0 flex-1 space-y-0.5">
+                  ${corpSummary.badgeHtml ? `<div class="mb-1">${corpSummary.badgeHtml}</div>` : ''}
                   ${meta.displayTranslit ? `<div class="text-xs italic text-[var(--ink-secondary)] truncate">${Sanctuary.Utils.escapeHtml(meta.displayTranslit)}</div>` : ''}
                   ${meta.displayGloss ? `<div class="font-serif-body text-sm font-semibold text-[var(--ink-primary)]">“${Sanctuary.Utils.escapeHtml(meta.displayGloss)}”</div>` : ''}
                 </div>
@@ -5785,6 +5838,7 @@
                 </div>
               </div>
               ${meta.displayNote ? `<p class="text-xs text-[var(--ink-secondary)] leading-relaxed line-clamp-3">${Sanctuary.Utils.escapeHtml(meta.displayNote)}</p>` : ''}
+              ${corpSummary.attributionHtml}
               <div class="flex items-center justify-between gap-2 pt-1">
                 <button type="button" id="sidebarOpenFullBtn" class="morph-ctrl-btn is-primary">Full Context ↓</button>
                 <button type="button" id="inspectFirstLetterBtn" class="text-xs font-semibold text-[var(--accent-crimson)] hover:underline">Open Deep View</button>
@@ -5917,10 +5971,13 @@
             return;
           }
 
-          const { arAssoc, effectiveRoot, displayTranslit, displayGloss, displayPos, displayNote } = meta;
-          const dockBadge = arAssoc
-            ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] uppercase tracking-wider font-semibold border ${arAssoc.sourceType === 'lexicon' ? 'bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30' : 'bg-[var(--accent-brass)]/15 text-[var(--accent-brass)] border-[var(--accent-brass)]/35'}">${arAssoc.sourceType === 'lexicon' ? 'Root Lexicon' : (arAssoc.sourceType === 'particle' ? 'Particle' : 'Synthesis')}</span>`
-            : '';
+          const { arAssoc, corpusEntry, effectiveRoot, displayTranslit, displayGloss, displayPos, displayNote } = meta;
+          const corpSummary = this.buildCorpusSummaryBadges(corpusEntry, scriptType);
+          const dockBadge = corpusEntry
+            ? `<span class="inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-full text-[9px] uppercase tracking-wider font-semibold border bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30">Verified</span>`
+            : (arAssoc
+              ? `<span class="inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-full text-[9px] uppercase tracking-wider font-semibold border ${arAssoc.sourceType === 'lexicon' ? 'bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30' : 'bg-[var(--accent-brass)]/15 text-[var(--accent-brass)] border-[var(--accent-brass)]/35'}">${arAssoc.sourceType === 'lexicon' ? 'Root Lexicon' : (arAssoc.sourceType === 'particle' ? 'Particle' : 'Synthesis')}</span>`
+              : '');
 
           const tilesHtml = chars.map((ch, idx) =>
             `<button type="button" class="letter-tile ${idx === this.currentLetterIdx ? 'active-letter' : ''}" data-lidx="${idx}" title="Tap for deeper letter morphology">
@@ -5943,12 +6000,14 @@
                 </div>
               </div>
               <div class="morph-scroll-area px-3.5 py-2.5 space-y-2">
+                ${corpSummary.badgeHtml ? `<div class="flex flex-wrap items-center gap-1.5">${corpSummary.badgeHtml}</div>` : ''}
                 <div class="flex items-start gap-3 min-w-0">
                   <div class="${fontMed} text-[var(--accent-crimson)] font-bold shrink-0 leading-none pt-0.5" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
                   <div class="min-w-0 flex-1 space-y-0.5">
                     <div class="text-sm font-semibold text-[var(--ink-primary)] truncate">${displayTranslit ? Sanctuary.Utils.escapeHtml(displayTranslit) + ' · ' : ''}${displayGloss ? '“' + Sanctuary.Utils.escapeHtml(displayGloss) + '”' : ''}</div>
                     <div class="text-xs text-[var(--ink-secondary)]">Root: <span class="font-semibold text-[var(--ink-primary)]" dir="${dir}">${Sanctuary.Utils.escapeHtml(effectiveRoot)}</span>${arAssoc ? ' · ' + Sanctuary.Utils.escapeHtml(arAssoc.field) : ''} · ${Sanctuary.Utils.escapeHtml(displayPos)}</div>
                     ${displayNote ? `<div class="text-xs text-[var(--ink-primary)]/90 leading-snug line-clamp-2">${Sanctuary.Utils.escapeHtml(displayNote)}</div>` : ''}
+                    ${corpSummary.attributionHtml}
                   </div>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-0.5">
@@ -6206,6 +6265,29 @@
           badge.title = isWordSynced
             ? 'Per-word timestamps loaded from cpfair/quran-align (CC BY 4.0). Underlying reciter MP3 stream rights remain to-verify before public launch.'
             : 'Word highlight timing is estimated from grapheme length or speech progress when per-word timestamps are unavailable for this reciter or tradition.';
+        },
+
+        ensureActiveTimestamps() {
+          if (Sanctuary.AppState.activeTab !== 'quran' || !Sanctuary.MorphStore) {
+            this.updateSyncBadge();
+            return;
+          }
+          const reciterId = Sanctuary.AppState.audio.reciter || 'ar.alafasy';
+          const surahNum = Sanctuary.AppState.quran.surah;
+          if (Sanctuary.MorphStore.getCachedAudioTimestamps('ar', reciterId, surahNum)) {
+            this.updateSyncBadge();
+            return;
+          }
+          Sanctuary.MorphStore.loadAudioTimestamps('ar', reciterId, surahNum).then(chunk => {
+            if (
+              chunk &&
+              Sanctuary.AppState.activeTab === 'quran' &&
+              (Sanctuary.AppState.audio.reciter || 'ar.alafasy') === reciterId &&
+              Sanctuary.AppState.quran.surah === surahNum
+            ) {
+              this.updateSyncBadge();
+            }
+          }).catch(() => {});
         },
 
         startAudioSyncLoop(vidx, script, segments) {
@@ -7061,8 +7143,10 @@
             } else if (shouldMask) {
               maskCls = isRevealed ? 'hifz-revealed' : 'hifz-masked';
             }
-            return `<span class="word-token ${scriptType === 'ar' ? 'ar-word' : ''} ${maskCls}" data-vidx="${idx}" data-widx="${wIdx}" data-script="${scriptType}" data-revkey="${Sanctuary.Utils.escapeHtml(revKey)}" title="${shouldMask || firstLetterMode ? 'Tap to reveal word' : 'Click to inspect morphology'}">${Sanctuary.Utils.escapeHtml(dispText)}</span>`;
-          }).join(' ');
+            const spanHtml = `<span class="word-token ${scriptType === 'ar' ? 'ar-word' : ''} ${maskCls}" data-vidx="${idx}" data-widx="${wIdx}" data-script="${scriptType}" data-revkey="${Sanctuary.Utils.escapeHtml(revKey)}" title="${shouldMask || firstLetterMode ? 'Tap to reveal word' : 'Click to inspect morphology'}">${Sanctuary.Utils.escapeHtml(dispText)}</span>`;
+            const sep = (scriptType === 'he' && String(w.t || '').endsWith('־')) ? '' : ' ';
+            return wIdx < vWords.length - 1 ? spanHtml + sep : spanHtml;
+          }).join('');
 
           const showOrig = displayMode !== 'en';
           const showEn = displayMode !== 'orig' && !hideEn;
@@ -7343,6 +7427,7 @@
             }
           }
           Sanctuary.AudioEngine.updateBarUI();
+          Sanctuary.SyncEngine.ensureActiveTimestamps();
         },
 
         updateHifzProgressUI() {
@@ -7369,6 +7454,7 @@
           const seq = ++this._renderSeq.torah;
           const vp = document.getElementById('mainViewport');
           Sanctuary.UI.syncStudyToolbar();
+          if (Sanctuary.MorphStore) Sanctuary.MorphStore.loadLexiconIndex('he').catch(() => {});
           const st = Sanctuary.AppState.torah;
           const bookInfo = Sanctuary.Config.torahBooks.find(b => b.id === st.book) || Sanctuary.Config.torahBooks[0];
 
@@ -7419,6 +7505,7 @@
           const seq = ++this._renderSeq.gospels;
           const vp = document.getElementById('mainViewport');
           Sanctuary.UI.syncStudyToolbar();
+          if (Sanctuary.MorphStore) Sanctuary.MorphStore.loadLexiconIndex('el').catch(() => {});
           const st = Sanctuary.AppState.gospels;
           const bookInfo = Sanctuary.Config.gospelBooks.find(b => b.id === st.book) || Sanctuary.Config.gospelBooks[3];
 
@@ -9615,6 +9702,7 @@
           document.getElementById('settingReciter').addEventListener('change', (e) => {
             Sanctuary.AppState.audio.reciter = e.target.value;
             Sanctuary.SyncEngine.updateSyncBadge();
+            Sanctuary.SyncEngine.ensureActiveTimestamps();
             Sanctuary.Utils.toast('Reciter updated');
           });
           document.getElementById('settingAudioTranslation').addEventListener('change', (e) => {
@@ -9651,7 +9739,9 @@
         } catch (e) {}
         Sanctuary.UI.setAudioBarVisible(isDesktopCodex, true);
         if (Sanctuary.MorphStore) {
-          Sanctuary.MorphStore.init().catch(() => {});
+          Sanctuary.MorphStore.init().then(() => {
+            Sanctuary.SyncEngine.ensureActiveTimestamps();
+          }).catch(() => {});
         }
         Sanctuary.Views.renderQuran();
         Sanctuary.UI.syncStudyToolbar();
