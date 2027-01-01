@@ -9,10 +9,11 @@ import {
   extractAssocFromGlosses,
   sortObjectKeys,
   truncateClean,
-  writeDeterministicJson,
+  writeCompactDeterministicJson,
 } from "./sources.mjs";
 
-const TOP_COUNT = 500;
+const GOSPEL_BOOK_RE = /^(Mat|Mrk|Luk|Jhn)\.\d+\.\d+#/;
+const NT_BOOK_RE = /^[1-3]?[A-Za-z]{2,3}\.\d+\.\d+#/;
 
 /**
  * Breathing-aware Koine Greek normalization:
@@ -82,13 +83,14 @@ function mapGreekPos(tbesgPos) {
 function parseAbbottSmith(xmlPath) {
   const xml = fs.readFileSync(xmlPath, "utf8");
   const map = new Map();
+  const byKey = new Map();
+  const extraEntries = [];
   const re = /<entry\s+n="([^"]+)">([\s\S]*?)<\/entry>/g;
   let m;
   while ((m = re.exec(xml))) {
     const nAttr = m[1];
     const body = m[2];
     const gNums = [...nAttr.matchAll(/\|G0*(\d+)/g)].map((gm) => Number(gm[1]));
-    if (!gNums.length) continue;
 
     const formMatch = body.match(/<form>([\s\S]*?)<\/form>/);
     const formRaw = formMatch ? formMatch[1] : "";
@@ -157,23 +159,32 @@ function parseAbbottSmith(xmlPath) {
       .map((r) => cleanText(r[1]))
       .filter((r) => r.length > 0 && r.length < 40);
 
-    for (const num of gNums) {
-      if (!map.has(num)) {
-        map.set(num, {
-          num,
-          orth,
-          pattern,
-          formDeriv,
-          etymText,
-          lxxHeb,
-          glosses,
-          primarySense,
-          reWords,
-        });
+    const rec = {
+      num: gNums[0] || null,
+      orth,
+      pattern,
+      formDeriv,
+      etymText,
+      lxxHeb,
+      glosses,
+      primarySense,
+      reWords,
+    };
+
+    const normKey = normalizeGreekKey(orth);
+    if (gNums.length) {
+      for (const num of gNums) {
+        if (!map.has(num)) {
+          map.set(num, { ...rec, num });
+        }
       }
+      if (normKey && !byKey.has(normKey)) byKey.set(normKey, rec);
+    } else if (glosses.length || primarySense.length > 0) {
+      extraEntries.push({ ...rec, normKey });
+      if (normKey && !byKey.has(normKey)) byKey.set(normKey, rec);
     }
   }
-  return map;
+  return { byStrong: map, byKey, extraEntries };
 }
 
 function parseStrongsGreek(xmlPath) {
@@ -246,49 +257,62 @@ function parseTbesg(txtPath) {
   return byStrong;
 }
 
-function scanGospelsTagnt(txtPath) {
-  const lines = fs.readFileSync(txtPath, "utf8").split(/\r?\n/);
-  const lemmaCounts = new Map(); // strongNum -> count
+function scanNtTagnt(txtPaths) {
+  const lemmaCounts = new Map(); // strongNum -> count (all 27 NT books TR)
+  const gospelsLemmaCounts = new Map(); // strongNum -> count (4 Gospels TR)
   const surfaceCounts = new Map(); // normalizedGreekKey -> Map<strongNum, count>
   let corpusTokenTotal = 0;
+  let gospelsTokenTotal = 0;
 
-  for (const line of lines) {
-    if (!line || !/^(Mat|Mrk|Luk|Jhn)\.\d+\.\d+#/.test(line)) continue;
-    const cols = line.split("\t");
-    if (cols.length < 6) continue;
-    const editions = cols[5] || "";
-    // Align frequency counts and surface forms with Textus Receptus (TR) used in Gospels reader
-    if (!/\bTR\b/.test(editions)) continue;
+  for (const txtPath of txtPaths) {
+    const lines = fs.readFileSync(txtPath, "utf8").split(/\r?\n/);
+    for (const line of lines) {
+      if (!line || !NT_BOOK_RE.test(line)) continue;
+      const isGospel = GOSPEL_BOOK_RE.test(line);
+      const cols = line.split("\t");
+      if (cols.length < 6) continue;
+      const editions = cols[5] || "";
+      // Align frequency counts and surface forms with Textus Receptus (TR)
+      if (!/\bTR\b/.test(editions)) continue;
 
-    const strongCol = cols[3] || "";
-    const gMatch = strongCol.match(/G0*(\d+)/);
-    if (!gMatch) continue;
-    const strongNum = Number(gMatch[1]);
-    corpusTokenTotal++;
-    lemmaCounts.set(strongNum, (lemmaCounts.get(strongNum) || 0) + 1);
+      const strongCol = cols[3] || "";
+      const gMatch = strongCol.match(/G0*(\d+)/);
+      if (!gMatch) continue;
+      const strongNum = Number(gMatch[1]);
+      corpusTokenTotal++;
+      if (isGospel) gospelsTokenTotal++;
+      lemmaCounts.set(strongNum, (lemmaCounts.get(strongNum) || 0) + 1);
+      if (isGospel) gospelsLemmaCounts.set(strongNum, (gospelsLemmaCounts.get(strongNum) || 0) + 1);
 
-    // Col 1 looks like: "Ἐν (En)" or "λόγος, (logos)"
-    const rawGreek = (cols[1] || "").split(/\s*\(/)[0].trim();
-    const normKey = normalizeGreekKey(rawGreek);
-    if (normKey) {
-      let inner = surfaceCounts.get(normKey);
-      if (!inner) {
-        inner = new Map();
-        surfaceCounts.set(normKey, inner);
+      // Col 1 looks like: "Ἐν (En)" or "λόγος, (logos)"
+      const rawGreek = (cols[1] || "").split(/\s*\(/)[0].trim();
+      const normKey = normalizeGreekKey(rawGreek);
+      if (normKey) {
+        let inner = surfaceCounts.get(normKey);
+        if (!inner) {
+          inner = new Map();
+          surfaceCounts.set(normKey, inner);
+        }
+        inner.set(strongNum, (inner.get(strongNum) || 0) + 1);
       }
-      inner.set(strongNum, (inner.get(strongNum) || 0) + 1);
     }
   }
 
-  return { lemmaCounts, surfaceCounts, corpusTokenTotal };
+  return { lemmaCounts, gospelsLemmaCounts, surfaceCounts, corpusTokenTotal, gospelsTokenTotal };
 }
 
 export async function buildGreekCorpus() {
-  const tagntPath = await ensureSourceFile(
+  const tagntMatJhnPath = await ensureSourceFile(
     "stepbible/TAGNT-Mat-Jhn.txt",
     UPSTREAM_PINS.stepbible.repo,
     UPSTREAM_PINS.stepbible.sha,
     "Translators Amalgamated OT+NT/TAGNT Mat-Jhn - Translators Amalgamated Greek NT - STEPBible.org CC-BY.txt"
+  );
+  const tagntActRevPath = await ensureSourceFile(
+    "stepbible/TAGNT-Act-Rev.txt",
+    UPSTREAM_PINS.stepbible.repo,
+    UPSTREAM_PINS.stepbible.sha,
+    "Translators Amalgamated OT+NT/TAGNT Act-Rev - Translators Amalgamated Greek NT - STEPBible.org CC-BY.txt"
   );
   const tbesgPath = await ensureSourceFile(
     "stepbible/TBESG.txt",
@@ -309,32 +333,55 @@ export async function buildGreekCorpus() {
     "strongsgreek.xml"
   );
 
-  const { lemmaCounts, surfaceCounts, corpusTokenTotal } = scanGospelsTagnt(tagntPath);
-  const abbottMap = parseAbbottSmith(abbottPath);
+  const { lemmaCounts, gospelsLemmaCounts, surfaceCounts, corpusTokenTotal, gospelsTokenTotal } =
+    scanNtTagnt([tagntMatJhnPath, tagntActRevPath]);
+  const { byStrong: abbottMap, byKey: abbottByKey, extraEntries: abbottExtras } = parseAbbottSmith(abbottPath);
   const strongsMap = parseStrongsGreek(strongsPath);
   const tbesgMap = parseTbesg(tbesgPath);
 
-  const ranked = [...lemmaCounts.entries()]
-    .filter(([num]) => abbottMap.has(num) || strongsMap.has(num) || tbesgMap.has(num))
-    .sort((a, b) => b[1] - a[1] || a[0] - b[0])
-    .slice(0, TOP_COUNT);
+  // Include all attested NT TR lemmas ordered by full-NT frequency descending,
+  // plus remaining Abbott-Smith / Strong's lemmas (unattested under TR) sorted by G-number.
+  const allCandidateNums = new Set([
+    ...lemmaCounts.keys(),
+    ...abbottMap.keys(),
+    ...strongsMap.keys(),
+  ]);
+  const ranked = [...allCandidateNums]
+    .filter((num) => abbottMap.has(num) || strongsMap.has(num) || tbesgMap.has(num))
+    .map((num) => [num, lemmaCounts.get(num) || 0])
+    .sort((a, b) => b[1] - a[1] || a[0] - b[0]);
 
-  const topSet = new Set(ranked.map(([num]) => num));
+  const includedSet = new Set(ranked.map(([num]) => num));
+  const attestedCount = ranked.filter(([, c]) => c > 0).length;
   const coveredTokenTotal = ranked.reduce((sum, [, c]) => sum + c, 0);
   const coveragePercent = Number(((coveredTokenTotal / corpusTokenTotal) * 100).toFixed(2));
+  const gospelsCoveredTotal = [...gospelsLemmaCounts.entries()]
+    .filter(([num]) => includedSet.has(num))
+    .reduce((sum, [, c]) => sum + c, 0);
+  const gospelsCoveragePercent = Number(((gospelsCoveredTotal / gospelsTokenTotal) * 100).toFixed(2));
 
   const chunksByLetter = new Map();
   const entryMetaByNum = new Map();
+  const matchedAbbottKeys = new Set();
   const usedSources = new Set(["stepbible-tagnt"]);
 
   ranked.forEach(([num, occurrences], idx) => {
-    const rank = idx + 1;
-    const as = abbottMap.get(num);
+    const rank = occurrences > 0 ? idx + 1 : undefined;
     const st = strongsMap.get(num);
     const tb = tbesgMap.get(num);
+    let as = abbottMap.get(num) || null;
+    if (!as) {
+      const candidateLemma = (tb && tb.greek) || (st && st.unicode) || "";
+      const k = normalizeGreekKey(candidateLemma);
+      if (k && abbottByKey.has(k)) {
+        as = abbottByKey.get(k);
+        matchedAbbottKeys.add(k);
+      }
+    }
 
     const lemma = (as && as.orth) || (tb && tb.greek) || (st && st.unicode) || `G${num}`;
     const key = normalizeGreekKey(lemma) || `g${num}`;
+    if (key && as) matchedAbbottKeys.add(key);
     const letter = greekInitialLetter(lemma) || "α";
     const id = `el:G${num}`;
 
@@ -347,7 +394,7 @@ export async function buildGreekCorpus() {
       (as && as.glosses && as.glosses[0]) ||
       (st && st.def) ||
       `Greek lexeme G${num}`;
-    const core = cleanText(coreRaw);
+    const core = cleanText(coreRaw) || `Greek lexeme G${num}`;
 
     let literalRaw = "";
     if (as && as.glosses && as.glosses.length) {
@@ -361,7 +408,7 @@ export async function buildGreekCorpus() {
     } else {
       literalRaw = core;
     }
-    const literal = truncateClean(cleanText(literalRaw), 260);
+    const literal = truncateClean(cleanText(literalRaw), 260) || core;
 
     const assoc = extractAssocFromGlosses(
       [core, ...(as && as.glosses ? as.glosses.slice(0, 6) : [])],
@@ -410,7 +457,7 @@ export async function buildGreekCorpus() {
       usedSources.add("abbott-smith-1922-pd");
       provenance.push({
         sourceId: "abbott-smith-1922-pd",
-        entryRef: `Abbott-Smith ${as.orth} (G${num})`,
+        entryRef: `Abbott-Smith ${as.orth}${as.num ? ` (G${as.num})` : ""}`,
         license: UPSTREAM_PINS.abbottSmith.license,
         url: UPSTREAM_PINS.abbottSmith.url,
       });
@@ -433,12 +480,14 @@ export async function buildGreekCorpus() {
         url: UPSTREAM_PINS.stepbible.url,
       });
     }
-    provenance.push({
-      sourceId: "stepbible-tagnt",
-      entryRef: `TAGNT Gospels TR rank #${rank} (${occurrences}×)`,
-      license: UPSTREAM_PINS.stepbible.license,
-      url: UPSTREAM_PINS.stepbible.url,
-    });
+    if (occurrences > 0 && rank !== undefined) {
+      provenance.push({
+        sourceId: "stepbible-tagnt",
+        entryRef: `TAGNT NT TR rank #${rank} (${occurrences}×)`,
+        license: UPSTREAM_PINS.stepbible.license,
+        url: UPSTREAM_PINS.stepbible.url,
+      });
+    }
 
     const entry = {
       id,
@@ -454,8 +503,7 @@ export async function buildGreekCorpus() {
       field: null,
       related,
       note,
-      rank,
-      occurrences,
+      ...(rank !== undefined ? { rank, occurrences } : {}),
       provenance,
     };
 
@@ -468,7 +516,67 @@ export async function buildGreekCorpus() {
     entryMetaByNum.set(num, { id, letter, key });
   });
 
-  // Clean and emit per-letter Greek lexicon chunks
+  // Also emit remaining substantive Abbott-Smith headwords that have no Strong's G-number
+  // so Abbott-Smith coverage is complete (citing abbott-smith-1922-pd only).
+  let extraAbbottCount = 0;
+  const extraMeta = [];
+  for (const as of abbottExtras) {
+    if (!as.normKey || matchedAbbottKeys.has(as.normKey)) continue;
+    matchedAbbottKeys.add(as.normKey);
+    extraAbbottCount++;
+    const id = `el:AS-${extraAbbottCount}`;
+    const letter = greekInitialLetter(as.orth) || "α";
+    const coreRaw = (as.glosses && as.glosses[0]) || truncateClean(as.primarySense, 80);
+    const core = cleanText(coreRaw);
+    if (!core) continue;
+    const literalRaw =
+      as.primarySense && as.primarySense.length >= 12
+        ? as.primarySense
+        : (as.glosses || [core]).slice(0, 5).join("; ");
+    const literal = truncateClean(cleanText(literalRaw), 260) || core;
+    const assoc = extractAssocFromGlosses([core, ...(as.glosses || []).slice(0, 5)], 5);
+    if (!assoc.length) assoc.push(truncateClean(core, 36));
+    const related = [];
+    if (as.formDeriv) related.push(`from ${as.formDeriv}`);
+    if (as.lxxHeb && as.lxxHeb.length) related.push(`LXX: ${as.lxxHeb.join(", ")}`);
+    for (const rw of as.reWords || []) {
+      if (related.length < 6) related.push(rw);
+    }
+    const note = as.etymText ? truncateClean(as.etymText, 240) : null;
+    usedSources.add("abbott-smith-1922-pd");
+    const entry = {
+      id,
+      script: "el",
+      key: as.normKey,
+      lemma: as.orth,
+      transliteration: as.normKey.replace(/^h:/, ""),
+      pos: "Koine Greek Lexeme",
+      pattern: as.pattern || null,
+      literal,
+      core,
+      assoc,
+      field: null,
+      related,
+      note,
+      provenance: [
+        {
+          sourceId: "abbott-smith-1922-pd",
+          entryRef: `Abbott-Smith ${as.orth}`,
+          license: UPSTREAM_PINS.abbottSmith.license,
+          url: UPSTREAM_PINS.abbottSmith.url,
+        },
+      ],
+    };
+    if (!chunksByLetter.has(letter)) {
+      chunksByLetter.set(letter, { entries: {}, sources: new Set() });
+    }
+    const bucket = chunksByLetter.get(letter);
+    bucket.entries[id] = entry;
+    bucket.sources.add("abbott-smith-1922-pd");
+    extraMeta.push({ id, letter, key: as.normKey });
+  }
+
+  // Clean and emit compact deterministic per-letter Greek lexicon chunks
   const elDir = path.join(PUBLIC_DATA_ROOT, "lexicon", "el");
   fs.rmSync(elDir, { recursive: true, force: true });
   fs.mkdirSync(elDir, { recursive: true });
@@ -476,7 +584,7 @@ export async function buildGreekCorpus() {
   const emittedLetters = [...chunksByLetter.keys()].sort();
   for (const letter of emittedLetters) {
     const bucket = chunksByLetter.get(letter);
-    writeDeterministicJson(path.join(elDir, `${letter}.json`), {
+    writeCompactDeterministicJson(path.join(elDir, `${letter}.json`), {
       schemaVersion: 1,
       kind: "lexicon",
       script: "el",
@@ -487,13 +595,13 @@ export async function buildGreekCorpus() {
     });
   }
 
-  // Build verified Gospel TR surface-form index for top-200 lemmas
+  // Build verified full-NT TR surface-form index
   const forms = {};
   for (const [surface, numCounts] of surfaceCounts.entries()) {
     let bestNum = null;
     let bestCount = 0;
     for (const [num, c] of numCounts.entries()) {
-      if (!topSet.has(num)) continue;
+      if (!includedSet.has(num)) continue;
       if (c > bestCount || (c === bestCount && (bestNum === null || num < bestNum))) {
         bestNum = num;
         bestCount = c;
@@ -509,13 +617,18 @@ export async function buildGreekCorpus() {
       forms[meta.key] = [meta.id, meta.letter];
     }
   }
+  for (const meta of extraMeta) {
+    if (!forms[meta.key]) {
+      forms[meta.key] = [meta.id, meta.letter];
+    }
+  }
 
-  writeDeterministicJson(path.join(elDir, "index.json"), {
+  writeCompactDeterministicJson(path.join(elDir, "index.json"), {
     schemaVersion: 1,
     kind: "lexicon-index",
     script: "el",
     generatedAt: GENERATED_AT,
-    topCount: ranked.length,
+    topCount: ranked.length + extraMeta.length,
     corpusTokenTotal,
     coveredTokenTotal,
     coveragePercent,
@@ -523,7 +636,7 @@ export async function buildGreekCorpus() {
     provenance: [
       {
         sourceId: "stepbible-tagnt",
-        entryRef: `STEPBible TAGNT Mat–Jhn TR (@ ${UPSTREAM_PINS.stepbible.sha.slice(0, 7)})`,
+        entryRef: `STEPBible TAGNT Full NT TR (27 books @ ${UPSTREAM_PINS.stepbible.sha.slice(0, 7)})`,
         license: UPSTREAM_PINS.stepbible.license,
         url: UPSTREAM_PINS.stepbible.url,
       },
@@ -533,12 +646,19 @@ export async function buildGreekCorpus() {
 
   return {
     script: "el",
-    entryCount: ranked.length,
+    entryCount: ranked.length + extraMeta.length,
+    strongsCount: ranked.length,
+    extraAbbottSmithCount: extraMeta.length,
+    attestedCount,
+    unattestedCount: ranked.length - attestedCount,
     letters: emittedLetters,
     surfaceFormCount: Object.keys(forms).length,
     corpusTokenTotal,
     coveredTokenTotal,
     coveragePercent,
+    gospelsTokenTotal,
+    gospelsCoveredTotal,
+    gospelsCoveragePercent,
     sources: [...usedSources].sort(),
     top10: ranked.slice(0, 10).map(([num, c], i) => ({
       rank: i + 1,
