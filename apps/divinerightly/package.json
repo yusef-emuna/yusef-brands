@@ -6,9 +6,9 @@
   "description": "DivineRightly scriptural study web app (Stage 2 cleanup: compiled Tailwind v4, self-hosted SIL OFL fonts, logical CSS, Direction C tokens).",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "pnpm --filter @yusef-brands/content-schemas build && node scripts/verify-seeds.mjs && node scripts/verify-corpus.mjs && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4174",
-    "check": "node scripts/verify-seeds.mjs"
+    "check": "pnpm --filter @yusef-brands/content-schemas build && node scripts/verify-seeds.mjs && node scripts/verify-corpus.mjs"
   },
   "dependencies": {
     "@fontsource/frank-ruhl-libre": "^5.2.5",

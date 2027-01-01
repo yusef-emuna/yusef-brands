@@ -99,12 +99,6 @@
     #mainViewport .verse-card .verse-translit.verse-translit-focus {
       font-size: calc(1.125rem * var(--text-scale));
     }
-    #qSearchResults .qres-translit {
-      font-size: calc(0.6875rem * var(--text-scale));
-    }
-    #qSearchResults .qres-translit-api {
-      font-size: calc(0.75rem * var(--text-scale));
-    }
     @media (min-width: 640px) {
       #mainViewport .verse-card .font-ar {
         font-size: calc(2rem * var(--text-scale));
@@ -337,6 +331,7 @@
     .sync-estimate-badge {
       display: inline-flex;
       align-items: center;
+      gap: 0.3rem;
       padding: 0.1rem 0.45rem;
       border-radius: 9999px;
       font-size: 10px;
@@ -346,6 +341,20 @@
       color: var(--accent-olive);
       border: 1px solid color-mix(in srgb, var(--accent-olive) 32%, transparent);
       white-space: nowrap;
+    }
+    .sync-estimate-badge.is-word-synced {
+      background: color-mix(in srgb, var(--accent-olive) 22%, var(--bg-canvas));
+      color: var(--ink-primary);
+      border-color: var(--accent-olive);
+    }
+    .sync-estimate-badge.is-word-synced::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: var(--accent-olive);
+      display: inline-block;
+      flex-shrink: 0;
     }
 
     /* Minimized Audio Corner FAB */
@@ -424,7 +433,7 @@
         display: none !important;
       }
     }
-    @media (max-width: 1279px) {
+    @media (max-width: 639px) {
       #stickyMorphRestoreBtn {
         display: none !important;
       }
@@ -898,8 +907,8 @@
             <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="en">EN</button>
           </div>
           <button type="button" id="stickyDisplayMobileBtn" class="study-toolbar-btn md:hidden px-2 text-xs font-serif-body font-bold" title="Text display options" aria-label="Text display options" aria-expanded="false">Aa</button>
-          <button type="button" id="stickyMorphRestoreBtn" class="hidden study-toolbar-btn px-2.5 gap-1.5 text-xs font-medium" title="Show Live Morphology inspector" aria-label="Show Live Morphology inspector">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <button type="button" id="stickyMorphRestoreBtn" class="hidden sm:inline-flex study-toolbar-btn px-2.5 gap-1.5 text-xs font-medium" title="Toggle Live Morphology inspector" aria-label="Toggle Live Morphology inspector" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
             <span>Morph</span>
           </button>
           <button type="button" id="stickySearchToggleBtn" class="study-toolbar-btn px-2.5 gap-1.5 text-xs font-medium" title="Search scripture" aria-label="Search scripture" aria-expanded="false">
@@ -2113,7 +2122,7 @@
         'εγενετο': { tr: 'egeneto', g: 'came into being / was made', root: 'γίνομαι (G1096)', pos: 'Verb Aor Mid Ind 3s', etym: 'Contrasts with ἦν (eternal being): denotes entering into created existence.' },
         'χωρις': { tr: 'chōris', g: 'apart from / without', root: 'χωρίς (G5565)', pos: 'Preposition (+ Genitive)', etym: 'From χῶρος (space/place); denotes separation or exclusion.' },
         'ουδε': { tr: 'oude', g: 'not even / neither', root: 'οὐδέ (G3761)', pos: 'Negative Conjunction', etym: 'Emphatic negation combining οὐ (not) + δέ (and/but).' },
-        'εν': { tr: 'hen', g: 'one (thing)', root: 'εἷς (G1520)', pos: 'Numeral Neut Sg', etym: 'With οὐδέ: “not even a single thing.”' },
+        'h:εν': { tr: 'hen', g: 'one (thing)', root: 'εἷς (G1520)', pos: 'Numeral Neut Sg', etym: 'Rough-breathing neuter singular of εἷς (one); with οὐδέ: “not even a single thing.”' },
         'αυτω': { tr: 'autō', g: 'him', root: 'αὐτός (G846)', pos: 'Personal Pronoun Dat Masc Sg', etym: 'With ἐν: “in him” as the sphere or locus.' },
         'ζωη': { tr: 'zōē', g: 'life', root: 'ζωή (G2222)', pos: 'Noun Nom Fem Sg', etym: 'Vital, spiritual, enduring life (distinct from βίος, biological lifetime).' },
         'η': { tr: 'hē', g: 'the', root: 'ὁ (G3588)', pos: 'Definite Article Nom Fem Sg', etym: 'Feminine singular definite article.' },
@@ -2230,9 +2239,27 @@
 
       Sanctuary.Utils.analyzeGreekWord = function (rawWord) {
         const clean = String(rawWord || '').replace(/[.,;:··!?()\[\]«»"']/g, '').trim();
-        const key = clean.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const nfd = clean.toLowerCase().normalize('NFD');
+        // Detect initial rough breathing (\u0314) before stripping combining marks
+        // so homographs like Ἐν/ἐν (G1722) vs. ἕν/ἓν (G1520) never collide.
+        let hasRough = false;
+        let seenBase = 0;
+        for (let i = 0; i < nfd.length; i++) {
+          const code = nfd.charCodeAt(i);
+          if (code >= 0x0300 && code <= 0x036F) {
+            if (nfd[i] === '\u0314' && seenBase <= 2) {
+              hasRough = true;
+              break;
+            }
+          } else {
+            seenBase++;
+            if (seenBase > 2) break;
+          }
+        }
+        const key = nfd.replace(/[\u0300-\u036f]/g, '');
+        const lookupKey = hasRough ? ('h:' + key) : key;
         const accurateTr = this.transliterateGreekWord(clean);
-        const entry = Sanctuary.GREEK_LEXICON[key];
+        const entry = (hasRough && Sanctuary.GREEK_LEXICON['h:' + key]) || Sanctuary.GREEK_LEXICON[key];
         if (entry) {
           return {
             t: clean,
@@ -2240,7 +2267,8 @@
             g: entry.g,
             root: entry.root,
             pos: entry.pos,
-            etym: entry.etym
+            etym: entry.etym,
+            lookupKey
           };
         }
         // Fallback morphological clue from Greek ending
@@ -2256,8 +2284,332 @@
           g: '',
           root: clean,
           pos,
-          etym: 'Estimated Koine transliteration and inflectional ending. Inspect individual letter tiles in Full Context for phonetic and classical definition.'
+          etym: 'Estimated Koine transliteration and inflectional ending. Inspect individual letter tiles in Full Context for phonetic and classical definition.',
+          lookupKey
         };
+      };
+
+      // Track 2 Phase 2A/2B: Lazy static corpus chunk loader (manifest-gated, zero 404s, offline-safe)
+      Sanctuary.MorphStore = {
+        baseUrl: './data',
+        manifest: null,
+        _manifestPromise: null,
+        _indexCache: new Map(),
+        _lexiconCache: new Map(),
+        _morphCache: new Map(),
+        _timestampCache: new Map(),
+        _inflight: new Map(),
+        _entryById: new Map(),
+        _entryByKey: new Map(),
+
+        async _fetchJson(url, timeoutMs = 5000) {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+          try {
+            const res = await fetch(url, {
+              cache: 'force-cache',
+              signal: ctrl ? ctrl.signal : undefined
+            });
+            if (!res.ok) return null;
+            return await res.json();
+          } catch (e) {
+            return null;
+          } finally {
+            if (timer) clearTimeout(timer);
+          }
+        },
+
+        init() {
+          if (this.manifest) return Promise.resolve(this.manifest);
+          if (this._manifestPromise) return this._manifestPromise;
+          this._manifestPromise = this._fetchJson(`${this.baseUrl}/manifest.json`, 4000).then(data => {
+            if (data && data.schemaVersion === 1 && data.lexicon && data.morph && data.timestamps) {
+              this.manifest = data;
+              return data;
+            }
+            return null;
+          });
+          return this._manifestPromise;
+        },
+
+        normalizeSurfaceKey(script, rawWord) {
+          const s = String(rawWord || '').trim();
+          if (!s) return '';
+          if (script === 'he') {
+            // Strip cantillation + niqqud WITHOUT Unicode NFC normalization (OSHB guidance)
+            return s
+              .replace(/[\u0591-\u05C7]/g, '')
+              .replace(/[/־׃\s.,;:!?()\[\]]/g, '')
+              .trim();
+          }
+          if (script === 'el') {
+            const clean = s.replace(/[.,;:··!?()\[\]«»"'’—-]/g, '').trim();
+            const nfd = clean.toLowerCase().normalize('NFD');
+            let hasRough = false;
+            let seenBase = 0;
+            for (let i = 0; i < nfd.length; i++) {
+              const code = nfd.charCodeAt(i);
+              if (code >= 0x0300 && code <= 0x036f) {
+                if (nfd[i] === '\u0314' && seenBase <= 2) {
+                  hasRough = true;
+                  break;
+                }
+              } else {
+                seenBase++;
+                if (seenBase > 2) break;
+              }
+            }
+            const stripped = nfd
+              .replace(/[\u0300-\u036f]/g, '')
+              .replace(/ς/g, 'σ')
+              .replace(/[^α-ω]/g, '');
+            if (!stripped) return '';
+            return hasRough ? `h:${stripped}` : stripped;
+          }
+          if (script === 'ar') {
+            return Sanctuary.Utils.stripTashkeel
+              ? Sanctuary.Utils.stripTashkeel(s).replace(/[^\u0621-\u064A]/g, '')
+              : s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\s]/g, '');
+          }
+          return '';
+        },
+
+        letterKeyFor(script, rawWord) {
+          const norm = this.normalizeSurfaceKey(script, rawWord);
+          if (!norm) return '';
+          if (script === 'el') {
+            const bare = norm.startsWith('h:') ? norm.slice(2) : norm;
+            return bare.charAt(0) || '';
+          }
+          if (script === 'he') {
+            const first = norm.replace(/[^\u05D0-\u05EA]/g, '').charAt(0);
+            const finals = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+            return finals[first] || first || '';
+          }
+          return norm.charAt(0) || '';
+        },
+
+        hasLexiconIndex(script) {
+          return Boolean(
+            this.manifest &&
+            this.manifest.lexiconIndex &&
+            this.manifest.lexiconIndex[script] === true
+          );
+        },
+
+        hasLexiconChunk(script, letter) {
+          return Boolean(
+            this.manifest &&
+            this.manifest.lexicon &&
+            Array.isArray(this.manifest.lexicon[script]) &&
+            this.manifest.lexicon[script].includes(letter)
+          );
+        },
+
+        hasChapterMorph(script, chapterKey) {
+          return Boolean(
+            this.manifest &&
+            this.manifest.morph &&
+            Array.isArray(this.manifest.morph[script]) &&
+            this.manifest.morph[script].includes(chapterKey)
+          );
+        },
+
+        hasAudioTimestamps(script, reciterId, chapterKey) {
+          return Boolean(
+            this.manifest &&
+            this.manifest.timestamps &&
+            this.manifest.timestamps[script] &&
+            Array.isArray(this.manifest.timestamps[script][reciterId]) &&
+            this.manifest.timestamps[script][reciterId].includes(String(chapterKey))
+          );
+        },
+
+        async loadLexiconIndex(script) {
+          await this.init();
+          if (!this.hasLexiconIndex(script)) return null;
+          if (this._indexCache.has(script)) return this._indexCache.get(script);
+          if (this._inflight.has(`idx:${script}`)) return this._inflight.get(`idx:${script}`);
+
+          const url = `${this.baseUrl}/lexicon/${encodeURIComponent(script)}/index.json`;
+          const p = this._fetchJson(url).then(idx => {
+            this._inflight.delete(`idx:${script}`);
+            if (idx && idx.schemaVersion === 1 && idx.kind === 'lexicon-index' && idx.forms) {
+              this._indexCache.set(script, idx);
+              return idx;
+            }
+            return null;
+          });
+          this._inflight.set(`idx:${script}`, p);
+          return p;
+        },
+
+        resolveSurfaceMeta(script, rawWord) {
+          const idx = this._indexCache.get(script);
+          if (!idx || !idx.forms) return null;
+          const surface = this.normalizeSurfaceKey(script, rawWord);
+          if (!surface) return null;
+          if (idx.forms[surface]) return idx.forms[surface];
+          if (script === 'el') {
+            if (surface.startsWith('h:') && idx.forms[surface.slice(2)]) {
+              return idx.forms[surface.slice(2)];
+            }
+            if (!surface.startsWith('h:') && idx.forms['h:' + surface]) {
+              return idx.forms['h:' + surface];
+            }
+          }
+          if (script === 'he' && surface.length > 3 && /^[והבכלמש]/.test(surface)) {
+            const stripped = surface.slice(1);
+            if (idx.forms[stripped]) return idx.forms[stripped];
+          }
+          return null;
+        },
+
+        async loadLexiconChunk(script, letter) {
+          if (!letter) return null;
+          await this.init();
+          if (!this.hasLexiconChunk(script, letter)) return null;
+          const cacheKey = `${script}:${letter}`;
+          if (this._lexiconCache.has(cacheKey)) return this._lexiconCache.get(cacheKey);
+          if (this._inflight.has(`lex:${cacheKey}`)) return this._inflight.get(`lex:${cacheKey}`);
+
+          const url = `${this.baseUrl}/lexicon/${encodeURIComponent(script)}/${encodeURIComponent(letter)}.json`;
+          const p = this._fetchJson(url).then(chunk => {
+            this._inflight.delete(`lex:${cacheKey}`);
+            if (chunk && chunk.schemaVersion === 1 && chunk.kind === 'lexicon' && chunk.entries) {
+              this._lexiconCache.set(cacheKey, chunk);
+              Object.values(chunk.entries).forEach(entry => {
+                if (!entry || !entry.id || !Array.isArray(entry.provenance) || !entry.provenance.length) return;
+                this._entryById.set(entry.id, entry);
+                if (entry.key) this._entryByKey.set(`${script}:${entry.key}`, entry);
+              });
+              return chunk;
+            }
+            return null;
+          });
+          this._inflight.set(`lex:${cacheKey}`, p);
+          return p;
+        },
+
+        async loadChapterMorph(script, chapterKey) {
+          if (!chapterKey) return null;
+          await this.init();
+          if (!this.hasChapterMorph(script, chapterKey)) return null;
+          const cacheKey = `${script}:${chapterKey}`;
+          if (this._morphCache.has(cacheKey)) return this._morphCache.get(cacheKey);
+          if (this._inflight.has(`morph:${cacheKey}`)) return this._inflight.get(`morph:${cacheKey}`);
+
+          const url = `${this.baseUrl}/morph/${encodeURIComponent(script)}/${encodeURIComponent(chapterKey)}.json`;
+          const p = this._fetchJson(url).then(chunk => {
+            this._inflight.delete(`morph:${cacheKey}`);
+            if (chunk && chunk.schemaVersion === 1 && chunk.kind === 'morph' && chunk.verses) {
+              this._morphCache.set(cacheKey, chunk);
+              return chunk;
+            }
+            return null;
+          });
+          this._inflight.set(`morph:${cacheKey}`, p);
+          return p;
+        },
+
+        async loadAudioTimestamps(script, reciterId, chapterKey) {
+          if (!reciterId || !chapterKey) return null;
+          await this.init();
+          if (!this.hasAudioTimestamps(script, reciterId, chapterKey)) return null;
+          const cacheKey = `${script}:${reciterId}:${chapterKey}`;
+          if (this._timestampCache.has(cacheKey)) return this._timestampCache.get(cacheKey);
+          if (this._inflight.has(`ts:${cacheKey}`)) return this._inflight.get(`ts:${cacheKey}`);
+
+          const url = `${this.baseUrl}/timestamps/${encodeURIComponent(script)}/${encodeURIComponent(reciterId)}/${encodeURIComponent(String(chapterKey))}.json`;
+          const p = this._fetchJson(url).then(chunk => {
+            this._inflight.delete(`ts:${cacheKey}`);
+            if (chunk && chunk.schemaVersion === 1 && chunk.kind === 'timestamps' && chunk.verses) {
+              this._timestampCache.set(cacheKey, chunk);
+              return chunk;
+            }
+            return null;
+          });
+          this._inflight.set(`ts:${cacheKey}`, p);
+          return p;
+        },
+
+        getCachedAudioTimestamps(script, reciterId, chapterKey) {
+          if (!script || !reciterId || !chapterKey) return null;
+          return this._timestampCache.get(`${script}:${reciterId}:${chapterKey}`) || null;
+        },
+
+        _hadithCache: null,
+        _hadithFailed: false,
+        async loadHadithCollections(opts) {
+          const force = Boolean(opts && opts.forceRetry);
+          if (this._hadithCache && !force) return this._hadithCache;
+          if (this._inflight.has('hadith:collections')) return this._inflight.get('hadith:collections');
+          this._hadithFailed = false;
+          await this.init();
+          if (this.manifest && Array.isArray(this.manifest.hadith) && !this.manifest.hadith.includes('collections')) {
+            return null;
+          }
+          const url = `${this.baseUrl}/hadith/collections.json`;
+          const p = this._fetchJson(url, 6000).then(chunk => {
+            this._inflight.delete('hadith:collections');
+            if (chunk && chunk.schemaVersion === 1 && chunk.kind === 'hadith-collections' && chunk.collections) {
+              this._hadithCache = chunk;
+              this._hadithFailed = false;
+              return chunk;
+            }
+            this._hadithFailed = true;
+            return null;
+          });
+          this._inflight.set('hadith:collections', p);
+          return p;
+        },
+
+        getCachedLexiconEntry(script, lookupKey, lexiconId, rawWord) {
+          if (lexiconId && this._entryById.has(lexiconId)) {
+            return this._entryById.get(lexiconId);
+          }
+          if (rawWord) {
+            const surfMeta = this.resolveSurfaceMeta(script, rawWord);
+            if (surfMeta && this._entryById.has(surfMeta[0])) {
+              return this._entryById.get(surfMeta[0]);
+            }
+          }
+          const normKey = rawWord ? this.normalizeSurfaceKey(script, rawWord) : '';
+          if (normKey && this._entryByKey.has(`${script}:${normKey}`)) {
+            return this._entryByKey.get(`${script}:${normKey}`);
+          }
+          if (lookupKey && this._entryByKey.has(`${script}:${lookupKey}`)) {
+            return this._entryByKey.get(`${script}:${lookupKey}`);
+          }
+          if (lookupKey && lookupKey.startsWith('h:') && this._entryByKey.has(`${script}:${lookupKey.slice(2)}`)) {
+            return this._entryByKey.get(`${script}:${lookupKey.slice(2)}`);
+          }
+          return null;
+        },
+
+        async ensureLexiconForWord(script, rawWord) {
+          if (!rawWord) return false;
+          await this.init();
+          let targetLetter = '';
+          if (this.hasLexiconIndex(script)) {
+            await this.loadLexiconIndex(script);
+            const surfMeta = this.resolveSurfaceMeta(script, rawWord);
+            if (surfMeta) {
+              targetLetter = surfMeta[1];
+            }
+          }
+          if (!targetLetter) {
+            targetLetter = this.letterKeyFor(script, rawWord);
+          }
+          if (!targetLetter || !this.hasLexiconChunk(script, targetLetter)) return false;
+          const cacheKey = `${script}:${targetLetter}`;
+          if (this._lexiconCache.has(cacheKey)) {
+            // Index may have just finished loading while chunk was already cached
+            return Boolean(this.getCachedLexiconEntry(script, '', null, rawWord));
+          }
+          const loaded = await this.loadLexiconChunk(script, targetLetter);
+          return Boolean(loaded);
+        }
       };
 
       // Guarded Arabic Triliteral Root Lexicon so MorphEngine & Live Dock never throw
@@ -4863,26 +5215,31 @@
       Sanctuary.DataRegistry = {
         cache: new Map(),
 
-        async loadQuranSurah(surahNum, editionId) {
+        async loadQuranSurah(surahNum, editionId, opts) {
           const key = `quran:${surahNum}:${editionId}`;
+          if (opts && opts.forceRetry) this.cache.delete(key);
           if (this.cache.has(key)) return this.cache.get(key);
 
-          // Immediate verified offline seed for Al-Fatiha when Pickthall is selected
+          // Immediate verified offline seed ONLY when Pickthall Surah 1 is requested (exact match)
           if (surahNum === 1 && editionId === 'en.pickthall' && Sanctuary.SEED_DATA.quran[1]) {
             this.cache.set(key, Sanctuary.SEED_DATA.quran[1]);
             return Sanctuary.SEED_DATA.quran[1];
           }
 
+          const surahMeta = Sanctuary.Config.surahList.find(s => s[0] === surahNum);
+          const surahName = surahMeta ? surahMeta[1] : `Surah ${surahNum}`;
+          const edLabel = (Sanctuary.Config.quranEditions.find(e => e.id === editionId) || {}).label || editionId;
+
           try {
             const url = `https://api.alquran.cloud/v1/surah/${surahNum}/editions/quran-uthmani,${editionId},en.transliteration`;
             const res = await Sanctuary.Utils.fetchWithTimeout(url, 8000);
-            if (!res.ok) throw new Error('Network error');
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const json = await res.json();
             if (!json.data || json.data.length < 2) throw new Error('Invalid response');
             const arAyahs = json.data[0].ayahs;
             const enAyahs = json.data[1].ayahs;
             const trAyahs = (json.data[2] && json.data[2].ayahs) || [];
-            const edLabel = (Sanctuary.Config.quranEditions.find(e => e.id === editionId) || {}).label || editionId;
+            if (!Array.isArray(arAyahs) || !arAyahs.length) throw new Error('Empty surah response');
             const payload = {
               sourceMeta: `Uthmani · ${edLabel}`,
               verses: arAyahs.map((a, idx) => ({
@@ -4938,26 +5295,22 @@
             this.cache.set(key, payload);
             return payload;
           } catch (err) {
-            if (Sanctuary.SEED_DATA.quran[surahNum]) {
-              const seedEntry = Sanctuary.SEED_DATA.quran[surahNum];
-              if (editionId !== 'en.pickthall') {
-                return Object.assign({}, seedEntry, {
-                  sourceMeta: `${seedEntry.sourceMeta} · Offline Seed Fallback`
-                });
-              }
-              return seedEntry;
-            }
+            // Never silently fall back to another surah or another translation edition
             return {
-              sourceMeta: 'Offline fallback (API unavailable)',
-              offlineNotice: 'We could not reach the Quran text service right now. Al-Fatiha (Surah 1) remains available offline.',
-              fallbackAction: { label: 'Open Al-Fatiha (Offline)', tab: 'quran', surah: 1 },
+              offlineError: true,
+              sourceMeta: `Uthmani · ${edLabel} (Live fetch unavailable)`,
+              offlineTitle: `Could not load Surah ${surahNum} (${surahName})`,
+              offlineNotice: `Al-Quran Cloud did not respond for Surah ${surahNum} (${surahName}, ${edLabel}). Check your connection and retry, or open the offline Al-Fatiha seed.`,
+              retryAction: { tab: 'quran', surah: surahNum, edition: editionId },
+              fallbackAction: { label: 'Open Al-Fatiha 1 (Pickthall Offline)', tab: 'quran', surah: 1, edition: 'en.pickthall' },
               verses: []
             };
           }
         },
 
-        async loadTorahChapter(bookName, chapterNum) {
+        async loadTorahChapter(bookName, chapterNum, opts) {
           const key = `torah:${bookName}:${chapterNum}`;
+          if (opts && opts.forceRetry) this.cache.delete(key);
           if (this.cache.has(key)) return this.cache.get(key);
           const seedKey = `${bookName}:${chapterNum}`;
           if (Sanctuary.SEED_DATA.torah[seedKey]) {
@@ -4986,7 +5339,7 @@
           }
           try {
             const res = await Sanctuary.Utils.fetchWithTimeout(`https://www.sefaria.org/api/texts/${encodeURIComponent(bookName)}.${chapterNum}?context=0`, 8000);
-            if (!res.ok) throw new Error('Sefaria unavailable');
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const json = await res.json();
             const heArr = Array.isArray(json.he) ? json.he : [];
             const enArr = Array.isArray(json.text) ? json.text : [];
@@ -5012,22 +5365,21 @@
             this.cache.set(key, payload);
             return payload;
           } catch (err) {
-            if (Sanctuary.SEED_DATA.torah[seedKey]) {
-              const s = Sanctuary.SEED_DATA.torah[seedKey];
-              this.cache.set(key, s);
-              return s;
-            }
             return {
-              sourceMeta: 'Offline fallback (API unavailable)',
-              offlineNotice: `We could not reach Sefaria for ${bookName} ${chapterNum} right now. Genesis 1:1–5 remains available offline.`,
+              offlineError: true,
+              sourceMeta: 'Sefaria (Live fetch unavailable)',
+              offlineTitle: `Could not load ${bookName} ${chapterNum}`,
+              offlineNotice: `Sefaria did not respond for ${bookName} ${chapterNum} right now. Check your connection and retry, or open the offline Genesis 1 seed.`,
+              retryAction: { tab: 'torah', book: bookName, chapter: chapterNum },
               fallbackAction: { label: 'Open Genesis 1 (Offline)', tab: 'torah', book: 'Genesis', chapter: 1 },
               verses: []
             };
           }
         },
 
-        async loadGospelChapter(bookName, chapterNum) {
+        async loadGospelChapter(bookName, chapterNum, opts) {
           const key = `gospels:${bookName}:${chapterNum}`;
+          if (opts && opts.forceRetry) this.cache.delete(key);
           if (this.cache.has(key)) return this.cache.get(key);
           const seedKey = `${bookName}:${chapterNum}`;
           if (Sanctuary.SEED_DATA.gospels[seedKey]) {
@@ -5092,14 +5444,12 @@
             this.cache.set(key, payload);
             return payload;
           } catch (err) {
-            if (Sanctuary.SEED_DATA.gospels[seedKey]) {
-              const s = Sanctuary.SEED_DATA.gospels[seedKey];
-              this.cache.set(key, s);
-              return s;
-            }
             return {
-              sourceMeta: 'Offline fallback (API unavailable)',
-              offlineNotice: `We could not reach Bolls.life for ${bookName} ${chapterNum} right now. John 1:1–5 remains available offline.`,
+              offlineError: true,
+              sourceMeta: 'Bolls.life (Live fetch unavailable)',
+              offlineTitle: `Could not load ${bookName} ${chapterNum}`,
+              offlineNotice: `Bolls.life did not respond for ${bookName} ${chapterNum} right now. Check your connection and retry, or open the offline John 1 seed.`,
+              retryAction: { tab: 'gospels', book: bookName, chapter: chapterNum },
               fallbackAction: { label: 'Open John 1 (Offline)', tab: 'gospels', book: 'John', chapter: 1 },
               verses: []
             };
@@ -5150,22 +5500,87 @@
           const arAssoc = scriptType === 'ar' ? Sanctuary.Utils.buildArabicLiteralAssoc(wordObj) : null;
           const greekInfo = scriptType === 'el' ? Sanctuary.Utils.analyzeGreekWord(wordObj.t) : null;
           const hebrewInfo = scriptType === 'he' ? Sanctuary.Utils.analyzeHebrewWord(wordObj.t) : null;
-          const effectiveRoot = arAssoc
-            ? arAssoc.rootKey
-            : ((wordObj.root && wordObj.root !== '—')
-                ? wordObj.root
-                : (greekInfo ? greekInfo.root : (hebrewInfo ? hebrewInfo.root : '—')));
-          const displayTranslit = wordObj.tr || (greekInfo ? greekInfo.tr : (hebrewInfo ? hebrewInfo.tr : ''));
-          const displayGloss = wordObj.g || (greekInfo ? greekInfo.g : (hebrewInfo ? hebrewInfo.g : ''));
-          const displayPos = wordObj.pos || (arAssoc ? arAssoc.pos : (greekInfo ? greekInfo.pos : (hebrewInfo ? hebrewInfo.pos : '—')));
-          const displayNote = arAssoc
-            ? `Literal: ${arAssoc.literal}`
-            : (wordObj.autoNote || (hebrewInfo ? hebrewInfo.etym : (greekInfo ? greekInfo.etym : '')));
-          return { arAssoc, greekInfo, hebrewInfo, effectiveRoot, displayTranslit, displayGloss, displayPos, displayNote };
+          const lookupKey = scriptType === 'ar'
+            ? (arAssoc ? arAssoc.rootKey : '')
+            : (scriptType === 'he'
+              ? (hebrewInfo ? hebrewInfo.root : '')
+              : (greekInfo ? greekInfo.lookupKey : ''));
+          const corpusEntry = Sanctuary.MorphStore
+            ? Sanctuary.MorphStore.getCachedLexiconEntry(scriptType, lookupKey, wordObj.lexiconId, wordObj.t)
+            : null;
+          const effectiveRoot = corpusEntry
+            ? (corpusEntry.lemma || corpusEntry.key)
+            : (arAssoc
+              ? arAssoc.rootKey
+              : ((wordObj.root && wordObj.root !== '—')
+                  ? wordObj.root
+                  : (greekInfo ? greekInfo.root : (hebrewInfo ? hebrewInfo.root : '—'))));
+          const displayTranslit = wordObj.tr || (corpusEntry ? corpusEntry.transliteration : '') || (greekInfo ? greekInfo.tr : (hebrewInfo ? hebrewInfo.tr : ''));
+          const displayGloss = wordObj.g || (corpusEntry ? corpusEntry.core : '') || (greekInfo ? greekInfo.g : (hebrewInfo ? hebrewInfo.g : ''));
+          const displayPos = wordObj.pos || (corpusEntry ? corpusEntry.pos : '') || (arAssoc ? arAssoc.pos : (greekInfo ? greekInfo.pos : (hebrewInfo ? hebrewInfo.pos : '—')));
+          const displayNote = corpusEntry
+            ? `Literal: ${corpusEntry.literal}`
+            : (arAssoc
+              ? `Literal: ${arAssoc.literal}`
+              : (wordObj.autoNote || (hebrewInfo ? hebrewInfo.etym : (greekInfo ? greekInfo.etym : ''))));
+          return { arAssoc, greekInfo, hebrewInfo, corpusEntry, effectiveRoot, displayTranslit, displayGloss, displayPos, displayNote };
+        },
+
+        buildCorpusCardHtml(entry, scriptType) {
+          const esc = Sanctuary.Utils.escapeHtml;
+          const dir = scriptType === 'el' ? 'ltr' : 'rtl';
+          const fontCls = scriptType === 'ar' ? 'font-ar text-lg' : (scriptType === 'he' ? 'font-he text-lg' : 'font-el text-base');
+          const scriptBadge = scriptType === 'he'
+            ? 'Verified Hebrew Lexicon'
+            : (scriptType === 'el' ? 'Verified Greek Lexicon' : 'Verified Lexicon');
+          const freqText = (entry.rank && entry.occurrences)
+            ? `${scriptType === 'he' ? 'Tanakh' : (scriptType === 'el' ? 'NT TR' : 'Corpus')} #${entry.rank} · ${entry.occurrences.toLocaleString()}×`
+            : '';
+          const assocHtml = (entry.assoc && entry.assoc.length) ? `
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              ${entry.assoc.map(tag =>
+                `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--ink-primary)]">${esc(tag)}</span>`
+              ).join('')}
+            </div>
+          ` : '';
+          const provHtml = (entry.provenance && entry.provenance.length) ? `
+            <div class="pt-1.5 border-t border-[var(--border-hairline)]/60 text-[10px] text-[var(--ink-secondary)] leading-relaxed">
+              <strong class="text-[var(--ink-primary)]">Sources &amp; Attribution:</strong>
+              ${entry.provenance.map(p => `${esc(p.entryRef)} (${esc(p.license)})`).join(' · ')}
+            </div>
+          ` : '';
+          return `
+            <div class="panel-card p-3.5 text-sm space-y-2.5 border-s-4 border-s-[var(--accent-crimson)]">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] uppercase tracking-wider font-semibold bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30">${esc(scriptBadge)}</span>
+                  ${freqText ? `<span class="text-[10px] font-medium text-[var(--ink-secondary)]">${esc(freqText)}</span>` : ''}
+                </div>
+                <span class="${fontCls} font-bold text-[var(--ink-primary)]" dir="${dir}">${esc(entry.lemma || entry.key)}</span>
+              </div>
+              <div class="space-y-1">
+                <div class="text-[10px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">Lexical Definition</div>
+                <p class="font-serif-body text-sm leading-relaxed text-[var(--ink-primary)]">${esc(entry.literal)}</p>
+              </div>
+              ${assocHtml}
+              <div class="grid grid-cols-1 gap-1.5 text-xs text-[var(--ink-secondary)] pt-1.5 border-t border-[var(--border-hairline)]/60">
+                <div><strong class="text-[var(--ink-primary)]">Core Gloss:</strong> ${esc(entry.core)}</div>
+                <div><strong class="text-[var(--ink-primary)]">Part of Speech:</strong> ${esc(entry.pos)}</div>
+                ${entry.field ? `<div><strong class="text-[var(--ink-primary)]">Semantic Field:</strong> ${esc(entry.field)}</div>` : ''}
+                ${entry.pattern ? `<div><strong class="text-[var(--ink-primary)]">Stems / Form:</strong> ${esc(entry.pattern)}</div>` : ''}
+                ${(entry.related && entry.related.length) ? `<div><strong class="text-[var(--ink-primary)]">Related / Etymological Links:</strong> <span class="${fontCls} text-sm text-[var(--ink-primary)]" dir="${dir}">${esc(entry.related.join(' · '))}</span></div>` : ''}
+              </div>
+              ${entry.note ? `<div class="pt-2 border-t border-[var(--border-hairline)]/70 text-xs italic text-[var(--ink-secondary)] leading-relaxed">${esc(entry.note)}</div>` : ''}
+              ${provHtml}
+            </div>
+          `;
         },
 
         buildRootDetailsHtml(wordObj, meta) {
-          const { arAssoc, greekInfo, hebrewInfo } = meta;
+          const { arAssoc, greekInfo, hebrewInfo, corpusEntry } = meta;
+          if (corpusEntry) {
+            return this.buildCorpusCardHtml(corpusEntry, corpusEntry.script || this.currentScript);
+          }
           if (arAssoc) {
             const arBorderCls = arAssoc.sourceType === 'lexicon'
               ? 'border-s-[var(--accent-crimson)]'
@@ -5266,6 +5681,15 @@
           this.currentScript = scriptType;
           this.currentLetterIdx = typeof activeLetterIdx === 'number' ? activeLetterIdx : 0;
           this.currentMeta = this.computeWordMeta(wordObj, scriptType);
+
+          if (Sanctuary.MorphStore) {
+            Sanctuary.MorphStore.ensureLexiconForWord(scriptType, wordObj.t).then(loaded => {
+              if (loaded && this.currentWord === wordObj && this.currentScript === scriptType) {
+                this.currentMeta = this.computeWordMeta(wordObj, scriptType);
+                this.renderCurrent();
+              }
+            }).catch(() => {});
+          }
 
           if (opts && opts.fromClick) {
             const st = Sanctuary.AppState.morphState;
@@ -5734,7 +6158,57 @@
             Sanctuary.AudioEngine.updateScrubberForWord(vidx, widx);
           }
         },
-        startAudioSyncLoop(vidx, script) {
+        getActiveVerseTimestamps(vidx) {
+          if (Sanctuary.AppState.activeTab !== 'quran' || !Sanctuary.MorphStore) return null;
+          const reciterId = Sanctuary.AppState.audio.reciter || 'ar.alafasy';
+          const surahNum = Sanctuary.AppState.quran.surah;
+          const chunk = Sanctuary.MorphStore.getCachedAudioTimestamps('ar', reciterId, surahNum);
+          if (!chunk || !chunk.verses) return null;
+          const verses = Sanctuary.AudioEngine.getCurrentVerses();
+          const idx = typeof vidx === 'number' ? vidx : (Sanctuary.AppState.activeVerseIdx || 0);
+          const v = Array.isArray(verses) ? verses[idx] : null;
+          const ayahNum = (v && v.num) ? String(v.num) : String(idx + 1);
+          const segs = chunk.verses[ayahNum];
+          return Array.isArray(segs) && segs.length ? segs : null;
+        },
+
+        resolveTimedWord(segments, ms, wordCount) {
+          if (!Array.isArray(segments) || !segments.length || !wordCount) return null;
+          let active = null;
+          for (let i = 0; i < segments.length; i++) {
+            const seg = segments[i];
+            if (ms >= seg[2] && ms <= seg[3]) {
+              active = seg;
+              break;
+            }
+            if (ms >= seg[2]) {
+              active = seg;
+            } else {
+              if (!active) active = seg;
+              break;
+            }
+          }
+          if (!active) active = segments[0];
+          const widx = Math.min(wordCount - 1, Math.max(0, active[0]));
+          const spanMs = Math.max(1, active[3] - active[2]);
+          const localProgress = Math.max(0, Math.min(0.999, (ms - active[2]) / spanMs));
+          return { widx, localProgress, segment: active };
+        },
+
+        updateSyncBadge() {
+          const badge = document.getElementById('audioSyncBadge');
+          if (!badge) return;
+          const segs = this.getActiveVerseTimestamps(Sanctuary.AppState.activeVerseIdx || 0);
+          const isWordSynced = Boolean(segs && segs.length);
+          badge.textContent = isWordSynced ? 'Word-synced' : 'Estimated sync';
+          badge.classList.toggle('is-word-synced', isWordSynced);
+          badge.setAttribute('data-sync-mode', isWordSynced ? 'word-synced' : 'estimated');
+          badge.title = isWordSynced
+            ? 'Per-word timestamps loaded from cpfair/quran-align (CC BY 4.0). Underlying reciter MP3 stream rights remain to-verify before public launch.'
+            : 'Word highlight timing is estimated from grapheme length or speech progress when per-word timestamps are unavailable for this reciter or tradition.';
+        },
+
+        startAudioSyncLoop(vidx, script, segments) {
           this.stopAudioSyncLoop();
           this.lastWordIdx = -1;
           this.lastLetterIdx = -1;
@@ -5743,8 +6217,10 @@
           if (!v || !v.words || !v.words.length) return;
           const audioEl = Sanctuary.AudioEngine.audioEl;
           const locale = script === 'ar' ? 'ar' : (script === 'he' ? 'he' : 'el');
+          const activeSegs = Array.isArray(segments) && segments.length ? segments : this.getActiveVerseTimestamps(vidx);
+          this.updateSyncBadge();
 
-          // Pre-compute weighted grapheme ranges per word (estimated sync until Track 2 timestamps land)
+          // Pre-compute grapheme counts per word (used for letter-tile progress and estimated fallback)
           let totalChars = 0;
           const ranges = v.words.map(w => {
             const gs = Sanctuary.Utils.segmentGraphemes(w.t, locale);
@@ -5766,11 +6242,20 @@
                   Sanctuary.AudioEngine.formatTime(dur)
                 );
               }
-              const targetPos = progress * totalChars;
-              let widx = ranges.findIndex(r => targetPos >= r.start && targetPos < r.end);
-              if (widx < 0) widx = ranges.length - 1;
-              const r = ranges[widx];
-              const localProgress = (targetPos - r.start) / Math.max(1, r.end - r.start);
+              let widx = 0;
+              let localProgress = 0;
+              if (activeSegs && activeSegs.length) {
+                const resolved = this.resolveTimedWord(activeSegs, cur * 1000, v.words.length);
+                widx = resolved ? resolved.widx : 0;
+                localProgress = resolved ? resolved.localProgress : 0;
+              } else {
+                const targetPos = progress * totalChars;
+                widx = ranges.findIndex(r => targetPos >= r.start && targetPos < r.end);
+                if (widx < 0) widx = ranges.length - 1;
+                const r = ranges[widx];
+                localProgress = (targetPos - r.start) / Math.max(1, r.end - r.start);
+              }
+              const r = ranges[widx] || { count: 1 };
               const lidx = Math.min(r.count - 1, Math.max(0, Math.floor(localProgress * r.count)));
 
               if (widx !== this.lastWordIdx) {
@@ -5867,7 +6352,14 @@
             try { this.audioEl.currentTime = targetTime; } catch (e) {}
             this.setScrubberVisual(clamped, this.formatTime(targetTime), this.formatTime(dur));
             if (words.length) {
-              const widx = Math.min(words.length - 1, Math.floor(clamped * words.length));
+              const segs = Sanctuary.SyncEngine.getActiveVerseTimestamps(vidx);
+              let widx;
+              if (segs && segs.length) {
+                const resolved = Sanctuary.SyncEngine.resolveTimedWord(segs, targetTime * 1000, words.length);
+                widx = resolved ? resolved.widx : 0;
+              } else {
+                widx = Math.min(words.length - 1, Math.floor(clamped * words.length));
+              }
               Sanctuary.SyncEngine.lastWordIdx = widx;
               Sanctuary.SyncEngine.highlightWord(vidx, widx, { fromAudioLoop: true });
             }
@@ -5927,9 +6419,12 @@
           this.updateBarUI();
           const dur = this.audioEl && this.audioEl.duration;
           if (Sanctuary.AppState.audio.playing && dur && isFinite(dur) && dur > 0 && words.length > 0) {
-            const frac = nextW / words.length;
-            try { this.audioEl.currentTime = frac * dur; } catch (e) {}
-            this.setScrubberVisual(frac, this.formatTime(frac * dur), this.formatTime(dur));
+            const segs = Sanctuary.SyncEngine.getActiveVerseTimestamps(vidx);
+            const matchedSeg = segs && segs.find(s => nextW >= s[0] && nextW < s[1]);
+            const targetSec = matchedSeg ? Math.min(dur, matchedSeg[2] / 1000) : (nextW / words.length) * dur;
+            const frac = dur > 0 ? targetSec / dur : 0;
+            try { this.audioEl.currentTime = targetSec; } catch (e) {}
+            this.setScrubberVisual(frac, this.formatTime(targetSec), this.formatTime(dur));
           }
         },
 
@@ -6010,6 +6505,7 @@
             this.updateScrubberForWord(Sanctuary.AppState.activeVerseIdx || 0, Sanctuary.SyncEngine.activeWordIdx || 0);
           }
           this.updateHifzLoopBadge();
+          Sanctuary.SyncEngine.updateSyncBadge();
         },
 
         updateHifzLoopBadge() {
@@ -6384,13 +6880,24 @@
 
             if (mode === 'original' || mode === 'bilingual') {
               if (tab === 'quran' && v.globalNum) {
+                const reciterId = Sanctuary.AppState.audio.reciter || 'ar.alafasy';
+                const surahNum = Sanctuary.AppState.quran.surah;
+                let verseSegs = null;
+                if (Sanctuary.MorphStore) {
+                  const tsChunk = await Sanctuary.MorphStore.loadAudioTimestamps('ar', reciterId, surahNum);
+                  if (isStale()) break;
+                  if (tsChunk && tsChunk.verses) {
+                    const segs = tsChunk.verses[String(v.num || (idx + 1))];
+                    if (Array.isArray(segs) && segs.length) verseSegs = segs;
+                  }
+                }
                 // Preload the next ayah in the background while the current ayah plays
                 this.preloadNextAyah(idx);
-                Sanctuary.SyncEngine.startAudioSyncLoop(idx, 'ar');
+                Sanctuary.SyncEngine.startAudioSyncLoop(idx, 'ar', verseSegs);
                 const ok = await this.playReciterAyah(
-                  Sanctuary.AppState.audio.reciter,
+                  reciterId,
                   v.globalNum,
-                  Sanctuary.AppState.quran.surah,
+                  surahNum,
                   v.num,
                   sessionId
                 );
@@ -6472,23 +6979,60 @@
          9. Views
       --------------------------------------------------------- */
       Sanctuary.Views = {
-        renderOfflineNotice(message, action) {
+        _renderSeq: { quran: 0, torah: 0, gospels: 0 },
+
+        renderOfflineNotice(message, fallbackAction, retryAction, title) {
           return `
-            <div class="surface-card p-6 text-center space-y-3">
-              <p class="text-sm text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(message)}</p>
-              ${action ? `<button type="button" class="btn-crimson px-4 py-2 text-xs font-semibold offline-fallback-btn">${Sanctuary.Utils.escapeHtml(action.label)}</button>` : ''}
+            <div class="surface-card p-6 text-center space-y-3 border-s-4 border-s-[var(--accent-crimson)]" role="alert">
+              <div class="font-display text-lg font-bold text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(title || 'Unable to load passage')}</div>
+              <p class="text-sm text-[var(--ink-secondary)] max-w-md mx-auto leading-relaxed">${Sanctuary.Utils.escapeHtml(message)}</p>
+              <div class="flex items-center justify-center gap-2 flex-wrap pt-1">
+                ${retryAction ? `<button type="button" class="btn-crimson px-4 py-2 text-xs font-semibold offline-retry-btn">Retry</button>` : ''}
+                ${fallbackAction ? `<button type="button" class="btn-outline px-4 py-2 text-xs font-semibold offline-fallback-btn">${Sanctuary.Utils.escapeHtml(fallbackAction.label)}</button>` : ''}
+              </div>
             </div>
           `;
         },
-        bindOfflineFallback(container, action) {
-          if (!container || !action) return;
+        bindOfflineFallback(container, fallbackAction, retryAction) {
+          if (!container) return;
+          const retryBtn = container.querySelector('.offline-retry-btn');
+          if (retryBtn && retryAction) {
+            retryBtn.addEventListener('click', () => {
+              retryBtn.disabled = true;
+              retryBtn.textContent = 'Retrying…';
+              if (retryAction.tab === 'quran') {
+                Sanctuary.AppState.quran.surah = retryAction.surah;
+                Sanctuary.AppState.quran.edition = retryAction.edition;
+                Sanctuary.Views.renderQuran({ forceRetry: true });
+              } else if (retryAction.tab === 'torah') {
+                Sanctuary.AppState.torah.book = retryAction.book;
+                Sanctuary.AppState.torah.chapter = retryAction.chapter;
+                Sanctuary.Views.renderTorah({ forceRetry: true });
+              } else if (retryAction.tab === 'gospels') {
+                Sanctuary.AppState.gospels.book = retryAction.book;
+                Sanctuary.AppState.gospels.chapter = retryAction.chapter;
+                Sanctuary.Views.renderGospels({ forceRetry: true });
+              }
+            });
+          }
           const btn = container.querySelector('.offline-fallback-btn');
-          if (!btn) return;
-          btn.addEventListener('click', () => {
-            if (action.tab === 'quran') { Sanctuary.AppState.quran.surah = action.surah; Sanctuary.AppState.quran.edition = 'en.pickthall'; Sanctuary.Views.renderQuran(); }
-            else if (action.tab === 'torah') { Sanctuary.AppState.torah.book = action.book; Sanctuary.AppState.torah.chapter = action.chapter; Sanctuary.Views.renderTorah(); }
-            else if (action.tab === 'gospels') { Sanctuary.AppState.gospels.book = action.book; Sanctuary.AppState.gospels.chapter = action.chapter; Sanctuary.Views.renderGospels(); }
-          });
+          if (btn && fallbackAction) {
+            btn.addEventListener('click', () => {
+              if (fallbackAction.tab === 'quran') {
+                Sanctuary.AppState.quran.surah = fallbackAction.surah;
+                Sanctuary.AppState.quran.edition = fallbackAction.edition || 'en.pickthall';
+                Sanctuary.Views.renderQuran();
+              } else if (fallbackAction.tab === 'torah') {
+                Sanctuary.AppState.torah.book = fallbackAction.book;
+                Sanctuary.AppState.torah.chapter = fallbackAction.chapter;
+                Sanctuary.Views.renderTorah();
+              } else if (fallbackAction.tab === 'gospels') {
+                Sanctuary.AppState.gospels.book = fallbackAction.book;
+                Sanctuary.AppState.gospels.chapter = fallbackAction.chapter;
+                Sanctuary.Views.renderGospels();
+              }
+            });
+          }
         },
         renderVerseCard(v, idx, scriptType, displayMode) {
           const dir = scriptType === 'el' ? 'ltr' : 'rtl';
@@ -6559,16 +7103,14 @@
           `;
         },
 
-        async renderQuran() {
+        async renderQuran(opts) {
+          const seq = ++this._renderSeq.quran;
           const vp = document.getElementById('mainViewport');
           Sanctuary.UI.syncStudyToolbar();
           const st = Sanctuary.AppState.quran;
           const isHifz = st.subMode === 'memorize';
           const curSurah = Sanctuary.Config.surahList.find(x => x[0] === st.surah) || Sanctuary.Config.surahList[0];
           const maxAyahs = curSurah ? curSurah[3] : 7;
-          const surahOpts = Sanctuary.Config.surahList.map(s =>
-            `<option value="${s[0]}" ${s[0] === st.surah ? 'selected' : ''}>${s[0]}. ${s[1]} (${s[2]}) · ${s[3]}v</option>`
-          ).join('');
           const edOpts = Sanctuary.Config.quranEditions.map(e =>
             `<option value="${e.id}" ${e.id === st.edition ? 'selected' : ''}>${e.label}</option>`
           ).join('');
@@ -6581,31 +7123,25 @@
           st.hifzRangeFrom = rangeFrom;
           st.hifzRangeTo = rangeTo;
 
+          // Slimmed in-panel controls (Fortification Pass): Surah selector, Display Mode, and Search
+          // live in the sticky #studyToolbar; in-panel keeps unique Qur'an controls (Explorer/Memorize,
+          // Translation selector, Juz jump, and Hafiz Recall controls).
           vp.innerHTML = `
             <div class="surface-card p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 class="font-display text-2xl sm:text-3xl font-bold leading-none">${isHifz ? 'Hafiz Memorization Studio' : 'Al-Qur\'an Al-Karim'}</h2>
-                  <p id="quranSourceMetaLabel" class="edition-folio-line mt-1">${isHifz ? 'Active recall · First-letter hints · Range loop · Streak &amp; mastery' : `Uthmani · ${Sanctuary.Utils.escapeHtml((Sanctuary.Config.quranEditions.find(e => e.id === st.edition) || {}).label || st.edition)} · Live Morphology &amp; Audio Sync`}</p>
+                  <p id="quranSourceMetaLabel" class="edition-folio-line mt-1">${isHifz ? `${Sanctuary.Utils.escapeHtml(`${curSurah[0]}. ${curSurah[1]}`)} · Active recall · Range loop · Streak &amp; mastery` : `${Sanctuary.Utils.escapeHtml(`${curSurah[0]}. ${curSurah[1]} (${curSurah[2]})`)} · Uthmani · ${Sanctuary.Utils.escapeHtml((Sanctuary.Config.quranEditions.find(e => e.id === st.edition) || {}).label || st.edition)}`}</p>
                 </div>
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs">
-                    <button type="button" class="px-2.5 py-1.5 q-submode-btn ${!isHifz ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-submode="explore">Explorer</button>
-                    <button type="button" class="px-2.5 py-1.5 q-submode-btn ${isHifz ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-submode="memorize">Memorize</button>
-                  </div>
-                  <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs">
-                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'both' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="both">Both</button>
-                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'orig' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="orig">Arabic</button>
-                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'translit' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="translit">Translit</button>
-                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'en' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="en">English</button>
-                  </div>
+                <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs" role="group" aria-label="Qur'an study mode">
+                  <button type="button" class="px-2.5 py-1.5 q-submode-btn ${!isHifz ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-medium' : 'bg-[var(--bg-canvas)]'}" data-submode="explore">Explorer</button>
+                  <button type="button" class="px-2.5 py-1.5 q-submode-btn ${isHifz ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-medium' : 'bg-[var(--bg-canvas)]'}" data-submode="memorize">Memorize</button>
                 </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <select id="qSurahSelect" class="sm:col-span-6 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${surahOpts}</select>
-                <select id="qEditionSelect" class="sm:col-span-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${edOpts}</select>
-                <select id="qJuzSelect" class="sm:col-span-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-2 text-xs">
-                  <option value="">Juz...</option>${juzOpts}
+                <select id="qEditionSelect" class="sm:col-span-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs" aria-label="Select Qur'an translation">${edOpts}</select>
+                <select id="qJuzSelect" class="sm:col-span-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs" aria-label="Jump to Juz">
+                  <option value="">Jump to Juz…</option>${juzOpts}
                 </select>
               </div>
               ${isHifz ? `
@@ -6651,27 +7187,13 @@
                   </div>
                 </div>
               </div>` : ''}
-              <div class="flex items-center gap-2">
-                <input id="qSearchInput" type="search" value="${Sanctuary.Utils.escapeHtml(st.search)}" placeholder="Search Qur'an keywords (English, e.g. mercy, light, patience)..." class="flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs" />
-                <button type="button" id="qSearchBtn" class="btn-crimson px-3 py-1.5 text-xs font-medium">Search</button>
-              </div>
-              <div id="qSearchResults" class="hidden space-y-1.5 max-h-48 overflow-y-auto"></div>
             </div>
             <div id="quranVersesContainer" class="space-y-3">
-              <div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">Loading Surah...</div>
+              <div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">Loading Surah ${Sanctuary.Utils.escapeHtml(String(st.surah))} (${Sanctuary.Utils.escapeHtml(curSurah[1])})…</div>
             </div>
           `;
 
-          // Bind controls
-          document.getElementById('qSurahSelect').addEventListener('change', (e) => {
-            st.surah = Number(e.target.value);
-            const sInfo = Sanctuary.Config.surahList.find(x => x[0] === st.surah);
-            st.hifzRangeFrom = 1;
-            st.hifzRangeTo = Math.min(sInfo ? sInfo[3] : 7, 7);
-            Sanctuary.AppState.activeVerseIdx = 0;
-            Sanctuary.AudioEngine.stop();
-            this.renderQuran();
-          });
+          // Bind unique Qur'an panel controls
           document.getElementById('qEditionSelect').addEventListener('change', (e) => {
             st.edition = e.target.value;
             try { localStorage.setItem('sanctuary_quran_edition', st.edition); } catch (err) {}
@@ -6685,12 +7207,6 @@
               Sanctuary.AppState.activeVerseIdx = Math.max(0, target[1] - 1);
               this.renderQuran();
             }
-          });
-          vp.querySelectorAll('.q-mode-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              st.displayMode = btn.dataset.mode;
-              this.renderQuran();
-            });
           });
           vp.querySelectorAll('.q-submode-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -6782,23 +7298,21 @@
               Sanctuary.Utils.toast('All masked words re-hidden for recall practice.');
             });
           }
-          document.getElementById('qSearchBtn').addEventListener('click', () => this.runQuranSearch());
-          document.getElementById('qSearchInput').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') this.runQuranSearch();
-          });
 
           try {
-            const data = await Sanctuary.DataRegistry.loadQuranSurah(st.surah, st.edition);
+            const data = await Sanctuary.DataRegistry.loadQuranSurah(st.surah, st.edition, opts);
+            if (seq !== this._renderSeq.quran || Sanctuary.AppState.activeTab !== 'quran') return;
             st.data = data;
             const metaLbl = document.getElementById('quranSourceMetaLabel');
             if (metaLbl && !isHifz && data && data.sourceMeta) {
-              metaLbl.textContent = `${data.sourceMeta} · Live Morphology & Audio Sync`;
+              metaLbl.textContent = `${curSurah[0]}. ${curSurah[1]} (${curSurah[2]}) · ${data.sourceMeta}`;
             }
             const vBox = document.getElementById('quranVersesContainer');
             if (vBox) {
-              if (data.offlineNotice && (!data.verses || !data.verses.length)) {
-                vBox.innerHTML = this.renderOfflineNotice(data.offlineNotice, data.fallbackAction);
-                this.bindOfflineFallback(vBox, data.fallbackAction);
+              if (data.offlineError || (data.offlineNotice && (!data.verses || !data.verses.length))) {
+                const retryAct = data.retryAction || { tab: 'quran', surah: st.surah, edition: st.edition };
+                vBox.innerHTML = this.renderOfflineNotice(data.offlineNotice, data.fallbackAction, retryAct, data.offlineTitle);
+                this.bindOfflineFallback(vBox, data.fallbackAction, retryAct);
               } else {
                 const visibleEntries = data.verses
                   .map((v, i) => ({ v, i }))
@@ -6814,11 +7328,18 @@
               this.updateHifzProgressUI();
             }
           } catch (err) {
+            if (seq !== this._renderSeq.quran || Sanctuary.AppState.activeTab !== 'quran') return;
             const vBox = document.getElementById('quranVersesContainer');
             if (vBox) {
-              const fb = { label: 'Open Al-Fatiha (Offline)', tab: 'quran', surah: 1 };
-              vBox.innerHTML = this.renderOfflineNotice('Unable to display this Surah right now. Al-Fatiha (Surah 1) remains available offline.', fb);
-              this.bindOfflineFallback(vBox, fb);
+              const retryAct = { tab: 'quran', surah: st.surah, edition: st.edition };
+              const fb = { label: 'Open Al-Fatiha 1 (Pickthall Offline)', tab: 'quran', surah: 1, edition: 'en.pickthall' };
+              vBox.innerHTML = this.renderOfflineNotice(
+                `Unable to load Surah ${st.surah} (${curSurah[1]}) right now. Check your connection and retry, or open the offline Al-Fatiha seed.`,
+                fb,
+                retryAct,
+                `Could not load Surah ${st.surah} (${curSurah[1]})`
+              );
+              this.bindOfflineFallback(vBox, fb, retryAct);
             }
           }
           Sanctuary.AudioEngine.updateBarUI();
@@ -6844,207 +7365,101 @@
           bar.style.width = `${pct}%`;
         },
 
-        async runQuranSearch() {
-          const input = document.getElementById('qSearchInput');
-          const resBox = document.getElementById('qSearchResults');
-          const q = (input.value || '').trim();
-          Sanctuary.AppState.quran.search = q;
-          if (!q) { resBox.classList.add('hidden'); return; }
-          if (/^(?:surah\s+)?(?:al[- ]?hujur(?:at|aat)\s+)?49\s*:\s*13$/i.test(q)) {
-            resBox.classList.add('hidden');
-            Sanctuary.Modals.open('easterEgg4913Modal');
-            return;
-          }
-          resBox.classList.remove('hidden');
-          resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Searching Al-Quran Cloud...</div>`;
-          try {
-            const r = await Sanctuary.Utils.fetchWithTimeout(`https://api.alquran.cloud/v1/search/${encodeURIComponent(q)}/all/${Sanctuary.AppState.quran.edition}`, 8000);
-            if (!r.ok) throw new Error('Search unavailable');
-            const j = await r.json();
-            const matches = (j.data && j.data.matches) ? j.data.matches.slice(0, 12) : [];
-            if (!matches.length) {
-              resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">No matches found for “${Sanctuary.Utils.escapeHtml(q)}”.</div>`;
-              return;
-            }
-            resBox.innerHTML = matches.map(m => `
-              <button type="button" class="w-full text-start panel-card p-2 hover:border-[var(--accent-crimson)] qres-btn" data-surah="${Sanctuary.Utils.escapeHtml(String(m.surah.number))}" data-ayah="${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}" data-global="${Sanctuary.Utils.escapeHtml(String(m.number || ''))}">
-                <div class="text-[11px] font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(String(m.surah.englishName))} ${Sanctuary.Utils.escapeHtml(String(m.surah.number))}:${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}</div>
-                <div class="qres-translit italic text-[var(--ink-secondary)] mt-0.5 line-clamp-1 qres-translit-slot"></div>
-                <div class="text-xs text-[var(--ink-primary)] line-clamp-2">${Sanctuary.Utils.escapeHtml(m.text)}</div>
-              </button>
-            `).join('');
-            resBox.querySelectorAll('.qres-btn').forEach(btn => {
-              btn.addEventListener('click', () => {
-                Sanctuary.AppState.quran.surah = Number(btn.dataset.surah);
-                Sanctuary.AppState.activeVerseIdx = Math.max(0, Number(btn.dataset.ayah) - 1);
-                this.renderQuran();
-              });
-            });
-            // Best-effort inline transliteration fetch, serialized gently to avoid Al-Quran Cloud burst rate-limiting
-            const btns = Array.from(resBox.querySelectorAll('.qres-btn'));
-            (async () => {
-              for (const btn of btns) {
-                if (!document.body.contains(btn)) break;
-                const gNum = btn.dataset.global;
-                const slot = btn.querySelector('.qres-translit-slot');
-                if (!gNum || !slot) continue;
-                try {
-                  const trRes = await Sanctuary.Utils.fetchWithTimeout(`https://api.alquran.cloud/v1/ayah/${encodeURIComponent(gNum)}/en.transliteration`, 5000);
-                  if (!trRes.ok) break;
-                  const trJson = await trRes.json();
-                  const trText = trJson && trJson.data && trJson.data.text;
-                  if (trText) slot.textContent = trText;
-                } catch (e) { break; }
-                await new Promise(resolve => setTimeout(resolve, 150));
-              }
-            })();
-          } catch (err) {
-            resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Search could not reach Al-Quran Cloud right now. Offline verses remain readable below.</div>`;
-          }
-        },
-
-        async renderTorah() {
+        async renderTorah(opts) {
+          const seq = ++this._renderSeq.torah;
           const vp = document.getElementById('mainViewport');
           Sanctuary.UI.syncStudyToolbar();
           const st = Sanctuary.AppState.torah;
           const bookInfo = Sanctuary.Config.torahBooks.find(b => b.id === st.book) || Sanctuary.Config.torahBooks[0];
-          const secOrder = ['Torah', "Nevi'im", 'Ketuvim'];
-          const secLabels = {
-            'Torah': 'Torah (Five Books of Moses)',
-            "Nevi'im": "Nevi'im (Prophets)",
-            'Ketuvim': 'Ketuvim (Writings)'
-          };
-          const bookOpts = secOrder.map(sec => {
-            const grp = Sanctuary.Config.torahBooks.filter(b => b.section === sec);
-            return `<optgroup label="${secLabels[sec]}">` +
-              grp.map(b => `<option value="${b.id}" ${b.id === st.book ? 'selected' : ''}>${b.label}</option>`).join('') +
-              `</optgroup>`;
-          }).join('');
-          const chOpts = Array.from({ length: bookInfo.chapters }, (_, i) =>
-            `<option value="${i + 1}" ${i + 1 === st.chapter ? 'selected' : ''}>Chapter ${i + 1}</option>`
-          ).join('');
 
+          // Slimmed in-panel header: Book/Chapter selectors, Display Mode, and Search live in #studyToolbar.
           vp.innerHTML = `
-            <div class="surface-card p-4 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 class="font-display text-2xl sm:text-3xl font-bold leading-none">Hebrew Tanakh (Torah, Prophets &amp; Writings)</h2>
-                  <p class="edition-folio-line mt-1">All 39 Books · Masoretic Text · JPS 1917 &amp; Sefaria</p>
-                </div>
-                <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs">
-                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'both' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="both">Both</button>
-                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'orig' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="orig">Hebrew</button>
-                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'translit' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="translit">Translit</button>
-                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'en' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="en">English</button>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <select id="tBookSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${bookOpts}</select>
-                <select id="tChSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${chOpts}</select>
-              </div>
+            <div class="surface-card p-4">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold leading-none">Hebrew Tanakh · ${Sanctuary.Utils.escapeHtml(bookInfo.id)} ${Sanctuary.Utils.escapeHtml(String(st.chapter))}</h2>
+              <p class="edition-folio-line mt-1">${Sanctuary.Utils.escapeHtml(bookInfo.label)} · Masoretic Text (WLC) · JPS 1917 &amp; Sefaria</p>
             </div>
             <div id="torahVersesContainer" class="space-y-3">
-              <div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">Loading chapter...</div>
+              <div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">Loading ${Sanctuary.Utils.escapeHtml(bookInfo.id)} ${Sanctuary.Utils.escapeHtml(String(st.chapter))}…</div>
             </div>
           `;
 
-          document.getElementById('tBookSelect').addEventListener('change', (e) => {
-            st.book = e.target.value; st.chapter = 1; Sanctuary.AppState.activeVerseIdx = 0; this.renderTorah();
-          });
-          document.getElementById('tChSelect').addEventListener('change', (e) => {
-            st.chapter = Number(e.target.value); Sanctuary.AppState.activeVerseIdx = 0; this.renderTorah();
-          });
-          vp.querySelectorAll('.t-mode-btn').forEach(btn => {
-            btn.addEventListener('click', () => { st.displayMode = btn.dataset.mode; this.renderTorah(); });
-          });
-
           try {
-            const data = await Sanctuary.DataRegistry.loadTorahChapter(st.book, st.chapter);
+            const data = await Sanctuary.DataRegistry.loadTorahChapter(st.book, st.chapter, opts);
+            if (seq !== this._renderSeq.torah || Sanctuary.AppState.activeTab !== 'torah') return;
             st.data = data;
             const vBox = document.getElementById('torahVersesContainer');
             if (vBox) {
-              if (data.offlineNotice && (!data.verses || !data.verses.length)) {
-                vBox.innerHTML = this.renderOfflineNotice(data.offlineNotice, data.fallbackAction);
-                this.bindOfflineFallback(vBox, data.fallbackAction);
+              if (data.offlineError || (data.offlineNotice && (!data.verses || !data.verses.length))) {
+                const retryAct = data.retryAction || { tab: 'torah', book: st.book, chapter: st.chapter };
+                vBox.innerHTML = this.renderOfflineNotice(data.offlineNotice, data.fallbackAction, retryAct, data.offlineTitle);
+                this.bindOfflineFallback(vBox, data.fallbackAction, retryAct);
               } else {
                 vBox.innerHTML = data.verses.map((v, i) => this.renderVerseCard(v, i, 'he', st.displayMode)).join('');
               }
             }
           } catch (err) {
+            if (seq !== this._renderSeq.torah || Sanctuary.AppState.activeTab !== 'torah') return;
             const vBox = document.getElementById('torahVersesContainer');
             if (vBox) {
+              const retryAct = { tab: 'torah', book: st.book, chapter: st.chapter };
               const fb = { label: 'Open Genesis 1 (Offline)', tab: 'torah', book: 'Genesis', chapter: 1 };
-              vBox.innerHTML = this.renderOfflineNotice('Unable to display this Torah chapter right now. Genesis 1:1–5 remains available offline.', fb);
-              this.bindOfflineFallback(vBox, fb);
+              vBox.innerHTML = this.renderOfflineNotice(
+                `Unable to load ${st.book} ${st.chapter} right now. Check your connection and retry, or open the offline Genesis 1 seed.`,
+                fb,
+                retryAct,
+                `Could not load ${st.book} ${st.chapter}`
+              );
+              this.bindOfflineFallback(vBox, fb, retryAct);
             }
           }
           Sanctuary.AudioEngine.updateBarUI();
         },
 
-        async renderGospels() {
+        async renderGospels(opts) {
+          const seq = ++this._renderSeq.gospels;
           const vp = document.getElementById('mainViewport');
           Sanctuary.UI.syncStudyToolbar();
           const st = Sanctuary.AppState.gospels;
           const bookInfo = Sanctuary.Config.gospelBooks.find(b => b.id === st.book) || Sanctuary.Config.gospelBooks[3];
-          const bookOpts = Sanctuary.Config.gospelBooks.map(b =>
-            `<option value="${b.id}" ${b.id === st.book ? 'selected' : ''}>${b.label}</option>`
-          ).join('');
-          const chOpts = Array.from({ length: bookInfo.chapters }, (_, i) =>
-            `<option value="${i + 1}" ${i + 1 === st.chapter ? 'selected' : ''}>Chapter ${i + 1}</option>`
-          ).join('');
 
+          // Slimmed in-panel header: Book/Chapter selectors, Display Mode, and Search live in #studyToolbar.
           vp.innerHTML = `
-            <div class="surface-card p-4 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 class="font-display text-2xl sm:text-3xl font-bold leading-none">Gospels &amp; New Testament (Koine Greek)</h2>
-                  <p class="edition-folio-line mt-1">All 27 Books · Textus Receptus · World English Bible</p>
-                </div>
-                <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs">
-                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'both' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="both">Both</button>
-                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'orig' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="orig">Greek</button>
-                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'translit' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="translit">Translit</button>
-                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'en' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="en">English</button>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <select id="gBookSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${bookOpts}</select>
-                <select id="gChSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${chOpts}</select>
-              </div>
+            <div class="surface-card p-4">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold leading-none">Gospels &amp; New Testament · ${Sanctuary.Utils.escapeHtml(bookInfo.id)} ${Sanctuary.Utils.escapeHtml(String(st.chapter))}</h2>
+              <p class="edition-folio-line mt-1">${Sanctuary.Utils.escapeHtml(bookInfo.label)} · Textus Receptus (TR) · World English Bible</p>
             </div>
             <div id="gospelVersesContainer" class="space-y-3">
-              <div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">Loading chapter...</div>
+              <div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">Loading ${Sanctuary.Utils.escapeHtml(bookInfo.id)} ${Sanctuary.Utils.escapeHtml(String(st.chapter))}…</div>
             </div>
           `;
 
-          document.getElementById('gBookSelect').addEventListener('change', (e) => {
-            st.book = e.target.value; st.chapter = 1; Sanctuary.AppState.activeVerseIdx = 0; this.renderGospels();
-          });
-          document.getElementById('gChSelect').addEventListener('change', (e) => {
-            st.chapter = Number(e.target.value); Sanctuary.AppState.activeVerseIdx = 0; this.renderGospels();
-          });
-          vp.querySelectorAll('.g-mode-btn').forEach(btn => {
-            btn.addEventListener('click', () => { st.displayMode = btn.dataset.mode; this.renderGospels(); });
-          });
-
           try {
-            const data = await Sanctuary.DataRegistry.loadGospelChapter(st.book, st.chapter);
+            const data = await Sanctuary.DataRegistry.loadGospelChapter(st.book, st.chapter, opts);
+            if (seq !== this._renderSeq.gospels || Sanctuary.AppState.activeTab !== 'gospels') return;
             st.data = data;
             const vBox = document.getElementById('gospelVersesContainer');
             if (vBox) {
-              if (data.offlineNotice && (!data.verses || !data.verses.length)) {
-                vBox.innerHTML = this.renderOfflineNotice(data.offlineNotice, data.fallbackAction);
-                this.bindOfflineFallback(vBox, data.fallbackAction);
+              if (data.offlineError || (data.offlineNotice && (!data.verses || !data.verses.length))) {
+                const retryAct = data.retryAction || { tab: 'gospels', book: st.book, chapter: st.chapter };
+                vBox.innerHTML = this.renderOfflineNotice(data.offlineNotice, data.fallbackAction, retryAct, data.offlineTitle);
+                this.bindOfflineFallback(vBox, data.fallbackAction, retryAct);
               } else {
                 vBox.innerHTML = data.verses.map((v, i) => this.renderVerseCard(v, i, 'el', st.displayMode)).join('');
               }
             }
           } catch (err) {
+            if (seq !== this._renderSeq.gospels || Sanctuary.AppState.activeTab !== 'gospels') return;
             const vBox = document.getElementById('gospelVersesContainer');
             if (vBox) {
+              const retryAct = { tab: 'gospels', book: st.book, chapter: st.chapter };
               const fb = { label: 'Open John 1 (Offline)', tab: 'gospels', book: 'John', chapter: 1 };
-              vBox.innerHTML = this.renderOfflineNotice('Unable to display this Gospel chapter right now. John 1:1–5 remains available offline.', fb);
-              this.bindOfflineFallback(vBox, fb);
+              vBox.innerHTML = this.renderOfflineNotice(
+                `Unable to load ${st.book} ${st.chapter} right now. Check your connection and retry, or open the offline John 1 seed.`,
+                fb,
+                retryAct,
+                `Could not load ${st.book} ${st.chapter}`
+              );
+              this.bindOfflineFallback(vBox, fb, retryAct);
             }
           }
           Sanctuary.AudioEngine.updateBarUI();
@@ -7480,26 +7895,10 @@
             ['632 CE', 'Farewell Pilgrimage & Legacy', 'Delivered the Farewell Sermon affirming universal human dignity, equality, and preservation of life, honor, and property.']
           ];
 
-          const hadithSamples = {
-            bukhari: [
-              ['Sahih al-Bukhari 1', 'Actions & Intentions', '“Actions are but by intentions, and every person shall have only that which they intended.”'],
-              ['Sahih al-Bukhari 13', 'Brotherhood', '“None of you truly believes until he loves for his brother what he loves for himself.”'],
-              ['Sahih al-Bukhari 6018', 'Good Speech & Neighbors', '“Whoever believes in Allah and the Last Day should speak good or remain silent.”']
-            ],
-            muslim: [
-              ['Sahih Muslim 2564', 'Mercy & Character', '“Allah does not look at your appearances or wealth, but rather He looks at your hearts and deeds.”'],
-              ['Sahih Muslim 2588', 'Humility & Forgiveness', '“Charity does not decrease wealth; no one forgives except that Allah increases his honor.”']
-            ],
-            nawawi: [
-              ['40 Hadith Nawawi #15', 'Hospitality & Kindness', '“Whoever believes in Allah and the Last Day should be generous to his guest and kind to his neighbor.”'],
-              ['40 Hadith Nawawi #16', 'Self-Control', 'A man asked the Prophet ﷺ for advice. He replied: “Do not become angry.” He repeated it several times: “Do not become angry.”'],
-              ['40 Hadith Nawawi #32', 'No Harm', '“There should be neither harming nor reciprocating harm.”']
-            ],
-            riyad: [
-              ['Riyad as-Salihin 46', 'Smiles as Charity', '“Do not belittle any good deed, even meeting your brother with a cheerful face.”'],
-              ['Riyad as-Salihin 222', 'Mercy to Creation', '“The merciful are shown mercy by the Most Merciful. Be merciful to those on earth, and the One in heaven will have mercy upon you.”']
-            ]
-          };
+          // HadeethEnc.com attributed Hadith collections are lazily fetched from
+          // public/data/hadith/collections.json (validated by pnpm check/build provenance gate).
+          const hadithData = (Sanctuary.MorphStore && Sanctuary.MorphStore._hadithCache && Sanctuary.MorphStore._hadithCache.collections) || null;
+          const hadithFailed = Boolean(Sanctuary.MorphStore && Sanctuary.MorphStore._hadithFailed);
 
           const fiqhTopics = [
             ['Purification (Taharah) & Wudu', 'Washing hands, rinsing mouth/nose, washing face, arms to elbows, wiping head, and washing feet—preparing both body and heart before standing in Salah.'],
@@ -7554,28 +7953,100 @@
               ['nawawi', '40 Hadith Nawawi'],
               ['riyad', 'Riyad as-Salihin']
             ];
-            const items = (hadithSamples[st.hadithBook] || hadithSamples.bukhari).filter(x => !q || x.join(' ').toLowerCase().includes(q));
+            const activeBookLabel = (books.find(([k]) => k === st.hadithBook) || books[0])[1];
+            let cardsHtml = '';
+            if (!hadithData && !hadithFailed) {
+              if (Sanctuary.MorphStore) {
+                Sanctuary.MorphStore.loadHadithCollections().then(() => {
+                  if (Sanctuary.AppState.activeTab === 'library' && Sanctuary.AppState.library.section === 'hadith') {
+                    Sanctuary.Views.renderLibrary();
+                  }
+                });
+              }
+              cardsHtml = `
+                <div class="panel-card p-5 text-center space-y-1.5">
+                  <div class="text-sm font-semibold text-[var(--ink-primary)]">Loading attributed Hadith collections…</div>
+                  <p class="text-xs text-[var(--ink-secondary)]">Fetching verified verbatim entries from the bundled HadeethEnc.com dataset.</p>
+                </div>
+              `;
+            } else if (!hadithData && hadithFailed) {
+              cardsHtml = `
+                <div class="panel-card p-5 space-y-3 border-s-4 border-s-[var(--accent-crimson)]" role="alert">
+                  <div class="font-semibold text-sm text-[var(--ink-primary)]">Could not load Hadith collections right now</div>
+                  <p class="text-xs text-[var(--ink-secondary)]">The verified HadeethEnc.com dataset could not be fetched. Unattributed fallback texts are never displayed.</p>
+                  <button type="button" id="libHadithRetryBtn" class="btn-primary px-3 py-1.5 text-xs">Retry</button>
+                </div>
+              `;
+            } else {
+              const bookList = hadithData[st.hadithBook] || hadithData.bukhari || [];
+              const verifiedItems = bookList
+                .filter(item => item.verified === true && item.text && item.sourceCredit)
+                .filter(item => !q || `${item.ref} ${item.topic} ${item.title || ''} ${item.text} ${item.textAr || ''} ${item.narratorAttribution || ''} ${item.sourceCredit}`.toLowerCase().includes(q));
+              const hiddenRefs = bookList
+                .filter(item => item.verified === false)
+                .filter(item => !q || `${item.ref} ${item.topic} ${item.hiddenReason || ''}`.toLowerCase().includes(q));
+
+              cardsHtml = `
+                ${verifiedItems.map(item => `
+                  <article class="panel-card p-4 space-y-2.5 border-s-4 border-s-[var(--accent-brass)] hadith-verified-card" data-hadeethenc-id="${Sanctuary.Utils.escapeHtml(item.hadeethEncId)}">
+                    <div class="flex items-center justify-between gap-2 flex-wrap text-[11px]">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-bold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(item.ref)}</span>
+                        <span class="rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(item.grade)}</span>
+                      </div>
+                      <span class="rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(item.topic)}</span>
+                    </div>
+                    ${item.textAr ? `<p dir="rtl" lang="ar" class="font-ar text-lg sm:text-xl leading-loose text-[var(--ink-primary)] text-start">${Sanctuary.Utils.escapeHtml(item.textAr)}</p>` : ''}
+                    <p class="font-serif-body text-sm sm:text-base text-[var(--ink-primary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(item.text)}</p>
+                    ${item.note ? `<p class="text-[11px] italic text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(item.note)}</p>` : ''}
+                    <div class="pt-2 border-t border-[var(--border-hairline)]/60 text-[11px] text-[var(--ink-secondary)] space-y-1">
+                      <div>
+                        <strong class="text-[var(--ink-primary)]">Source &amp; Attribution:</strong>
+                        <a href="${Sanctuary.Utils.escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)] hover:opacity-80">${Sanctuary.Utils.escapeHtml(item.sourceCredit)}</a>
+                        · ${Sanctuary.Utils.escapeHtml(item.narratorAttribution)} · Verbatim translation (free access)
+                      </div>
+                      ${item.referenceAr ? `<div dir="rtl" lang="ar" class="text-[10px] text-[var(--ink-secondary)] text-start opacity-90">${Sanctuary.Utils.escapeHtml(item.referenceAr)}</div>` : ''}
+                    </div>
+                  </article>
+                `).join('')}
+                ${hiddenRefs.length ? `
+                  <div class="panel-card p-4 space-y-2.5 border-s-4 border-s-[var(--accent-olive)] hadith-hidden-gate">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                      <span class="font-semibold text-sm text-[var(--ink-primary)]">Hidden &amp; Flagged References in ${Sanctuary.Utils.escapeHtml(activeBookLabel)}</span>
+                      <span class="rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]">Attribution Gate</span>
+                    </div>
+                    <ul class="space-y-2">
+                      ${hiddenRefs.map(item => `
+                        <li class="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3 space-y-1">
+                          <div class="flex items-center gap-2 flex-wrap text-xs">
+                            <span class="font-bold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(item.ref)}</span>
+                            <span class="text-[var(--ink-secondary)]">· ${Sanctuary.Utils.escapeHtml(item.topic)}</span>
+                          </div>
+                          <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(item.hiddenReason)}</p>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+                ${!verifiedItems.length && !hiddenRefs.length ? `
+                  <p class="text-xs italic text-[var(--ink-secondary)] px-1">No matching references in ${Sanctuary.Utils.escapeHtml(activeBookLabel)}.</p>
+                ` : ''}
+              `;
+            }
+
             contentHtml = `
               <div class="surface-card p-5 space-y-4">
                 <div>
-                  <h3 class="font-display text-2xl font-bold leading-none">Hadith Collections (Verified Excerpts)</h3>
-                  <p class="text-xs text-[var(--ink-secondary)] mt-1">Browse foundational sayings and character teachings of the Prophet ﷺ.</p>
+                  <h3 class="font-display text-2xl font-bold leading-none">Hadith Collections</h3>
+                  <p class="text-xs text-[var(--ink-secondary)] mt-1">Verbatim attributed translations from <a href="https://hadeethenc.com/en/home" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">HadeethEnc.com</a> (free access, preserved verbatim). References without a verified English translation remain hidden and flagged.</p>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
                   ${books.map(([k, lbl]) =>
                     `<button type="button" class="btn-outline px-3 py-1 text-xs lib-hbook-btn ${st.hadithBook === k ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : ''}" data-hbook="${k}">${lbl}</button>`
                   ).join('')}
                 </div>
-                <div class="space-y-2.5">
-                  ${items.map(([ref, topic, txt]) => `
-                    <div class="panel-card p-4 space-y-1.5 border-s-4 border-s-[var(--accent-brass)]">
-                      <div class="flex items-center justify-between gap-2 text-[11px]">
-                        <span class="font-bold text-[var(--accent-crimson)]">${ref}</span>
-                        <span class="rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]">${topic}</span>
-                      </div>
-                      <p class="font-serif-body text-sm sm:text-base text-[var(--ink-primary)] leading-relaxed">${txt}</p>
-                    </div>
-                  `).join('')}
+                <div class="space-y-3">
+                  ${cardsHtml}
                 </div>
               </div>
             `;
@@ -7654,6 +8125,18 @@
           vp.querySelectorAll('.lib-hbook-btn').forEach(btn => {
             btn.addEventListener('click', () => { st.hadithBook = btn.dataset.hbook; this.renderLibrary(); });
           });
+          const hadithRetry = document.getElementById('libHadithRetryBtn');
+          if (hadithRetry && Sanctuary.MorphStore) {
+            hadithRetry.addEventListener('click', () => {
+              Sanctuary.MorphStore._hadithFailed = false;
+              this.renderLibrary();
+              Sanctuary.MorphStore.loadHadithCollections({ forceRetry: true }).then(() => {
+                if (Sanctuary.AppState.activeTab === 'library' && Sanctuary.AppState.library.section === 'hadith') {
+                  this.renderLibrary();
+                }
+              });
+            });
+          }
           const sInput = document.getElementById('libSearchInput');
           if (sInput) {
             sInput.addEventListener('input', (e) => {
@@ -8181,9 +8664,12 @@
             viewport.classList.toggle('w-full', !effectiveVisible && !hideForTab);
           }
           if (restoreBtn) {
-            const showRestore = !visible && !hideForTab;
-            restoreBtn.classList.toggle('hidden', !showRestore);
-            restoreBtn.classList.toggle('xl:inline-flex', showRestore);
+            const showToggle = !hideForTab;
+            restoreBtn.classList.toggle('hidden', !showToggle);
+            restoreBtn.classList.toggle('sm:inline-flex', showToggle);
+            restoreBtn.classList.toggle('is-active', effectiveVisible);
+            restoreBtn.setAttribute('aria-pressed', effectiveVisible ? 'true' : 'false');
+            restoreBtn.title = effectiveVisible ? 'Hide Live Morphology inspector' : 'Show Live Morphology inspector';
           }
           if (cycleBtn) {
             cycleBtn.textContent = next === 'full' ? 'Summary' : 'Full';
@@ -8343,9 +8829,21 @@
             const bookInfo = books[bIdx] || books[0];
             if (bookSel) {
               bookSel.classList.remove('hidden');
-              bookSel.innerHTML = books.map(b =>
-                `<option value="${Sanctuary.Utils.escapeHtml(b.id)}" ${b.id === st.book ? 'selected' : ''}>${Sanctuary.Utils.escapeHtml(b.id)}</option>`
-              ).join('');
+              const secLabels = {
+                'Torah': 'Torah (Pentateuch — 5)',
+                "Nevi'im": "Nevi'im (Prophets — 21)",
+                'Ketuvim': 'Ketuvim (Writings — 13)'
+              };
+              const grouped = ['Torah', "Nevi'im", 'Ketuvim'].map(sec => {
+                const items = books.filter(b => b.section === sec);
+                if (!items.length) return '';
+                const opts = items.map(b => {
+                  const shortLbl = (b.label || b.id).split(' · ')[0];
+                  return `<option value="${Sanctuary.Utils.escapeHtml(b.id)}" ${b.id === st.book ? 'selected' : ''}>${Sanctuary.Utils.escapeHtml(shortLbl)}</option>`;
+                }).join('');
+                return `<optgroup label="${Sanctuary.Utils.escapeHtml(secLabels[sec] || sec)}">${opts}</optgroup>`;
+              }).join('');
+              bookSel.innerHTML = grouped;
             }
             if (chSel) {
               chSel.classList.remove('flex-1', 'min-w-0');
@@ -8798,7 +9296,11 @@
           }
           const stMorphRestore = document.getElementById('stickyMorphRestoreBtn');
           if (stMorphRestore) {
-            stMorphRestore.addEventListener('click', () => this.setMorphState('full'));
+            stMorphRestore.addEventListener('click', () => {
+              const cur = Sanctuary.AppState.morphState;
+              if (cur === 'hidden') this.setMorphState(window.innerWidth >= 1280 ? 'full' : 'expanded');
+              else this.setMorphState('hidden');
+            });
           }
 
           // Audio Bar Morph button toggle (cycles cleanly)
@@ -9112,6 +9614,7 @@
           // Settings bindings
           document.getElementById('settingReciter').addEventListener('change', (e) => {
             Sanctuary.AppState.audio.reciter = e.target.value;
+            Sanctuary.SyncEngine.updateSyncBadge();
             Sanctuary.Utils.toast('Reciter updated');
           });
           document.getElementById('settingAudioTranslation').addEventListener('change', (e) => {
@@ -9147,6 +9650,9 @@
           }
         } catch (e) {}
         Sanctuary.UI.setAudioBarVisible(isDesktopCodex, true);
+        if (Sanctuary.MorphStore) {
+          Sanctuary.MorphStore.init().catch(() => {});
+        }
         Sanctuary.Views.renderQuran();
         Sanctuary.UI.syncStudyToolbar();
         // Pre-populate Live Morphology with Bismi (Al-Fatiha 1:1)

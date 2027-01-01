@@ -277,17 +277,95 @@ Before any site (or foundation) is marked "done":
 
 ---
 
+## 10. Track 2 — Word-Corpus & Audio Timestamp Build Plan (`DivineRightly`, Approved)
+
+> **Status:** **Approved** on branch `track2-fortify` (zero ShareAlike policy: MorphGNT and Perseus CC BY-SA XML rejected; Lane restricted to 1863–1893 Public Domain text only; STEPBible `TAGNT`/`TBESG`/`TBESH` + Abbott-Smith PD + Strong's CC0 + Open Scriptures BDB/OSHB + `cpfair/quran-align` approved). **Phase 2A (Foundation) and Phase 2B (Hebrew + Greek Cross-Tradition Parity) complete** on `track2-fortify`; Arabic provenance audit waits for clean machine-readable PD 1863–1893 Lane text/citation table.
+
+### Audited Coverage Progress (`track2-fortify` after Phase 2B)
+| Language | Current Curated Depth | Entry Schema | Running Text Coverage |
+| :--- | :--- | :--- | :--- |
+| **Arabic (`ar`)** | **190 roots** (`Sanctuary.ARABIC_ROOTS`) + 28 letters + heuristic analyzer | 7-field rich structure (`literal`, `assoc[]`, `core`, `field`, `wazn`, `related`, `note`) | Unchanged in Phase 2B (awaits clean machine-readable PD 1863–1893 Lane text/citations; never invent citations). |
+| **Hebrew (`he`)** | **200 top-frequency Torah lemmas** (`public/data/lexicon/he/<letter>.json`, `21` chunks, `48.8 KB` gz total, max chunk `7.1 KB` gz + `19.6 KB` gz `index.json` with `4,349` verified surface forms) | Unified provenance-backed schema (`openscriptures-bdb`, `stepbible-tbesh`, `openscriptures-morphhb`, all CC BY 4.0) | **68.50%** (`54,835 / 80,052` Torah tokens across Gen–Deut) — **parity achieved** with Arabic's 190 roots. |
+| **Koine Greek (`el`)** | **200 top-frequency Gospel lemmas** (`public/data/lexicon/el/<letter>.json`, `22` chunks, `51.2 KB` gz total, max chunk `6.1 KB` gz + `10.4 KB` gz `index.json` with `2,224` breathing-aware surface forms) | Unified provenance-backed schema (`abbott-smith-1922-pd` 199/200 matched, `strongs-greek-1890-cc0`, `stepbible-tbesg`, `stepbible-tagnt`) | **78.62%** (`50,853 / 64,680` Gospel TR tokens across Mat–Jhn) — **parity achieved** with Arabic's 190 roots. |
+| **Word Audio Timestamps** | **0 real timing files** (planned in Phase 2C) | Proportional heuristic (`"Estimated sync"` badge) | `cpfair/quran-align` (CC BY 4.0) approved for Phase 2C. |
+
+### Unified Provenance-Backed Entry Schema (Zero Invented Data)
+All Track 2 entries across Arabic, Hebrew, and Greek share one Zod-validated JSON schema in `packages/content-schemas/src/corpus.ts` matching Arabic's rich study depth, plus mandatory source traceability:
+```json
+{
+  "id": "he:H559",
+  "script": "he",
+  "key": "אמר",
+  "lemma": "אָמַר",
+  "transliteration": "ʼâmar",
+  "pos": "Verb",
+  "pattern": "Qal / Niphal / Hiphil / Hithpael",
+  "literal": "Qal Say; Say in the heart (= think); Promise",
+  "core": "to say",
+  "assoc": ["say", "utter", "Say in the heart", "Promise"],
+  "field": null,
+  "related": [],
+  "note": "Etymology: a primitive root",
+  "rank": 8,
+  "occurrences": 1373,
+  "provenance": [
+    {
+      "sourceId": "openscriptures-bdb",
+      "entryRef": "BDB a.ea.aa · Strong's H559",
+      "license": "CC BY 4.0",
+      "url": "https://github.com/openscriptures/HebrewLexicon"
+    }
+  ]
+}
+```
+- **Hard provenance gate:** Every entry MUST include at least one `provenance` object whose `sourceId` matches the approved registry in `DECISIONS.md` and `packages/content-schemas/src/corpus.ts`. Both `pnpm check` and `pnpm build` fail hard on any unlogged or rejected source (`apps/divinerightly/scripts/verify-corpus.mjs`). Any optional field (`pattern`, `field`, `note`, `related`) not directly supported by the cited lexicon is left `null` / `[]` rather than invented.
+- **Diacritic-aware key disambiguation:** Fixed Greek rough/smooth breathing collision (`Ἐν` `G1722` vs. `ἕν` `G1520`) in both `analyzeGreekWord` and `public/data/lexicon/el/index.json` (`"εν"` → `el:G1722`, `"h:εν"` → `el:G1520`).
+
+### Lazy-Loaded Static Chunking Architecture (Preserving `< 500 KB` Initial Budget)
+No corpus tables are inlined into `index.html`. All Track 2 datasets are built by deterministic offline ETL scripts (`apps/divinerightly/scripts/corpus/build-all.mjs`, `build-hebrew.mjs`, `build-greek.mjs`, `sources.mjs`) into static, byte-reproducible JSON chunks under `apps/divinerightly/public/data/`, indexed by `public/data/manifest.json` (zero 404 requests for unpopulated chunks) and fetched on demand by `Sanctuary.MorphStore`:
+- **Lexicon chunks by tradition & initial letter (zero fetched on initial Quran load):**
+  - `public/data/lexicon/he/index.json` (`211.0 KB` gz) + `he/<letter>.json` (`22` chunks `א..ת`, `2.4–132.0 KB` gz)
+  - `public/data/lexicon/el/index.json` (`99.7 KB` gz) + `el/<letter>.json` (`24` chunks `α..ω`, `2.3–122.4 KB` gz)
+  - `public/data/lexicon/ar/<letter>.json` (deferred — all clean digital Lane texts checked trace to Perseus `CC BY-SA 3.0/4.0`, and PD Archive.org scans have unusable 3-column mixed-script OCR; see `DECISIONS.md`)
+- **Hadith collections (loaded when opening Library → Hadith):**
+  - `public/data/hadith/collections.json` (`19.0 KB` raw; 9 verbatim `HadeethEnc.com` cards + 1 hidden/flagged `Riyad as-Salihin 222`)
+- **Chapter morphology index chunks (future optional optimization):**
+  - `public/data/morph/{ar,he,el}/<book-or-surah>.json`
+- **Audio word-timestamp chunks (loaded only when recitation plays):**
+  - `public/data/timestamps/ar/<reciter>/<surah>.json` (`456` chunks: 4 clean reciters × 114 surahs from `cpfair/quran-align`, CC BY 4.0; `ar.abdurrahmaansudais` excluded due to upstream crash trace). When loaded, `#audioSyncBadge` honestly switches from `"Estimated sync"` to `"Word-synced"`; if unavailable for a reciter/tradition, it stays `"Estimated sync"`.
+- **Runtime behavior:** In-memory `Map` + in-flight deduplication in `Sanctuary.MorphStore`; `17/17` verified offline seed verses remain untouched and self-contained offline.
+
+### Phased Build Order & Coverage Milestones
+1. **Phase 2A — Pipeline, Schema & Bug Fix (Complete on `track2-fortify` @ `681a7db`):**
+   - Zod corpus/provenance schemas (`packages/content-schemas/src/corpus.ts`), build/check provenance gate (`verify-corpus.mjs`), Greek `'εν'`/`'h:εν'` fix, lazy `Sanctuary.MorphStore`.
+2. **Phase 2B — Hebrew & Greek Parity (Complete on `track2-fortify` @ `787546e`):**
+   - Top-200 Hebrew Torah (`68.50%`) + Top-200 Greek Gospels TR (`78.62%`).
+3. **Fortification Pass (Complete on `track2-fortify` @ `61c497d`):**
+   - Library Hadith Attribution Gate, graceful API failure/retry states with zero silent fallback, slimmed duplicate in-panel controls, unified toolbar `Morph` toggle.
+4. **HadeethEnc Import + Phase 2C — Top-500 & Quran Timestamps (Complete on `track2-fortify` @ `7259896`):**
+   - `9/10` canonical Hadith cards restored verbatim from `HadeethEnc.com` (2 prototype misnumberings corrected; `Riyad 222` hidden/flagged as AR-only).
+   - Hebrew & Greek expanded to Top-500 (`82.58%` Torah / `89.11%` Gospels TR); `456` `cpfair/quran-align` timestamp chunks wired with live `Word-synced` badge flip.
+5. **Phase 2D — Full Scriptural Coverage, Arabic PD Audit & MFA Research (Complete on `track2-fortify`):**
+   - **Hebrew (`d54d646`):** **`8,723` lemmas** (`8,640` attested across all 39 Tanakh books + `83` unattested Strong's/TBESH entries) across all **22** letters (`44,655` surface forms) → **`98.05%` full-Tanakh token coverage** (`97.82%` Torah).
+   - **Koine Greek (`119924b`):** **`5,856` lemmas** (`5,629` Strong's + `227` standalone Abbott-Smith headwords; `5,297` attested across all 27 NT TR books + `332` unattested) across all **24** letters (`20,435` surface forms) → **`100.00%` full-NT TR token coverage** (`100.00%` Gospels TR).
+   - **Arabic PD Lane Audit:** Documented in `DECISIONS.md` — clean machine-readable PD Lane text not found (all clean digital texts are Perseus `CC BY-SA`; Archive.org PD scans have corrupted OCR); **190** existing roots remain untouched and Arabic expansion stays honestly deferred.
+   - **MFA Feasibility (research only, not built):** Documented in `DECISIONS.md` — Greek is feasible (medium effort, Modern Greek CV v2.0.0 models) once Karvounakis TR PD audio dedication is confirmed; Hebrew is blocked on missing pretrained MFA models and verified PD full-Tanakh audio.
+
+---
+
 ## Summary & Single Next Step
 
-**Current state (2026-12-31):**
+**Current state (2027-01-01):**
 - **Monorepo foundation** complete (`99639fc`).
-- **`DivineRightly` Stage 2 cleanup** (`c724dab`: compiled Tailwind v4, self-hosted SIL OFL fonts, logical CSS/RTL) and **Track 1 UX overhaul** (`ux-overhaul` merged to `main` at `ff0b622` + pre-merge mobile/desktop polish pass) are **merged into `main` and deploying to production via Netlify**:
-  - **Build command:** `pnpm --filter @yusef-brands/divinerightly build`
-  - **Publish directory:** `apps/divinerightly/dist`
-  - **Production branch:** `main`
-  - **Integrity:** `17/17` verified offline seed verses (Al-Fatiha `1:1–7`, Genesis `1:1–5`, John `1:1–5`; `SEED_DATA` SHA-256 `e4cb544420b3dbd3ee9776bb425d336d26ebb75a978c1bcfeda2e4e3fb2973fb`; enforced by `apps/divinerightly/scripts/verify-seeds.mjs`). Al-Hujurat `49:13` removed from `SEED_DATA` and Daily Contemplation fixtures and preserved as an unlisted Easter egg (triggered by searching `"49:13"` or triple-tapping the `Divine Rightly` wordmark). `FEATURES.md` parity preserved, `0` external CDNs, `$0/mo`.
+- **`DivineRightly` production (`origin/main` @ `076ea6c`):** Stage 2 cleanup, Track 1 UX overhaul, layering fix, Yusuf Ali default & contact email, Daily Contemplation label, `17/17` seed verification + `49:13` Easter egg with hidden founder-intention slot.
+- **Hosting transition:** Netlify production deploys remain paused (credits exhausted until Jan 16; published Netlify site stays live untouched as fallback). Owner is connecting **Cloudflare Pages** (Option A, GitHub `yusef-emuna/yusef-brands`, branch `main`, build `pnpm --filter @yusef-brands/divinerightly build`, publish `apps/divinerightly/dist`); live `*.pages.dev` verification pending URL.
+- **Branch `track2-fortify`:** Phases **2A → 2B → Fortification → HadeethEnc + 2C → 2D** complete (**`14,579` verified HE/EL lexicon entries, `456` Quran word-timestamp chunks, `9` verified / `1` hidden Hadith cards, `0` ShareAlike**). Ready for batch review & merge when owner approves.
+- **Integrity:** `17/17` verified offline seed verses (`SEED_DATA` SHA-256 `e4cb544420b3dbd3ee9776bb425d336d26ebb75a978c1bcfeda2e4e3fb2973fb`), `0` external CDNs, `$0/mo`.
 
 **Exact next steps:**
-1. **Live production verification** of the Netlify deploy on `main` (mobile `390px`, tablet `768px`, desktop `1440px`, light & dark, audio playback, RTL/LTR).
-2. **Track 2 license verification** (verify public-domain / compatible licenses for Arabic, Hebrew, and Koine Greek morphological lexicons and word-level audio timestamps, logged in `DECISIONS.md`) **before** starting Track 2 word-corpus depth work.
+1. **Owner review of `track2-fortify` & merge decision** (and verify Cloudflare `*.pages.dev` URL once Dashboard Option A is live).
+2. **Future media/Arabic tracks (when ready):** Verify Karvounakis TR PD audio dedication for Greek MFA alignment, verify `everyayah.com`/`cdn.islamic.network` MP3 reuse rights before public launch, and run layout-aware bilingual OCR + QA on 1863–1893 PD Lane scans for Arabic roots.
 3. **Quiet-presence editorial build (`Collective.Remembering`)** whenever ready, pending owner's selected repo-uploaded photos, one-line essence statement, and Stage 1 offerings/focus areas.
+
+
+
