@@ -157,3 +157,29 @@ export const LessonSchema = BaseEntrySchema.extend({
   prerequisites: z.array(z.string()).default([]),
 });
 export type Lesson = z.infer<typeof LessonSchema>;
+
+export {
+  APPROVED_CORPUS_SOURCES,
+  APPROVED_CORPUS_SOURCE_IDS,
+  ApprovedCorpusSourceIdSchema,
+  AudioTimestampChunkSchema,
+  ChapterMorphChunkSchema,
+  CorpusManifestSchema,
+  CorpusScriptSchema,
+  LexiconChunkSchema,
+  LexiconEntrySchema,
+  MorphTokenSchema,
+  ProvenanceRecordSchema,
+  WordTimingSpanSchema,
+  type ApprovedCorpusSourceId,
+  type AudioTimestampChunk,
+  type ChapterMorphChunk,
+  type CorpusManifest,
+  type CorpusScript,
+  type LexiconChunk,
+  type LexiconEntry,
+  type MorphToken,
+  type ProvenanceRecord,
+  type WordTimingSpan,
+} from "./corpus.js";
+

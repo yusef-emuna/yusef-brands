@@ -1,0 +1,337 @@
+{
+  "valid": [
+    {
+      "label": "Hebrew BDB lexicon chunk (approved CC BY 4.0)",
+      "schema": "lexicon",
+      "payload": {
+        "schemaVersion": 1,
+        "kind": "lexicon",
+        "script": "he",
+        "letter": "ב",
+        "generatedAt": "2026-12-31T00:00:00.000Z",
+        "sources": ["openscriptures-bdb"],
+        "entries": {
+          "he:H1254": {
+            "id": "he:H1254",
+            "script": "he",
+            "key": "ברא",
+            "lemma": "בָּרָא",
+            "transliteration": "bārāʾ",
+            "pos": "Verb · Qal",
+            "pattern": "Qal",
+            "literal": "Shape, fashion, create (used exclusively of divine creation in Qal)",
+            "core": "Create, bring into being",
+            "assoc": ["creation", "shaping", "divine origin"],
+            "field": "Creation & Origin",
+            "related": ["בְּרִיאָה"],
+            "note": null,
+            "provenance": [
+              {
+                "sourceId": "openscriptures-bdb",
+                "entryRef": "BDB H1254",
+                "license": "CC BY 4.0",
+                "url": "https://github.com/openscriptures/HebrewLexicon"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "Greek Abbott-Smith + Strong's lexicon chunk (approved PD + CC0)",
+      "schema": "lexicon",
+      "payload": {
+        "schemaVersion": 1,
+        "kind": "lexicon",
+        "script": "el",
+        "letter": "λ",
+        "generatedAt": "2026-12-31T00:00:00.000Z",
+        "sources": ["abbott-smith-1922-pd", "strongs-greek-1890-cc0"],
+        "entries": {
+          "el:G3056": {
+            "id": "el:G3056",
+            "script": "el",
+            "key": "λογος",
+            "lemma": "λόγος",
+            "transliteration": "logos",
+            "pos": "Noun · Masc",
+            "pattern": "2nd Declension Masc",
+            "literal": "Spoken word, discourse, reckoning, or ordering reason (from λέγω)",
+            "core": "Word, speech, reason",
+            "assoc": ["speech", "reason", "account"],
+            "field": "Speech & Reason",
+            "related": ["λέγω (G3004)", "ῥῆμα (G4487)"],
+            "note": null,
+            "provenance": [
+              {
+                "sourceId": "abbott-smith-1922-pd",
+                "entryRef": "Abbott-Smith λόγος",
+                "license": "Public Domain",
+                "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith"
+              },
+              {
+                "sourceId": "strongs-greek-1890-cc0",
+                "entryRef": "Strong's G3056",
+                "license": "CC0 1.0",
+                "url": "https://github.com/morphgnt/strongs-dictionary-xml"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "Arabic Lane 1863-1893 PD lexicon chunk (approved PD only)",
+      "schema": "lexicon",
+      "payload": {
+        "schemaVersion": 1,
+        "kind": "lexicon",
+        "script": "ar",
+        "letter": "ر",
+        "generatedAt": "2026-12-31T00:00:00.000Z",
+        "sources": ["lane-1863-pd"],
+        "entries": {
+          "ar:rhm": {
+            "id": "ar:rhm",
+            "script": "ar",
+            "key": "ر ح م",
+            "lemma": "رَحِمَ",
+            "transliteration": "raḥima",
+            "pos": "Verb / Root",
+            "pattern": "فَعِلَ",
+            "literal": "Tender mercy, compassion, and kinship rooted in raḥim (womb)",
+            "core": "Have mercy, show compassion",
+            "assoc": ["mercy", "womb", "compassion"],
+            "field": "Mercy & Grace",
+            "related": ["رَحْمَة", "رَحِيم"],
+            "note": null,
+            "provenance": [
+              {
+                "sourceId": "lane-1863-pd",
+                "entryRef": "Lane Book I, Part 3, ر ح م",
+                "license": "Public Domain",
+                "url": "https://archive.org/details/ArabicEnglishLexicon.Lane"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "Greek STEPBible TAGNT chapter morph chunk (approved CC BY 4.0)",
+      "schema": "morph",
+      "payload": {
+        "schemaVersion": 1,
+        "kind": "morph",
+        "script": "el",
+        "chapterKey": "John:1",
+        "generatedAt": "2026-12-31T00:00:00.000Z",
+        "sources": ["stepbible-tagnt"],
+        "provenance": [
+          {
+            "sourceId": "stepbible-tagnt",
+            "entryRef": "TAGNT John 1:1",
+            "license": "CC BY 4.0",
+            "url": "https://github.com/STEPBible/STEPBible-Data"
+          }
+        ],
+        "verses": {
+          "1": [
+            {
+              "i": 0,
+              "t": "Ἐν",
+              "lemma": "ἐν",
+              "lexiconId": "el:G1722",
+              "pos": "PREP",
+              "morph": "PREP",
+              "gloss": "in"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Quran cpfair/quran-align timestamps chunk (approved CC BY 4.0)",
+      "schema": "timestamps",
+      "payload": {
+        "schemaVersion": 1,
+        "kind": "timestamps",
+        "script": "ar",
+        "reciterId": "ar.alafasy",
+        "chapterKey": "1",
+        "generatedAt": "2026-12-31T00:00:00.000Z",
+        "sources": ["cpfair-quran-align"],
+        "provenance": [
+          {
+            "sourceId": "cpfair-quran-align",
+            "entryRef": "quran-align Alafasy Surah 1",
+            "license": "CC BY 4.0",
+            "url": "https://github.com/cpfair/quran-align"
+          }
+        ],
+        "verses": {
+          "1": [
+            [0, 1, 0, 620],
+            [1, 2, 620, 1450]
+          ]
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "label": "Rejected MorphGNT ShareAlike source",
+      "schema": "morph",
+      "payload": {
+        "schemaVersion": 1,
+        "kind": "morph",
+        "script": "el",
+        "chapterKey": "John:1",
+        "generatedAt": "2026-12-31T00:00:00.000Z",
+        "sources": ["morphgnt-sblgnt"],
+        "provenance": [
+          {
+            "sourceId": "morphgnt-sblgnt",
+            "entryRef": "MorphGNT John 1:1",
+            "license": "CC BY-SA 3.0",
+            "url": "https://github.com/morphgnt/sblgnt"
+          }
+        ],
+        "verses": {
+          "1": [
+            { "i": 0, "t": "Ἐν", "lemma": "ἐν", "pos": "PREP", "morph": "PREP" }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Rejected Perseus Lane CC BY-SA XML source",
+      "schema": "lexicon",
+      "payload": {
+        "schemaVersion": 1,
+        "kind": "lexicon",
+        "script": "ar",
+        "letter": "ر",
+        "generatedAt": "2026-12-31T00:00:00.000Z",
+        "sources": ["perseus-lane-sa"],
+        "entries": {
+          "ar:rhm": {
+            "id": "ar:rhm",
+            "script": "ar",
+            "key": "ر ح م",
+            "lemma": "رَحِمَ",
+            "transliteration": "raḥima",
+            "pos": "Verb",
+            "pattern": null,
+            "literal": "Mercy",
+            "core": "Mercy",
+            "assoc": ["mercy"],
+            "field": "Mercy",
+            "related": [],
+            "note": null,
+            "provenance": [
+              {
+                "sourceId": "perseus-lane-sa",
+                "entryRef": "Perseus Lane r-h-m",
+                "license": "CC BY-SA 4.0",
+                "url": "https://github.com/PerseusDL/lexica"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "Unverified Quranic Arabic Corpus source",
+      "schema": "morph",
+      "payload": {
+        "schemaVersion": 1,
+        "kind": "morph",
+        "script": "ar",
+        "chapterKey": "1",
+        "generatedAt": "2026-12-31T00:00:00.000Z",
+        "sources": ["quranic-arabic-corpus"],
+        "provenance": [
+          {
+            "sourceId": "quranic-arabic-corpus",
+            "entryRef": "QAC 1:1",
+            "license": "GPL",
+            "url": "https://corpus.quran.com/download"
+          }
+        ],
+        "verses": {
+          "1": [
+            { "i": 0, "t": "بِسْمِ", "lemma": "اسْم", "pos": "N", "morph": "GEN" }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Empty provenance array on lexicon entry",
+      "schema": "lexicon",
+      "payload": {
+        "schemaVersion": 1,
+        "kind": "lexicon",
+        "script": "he",
+        "letter": "ב",
+        "generatedAt": "2026-12-31T00:00:00.000Z",
+        "sources": ["openscriptures-bdb"],
+        "entries": {
+          "he:H1254": {
+            "id": "he:H1254",
+            "script": "he",
+            "key": "ברא",
+            "lemma": "בָּרָא",
+            "transliteration": "bārāʾ",
+            "pos": "Verb",
+            "pattern": null,
+            "literal": "Create",
+            "core": "Create",
+            "assoc": ["creation"],
+            "field": "Creation",
+            "related": [],
+            "note": null,
+            "provenance": []
+          }
+        }
+      }
+    },
+    {
+      "label": "Spoofed license string on an approved sourceId",
+      "schema": "lexicon",
+      "payload": {
+        "schemaVersion": 1,
+        "kind": "lexicon",
+        "script": "he",
+        "letter": "ב",
+        "generatedAt": "2026-12-31T00:00:00.000Z",
+        "sources": ["openscriptures-bdb"],
+        "entries": {
+          "he:H1254": {
+            "id": "he:H1254",
+            "script": "he",
+            "key": "ברא",
+            "lemma": "בָּרָא",
+            "transliteration": "bārāʾ",
+            "pos": "Verb",
+            "pattern": null,
+            "literal": "Create",
+            "core": "Create",
+            "assoc": ["creation"],
+            "field": "Creation",
+            "related": [],
+            "note": null,
+            "provenance": [
+              {
+                "sourceId": "openscriptures-bdb",
+                "entryRef": "BDB H1254",
+                "license": "CC BY-SA 4.0",
+                "url": "https://github.com/openscriptures/HebrewLexicon"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

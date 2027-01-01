@@ -133,6 +133,31 @@ Recorded architectural, brand, licensing, and workflow decisions for `yusef-bran
 | **Quranic Universal Library (QUL) Audio Segments** — Tarteel ([`TarteelAI/quranic-universal-library`](https://github.com/TarteelAI/quranic-universal-library), [FAQ](https://qul.tarteel.ai/faq)) | Arabic — ayah/word audio segments & Quran data | CMS code: **MIT**.<br>Data packs: **Varies per resource (`to-verify` per reciter/dataset)**. | Commercial use allowed *only where the specific resource's licence tab permits it* (QUL FAQ explicitly requires checking each resource's individual licence). | Per-resource author/rights-holder credit + QUL attribution. | **`to-verify` per reciter pack.** Do not bulk-import QUL segments without logging the exact per-resource license tab in `DECISIONS.md`. |
 | **Offline Forced Alignment Pipeline** — **Montreal Forced Aligner (MFA v3.4+)** ([GitHub](https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner)) & **WhisperX** ([GitHub](https://github.com/m-bain/whisperX)) | All scripts (Arabic, Hebrew, Greek) — build-time timestamp generation | MFA: **MIT**.<br>WhisperX: **BSD-2-Clause**. *(Avoid `aeneas` and `whisper-timestamped`, which are `AGPL-3.0`.)* | Generate our own numeric word-timestamp JSONs offline from any Public Domain or verifiably licensed recitation audio; zero copyleft on output JSON timestamps. | Document pipeline tool in repo docs (verify model weights' license if ever redistributing models; not required for shipping numeric JSON outputs). | **APPROVED / RECOMMENDED** long-term alignment path for Hebrew Torah, Koine Greek Gospels, and any verified/PD Arabic reciter audio. |
 
+## 2026-12-31 — Track 2 Approved Decisions (Owner Sign-Off)
+
+1. **Cloudflare Pages (Option A approved):** Owner is connecting `yusef-emuna/yusef-brands` in the Cloudflare Dashboard (`main`, build `pnpm --filter @yusef-brands/divinerightly build`, publish `apps/divinerightly/dist`); live `*.pages.dev` verification follows once URL is shared.
+2. **Greek morphology & lexicon (approved — zero ShareAlike):** **STEPBible `TAGNT` (`CC BY 4.0`)** + **Abbott-Smith 1922 TEI XML (`Public Domain`)** + **Strong's Greek 1890 XML (`CC0 1.0`)**. **MorphGNT (`CC BY-SA 3.0`) is explicitly REJECTED** due to ShareAlike obligations.
+3. **Arabic Lane's Lexicon (approved — zero ShareAlike):** Restricted strictly to **Public Domain 1863–1893 print text only** (`lane-1863-pd`). **Perseus TEI XML (`CC BY-SA 4.0`) is explicitly REJECTED**; no segregated ShareAlike directory will be created.
+4. **Quran word timestamps (approved):** **`cpfair/quran-align` (`CC BY 4.0`)** approved for per-surah word timing JSONs. Underlying reciter MP3 audio stream rights (`everyayah.com`, `cdn.islamic.network`) remain **`to-verify before public launch`**.
+5. **Corpus build order (approved on `track2-fortify`):** **Phase 2A (Foundation: Zod schemas, provenance gate in `pnpm check`/`build`, Greek `'εν'` fix, lazy `MorphStore`) → Phase 2B (Hebrew & Greek parity) → Phase 2C (Top 500 + Quran timestamps) → Phase 2D (Full coverage + offline MFA).**
+
+### Approved Track 2 `sourceId` Registry (Enforced by `pnpm check` & `pnpm build`)
+
+Any corpus JSON file whose `sourceId` is not listed below fails both `pnpm check` and `pnpm build`:
+
+- `lane-1863-pd` — Lane's Arabic-English Lexicon (1863–1893 print text only; **Public Domain**)
+- `openscriptures-bdb` — Open Scriptures `HebrewLexicon` BDB 1906 & Strong's Hebrew (**CC BY 4.0**)
+- `openscriptures-morphhb` — Open Scriptures Hebrew Bible OSHB (**CC BY 4.0** / WLC Public Domain)
+- `stepbible-tagnt` — STEPBible `TAGNT` Greek NT (**CC BY 4.0**)
+- `stepbible-tahot` — STEPBible `TAHOT` Hebrew OT (**CC BY 4.0**)
+- `stepbible-tbesh` — STEPBible `TBESH` Brief Hebrew Lexicon (**CC BY 4.0**)
+- `stepbible-tbesg` — STEPBible `TBESG` Brief Greek Lexicon (**CC BY 4.0**)
+- `abbott-smith-1922-pd` — Abbott-Smith Manual Greek Lexicon 1922 TEI XML (**Public Domain**)
+- `strongs-greek-1890-cc0` — Strong's Greek Dictionary 1890 XML v1.9 (**CC0 1.0**)
+- `macula-greek-ccby4` — Clear-Bible MACULA Greek CC BY 4.0 / PD columns only (**CC BY 4.0**)
+- `cpfair-quran-align` — `cpfair/quran-align` per-word Quran timing JSONs (**CC BY 4.0**)
+- `offline-forced-align-mfa` — Offline Montreal Forced Aligner pipeline on verified/PD audio (**MIT**)
+
 ---
 
 ## Scripture, Translation, Tafsir & Audio License Log
@@ -156,15 +181,17 @@ Recorded architectural, brand, licensing, and workflow decisions for `yusef-bran
 | Torah — JPS 1917 (`en`) | Judaism | Translation | Jewish Publication Society (1917) / Sefaria API | Public Domain | Published 1917; PD in US | 2026-12-29 |
 | Gospels — Textus Receptus (`TR`) | Christianity | Original Text | Bolls.life API (`TR`) | Public Domain | Historical Greek text (1516–1894); verify Bolls.life API terms | 2026-12-29 |
 | Gospels — World English Bible (`WEB`) | Christianity | Translation | eBible.org / Bolls.life API (`WEB`) | Public Domain | Explicitly dedicated to the public domain | 2026-12-29 |
-| Arabic — Lane's Lexicon (1863–1893) / Perseus TEI XML | Islam | Root Lexicon | E. W. Lane / `PerseusDL/lexica` | Print: Public Domain; Perseus XML: **CC BY-SA 4.0** | Track 2 candidate (not imported). ShareAlike flag: segregate SA chunks if using Perseus XML | 2026-12-31 |
-| Arabic — Quranic Arabic Corpus v0.4 | Islam | Morphology | Kais Dukes / `corpus.quran.com` | **To verify (conflicting GPL / no-mod / NC)** | Track 2 candidate (not imported). Do not transform or bundle modified data until terms clarified | 2026-12-31 |
-| Arabic — `cpfair/quran-align` Word Timestamps | Islam | Audio Timestamps (JSON) | Collin Fair / `github.com/cpfair/quran-align` | **CC BY 4.0** (data) / MIT (code) | Track 2 candidate (not imported). Covers timing JSON only; reciter MP3 audio rights remain `to-verify` | 2026-12-31 |
-| Arabic — Tarteel QUL Audio Segments | Islam | Audio Timestamps | Tarteel / `qul.tarteel.ai` | **To verify per resource** | Track 2 candidate (not imported). Check individual licence tab per reciter pack before any import | 2026-12-31 |
-| Hebrew — BDB (1906) & Strong's via `openscriptures/HebrewLexicon` | Judaism | Root Lexicon | Brown-Driver-Briggs (1906) / Open Scriptures | Print: Public Domain; XML: **CC BY 4.0** | Track 2 recommended primary Hebrew lexicon (not yet imported); no ShareAlike | 2026-12-31 |
-| Hebrew — OSHB (`openscriptures/morphhb`) | Judaism | Lemma & Morphology | Open Scriptures Hebrew Bible Project | WLC: Public Domain; Morph XML: **CC BY 4.0** | Track 2 recommended Hebrew morphology spine (not yet imported); avoid Unicode NFC normalization | 2026-12-31 |
-| Hebrew & Greek — STEPBible-Data (`TAGNT`, `TAHOT`, `TBESH`, `TBESG`, `TFLSJ`) | Judaism & Christianity | Morphology & Lexicons | Tyndale House / `STEPBible/STEPBible-Data` | **CC BY 4.0** | Track 2 recommended non-SA Greek/Hebrew morphology & concise lexicons (exclude AI-generated `TIPNR`/`TBCWG`) | 2026-12-31 |
-| Greek — Strong's Greek Dictionary (1890) XML v1.9 | Christianity | Lexicon / Strong's Ref | James Strong / `morphgnt/strongs-dictionary-xml` | **CC0 1.0 Universal (PD Waiver)** | Track 2 recommended Strong's cross-reference backbone (not yet imported) | 2026-12-31 |
-| Greek — Abbott-Smith Manual Greek Lexicon (1922) TEI XML | Christianity | Scholarly Lexicon | G. Abbott-Smith / `translatable-exegetical-tools/Abbott-Smith` | **Public Domain** (`abbott-smith.tei.xml`) | Track 2 recommended primary Greek lexicon (not yet imported); exclude Archive.org PDF scan | 2026-12-31 |
-| Greek — MorphGNT: SBLGNT Edition v6.12 | Christianity | Lemma & Morphology | James K. Tauber / `morphgnt/sblgnt` | **CC BY-SA 3.0** (morph) / SBLGNT EULA | **ShareAlike flag** — prefer `STEPBible TAGNT` or `Clear-Bible/macula-greek` (CC BY 4.0) to avoid SA obligations | 2026-12-31 |
-| Greek — MACULA Greek Linguistic Datasets | Christianity | Morphology & Glosses | Clear Bible / `Clear-Bible/macula-greek` | **CC BY 4.0** (Berean/Nestle 1904 PD) | Track 2 optional non-SA Greek morphology source; exclude UBS MARBLE `@ln`/`@domain` fields unless cleared | 2026-12-31 |
+| Arabic — Lane's Lexicon (1863–1893 print text only, `lane-1863-pd`) | Islam | Root Lexicon | E. W. Lane (1863–1893) | **Public Domain (APPROVED)** | Approved PD print text only; **Perseus CC BY-SA 4.0 XML REJECTED** (no SA directory) | 2026-12-31 |
+| Arabic — Quranic Arabic Corpus v0.4 | Islam | Morphology | Kais Dukes / `corpus.quran.com` | **To verify (conflicting GPL / no-mod / NC)** | Excluded from Track 2 imports until terms clarified | 2026-12-31 |
+| Arabic — `cpfair/quran-align` Word Timestamps (`cpfair-quran-align`) | Islam | Audio Timestamps (JSON) | Collin Fair / `github.com/cpfair/quran-align` | **CC BY 4.0 (APPROVED)** / MIT (code) | Approved for per-surah timing JSONs; underlying reciter MP3 audio rights remain `to-verify before public launch` | 2026-12-31 |
+| Arabic — Tarteel QUL Audio Segments | Islam | Audio Timestamps | Tarteel / `qul.tarteel.ai` | **To verify per resource** | Excluded unless individual reciter pack license is verified & logged | 2026-12-31 |
+| Hebrew — BDB (1906) & Strong's (`openscriptures-bdb`) | Judaism | Root Lexicon | Brown-Driver-Briggs (1906) / `openscriptures/HebrewLexicon` | Print: PD; XML: **CC BY 4.0 (APPROVED)** | Approved primary Hebrew lexicon; no ShareAlike | 2026-12-31 |
+| Hebrew — OSHB (`openscriptures-morphhb`) | Judaism | Lemma & Morphology | Open Scriptures Hebrew Bible Project | WLC: PD; Morph XML: **CC BY 4.0 (APPROVED)** | Approved Hebrew morphology spine; avoid Unicode NFC normalization | 2026-12-31 |
+| Hebrew & Greek — STEPBible-Data (`stepbible-tagnt`, `stepbible-tahot`, `stepbible-tbesh`, `stepbible-tbesg`) | Judaism & Christianity | Morphology & Lexicons | Tyndale House / `STEPBible/STEPBible-Data` | **CC BY 4.0 (APPROVED)** | Approved non-SA Greek/Hebrew morphology & concise lexicons (exclude AI-generated `TIPNR`/`TBCWG`) | 2026-12-31 |
+| Greek — Strong's Greek Dictionary (1890) XML v1.9 (`strongs-greek-1890-cc0`) | Christianity | Lexicon / Strong's Ref | James Strong / `morphgnt/strongs-dictionary-xml` | **CC0 1.0 Universal (APPROVED)** | Approved Strong's cross-reference backbone | 2026-12-31 |
+| Greek — Abbott-Smith Manual Greek Lexicon (1922) TEI XML (`abbott-smith-1922-pd`) | Christianity | Scholarly Lexicon | G. Abbott-Smith / `translatable-exegetical-tools/Abbott-Smith` | **Public Domain (APPROVED)** | Approved primary Greek lexicon (`abbott-smith.tei.xml`); exclude Archive.org PDF scan | 2026-12-31 |
+| Greek — MorphGNT: SBLGNT Edition v6.12 | Christianity | Lemma & Morphology | James K. Tauber / `morphgnt/sblgnt` | **CC BY-SA 3.0 — REJECTED** | Rejected due to ShareAlike; replaced by `stepbible-tagnt` (CC BY 4.0) | 2026-12-31 |
+| Greek — MACULA Greek Linguistic Datasets (`macula-greek-ccby4`) | Christianity | Morphology & Glosses | Clear Bible / `Clear-Bible/macula-greek` | **CC BY 4.0 (APPROVED optional)** | Optional secondary non-SA Greek source; exclude UBS MARBLE `@ln`/`@domain` fields | 2026-12-31 |
+| Multi-script — Offline Forced Alignment (`offline-forced-align-mfa`) | Islam, Judaism, Christianity | Build-Time Timestamps | Montreal Forced Aligner (MIT) | **MIT (APPROVED)** | Build-time pipeline for verified/PD audio; zero copyleft on numeric JSON outputs | 2026-12-31 |
+
 

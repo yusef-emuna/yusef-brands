@@ -2113,7 +2113,7 @@
         'εγενετο': { tr: 'egeneto', g: 'came into being / was made', root: 'γίνομαι (G1096)', pos: 'Verb Aor Mid Ind 3s', etym: 'Contrasts with ἦν (eternal being): denotes entering into created existence.' },
         'χωρις': { tr: 'chōris', g: 'apart from / without', root: 'χωρίς (G5565)', pos: 'Preposition (+ Genitive)', etym: 'From χῶρος (space/place); denotes separation or exclusion.' },
         'ουδε': { tr: 'oude', g: 'not even / neither', root: 'οὐδέ (G3761)', pos: 'Negative Conjunction', etym: 'Emphatic negation combining οὐ (not) + δέ (and/but).' },
-        'εν': { tr: 'hen', g: 'one (thing)', root: 'εἷς (G1520)', pos: 'Numeral Neut Sg', etym: 'With οὐδέ: “not even a single thing.”' },
+        'h:εν': { tr: 'hen', g: 'one (thing)', root: 'εἷς (G1520)', pos: 'Numeral Neut Sg', etym: 'Rough-breathing neuter singular of εἷς (one); with οὐδέ: “not even a single thing.”' },
         'αυτω': { tr: 'autō', g: 'him', root: 'αὐτός (G846)', pos: 'Personal Pronoun Dat Masc Sg', etym: 'With ἐν: “in him” as the sphere or locus.' },
         'ζωη': { tr: 'zōē', g: 'life', root: 'ζωή (G2222)', pos: 'Noun Nom Fem Sg', etym: 'Vital, spiritual, enduring life (distinct from βίος, biological lifetime).' },
         'η': { tr: 'hē', g: 'the', root: 'ὁ (G3588)', pos: 'Definite Article Nom Fem Sg', etym: 'Feminine singular definite article.' },
@@ -2230,9 +2230,27 @@
 
       Sanctuary.Utils.analyzeGreekWord = function (rawWord) {
         const clean = String(rawWord || '').replace(/[.,;:··!?()\[\]«»"']/g, '').trim();
-        const key = clean.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const nfd = clean.toLowerCase().normalize('NFD');
+        // Detect initial rough breathing (\u0314) before stripping combining marks
+        // so homographs like Ἐν/ἐν (G1722) vs. ἕν/ἓν (G1520) never collide.
+        let hasRough = false;
+        let seenBase = 0;
+        for (let i = 0; i < nfd.length; i++) {
+          const code = nfd.charCodeAt(i);
+          if (code >= 0x0300 && code <= 0x036F) {
+            if (nfd[i] === '\u0314' && seenBase <= 2) {
+              hasRough = true;
+              break;
+            }
+          } else {
+            seenBase++;
+            if (seenBase > 2) break;
+          }
+        }
+        const key = nfd.replace(/[\u0300-\u036f]/g, '');
+        const lookupKey = hasRough ? ('h:' + key) : key;
         const accurateTr = this.transliterateGreekWord(clean);
-        const entry = Sanctuary.GREEK_LEXICON[key];
+        const entry = (hasRough && Sanctuary.GREEK_LEXICON['h:' + key]) || Sanctuary.GREEK_LEXICON[key];
         if (entry) {
           return {
             t: clean,
@@ -2240,7 +2258,8 @@
             g: entry.g,
             root: entry.root,
             pos: entry.pos,
-            etym: entry.etym
+            etym: entry.etym,
+            lookupKey
           };
         }
         // Fallback morphological clue from Greek ending
@@ -2256,8 +2275,194 @@
           g: '',
           root: clean,
           pos,
-          etym: 'Estimated Koine transliteration and inflectional ending. Inspect individual letter tiles in Full Context for phonetic and classical definition.'
+          etym: 'Estimated Koine transliteration and inflectional ending. Inspect individual letter tiles in Full Context for phonetic and classical definition.',
+          lookupKey
         };
+      };
+
+      // Track 2 Phase 2A: Lazy static corpus chunk loader (manifest-gated, zero 404s, offline-safe)
+      Sanctuary.MorphStore = {
+        baseUrl: './data',
+        manifest: null,
+        _manifestPromise: null,
+        _lexiconCache: new Map(),
+        _morphCache: new Map(),
+        _timestampCache: new Map(),
+        _inflight: new Map(),
+        _entryById: new Map(),
+        _entryByKey: new Map(),
+
+        async _fetchJson(url, timeoutMs = 5000) {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+          try {
+            const res = await fetch(url, {
+              cache: 'force-cache',
+              signal: ctrl ? ctrl.signal : undefined
+            });
+            if (!res.ok) return null;
+            return await res.json();
+          } catch (e) {
+            return null;
+          } finally {
+            if (timer) clearTimeout(timer);
+          }
+        },
+
+        init() {
+          if (this.manifest) return Promise.resolve(this.manifest);
+          if (this._manifestPromise) return this._manifestPromise;
+          this._manifestPromise = this._fetchJson(`${this.baseUrl}/manifest.json`, 4000).then(data => {
+            if (data && data.schemaVersion === 1 && data.lexicon && data.morph && data.timestamps) {
+              this.manifest = data;
+              return data;
+            }
+            return null;
+          });
+          return this._manifestPromise;
+        },
+
+        letterKeyFor(script, rawWord) {
+          const s = String(rawWord || '').trim();
+          if (!s) return '';
+          if (script === 'ar') {
+            const clean = Sanctuary.Utils.stripTashkeel
+              ? Sanctuary.Utils.stripTashkeel(s).replace(/[^\u0621-\u064A]/g, '')
+              : s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\s]/g, '');
+            return clean.charAt(0) || '';
+          }
+          if (script === 'he') {
+            const clean = Sanctuary.Utils.stripHebrewNiqqud
+              ? Sanctuary.Utils.stripHebrewNiqqud(s).replace(/[^\u05D0-\u05EA]/g, '')
+              : s.replace(/[\u0591-\u05C7\s־׃]/g, '');
+            return clean.charAt(0) || '';
+          }
+          if (script === 'el') {
+            const clean = s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^α-ω]/g, '');
+            return clean.charAt(0) || '';
+          }
+          return '';
+        },
+
+        hasLexiconChunk(script, letter) {
+          return Boolean(
+            this.manifest &&
+            this.manifest.lexicon &&
+            Array.isArray(this.manifest.lexicon[script]) &&
+            this.manifest.lexicon[script].includes(letter)
+          );
+        },
+
+        hasChapterMorph(script, chapterKey) {
+          return Boolean(
+            this.manifest &&
+            this.manifest.morph &&
+            Array.isArray(this.manifest.morph[script]) &&
+            this.manifest.morph[script].includes(chapterKey)
+          );
+        },
+
+        hasAudioTimestamps(script, reciterId, chapterKey) {
+          return Boolean(
+            this.manifest &&
+            this.manifest.timestamps &&
+            this.manifest.timestamps[script] &&
+            Array.isArray(this.manifest.timestamps[script][reciterId]) &&
+            this.manifest.timestamps[script][reciterId].includes(String(chapterKey))
+          );
+        },
+
+        async loadLexiconChunk(script, letter) {
+          if (!letter) return null;
+          await this.init();
+          if (!this.hasLexiconChunk(script, letter)) return null;
+          const cacheKey = `${script}:${letter}`;
+          if (this._lexiconCache.has(cacheKey)) return this._lexiconCache.get(cacheKey);
+          if (this._inflight.has(`lex:${cacheKey}`)) return this._inflight.get(`lex:${cacheKey}`);
+
+          const url = `${this.baseUrl}/lexicon/${encodeURIComponent(script)}/${encodeURIComponent(letter)}.json`;
+          const p = this._fetchJson(url).then(chunk => {
+            this._inflight.delete(`lex:${cacheKey}`);
+            if (chunk && chunk.schemaVersion === 1 && chunk.kind === 'lexicon' && chunk.entries) {
+              this._lexiconCache.set(cacheKey, chunk);
+              Object.values(chunk.entries).forEach(entry => {
+                if (!entry || !entry.id || !Array.isArray(entry.provenance) || !entry.provenance.length) return;
+                this._entryById.set(entry.id, entry);
+                if (entry.key) this._entryByKey.set(`${script}:${entry.key}`, entry);
+              });
+              return chunk;
+            }
+            return null;
+          });
+          this._inflight.set(`lex:${cacheKey}`, p);
+          return p;
+        },
+
+        async loadChapterMorph(script, chapterKey) {
+          if (!chapterKey) return null;
+          await this.init();
+          if (!this.hasChapterMorph(script, chapterKey)) return null;
+          const cacheKey = `${script}:${chapterKey}`;
+          if (this._morphCache.has(cacheKey)) return this._morphCache.get(cacheKey);
+          if (this._inflight.has(`morph:${cacheKey}`)) return this._inflight.get(`morph:${cacheKey}`);
+
+          const url = `${this.baseUrl}/morph/${encodeURIComponent(script)}/${encodeURIComponent(chapterKey)}.json`;
+          const p = this._fetchJson(url).then(chunk => {
+            this._inflight.delete(`morph:${cacheKey}`);
+            if (chunk && chunk.schemaVersion === 1 && chunk.kind === 'morph' && chunk.verses) {
+              this._morphCache.set(cacheKey, chunk);
+              return chunk;
+            }
+            return null;
+          });
+          this._inflight.set(`morph:${cacheKey}`, p);
+          return p;
+        },
+
+        async loadAudioTimestamps(script, reciterId, chapterKey) {
+          if (!reciterId || !chapterKey) return null;
+          await this.init();
+          if (!this.hasAudioTimestamps(script, reciterId, chapterKey)) return null;
+          const cacheKey = `${script}:${reciterId}:${chapterKey}`;
+          if (this._timestampCache.has(cacheKey)) return this._timestampCache.get(cacheKey);
+          if (this._inflight.has(`ts:${cacheKey}`)) return this._inflight.get(`ts:${cacheKey}`);
+
+          const url = `${this.baseUrl}/timestamps/${encodeURIComponent(script)}/${encodeURIComponent(reciterId)}/${encodeURIComponent(String(chapterKey))}.json`;
+          const p = this._fetchJson(url).then(chunk => {
+            this._inflight.delete(`ts:${cacheKey}`);
+            if (chunk && chunk.schemaVersion === 1 && chunk.kind === 'timestamps' && chunk.verses) {
+              this._timestampCache.set(cacheKey, chunk);
+              return chunk;
+            }
+            return null;
+          });
+          this._inflight.set(`ts:${cacheKey}`, p);
+          return p;
+        },
+
+        getCachedLexiconEntry(script, lookupKey, lexiconId) {
+          if (lexiconId && this._entryById.has(lexiconId)) {
+            return this._entryById.get(lexiconId);
+          }
+          if (lookupKey && this._entryByKey.has(`${script}:${lookupKey}`)) {
+            return this._entryByKey.get(`${script}:${lookupKey}`);
+          }
+          if (lookupKey && lookupKey.startsWith('h:') && this._entryByKey.has(`${script}:${lookupKey.slice(2)}`)) {
+            return this._entryByKey.get(`${script}:${lookupKey.slice(2)}`);
+          }
+          return null;
+        },
+
+        async ensureLexiconForWord(script, rawWord) {
+          const letter = this.letterKeyFor(script, rawWord);
+          if (!letter) return false;
+          await this.init();
+          if (!this.hasLexiconChunk(script, letter)) return false;
+          const cacheKey = `${script}:${letter}`;
+          if (this._lexiconCache.has(cacheKey)) return false;
+          const loaded = await this.loadLexiconChunk(script, letter);
+          return Boolean(loaded);
+        }
       };
 
       // Guarded Arabic Triliteral Root Lexicon so MorphEngine & Live Dock never throw
@@ -5150,22 +5355,77 @@
           const arAssoc = scriptType === 'ar' ? Sanctuary.Utils.buildArabicLiteralAssoc(wordObj) : null;
           const greekInfo = scriptType === 'el' ? Sanctuary.Utils.analyzeGreekWord(wordObj.t) : null;
           const hebrewInfo = scriptType === 'he' ? Sanctuary.Utils.analyzeHebrewWord(wordObj.t) : null;
-          const effectiveRoot = arAssoc
-            ? arAssoc.rootKey
-            : ((wordObj.root && wordObj.root !== '—')
-                ? wordObj.root
-                : (greekInfo ? greekInfo.root : (hebrewInfo ? hebrewInfo.root : '—')));
-          const displayTranslit = wordObj.tr || (greekInfo ? greekInfo.tr : (hebrewInfo ? hebrewInfo.tr : ''));
-          const displayGloss = wordObj.g || (greekInfo ? greekInfo.g : (hebrewInfo ? hebrewInfo.g : ''));
-          const displayPos = wordObj.pos || (arAssoc ? arAssoc.pos : (greekInfo ? greekInfo.pos : (hebrewInfo ? hebrewInfo.pos : '—')));
-          const displayNote = arAssoc
-            ? `Literal: ${arAssoc.literal}`
-            : (wordObj.autoNote || (hebrewInfo ? hebrewInfo.etym : (greekInfo ? greekInfo.etym : '')));
-          return { arAssoc, greekInfo, hebrewInfo, effectiveRoot, displayTranslit, displayGloss, displayPos, displayNote };
+          const lookupKey = scriptType === 'ar'
+            ? (arAssoc ? arAssoc.rootKey : '')
+            : (scriptType === 'he'
+              ? (hebrewInfo ? hebrewInfo.root : '')
+              : (greekInfo ? greekInfo.lookupKey : ''));
+          const corpusEntry = Sanctuary.MorphStore
+            ? Sanctuary.MorphStore.getCachedLexiconEntry(scriptType, lookupKey, wordObj.lexiconId)
+            : null;
+          const effectiveRoot = corpusEntry
+            ? (corpusEntry.lemma || corpusEntry.key)
+            : (arAssoc
+              ? arAssoc.rootKey
+              : ((wordObj.root && wordObj.root !== '—')
+                  ? wordObj.root
+                  : (greekInfo ? greekInfo.root : (hebrewInfo ? hebrewInfo.root : '—'))));
+          const displayTranslit = wordObj.tr || (corpusEntry ? corpusEntry.transliteration : '') || (greekInfo ? greekInfo.tr : (hebrewInfo ? hebrewInfo.tr : ''));
+          const displayGloss = wordObj.g || (corpusEntry ? corpusEntry.core : '') || (greekInfo ? greekInfo.g : (hebrewInfo ? hebrewInfo.g : ''));
+          const displayPos = wordObj.pos || (corpusEntry ? corpusEntry.pos : '') || (arAssoc ? arAssoc.pos : (greekInfo ? greekInfo.pos : (hebrewInfo ? hebrewInfo.pos : '—')));
+          const displayNote = corpusEntry
+            ? `Literal: ${corpusEntry.literal}`
+            : (arAssoc
+              ? `Literal: ${arAssoc.literal}`
+              : (wordObj.autoNote || (hebrewInfo ? hebrewInfo.etym : (greekInfo ? greekInfo.etym : ''))));
+          return { arAssoc, greekInfo, hebrewInfo, corpusEntry, effectiveRoot, displayTranslit, displayGloss, displayPos, displayNote };
+        },
+
+        buildCorpusCardHtml(entry, scriptType) {
+          const esc = Sanctuary.Utils.escapeHtml;
+          const dir = scriptType === 'el' ? 'ltr' : 'rtl';
+          const fontCls = scriptType === 'ar' ? 'font-ar text-lg' : (scriptType === 'he' ? 'font-he text-lg' : 'font-el text-base');
+          const assocHtml = (entry.assoc && entry.assoc.length) ? `
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              ${entry.assoc.map(tag =>
+                `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--ink-primary)]">${esc(tag)}</span>`
+              ).join('')}
+            </div>
+          ` : '';
+          const provHtml = (entry.provenance && entry.provenance.length) ? `
+            <div class="pt-1.5 border-t border-[var(--border-hairline)]/60 text-[10px] text-[var(--ink-secondary)]">
+              <strong class="text-[var(--ink-primary)]">Source:</strong>
+              ${entry.provenance.map(p => `${esc(p.entryRef)} (${esc(p.license)})`).join(' · ')}
+            </div>
+          ` : '';
+          return `
+            <div class="panel-card p-3.5 text-sm space-y-2.5 border-s-4 border-s-[var(--accent-crimson)]">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] uppercase tracking-wider font-semibold bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30">Verified Lexicon</span>
+                <span class="${fontCls} font-bold text-[var(--ink-primary)]" dir="${dir}">${esc(entry.lemma || entry.key)}</span>
+              </div>
+              <div class="space-y-1">
+                <div class="text-[10px] uppercase tracking-wider font-semibold text-[var(--accent-crimson)]">Literal &amp; Root Meaning</div>
+                <p class="font-serif-body text-sm leading-relaxed text-[var(--ink-primary)]">${esc(entry.literal)}</p>
+              </div>
+              ${assocHtml}
+              <div class="grid grid-cols-1 gap-1.5 text-xs text-[var(--ink-secondary)] pt-1.5 border-t border-[var(--border-hairline)]/60">
+                <div><strong class="text-[var(--ink-primary)]">Core Meaning:</strong> ${esc(entry.core)}</div>
+                <div><strong class="text-[var(--ink-primary)]">Semantic Field:</strong> ${esc(entry.field)}</div>
+                ${entry.pattern ? `<div><strong class="text-[var(--ink-primary)]">Form / Pattern:</strong> ${esc(entry.pattern)}</div>` : ''}
+                ${(entry.related && entry.related.length) ? `<div><strong class="text-[var(--ink-primary)]">Related:</strong> <span class="${fontCls} text-sm text-[var(--ink-primary)]" dir="${dir}">${esc(entry.related.join(', '))}</span></div>` : ''}
+              </div>
+              ${entry.note ? `<div class="pt-2 border-t border-[var(--border-hairline)]/70 text-xs italic text-[var(--ink-secondary)] leading-relaxed">${esc(entry.note)}</div>` : ''}
+              ${provHtml}
+            </div>
+          `;
         },
 
         buildRootDetailsHtml(wordObj, meta) {
-          const { arAssoc, greekInfo, hebrewInfo } = meta;
+          const { arAssoc, greekInfo, hebrewInfo, corpusEntry } = meta;
+          if (corpusEntry) {
+            return this.buildCorpusCardHtml(corpusEntry, corpusEntry.script || this.currentScript);
+          }
           if (arAssoc) {
             const arBorderCls = arAssoc.sourceType === 'lexicon'
               ? 'border-s-[var(--accent-crimson)]'
@@ -5266,6 +5526,15 @@
           this.currentScript = scriptType;
           this.currentLetterIdx = typeof activeLetterIdx === 'number' ? activeLetterIdx : 0;
           this.currentMeta = this.computeWordMeta(wordObj, scriptType);
+
+          if (Sanctuary.MorphStore) {
+            Sanctuary.MorphStore.ensureLexiconForWord(scriptType, wordObj.t).then(loaded => {
+              if (loaded && this.currentWord === wordObj && this.currentScript === scriptType) {
+                this.currentMeta = this.computeWordMeta(wordObj, scriptType);
+                this.renderCurrent();
+              }
+            }).catch(() => {});
+          }
 
           if (opts && opts.fromClick) {
             const st = Sanctuary.AppState.morphState;
@@ -9147,6 +9416,9 @@
           }
         } catch (e) {}
         Sanctuary.UI.setAudioBarVisible(isDesktopCodex, true);
+        if (Sanctuary.MorphStore) {
+          Sanctuary.MorphStore.init().catch(() => {});
+        }
         Sanctuary.Views.renderQuran();
         Sanctuary.UI.syncStudyToolbar();
         // Pre-populate Live Morphology with Bismi (Al-Fatiha 1:1)
