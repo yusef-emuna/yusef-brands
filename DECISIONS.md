@@ -158,6 +158,17 @@ Any corpus JSON file whose `sourceId` is not listed below fails both `pnpm check
 - `cpfair-quran-align` — `cpfair/quran-align` per-word Quran timing JSONs (**CC BY 4.0**)
 - `offline-forced-align-mfa` — Offline Montreal Forced Aligner pipeline on verified/PD audio (**MIT**)
 
+## 2027-01-01 — Fortification Pass (`track2-fortify`): Library Hadith Attribution Audit
+
+1. **Audit of prototype Library Hadith cards (10 cards total):**
+   - Checked all embedded Hadith cards in `apps/divinerightly/index.html` (`Sahih al-Bukhari` 1, 13, 6018; `Sahih Muslim` 2564, 2588; `40 Hadith Nawawi` #15, #16, #32; `Riyad as-Salihin` 46, 222).
+   - **Finding:** All 10 English strings are unattributed prototype summaries/paraphrases whose translator and copyright status **cannot be verified**. Standard published English translations of *40 Hadith Nawawi* (Ibrahim & Johnson-Davies, 1976), *Riyad as-Salihin* (Darussalam / Tughra Books / Zam Zam), *Sahih al-Bukhari* (M. Muhsin Khan), and *Sahih Muslim* (Abdul Hamid Siddiqi) are modern copyrighted editions, not Public Domain; third-party GitHub aggregators (`fawazahmed0/hadith-api`, `AhmedBaset/hadith-json`) do not hold upstream translator permissions.
+   - **Action taken:** Per the no-unattributed-text rule, all 10 unverified cards are **flagged (`verified: false`) and hidden from the Library UI** rather than shipping unattributed or mislabeled `"Verified Excerpts"`. The Library Hadith section now displays only canonical book/number references under an honest "in formation" notice until verified licensed translations are approved and imported.
+2. **Verified Open-License Candidate Logged for Future Import (`HadeethEnc.com`):**
+   - **Source:** Encyclopedia of Translated Prophetic Hadiths ([`https://hadeethenc.com/en/api-docs`](https://hadeethenc.com/en/api-docs)).
+   - **Verified Terms of Use:** Free REST/JSON API and offline dataset downloads; permits offline bundling and commercial apps provided (a) translated text integrity is preserved verbatim without altering meaning, (b) **`HadeethEnc.com`** is clearly credited as source, (c) hadith translations remain free to access (never paywalled), and (d) no inappropriate ads appear alongside the content.
+   - **Status:** Logged as **candidate — awaiting explicit owner approval** before importing verbatim HadeethEnc translations into Library.
+
 ---
 
 ## Scripture, Translation, Tafsir & Audio License Log
@@ -174,9 +185,10 @@ Any corpus JSON file whose `sourceId` is not listed below fails both `pnpm check
 | Quran — Transliteration (`en.transliteration`) | Islam | Transliteration | `api.alquran.cloud` | **To verify before public launch** | Fetched live for non-seeded surahs and search results; verify edition attribution/license | 2026-12-29 |
 | Quran — Word-by-word glosses & transliteration | Islam | Lexicon / Glosses | `api.quran.com/api/v4` | **To verify before public launch** | Best-effort live enrichment for non-seeded surahs; confirm Quran.com API terms before public launch | 2026-12-29 |
 | Quran — Arabic Audio Streams (Alafasy, Husary, Minshawi, Abdul Basit, Sudais) | Islam | Audio (Arabic) | `cdn.islamic.network`, `everyayah.com` | **To verify before public launch** | Allowed as streams during Stage 1 personal use only; verify reuse/redistribution terms before public launch | 2026-12-29 |
-| Hadith — Library excerpts (Bukhari 1, 13, 6018; Muslim 2564, 2588) | Islam | Hadith Summaries | Embedded in prototype Library view | **To verify before public launch** | Short unattributed English summaries; verify translator/PD source before public launch | 2026-12-29 |
-| Hadith — Library excerpts (`40 Hadith Nawawi` #15, #16, #32) | Islam | Hadith Summaries | Embedded in prototype Library view (`L6630–L6632`) | **To verify before public launch** | Unattributed English summaries; verify translator/PD source before public launch | 2026-12-30 |
-| Hadith — Library excerpts (`Riyad as-Salihin` 46, 222) | Islam | Hadith Summaries | Embedded in prototype Library view (`L6635–L6636`) | **To verify before public launch** | Unattributed English summaries; verify translator/PD source before public launch | 2026-12-30 |
+| Hadith — Prototype Library cards (Bukhari 1, 13, 6018; Muslim 2564, 2588) | Islam | Hadith Summaries | Unattributed prototype paraphrases | **Unverified — FLAGGED & HIDDEN** | Source/translator unverifiable; hidden from UI on `track2-fortify` pending verified licensed translation | 2026-12-29 (hidden 2027-01-01) |
+| Hadith — Prototype Library cards (`40 Hadith Nawawi` #15, #16, #32) | Islam | Hadith Summaries | Unattributed prototype paraphrases | **Unverified — FLAGGED & HIDDEN** | Source/translator unverifiable (modern published editions are copyrighted); hidden from UI on `track2-fortify` | 2026-12-30 (hidden 2027-01-01) |
+| Hadith — Prototype Library cards (`Riyad as-Salihin` 46, 222) | Islam | Hadith Summaries | Unattributed prototype paraphrases | **Unverified — FLAGGED & HIDDEN** | Source/translator unverifiable (modern published editions are copyrighted); hidden from UI on `track2-fortify` | 2026-12-30 (hidden 2027-01-01) |
+| Hadith — `HadeethEnc.com` Encyclopedia of Translated Prophetic Hadiths | Islam | Hadith Translations (EN/AR) | `https://hadeethenc.com/en/api-docs` | **Custom Open Terms (Candidate — Awaiting Approval)** | Free offline/commercial use if verbatim, attributed to `HadeethEnc.com`, non-paywalled, no inappropriate ads; not yet imported | 2027-01-01 |
 | Torah — Masoretic Text (WLC) | Judaism | Original Text | Westminster Leningrad Codex / Sefaria API | Public Domain (WLC text) | Verify Sefaria API attribution terms before public launch | 2026-12-29 |
 | Torah — JPS 1917 (`en`) | Judaism | Translation | Jewish Publication Society (1917) / Sefaria API | Public Domain | Published 1917; PD in US | 2026-12-29 |
 | Gospels — Textus Receptus (`TR`) | Christianity | Original Text | Bolls.life API (`TR`) | Public Domain | Historical Greek text (1516–1894); verify Bolls.life API terms | 2026-12-29 |
@@ -193,5 +205,6 @@ Any corpus JSON file whose `sourceId` is not listed below fails both `pnpm check
 | Greek — MorphGNT: SBLGNT Edition v6.12 | Christianity | Lemma & Morphology | James K. Tauber / `morphgnt/sblgnt` | **CC BY-SA 3.0 — REJECTED** | Rejected due to ShareAlike; replaced by `stepbible-tagnt` (CC BY 4.0) | 2026-12-31 |
 | Greek — MACULA Greek Linguistic Datasets (`macula-greek-ccby4`) | Christianity | Morphology & Glosses | Clear Bible / `Clear-Bible/macula-greek` | **CC BY 4.0 (APPROVED optional)** | Optional secondary non-SA Greek source; exclude UBS MARBLE `@ln`/`@domain` fields | 2026-12-31 |
 | Multi-script — Offline Forced Alignment (`offline-forced-align-mfa`) | Islam, Judaism, Christianity | Build-Time Timestamps | Montreal Forced Aligner (MIT) | **MIT (APPROVED)** | Build-time pipeline for verified/PD audio; zero copyleft on numeric JSON outputs | 2026-12-31 |
+
 
 

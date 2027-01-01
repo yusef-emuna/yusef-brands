@@ -99,12 +99,6 @@
     #mainViewport .verse-card .verse-translit.verse-translit-focus {
       font-size: calc(1.125rem * var(--text-scale));
     }
-    #qSearchResults .qres-translit {
-      font-size: calc(0.6875rem * var(--text-scale));
-    }
-    #qSearchResults .qres-translit-api {
-      font-size: calc(0.75rem * var(--text-scale));
-    }
     @media (min-width: 640px) {
       #mainViewport .verse-card .font-ar {
         font-size: calc(2rem * var(--text-scale));
@@ -424,7 +418,7 @@
         display: none !important;
       }
     }
-    @media (max-width: 1279px) {
+    @media (max-width: 639px) {
       #stickyMorphRestoreBtn {
         display: none !important;
       }
@@ -898,8 +892,8 @@
             <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="en">EN</button>
           </div>
           <button type="button" id="stickyDisplayMobileBtn" class="study-toolbar-btn md:hidden px-2 text-xs font-serif-body font-bold" title="Text display options" aria-label="Text display options" aria-expanded="false">Aa</button>
-          <button type="button" id="stickyMorphRestoreBtn" class="hidden study-toolbar-btn px-2.5 gap-1.5 text-xs font-medium" title="Show Live Morphology inspector" aria-label="Show Live Morphology inspector">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <button type="button" id="stickyMorphRestoreBtn" class="hidden sm:inline-flex study-toolbar-btn px-2.5 gap-1.5 text-xs font-medium" title="Toggle Live Morphology inspector" aria-label="Toggle Live Morphology inspector" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
             <span>Morph</span>
           </button>
           <button type="button" id="stickySearchToggleBtn" class="study-toolbar-btn px-2.5 gap-1.5 text-xs font-medium" title="Search scripture" aria-label="Search scripture" aria-expanded="false">
@@ -5175,26 +5169,31 @@
       Sanctuary.DataRegistry = {
         cache: new Map(),
 
-        async loadQuranSurah(surahNum, editionId) {
+        async loadQuranSurah(surahNum, editionId, opts) {
           const key = `quran:${surahNum}:${editionId}`;
+          if (opts && opts.forceRetry) this.cache.delete(key);
           if (this.cache.has(key)) return this.cache.get(key);
 
-          // Immediate verified offline seed for Al-Fatiha when Pickthall is selected
+          // Immediate verified offline seed ONLY when Pickthall Surah 1 is requested (exact match)
           if (surahNum === 1 && editionId === 'en.pickthall' && Sanctuary.SEED_DATA.quran[1]) {
             this.cache.set(key, Sanctuary.SEED_DATA.quran[1]);
             return Sanctuary.SEED_DATA.quran[1];
           }
 
+          const surahMeta = Sanctuary.Config.surahList.find(s => s[0] === surahNum);
+          const surahName = surahMeta ? surahMeta[1] : `Surah ${surahNum}`;
+          const edLabel = (Sanctuary.Config.quranEditions.find(e => e.id === editionId) || {}).label || editionId;
+
           try {
             const url = `https://api.alquran.cloud/v1/surah/${surahNum}/editions/quran-uthmani,${editionId},en.transliteration`;
             const res = await Sanctuary.Utils.fetchWithTimeout(url, 8000);
-            if (!res.ok) throw new Error('Network error');
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const json = await res.json();
             if (!json.data || json.data.length < 2) throw new Error('Invalid response');
             const arAyahs = json.data[0].ayahs;
             const enAyahs = json.data[1].ayahs;
             const trAyahs = (json.data[2] && json.data[2].ayahs) || [];
-            const edLabel = (Sanctuary.Config.quranEditions.find(e => e.id === editionId) || {}).label || editionId;
+            if (!Array.isArray(arAyahs) || !arAyahs.length) throw new Error('Empty surah response');
             const payload = {
               sourceMeta: `Uthmani · ${edLabel}`,
               verses: arAyahs.map((a, idx) => ({
@@ -5250,26 +5249,22 @@
             this.cache.set(key, payload);
             return payload;
           } catch (err) {
-            if (Sanctuary.SEED_DATA.quran[surahNum]) {
-              const seedEntry = Sanctuary.SEED_DATA.quran[surahNum];
-              if (editionId !== 'en.pickthall') {
-                return Object.assign({}, seedEntry, {
-                  sourceMeta: `${seedEntry.sourceMeta} · Offline Seed Fallback`
-                });
-              }
-              return seedEntry;
-            }
+            // Never silently fall back to another surah or another translation edition
             return {
-              sourceMeta: 'Offline fallback (API unavailable)',
-              offlineNotice: 'We could not reach the Quran text service right now. Al-Fatiha (Surah 1) remains available offline.',
-              fallbackAction: { label: 'Open Al-Fatiha (Offline)', tab: 'quran', surah: 1 },
+              offlineError: true,
+              sourceMeta: `Uthmani · ${edLabel} (Live fetch unavailable)`,
+              offlineTitle: `Could not load Surah ${surahNum} (${surahName})`,
+              offlineNotice: `Al-Quran Cloud did not respond for Surah ${surahNum} (${surahName}, ${edLabel}). Check your connection and retry, or open the offline Al-Fatiha seed.`,
+              retryAction: { tab: 'quran', surah: surahNum, edition: editionId },
+              fallbackAction: { label: 'Open Al-Fatiha 1 (Pickthall Offline)', tab: 'quran', surah: 1, edition: 'en.pickthall' },
               verses: []
             };
           }
         },
 
-        async loadTorahChapter(bookName, chapterNum) {
+        async loadTorahChapter(bookName, chapterNum, opts) {
           const key = `torah:${bookName}:${chapterNum}`;
+          if (opts && opts.forceRetry) this.cache.delete(key);
           if (this.cache.has(key)) return this.cache.get(key);
           const seedKey = `${bookName}:${chapterNum}`;
           if (Sanctuary.SEED_DATA.torah[seedKey]) {
@@ -5298,7 +5293,7 @@
           }
           try {
             const res = await Sanctuary.Utils.fetchWithTimeout(`https://www.sefaria.org/api/texts/${encodeURIComponent(bookName)}.${chapterNum}?context=0`, 8000);
-            if (!res.ok) throw new Error('Sefaria unavailable');
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const json = await res.json();
             const heArr = Array.isArray(json.he) ? json.he : [];
             const enArr = Array.isArray(json.text) ? json.text : [];
@@ -5324,22 +5319,21 @@
             this.cache.set(key, payload);
             return payload;
           } catch (err) {
-            if (Sanctuary.SEED_DATA.torah[seedKey]) {
-              const s = Sanctuary.SEED_DATA.torah[seedKey];
-              this.cache.set(key, s);
-              return s;
-            }
             return {
-              sourceMeta: 'Offline fallback (API unavailable)',
-              offlineNotice: `We could not reach Sefaria for ${bookName} ${chapterNum} right now. Genesis 1:1–5 remains available offline.`,
+              offlineError: true,
+              sourceMeta: 'Sefaria (Live fetch unavailable)',
+              offlineTitle: `Could not load ${bookName} ${chapterNum}`,
+              offlineNotice: `Sefaria did not respond for ${bookName} ${chapterNum} right now. Check your connection and retry, or open the offline Genesis 1 seed.`,
+              retryAction: { tab: 'torah', book: bookName, chapter: chapterNum },
               fallbackAction: { label: 'Open Genesis 1 (Offline)', tab: 'torah', book: 'Genesis', chapter: 1 },
               verses: []
             };
           }
         },
 
-        async loadGospelChapter(bookName, chapterNum) {
+        async loadGospelChapter(bookName, chapterNum, opts) {
           const key = `gospels:${bookName}:${chapterNum}`;
+          if (opts && opts.forceRetry) this.cache.delete(key);
           if (this.cache.has(key)) return this.cache.get(key);
           const seedKey = `${bookName}:${chapterNum}`;
           if (Sanctuary.SEED_DATA.gospels[seedKey]) {
@@ -5404,14 +5398,12 @@
             this.cache.set(key, payload);
             return payload;
           } catch (err) {
-            if (Sanctuary.SEED_DATA.gospels[seedKey]) {
-              const s = Sanctuary.SEED_DATA.gospels[seedKey];
-              this.cache.set(key, s);
-              return s;
-            }
             return {
-              sourceMeta: 'Offline fallback (API unavailable)',
-              offlineNotice: `We could not reach Bolls.life for ${bookName} ${chapterNum} right now. John 1:1–5 remains available offline.`,
+              offlineError: true,
+              sourceMeta: 'Bolls.life (Live fetch unavailable)',
+              offlineTitle: `Could not load ${bookName} ${chapterNum}`,
+              offlineNotice: `Bolls.life did not respond for ${bookName} ${chapterNum} right now. Check your connection and retry, or open the offline John 1 seed.`,
+              retryAction: { tab: 'gospels', book: bookName, chapter: chapterNum },
               fallbackAction: { label: 'Open John 1 (Offline)', tab: 'gospels', book: 'John', chapter: 1 },
               verses: []
             };
@@ -6858,23 +6850,60 @@
          9. Views
       --------------------------------------------------------- */
       Sanctuary.Views = {
-        renderOfflineNotice(message, action) {
+        _renderSeq: { quran: 0, torah: 0, gospels: 0 },
+
+        renderOfflineNotice(message, fallbackAction, retryAction, title) {
           return `
-            <div class="surface-card p-6 text-center space-y-3">
-              <p class="text-sm text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(message)}</p>
-              ${action ? `<button type="button" class="btn-crimson px-4 py-2 text-xs font-semibold offline-fallback-btn">${Sanctuary.Utils.escapeHtml(action.label)}</button>` : ''}
+            <div class="surface-card p-6 text-center space-y-3 border-s-4 border-s-[var(--accent-crimson)]" role="alert">
+              <div class="font-display text-lg font-bold text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(title || 'Unable to load passage')}</div>
+              <p class="text-sm text-[var(--ink-secondary)] max-w-md mx-auto leading-relaxed">${Sanctuary.Utils.escapeHtml(message)}</p>
+              <div class="flex items-center justify-center gap-2 flex-wrap pt-1">
+                ${retryAction ? `<button type="button" class="btn-crimson px-4 py-2 text-xs font-semibold offline-retry-btn">Retry</button>` : ''}
+                ${fallbackAction ? `<button type="button" class="btn-outline px-4 py-2 text-xs font-semibold offline-fallback-btn">${Sanctuary.Utils.escapeHtml(fallbackAction.label)}</button>` : ''}
+              </div>
             </div>
           `;
         },
-        bindOfflineFallback(container, action) {
-          if (!container || !action) return;
+        bindOfflineFallback(container, fallbackAction, retryAction) {
+          if (!container) return;
+          const retryBtn = container.querySelector('.offline-retry-btn');
+          if (retryBtn && retryAction) {
+            retryBtn.addEventListener('click', () => {
+              retryBtn.disabled = true;
+              retryBtn.textContent = 'Retrying…';
+              if (retryAction.tab === 'quran') {
+                Sanctuary.AppState.quran.surah = retryAction.surah;
+                Sanctuary.AppState.quran.edition = retryAction.edition;
+                Sanctuary.Views.renderQuran({ forceRetry: true });
+              } else if (retryAction.tab === 'torah') {
+                Sanctuary.AppState.torah.book = retryAction.book;
+                Sanctuary.AppState.torah.chapter = retryAction.chapter;
+                Sanctuary.Views.renderTorah({ forceRetry: true });
+              } else if (retryAction.tab === 'gospels') {
+                Sanctuary.AppState.gospels.book = retryAction.book;
+                Sanctuary.AppState.gospels.chapter = retryAction.chapter;
+                Sanctuary.Views.renderGospels({ forceRetry: true });
+              }
+            });
+          }
           const btn = container.querySelector('.offline-fallback-btn');
-          if (!btn) return;
-          btn.addEventListener('click', () => {
-            if (action.tab === 'quran') { Sanctuary.AppState.quran.surah = action.surah; Sanctuary.AppState.quran.edition = 'en.pickthall'; Sanctuary.Views.renderQuran(); }
-            else if (action.tab === 'torah') { Sanctuary.AppState.torah.book = action.book; Sanctuary.AppState.torah.chapter = action.chapter; Sanctuary.Views.renderTorah(); }
-            else if (action.tab === 'gospels') { Sanctuary.AppState.gospels.book = action.book; Sanctuary.AppState.gospels.chapter = action.chapter; Sanctuary.Views.renderGospels(); }
-          });
+          if (btn && fallbackAction) {
+            btn.addEventListener('click', () => {
+              if (fallbackAction.tab === 'quran') {
+                Sanctuary.AppState.quran.surah = fallbackAction.surah;
+                Sanctuary.AppState.quran.edition = fallbackAction.edition || 'en.pickthall';
+                Sanctuary.Views.renderQuran();
+              } else if (fallbackAction.tab === 'torah') {
+                Sanctuary.AppState.torah.book = fallbackAction.book;
+                Sanctuary.AppState.torah.chapter = fallbackAction.chapter;
+                Sanctuary.Views.renderTorah();
+              } else if (fallbackAction.tab === 'gospels') {
+                Sanctuary.AppState.gospels.book = fallbackAction.book;
+                Sanctuary.AppState.gospels.chapter = fallbackAction.chapter;
+                Sanctuary.Views.renderGospels();
+              }
+            });
+          }
         },
         renderVerseCard(v, idx, scriptType, displayMode) {
           const dir = scriptType === 'el' ? 'ltr' : 'rtl';
@@ -6945,16 +6974,14 @@
           `;
         },
 
-        async renderQuran() {
+        async renderQuran(opts) {
+          const seq = ++this._renderSeq.quran;
           const vp = document.getElementById('mainViewport');
           Sanctuary.UI.syncStudyToolbar();
           const st = Sanctuary.AppState.quran;
           const isHifz = st.subMode === 'memorize';
           const curSurah = Sanctuary.Config.surahList.find(x => x[0] === st.surah) || Sanctuary.Config.surahList[0];
           const maxAyahs = curSurah ? curSurah[3] : 7;
-          const surahOpts = Sanctuary.Config.surahList.map(s =>
-            `<option value="${s[0]}" ${s[0] === st.surah ? 'selected' : ''}>${s[0]}. ${s[1]} (${s[2]}) · ${s[3]}v</option>`
-          ).join('');
           const edOpts = Sanctuary.Config.quranEditions.map(e =>
             `<option value="${e.id}" ${e.id === st.edition ? 'selected' : ''}>${e.label}</option>`
           ).join('');
@@ -6967,31 +6994,25 @@
           st.hifzRangeFrom = rangeFrom;
           st.hifzRangeTo = rangeTo;
 
+          // Slimmed in-panel controls (Fortification Pass): Surah selector, Display Mode, and Search
+          // live in the sticky #studyToolbar; in-panel keeps unique Qur'an controls (Explorer/Memorize,
+          // Translation selector, Juz jump, and Hafiz Recall controls).
           vp.innerHTML = `
             <div class="surface-card p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 class="font-display text-2xl sm:text-3xl font-bold leading-none">${isHifz ? 'Hafiz Memorization Studio' : 'Al-Qur\'an Al-Karim'}</h2>
-                  <p id="quranSourceMetaLabel" class="edition-folio-line mt-1">${isHifz ? 'Active recall · First-letter hints · Range loop · Streak &amp; mastery' : `Uthmani · ${Sanctuary.Utils.escapeHtml((Sanctuary.Config.quranEditions.find(e => e.id === st.edition) || {}).label || st.edition)} · Live Morphology &amp; Audio Sync`}</p>
+                  <p id="quranSourceMetaLabel" class="edition-folio-line mt-1">${isHifz ? `${Sanctuary.Utils.escapeHtml(`${curSurah[0]}. ${curSurah[1]}`)} · Active recall · Range loop · Streak &amp; mastery` : `${Sanctuary.Utils.escapeHtml(`${curSurah[0]}. ${curSurah[1]} (${curSurah[2]})`)} · Uthmani · ${Sanctuary.Utils.escapeHtml((Sanctuary.Config.quranEditions.find(e => e.id === st.edition) || {}).label || st.edition)}`}</p>
                 </div>
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs">
-                    <button type="button" class="px-2.5 py-1.5 q-submode-btn ${!isHifz ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-submode="explore">Explorer</button>
-                    <button type="button" class="px-2.5 py-1.5 q-submode-btn ${isHifz ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-submode="memorize">Memorize</button>
-                  </div>
-                  <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs">
-                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'both' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="both">Both</button>
-                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'orig' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="orig">Arabic</button>
-                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'translit' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="translit">Translit</button>
-                    <button type="button" class="px-2.5 py-1.5 q-mode-btn ${st.displayMode === 'en' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="en">English</button>
-                  </div>
+                <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs" role="group" aria-label="Qur'an study mode">
+                  <button type="button" class="px-2.5 py-1.5 q-submode-btn ${!isHifz ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-medium' : 'bg-[var(--bg-canvas)]'}" data-submode="explore">Explorer</button>
+                  <button type="button" class="px-2.5 py-1.5 q-submode-btn ${isHifz ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-medium' : 'bg-[var(--bg-canvas)]'}" data-submode="memorize">Memorize</button>
                 </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <select id="qSurahSelect" class="sm:col-span-6 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${surahOpts}</select>
-                <select id="qEditionSelect" class="sm:col-span-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${edOpts}</select>
-                <select id="qJuzSelect" class="sm:col-span-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-2 text-xs">
-                  <option value="">Juz...</option>${juzOpts}
+                <select id="qEditionSelect" class="sm:col-span-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs" aria-label="Select Qur'an translation">${edOpts}</select>
+                <select id="qJuzSelect" class="sm:col-span-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs" aria-label="Jump to Juz">
+                  <option value="">Jump to Juz…</option>${juzOpts}
                 </select>
               </div>
               ${isHifz ? `
@@ -7037,27 +7058,13 @@
                   </div>
                 </div>
               </div>` : ''}
-              <div class="flex items-center gap-2">
-                <input id="qSearchInput" type="search" value="${Sanctuary.Utils.escapeHtml(st.search)}" placeholder="Search Qur'an keywords (English, e.g. mercy, light, patience)..." class="flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs" />
-                <button type="button" id="qSearchBtn" class="btn-crimson px-3 py-1.5 text-xs font-medium">Search</button>
-              </div>
-              <div id="qSearchResults" class="hidden space-y-1.5 max-h-48 overflow-y-auto"></div>
             </div>
             <div id="quranVersesContainer" class="space-y-3">
-              <div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">Loading Surah...</div>
+              <div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">Loading Surah ${Sanctuary.Utils.escapeHtml(String(st.surah))} (${Sanctuary.Utils.escapeHtml(curSurah[1])})…</div>
             </div>
           `;
 
-          // Bind controls
-          document.getElementById('qSurahSelect').addEventListener('change', (e) => {
-            st.surah = Number(e.target.value);
-            const sInfo = Sanctuary.Config.surahList.find(x => x[0] === st.surah);
-            st.hifzRangeFrom = 1;
-            st.hifzRangeTo = Math.min(sInfo ? sInfo[3] : 7, 7);
-            Sanctuary.AppState.activeVerseIdx = 0;
-            Sanctuary.AudioEngine.stop();
-            this.renderQuran();
-          });
+          // Bind unique Qur'an panel controls
           document.getElementById('qEditionSelect').addEventListener('change', (e) => {
             st.edition = e.target.value;
             try { localStorage.setItem('sanctuary_quran_edition', st.edition); } catch (err) {}
@@ -7071,12 +7078,6 @@
               Sanctuary.AppState.activeVerseIdx = Math.max(0, target[1] - 1);
               this.renderQuran();
             }
-          });
-          vp.querySelectorAll('.q-mode-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              st.displayMode = btn.dataset.mode;
-              this.renderQuran();
-            });
           });
           vp.querySelectorAll('.q-submode-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -7168,23 +7169,21 @@
               Sanctuary.Utils.toast('All masked words re-hidden for recall practice.');
             });
           }
-          document.getElementById('qSearchBtn').addEventListener('click', () => this.runQuranSearch());
-          document.getElementById('qSearchInput').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') this.runQuranSearch();
-          });
 
           try {
-            const data = await Sanctuary.DataRegistry.loadQuranSurah(st.surah, st.edition);
+            const data = await Sanctuary.DataRegistry.loadQuranSurah(st.surah, st.edition, opts);
+            if (seq !== this._renderSeq.quran || Sanctuary.AppState.activeTab !== 'quran') return;
             st.data = data;
             const metaLbl = document.getElementById('quranSourceMetaLabel');
             if (metaLbl && !isHifz && data && data.sourceMeta) {
-              metaLbl.textContent = `${data.sourceMeta} · Live Morphology & Audio Sync`;
+              metaLbl.textContent = `${curSurah[0]}. ${curSurah[1]} (${curSurah[2]}) · ${data.sourceMeta}`;
             }
             const vBox = document.getElementById('quranVersesContainer');
             if (vBox) {
-              if (data.offlineNotice && (!data.verses || !data.verses.length)) {
-                vBox.innerHTML = this.renderOfflineNotice(data.offlineNotice, data.fallbackAction);
-                this.bindOfflineFallback(vBox, data.fallbackAction);
+              if (data.offlineError || (data.offlineNotice && (!data.verses || !data.verses.length))) {
+                const retryAct = data.retryAction || { tab: 'quran', surah: st.surah, edition: st.edition };
+                vBox.innerHTML = this.renderOfflineNotice(data.offlineNotice, data.fallbackAction, retryAct, data.offlineTitle);
+                this.bindOfflineFallback(vBox, data.fallbackAction, retryAct);
               } else {
                 const visibleEntries = data.verses
                   .map((v, i) => ({ v, i }))
@@ -7200,11 +7199,18 @@
               this.updateHifzProgressUI();
             }
           } catch (err) {
+            if (seq !== this._renderSeq.quran || Sanctuary.AppState.activeTab !== 'quran') return;
             const vBox = document.getElementById('quranVersesContainer');
             if (vBox) {
-              const fb = { label: 'Open Al-Fatiha (Offline)', tab: 'quran', surah: 1 };
-              vBox.innerHTML = this.renderOfflineNotice('Unable to display this Surah right now. Al-Fatiha (Surah 1) remains available offline.', fb);
-              this.bindOfflineFallback(vBox, fb);
+              const retryAct = { tab: 'quran', surah: st.surah, edition: st.edition };
+              const fb = { label: 'Open Al-Fatiha 1 (Pickthall Offline)', tab: 'quran', surah: 1, edition: 'en.pickthall' };
+              vBox.innerHTML = this.renderOfflineNotice(
+                `Unable to load Surah ${st.surah} (${curSurah[1]}) right now. Check your connection and retry, or open the offline Al-Fatiha seed.`,
+                fb,
+                retryAct,
+                `Could not load Surah ${st.surah} (${curSurah[1]})`
+              );
+              this.bindOfflineFallback(vBox, fb, retryAct);
             }
           }
           Sanctuary.AudioEngine.updateBarUI();
@@ -7230,207 +7236,101 @@
           bar.style.width = `${pct}%`;
         },
 
-        async runQuranSearch() {
-          const input = document.getElementById('qSearchInput');
-          const resBox = document.getElementById('qSearchResults');
-          const q = (input.value || '').trim();
-          Sanctuary.AppState.quran.search = q;
-          if (!q) { resBox.classList.add('hidden'); return; }
-          if (/^(?:surah\s+)?(?:al[- ]?hujur(?:at|aat)\s+)?49\s*:\s*13$/i.test(q)) {
-            resBox.classList.add('hidden');
-            Sanctuary.Modals.open('easterEgg4913Modal');
-            return;
-          }
-          resBox.classList.remove('hidden');
-          resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Searching Al-Quran Cloud...</div>`;
-          try {
-            const r = await Sanctuary.Utils.fetchWithTimeout(`https://api.alquran.cloud/v1/search/${encodeURIComponent(q)}/all/${Sanctuary.AppState.quran.edition}`, 8000);
-            if (!r.ok) throw new Error('Search unavailable');
-            const j = await r.json();
-            const matches = (j.data && j.data.matches) ? j.data.matches.slice(0, 12) : [];
-            if (!matches.length) {
-              resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">No matches found for “${Sanctuary.Utils.escapeHtml(q)}”.</div>`;
-              return;
-            }
-            resBox.innerHTML = matches.map(m => `
-              <button type="button" class="w-full text-start panel-card p-2 hover:border-[var(--accent-crimson)] qres-btn" data-surah="${Sanctuary.Utils.escapeHtml(String(m.surah.number))}" data-ayah="${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}" data-global="${Sanctuary.Utils.escapeHtml(String(m.number || ''))}">
-                <div class="text-[11px] font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(String(m.surah.englishName))} ${Sanctuary.Utils.escapeHtml(String(m.surah.number))}:${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}</div>
-                <div class="qres-translit italic text-[var(--ink-secondary)] mt-0.5 line-clamp-1 qres-translit-slot"></div>
-                <div class="text-xs text-[var(--ink-primary)] line-clamp-2">${Sanctuary.Utils.escapeHtml(m.text)}</div>
-              </button>
-            `).join('');
-            resBox.querySelectorAll('.qres-btn').forEach(btn => {
-              btn.addEventListener('click', () => {
-                Sanctuary.AppState.quran.surah = Number(btn.dataset.surah);
-                Sanctuary.AppState.activeVerseIdx = Math.max(0, Number(btn.dataset.ayah) - 1);
-                this.renderQuran();
-              });
-            });
-            // Best-effort inline transliteration fetch, serialized gently to avoid Al-Quran Cloud burst rate-limiting
-            const btns = Array.from(resBox.querySelectorAll('.qres-btn'));
-            (async () => {
-              for (const btn of btns) {
-                if (!document.body.contains(btn)) break;
-                const gNum = btn.dataset.global;
-                const slot = btn.querySelector('.qres-translit-slot');
-                if (!gNum || !slot) continue;
-                try {
-                  const trRes = await Sanctuary.Utils.fetchWithTimeout(`https://api.alquran.cloud/v1/ayah/${encodeURIComponent(gNum)}/en.transliteration`, 5000);
-                  if (!trRes.ok) break;
-                  const trJson = await trRes.json();
-                  const trText = trJson && trJson.data && trJson.data.text;
-                  if (trText) slot.textContent = trText;
-                } catch (e) { break; }
-                await new Promise(resolve => setTimeout(resolve, 150));
-              }
-            })();
-          } catch (err) {
-            resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Search could not reach Al-Quran Cloud right now. Offline verses remain readable below.</div>`;
-          }
-        },
-
-        async renderTorah() {
+        async renderTorah(opts) {
+          const seq = ++this._renderSeq.torah;
           const vp = document.getElementById('mainViewport');
           Sanctuary.UI.syncStudyToolbar();
           const st = Sanctuary.AppState.torah;
           const bookInfo = Sanctuary.Config.torahBooks.find(b => b.id === st.book) || Sanctuary.Config.torahBooks[0];
-          const secOrder = ['Torah', "Nevi'im", 'Ketuvim'];
-          const secLabels = {
-            'Torah': 'Torah (Five Books of Moses)',
-            "Nevi'im": "Nevi'im (Prophets)",
-            'Ketuvim': 'Ketuvim (Writings)'
-          };
-          const bookOpts = secOrder.map(sec => {
-            const grp = Sanctuary.Config.torahBooks.filter(b => b.section === sec);
-            return `<optgroup label="${secLabels[sec]}">` +
-              grp.map(b => `<option value="${b.id}" ${b.id === st.book ? 'selected' : ''}>${b.label}</option>`).join('') +
-              `</optgroup>`;
-          }).join('');
-          const chOpts = Array.from({ length: bookInfo.chapters }, (_, i) =>
-            `<option value="${i + 1}" ${i + 1 === st.chapter ? 'selected' : ''}>Chapter ${i + 1}</option>`
-          ).join('');
 
+          // Slimmed in-panel header: Book/Chapter selectors, Display Mode, and Search live in #studyToolbar.
           vp.innerHTML = `
-            <div class="surface-card p-4 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 class="font-display text-2xl sm:text-3xl font-bold leading-none">Hebrew Tanakh (Torah, Prophets &amp; Writings)</h2>
-                  <p class="edition-folio-line mt-1">All 39 Books · Masoretic Text · JPS 1917 &amp; Sefaria</p>
-                </div>
-                <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs">
-                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'both' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="both">Both</button>
-                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'orig' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="orig">Hebrew</button>
-                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'translit' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="translit">Translit</button>
-                  <button type="button" class="px-2.5 py-1.5 t-mode-btn ${st.displayMode === 'en' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="en">English</button>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <select id="tBookSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${bookOpts}</select>
-                <select id="tChSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${chOpts}</select>
-              </div>
+            <div class="surface-card p-4">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold leading-none">Hebrew Tanakh · ${Sanctuary.Utils.escapeHtml(bookInfo.id)} ${Sanctuary.Utils.escapeHtml(String(st.chapter))}</h2>
+              <p class="edition-folio-line mt-1">${Sanctuary.Utils.escapeHtml(bookInfo.label)} · Masoretic Text (WLC) · JPS 1917 &amp; Sefaria</p>
             </div>
             <div id="torahVersesContainer" class="space-y-3">
-              <div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">Loading chapter...</div>
+              <div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">Loading ${Sanctuary.Utils.escapeHtml(bookInfo.id)} ${Sanctuary.Utils.escapeHtml(String(st.chapter))}…</div>
             </div>
           `;
 
-          document.getElementById('tBookSelect').addEventListener('change', (e) => {
-            st.book = e.target.value; st.chapter = 1; Sanctuary.AppState.activeVerseIdx = 0; this.renderTorah();
-          });
-          document.getElementById('tChSelect').addEventListener('change', (e) => {
-            st.chapter = Number(e.target.value); Sanctuary.AppState.activeVerseIdx = 0; this.renderTorah();
-          });
-          vp.querySelectorAll('.t-mode-btn').forEach(btn => {
-            btn.addEventListener('click', () => { st.displayMode = btn.dataset.mode; this.renderTorah(); });
-          });
-
           try {
-            const data = await Sanctuary.DataRegistry.loadTorahChapter(st.book, st.chapter);
+            const data = await Sanctuary.DataRegistry.loadTorahChapter(st.book, st.chapter, opts);
+            if (seq !== this._renderSeq.torah || Sanctuary.AppState.activeTab !== 'torah') return;
             st.data = data;
             const vBox = document.getElementById('torahVersesContainer');
             if (vBox) {
-              if (data.offlineNotice && (!data.verses || !data.verses.length)) {
-                vBox.innerHTML = this.renderOfflineNotice(data.offlineNotice, data.fallbackAction);
-                this.bindOfflineFallback(vBox, data.fallbackAction);
+              if (data.offlineError || (data.offlineNotice && (!data.verses || !data.verses.length))) {
+                const retryAct = data.retryAction || { tab: 'torah', book: st.book, chapter: st.chapter };
+                vBox.innerHTML = this.renderOfflineNotice(data.offlineNotice, data.fallbackAction, retryAct, data.offlineTitle);
+                this.bindOfflineFallback(vBox, data.fallbackAction, retryAct);
               } else {
                 vBox.innerHTML = data.verses.map((v, i) => this.renderVerseCard(v, i, 'he', st.displayMode)).join('');
               }
             }
           } catch (err) {
+            if (seq !== this._renderSeq.torah || Sanctuary.AppState.activeTab !== 'torah') return;
             const vBox = document.getElementById('torahVersesContainer');
             if (vBox) {
+              const retryAct = { tab: 'torah', book: st.book, chapter: st.chapter };
               const fb = { label: 'Open Genesis 1 (Offline)', tab: 'torah', book: 'Genesis', chapter: 1 };
-              vBox.innerHTML = this.renderOfflineNotice('Unable to display this Torah chapter right now. Genesis 1:1–5 remains available offline.', fb);
-              this.bindOfflineFallback(vBox, fb);
+              vBox.innerHTML = this.renderOfflineNotice(
+                `Unable to load ${st.book} ${st.chapter} right now. Check your connection and retry, or open the offline Genesis 1 seed.`,
+                fb,
+                retryAct,
+                `Could not load ${st.book} ${st.chapter}`
+              );
+              this.bindOfflineFallback(vBox, fb, retryAct);
             }
           }
           Sanctuary.AudioEngine.updateBarUI();
         },
 
-        async renderGospels() {
+        async renderGospels(opts) {
+          const seq = ++this._renderSeq.gospels;
           const vp = document.getElementById('mainViewport');
           Sanctuary.UI.syncStudyToolbar();
           const st = Sanctuary.AppState.gospels;
           const bookInfo = Sanctuary.Config.gospelBooks.find(b => b.id === st.book) || Sanctuary.Config.gospelBooks[3];
-          const bookOpts = Sanctuary.Config.gospelBooks.map(b =>
-            `<option value="${b.id}" ${b.id === st.book ? 'selected' : ''}>${b.label}</option>`
-          ).join('');
-          const chOpts = Array.from({ length: bookInfo.chapters }, (_, i) =>
-            `<option value="${i + 1}" ${i + 1 === st.chapter ? 'selected' : ''}>Chapter ${i + 1}</option>`
-          ).join('');
 
+          // Slimmed in-panel header: Book/Chapter selectors, Display Mode, and Search live in #studyToolbar.
           vp.innerHTML = `
-            <div class="surface-card p-4 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 class="font-display text-2xl sm:text-3xl font-bold leading-none">Gospels &amp; New Testament (Koine Greek)</h2>
-                  <p class="edition-folio-line mt-1">All 27 Books · Textus Receptus · World English Bible</p>
-                </div>
-                <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs">
-                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'both' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="both">Both</button>
-                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'orig' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="orig">Greek</button>
-                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'translit' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="translit">Translit</button>
-                  <button type="button" class="px-2.5 py-1.5 g-mode-btn ${st.displayMode === 'en' ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : 'bg-[var(--bg-canvas)]'}" data-mode="en">English</button>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <select id="gBookSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${bookOpts}</select>
-                <select id="gChSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs">${chOpts}</select>
-              </div>
+            <div class="surface-card p-4">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold leading-none">Gospels &amp; New Testament · ${Sanctuary.Utils.escapeHtml(bookInfo.id)} ${Sanctuary.Utils.escapeHtml(String(st.chapter))}</h2>
+              <p class="edition-folio-line mt-1">${Sanctuary.Utils.escapeHtml(bookInfo.label)} · Textus Receptus (TR) · World English Bible</p>
             </div>
             <div id="gospelVersesContainer" class="space-y-3">
-              <div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">Loading chapter...</div>
+              <div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">Loading ${Sanctuary.Utils.escapeHtml(bookInfo.id)} ${Sanctuary.Utils.escapeHtml(String(st.chapter))}…</div>
             </div>
           `;
 
-          document.getElementById('gBookSelect').addEventListener('change', (e) => {
-            st.book = e.target.value; st.chapter = 1; Sanctuary.AppState.activeVerseIdx = 0; this.renderGospels();
-          });
-          document.getElementById('gChSelect').addEventListener('change', (e) => {
-            st.chapter = Number(e.target.value); Sanctuary.AppState.activeVerseIdx = 0; this.renderGospels();
-          });
-          vp.querySelectorAll('.g-mode-btn').forEach(btn => {
-            btn.addEventListener('click', () => { st.displayMode = btn.dataset.mode; this.renderGospels(); });
-          });
-
           try {
-            const data = await Sanctuary.DataRegistry.loadGospelChapter(st.book, st.chapter);
+            const data = await Sanctuary.DataRegistry.loadGospelChapter(st.book, st.chapter, opts);
+            if (seq !== this._renderSeq.gospels || Sanctuary.AppState.activeTab !== 'gospels') return;
             st.data = data;
             const vBox = document.getElementById('gospelVersesContainer');
             if (vBox) {
-              if (data.offlineNotice && (!data.verses || !data.verses.length)) {
-                vBox.innerHTML = this.renderOfflineNotice(data.offlineNotice, data.fallbackAction);
-                this.bindOfflineFallback(vBox, data.fallbackAction);
+              if (data.offlineError || (data.offlineNotice && (!data.verses || !data.verses.length))) {
+                const retryAct = data.retryAction || { tab: 'gospels', book: st.book, chapter: st.chapter };
+                vBox.innerHTML = this.renderOfflineNotice(data.offlineNotice, data.fallbackAction, retryAct, data.offlineTitle);
+                this.bindOfflineFallback(vBox, data.fallbackAction, retryAct);
               } else {
                 vBox.innerHTML = data.verses.map((v, i) => this.renderVerseCard(v, i, 'el', st.displayMode)).join('');
               }
             }
           } catch (err) {
+            if (seq !== this._renderSeq.gospels || Sanctuary.AppState.activeTab !== 'gospels') return;
             const vBox = document.getElementById('gospelVersesContainer');
             if (vBox) {
+              const retryAct = { tab: 'gospels', book: st.book, chapter: st.chapter };
               const fb = { label: 'Open John 1 (Offline)', tab: 'gospels', book: 'John', chapter: 1 };
-              vBox.innerHTML = this.renderOfflineNotice('Unable to display this Gospel chapter right now. John 1:1–5 remains available offline.', fb);
-              this.bindOfflineFallback(vBox, fb);
+              vBox.innerHTML = this.renderOfflineNotice(
+                `Unable to load ${st.book} ${st.chapter} right now. Check your connection and retry, or open the offline John 1 seed.`,
+                fb,
+                retryAct,
+                `Could not load ${st.book} ${st.chapter}`
+              );
+              this.bindOfflineFallback(vBox, fb, retryAct);
             }
           }
           Sanctuary.AudioEngine.updateBarUI();
@@ -7866,24 +7766,28 @@
             ['632 CE', 'Farewell Pilgrimage & Legacy', 'Delivered the Farewell Sermon affirming universal human dignity, equality, and preservation of life, honor, and property.']
           ];
 
+          // Fortification Pass (2027-01-01): Every Hadith card requires a verified public-domain or
+          // licensed English translation logged in DECISIONS.md. All 10 prototype paraphrases below
+          // have unverified translator/license provenance and are intentionally flagged `verified: false`
+          // so no unattributed Hadith text is rendered in the UI.
           const hadithSamples = {
             bukhari: [
-              ['Sahih al-Bukhari 1', 'Actions & Intentions', '“Actions are but by intentions, and every person shall have only that which they intended.”'],
-              ['Sahih al-Bukhari 13', 'Brotherhood', '“None of you truly believes until he loves for his brother what he loves for himself.”'],
-              ['Sahih al-Bukhari 6018', 'Good Speech & Neighbors', '“Whoever believes in Allah and the Last Day should speak good or remain silent.”']
+              { ref: 'Sahih al-Bukhari 1', topic: 'Actions & Intentions', verified: false, attribution: null },
+              { ref: 'Sahih al-Bukhari 13', topic: 'Brotherhood', verified: false, attribution: null },
+              { ref: 'Sahih al-Bukhari 6018', topic: 'Good Speech & Neighbors', verified: false, attribution: null }
             ],
             muslim: [
-              ['Sahih Muslim 2564', 'Mercy & Character', '“Allah does not look at your appearances or wealth, but rather He looks at your hearts and deeds.”'],
-              ['Sahih Muslim 2588', 'Humility & Forgiveness', '“Charity does not decrease wealth; no one forgives except that Allah increases his honor.”']
+              { ref: 'Sahih Muslim 2564', topic: 'Mercy & Character', verified: false, attribution: null },
+              { ref: 'Sahih Muslim 2588', topic: 'Humility & Forgiveness', verified: false, attribution: null }
             ],
             nawawi: [
-              ['40 Hadith Nawawi #15', 'Hospitality & Kindness', '“Whoever believes in Allah and the Last Day should be generous to his guest and kind to his neighbor.”'],
-              ['40 Hadith Nawawi #16', 'Self-Control', 'A man asked the Prophet ﷺ for advice. He replied: “Do not become angry.” He repeated it several times: “Do not become angry.”'],
-              ['40 Hadith Nawawi #32', 'No Harm', '“There should be neither harming nor reciprocating harm.”']
+              { ref: '40 Hadith Nawawi #15', topic: 'Hospitality & Kindness', verified: false, attribution: null },
+              { ref: '40 Hadith Nawawi #16', topic: 'Self-Control', verified: false, attribution: null },
+              { ref: '40 Hadith Nawawi #32', topic: 'No Harm', verified: false, attribution: null }
             ],
             riyad: [
-              ['Riyad as-Salihin 46', 'Smiles as Charity', '“Do not belittle any good deed, even meeting your brother with a cheerful face.”'],
-              ['Riyad as-Salihin 222', 'Mercy to Creation', '“The merciful are shown mercy by the Most Merciful. Be merciful to those on earth, and the One in heaven will have mercy upon you.”']
+              { ref: 'Riyad as-Salihin 46', topic: 'Smiles as Charity', verified: false, attribution: null },
+              { ref: 'Riyad as-Salihin 222', topic: 'Mercy to Creation', verified: false, attribution: null }
             ]
           };
 
@@ -7940,12 +7844,19 @@
               ['nawawi', '40 Hadith Nawawi'],
               ['riyad', 'Riyad as-Salihin']
             ];
-            const items = (hadithSamples[st.hadithBook] || hadithSamples.bukhari).filter(x => !q || x.join(' ').toLowerCase().includes(q));
+            const bookList = hadithSamples[st.hadithBook] || hadithSamples.bukhari;
+            const verifiedItems = bookList
+              .filter(item => item.verified === true && item.text && item.attribution)
+              .filter(item => !q || `${item.ref} ${item.topic} ${item.text} ${item.attribution}`.toLowerCase().includes(q));
+            const hiddenRefs = bookList
+              .filter(item => !item.verified)
+              .filter(item => !q || `${item.ref} ${item.topic}`.toLowerCase().includes(q));
+            const activeBookLabel = (books.find(([k]) => k === st.hadithBook) || books[0])[1];
             contentHtml = `
               <div class="surface-card p-5 space-y-4">
                 <div>
-                  <h3 class="font-display text-2xl font-bold leading-none">Hadith Collections (Verified Excerpts)</h3>
-                  <p class="text-xs text-[var(--ink-secondary)] mt-1">Browse foundational sayings and character teachings of the Prophet ﷺ.</p>
+                  <h3 class="font-display text-2xl font-bold leading-none">Hadith Collections</h3>
+                  <p class="text-xs text-[var(--ink-secondary)] mt-1">Only public-domain or verifiably licensed translations with explicit source attribution are displayed here.</p>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
                   ${books.map(([k, lbl]) =>
@@ -7953,15 +7864,42 @@
                   ).join('')}
                 </div>
                 <div class="space-y-2.5">
-                  ${items.map(([ref, topic, txt]) => `
-                    <div class="panel-card p-4 space-y-1.5 border-s-4 border-s-[var(--accent-brass)]">
+                  ${verifiedItems.map(item => `
+                    <div class="panel-card p-4 space-y-2 border-s-4 border-s-[var(--accent-brass)]">
                       <div class="flex items-center justify-between gap-2 text-[11px]">
-                        <span class="font-bold text-[var(--accent-crimson)]">${ref}</span>
-                        <span class="rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]">${topic}</span>
+                        <span class="font-bold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(item.ref)}</span>
+                        <span class="rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(item.topic)}</span>
                       </div>
-                      <p class="font-serif-body text-sm sm:text-base text-[var(--ink-primary)] leading-relaxed">${txt}</p>
+                      <p class="font-serif-body text-sm sm:text-base text-[var(--ink-primary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(item.text)}</p>
+                      <div class="pt-1.5 border-t border-[var(--border-hairline)]/60 text-[10px] text-[var(--ink-secondary)]">
+                        <strong class="text-[var(--ink-primary)]">Source &amp; Translation:</strong> ${Sanctuary.Utils.escapeHtml(item.attribution)}
+                      </div>
                     </div>
                   `).join('')}
+                  ${!verifiedItems.length ? `
+                    <div class="panel-card p-4 space-y-2.5 border-s-4 border-s-[var(--accent-olive)]">
+                      <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="font-semibold text-sm text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(activeBookLabel)} — Licensed Translations In Formation</span>
+                        <span class="rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]">Attribution Gate</span>
+                      </div>
+                      <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">
+                        Unattributed English summaries from the early prototype have been hidden rather than shown without verified translator provenance. Canonical references queued for verified licensed translation import:
+                      </p>
+                      ${hiddenRefs.length ? `
+                        <ul class="flex flex-wrap gap-1.5 pt-0.5">
+                          ${hiddenRefs.map(item => `
+                            <li class="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-2.5 py-1 text-[11px] text-[var(--ink-primary)]">
+                              <span class="font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(item.ref)}</span>
+                              <span class="text-[var(--ink-secondary)]">· ${Sanctuary.Utils.escapeHtml(item.topic)}</span>
+                            </li>
+                          `).join('')}
+                        </ul>
+                      ` : `<p class="text-xs italic text-[var(--ink-secondary)]">No matching references in ${Sanctuary.Utils.escapeHtml(activeBookLabel)}.</p>`}
+                      <p class="text-[11px] text-[var(--ink-secondary)] pt-1 border-t border-[var(--border-hairline)]/60">
+                        Open-license candidate logged in <code class="text-[10px]">DECISIONS.md</code>: <strong>HadeethEnc.com</strong> (pending approval for verbatim attributed import).
+                      </p>
+                    </div>
+                  ` : ''}
                 </div>
               </div>
             `;
@@ -8567,9 +8505,12 @@
             viewport.classList.toggle('w-full', !effectiveVisible && !hideForTab);
           }
           if (restoreBtn) {
-            const showRestore = !visible && !hideForTab;
-            restoreBtn.classList.toggle('hidden', !showRestore);
-            restoreBtn.classList.toggle('xl:inline-flex', showRestore);
+            const showToggle = !hideForTab;
+            restoreBtn.classList.toggle('hidden', !showToggle);
+            restoreBtn.classList.toggle('sm:inline-flex', showToggle);
+            restoreBtn.classList.toggle('is-active', effectiveVisible);
+            restoreBtn.setAttribute('aria-pressed', effectiveVisible ? 'true' : 'false');
+            restoreBtn.title = effectiveVisible ? 'Hide Live Morphology inspector' : 'Show Live Morphology inspector';
           }
           if (cycleBtn) {
             cycleBtn.textContent = next === 'full' ? 'Summary' : 'Full';
@@ -8729,9 +8670,21 @@
             const bookInfo = books[bIdx] || books[0];
             if (bookSel) {
               bookSel.classList.remove('hidden');
-              bookSel.innerHTML = books.map(b =>
-                `<option value="${Sanctuary.Utils.escapeHtml(b.id)}" ${b.id === st.book ? 'selected' : ''}>${Sanctuary.Utils.escapeHtml(b.id)}</option>`
-              ).join('');
+              const secLabels = {
+                'Torah': 'Torah (Pentateuch — 5)',
+                "Nevi'im": "Nevi'im (Prophets — 21)",
+                'Ketuvim': 'Ketuvim (Writings — 13)'
+              };
+              const grouped = ['Torah', "Nevi'im", 'Ketuvim'].map(sec => {
+                const items = books.filter(b => b.section === sec);
+                if (!items.length) return '';
+                const opts = items.map(b => {
+                  const shortLbl = (b.label || b.id).split(' · ')[0];
+                  return `<option value="${Sanctuary.Utils.escapeHtml(b.id)}" ${b.id === st.book ? 'selected' : ''}>${Sanctuary.Utils.escapeHtml(shortLbl)}</option>`;
+                }).join('');
+                return `<optgroup label="${Sanctuary.Utils.escapeHtml(secLabels[sec] || sec)}">${opts}</optgroup>`;
+              }).join('');
+              bookSel.innerHTML = grouped;
             }
             if (chSel) {
               chSel.classList.remove('flex-1', 'min-w-0');
@@ -9184,7 +9137,11 @@
           }
           const stMorphRestore = document.getElementById('stickyMorphRestoreBtn');
           if (stMorphRestore) {
-            stMorphRestore.addEventListener('click', () => this.setMorphState('full'));
+            stMorphRestore.addEventListener('click', () => {
+              const cur = Sanctuary.AppState.morphState;
+              if (cur === 'hidden') this.setMorphState(window.innerWidth >= 1280 ? 'full' : 'expanded');
+              else this.setMorphState('hidden');
+            });
           }
 
           // Audio Bar Morph button toggle (cycles cleanly)
