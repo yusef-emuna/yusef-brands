@@ -4,7 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Divine Rightly — Al-Fatiha, Quran, Torah, Gospels &amp; Asma-ul-Husna</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239E2A2B'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23FAF5ED' stroke-width='2'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23FAF5ED' stroke-width='1.8'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#9E2A2B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="DivineRightly" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/src/styles.css" />
   <style>
     /* Direction C (Modern Codex Workbench) aliases backed by @yusef-brands/design-system */
@@ -1274,6 +1279,15 @@
             </div>
           </div>
         </div>
+        <div id="pwaInstallCard" class="hidden panel-card p-3 space-y-1.5 sm:col-span-2 border-s-4 border-s-[var(--accent-crimson)]">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <div class="font-semibold text-[var(--ink-primary)]">Install DivineRightly (Offline PWA)</div>
+              <div class="text-[11px] text-[var(--ink-secondary)]">Add to your home screen or desktop for distraction-free offline study ($0, zero tracking).</div>
+            </div>
+            <button type="button" id="pwaInstallBtn" class="btn-crimson px-3 py-1.5 text-xs font-semibold shrink-0">Install App</button>
+          </div>
+        </div>
       </div>
       <div class="panel-card p-3 space-y-1.5 text-xs">
         <div class="font-semibold text-[var(--ink-primary)]">Detected Web Speech Voices &amp; Honest Limits</div>
@@ -1281,7 +1295,7 @@
         <div class="text-[11px] text-[var(--ink-secondary)] leading-relaxed">DivineRightly automatically selects the highest-quality installed OS voice per language with a calm reading cadence. Browser TTS quality varies by device (some OSes omit Arabic/Hebrew/Greek voices) and cannot replace classical Tajwid recitation.</div>
       </div>
       <div class="text-[11px] text-[var(--ink-secondary)] leading-relaxed border-t border-[var(--border-hairline)] pt-2.5 space-y-1">
-        <div><strong>Offline Qur'an &amp; Root Concordance:</strong> Verbatim Uthmani text via <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">Tanzil Project</a> (v1.1, CC BY 3.0); PD English translations by Abdullah Yusuf Ali (1934) &amp; Marmaduke Pickthall (1930); Arabic root concordance &amp; morphology via <a href="https://github.com/CAMeL-Lab/MAQAM-Quranic-Corpus" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">CAMeL-Lab MAQAM</a> (NYU Abu Dhabi, CC BY 4.0); per-word timestamps via <code>cpfair/quran-align</code> (CC BY 4.0). Reciter MP3 CDN terms remain flagged to-verify before public launch.</div>
+        <div><strong>Offline Qur'an, Morphology &amp; Tafsir:</strong> Verbatim Uthmani text via <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">Tanzil Project</a> (v1.1, CC BY 3.0); PD English translations by Abdullah Yusuf Ali (1934) &amp; Marmaduke Pickthall (1930); Arabic root concordance, lexical cross-references &amp; inflectional morphology via <a href="https://github.com/CAMeL-Lab/MAQAM-Quranic-Corpus" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">CAMeL-Lab MAQAM</a> (NYU Abu Dhabi, CC BY 4.0); verbatim <em>Al-Mukhtasar</em> (EN) &amp; <em>Tafsir al-Baghawi</em> (AR) via <a href="https://tafsir.net" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">Tafsir Center for Quranic Studies</a> (<code>tafsir-mcp-data@dbbfa775</code>, CC BY 4.0); per-word timestamps via <code>cpfair/quran-align</code> (CC BY 4.0). Reciter MP3 CDN terms remain flagged to-verify before public launch.</div>
         <div><strong>Lexicons &amp; Hadith:</strong> Hebrew via Open Scriptures BDB/OSHB &amp; STEPBible TBESH (CC BY 4.0); Koine Greek via Abbott-Smith 1922 (PD), Strong's 1890 (CC0) &amp; STEPBible TAGNT/TBESG (CC BY 4.0); Hadith via <code>HadeethEnc.com</code> (verbatim). Torah via Sefaria (seed Gen 1:1–5); Gospels via Bolls.life TR/WEB (seed John 1:1–5). Ge'ez/Amharic planned for a deliberate later stage.</div>
       </div>
     </div>
@@ -1340,6 +1354,43 @@
       <div class="text-[10px] text-[var(--ink-secondary)] border-t border-[var(--border-hairline)] pt-2 leading-relaxed">
         <strong>Provenance:</strong> Root annotations via <a href="https://github.com/CAMeL-Lab/MAQAM-Quranic-Corpus" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">CAMeL-Lab MAQAM</a> (NYU Abu Dhabi, CC BY 4.0) · Verbatim Uthmani text via <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">Tanzil Project</a> (v1.1, CC BY 3.0) · Yusuf Ali (1934) / Pickthall (1930) Public Domain.
       </div>
+    </div>
+  </div>
+
+  <!-- Phase C: Per-Verse Tafsir & Traceable Lexical Cross-References Drawer Modal -->
+  <div id="tafsirModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tafsirModalTitle">
+    <div class="modal-dialog w-full max-w-2xl p-5 space-y-3.5">
+      <div class="flex items-start justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 id="tafsirModalTitle" class="font-display text-2xl font-bold text-[var(--ink-primary)] leading-tight">Tafsir &amp; Cross-References</h3>
+            <span id="tafsirModalRefBadge" class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--accent-crimson)]/12 text-[var(--accent-crimson)] border border-[var(--accent-crimson)]/30"></span>
+          </div>
+          <p id="tafsirModalSub" class="text-xs text-[var(--ink-secondary)] mt-0.5">Verified CC BY 4.0 commentary &amp; objective MAQAM lexical links</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="tafsirPrevAyahBtn" class="btn-outline px-2 py-1 text-xs" title="Previous Ayah" aria-label="Previous Ayah">← Prev</button>
+          <button type="button" id="tafsirNextAyahBtn" class="btn-outline px-2 py-1 text-xs" title="Next Ayah" aria-label="Next Ayah">Next →</button>
+          <button type="button" data-close-modal="tafsirModal" class="btn-outline px-2.5 py-1 text-xs" aria-label="Close Tafsir Drawer">✕</button>
+        </div>
+      </div>
+
+      <div id="tafsirVersePreview" class="panel-card p-3 space-y-1.5"></div>
+
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="inline-flex items-center gap-1.5" role="tablist" aria-label="Tafsir and Cross-References tabs">
+          <button type="button" id="tafsirTabCommentary" role="tab" aria-selected="true" class="btn-crimson px-3 py-1.5 text-xs font-semibold">Tafsir</button>
+          <button type="button" id="tafsirTabCrossRefs" role="tab" aria-selected="false" class="btn-outline px-3 py-1.5 text-xs font-medium">Lexical Cross-Refs</button>
+        </div>
+        <div id="tafsirEditionSwitcher" class="inline-flex items-center gap-1.5">
+          <button type="button" class="tafsir-edition-btn btn-crimson px-2.5 py-1 text-[11px] font-semibold" data-edition="en-mukhtasar" aria-pressed="true">Al-Mukhtasar (EN)</button>
+          <button type="button" class="tafsir-edition-btn btn-outline px-2.5 py-1 text-[11px] font-medium" data-edition="ar-baghawi" aria-pressed="false">Al-Baghawi (AR)</button>
+        </div>
+      </div>
+
+      <div id="tafsirModalBody" class="space-y-3 max-h-[52vh] overflow-y-auto pe-1"></div>
+
+      <div id="tafsirModalFooter" class="text-[10px] text-[var(--ink-secondary)] border-t border-[var(--border-hairline)] pt-2 leading-relaxed"></div>
     </div>
   </div>
 
@@ -2733,6 +2784,7 @@
         _lexiconCache: new Map(),
         _morphCache: new Map(),
         _timestampCache: new Map(),
+        _tafsirCache: new Map(),
         _inflight: new Map(),
         _entryById: new Map(),
         _entryByKey: new Map(),
@@ -3209,6 +3261,38 @@
             }
           }
           return null;
+        },
+
+        getTafsirEditions() {
+          return (this.manifest && this.manifest.quran && this.manifest.quran.tafsir) || null;
+        },
+
+        hasTafsirSurah(editionKey, surahNum) {
+          const ed = this.getTafsirEditions();
+          if (!ed || !ed[editionKey] || !Array.isArray(ed[editionKey].surahs)) return false;
+          return ed[editionKey].surahs.includes(String(surahNum));
+        },
+
+        async loadQuranTafsir(editionKey, surahNum) {
+          const sKey = String(Number(surahNum) || 0);
+          if (!editionKey || !sKey || sKey === '0') return null;
+          const cacheKey = `${editionKey}:${sKey}`;
+          if (this._tafsirCache.has(cacheKey)) return this._tafsirCache.get(cacheKey);
+          await this.init();
+          if (!this.hasTafsirSurah(editionKey, sKey)) return null;
+          const inflightKey = `qtafsir:${cacheKey}`;
+          if (this._inflight.has(inflightKey)) return this._inflight.get(inflightKey);
+          const url = `${this.baseUrl}/quran/tafsir/${encodeURIComponent(editionKey)}/${encodeURIComponent(sKey)}.json`;
+          const p = this._fetchJson(url, 15000).then(chunk => {
+            this._inflight.delete(inflightKey);
+            if (chunk && chunk.schemaVersion === 1 && chunk.kind === 'quran-tafsir' && chunk.verses) {
+              this._tafsirCache.set(cacheKey, chunk);
+              return chunk;
+            }
+            return null;
+          });
+          this._inflight.set(inflightKey, p);
+          return p;
         }
       };
 
@@ -6322,6 +6406,7 @@
                     const maqamLex = wt[2];
                     const maqamPos = wt[3];
                     const maqamGloss = wt[4];
+                    const maqamMorph = wt[5] || null;
                     const seedW = (seedV && Array.isArray(seedV.words) && seedV.words[wIdx]) ? seedV.words[wIdx] : null;
                     const auto = Sanctuary.Utils.analyzeArabicWord(surface, (seedW && seedW.g) || maqamGloss || '');
                     // Prefer audited curated root if matched; otherwise preserve verified MAQAM root verbatim
@@ -6335,6 +6420,7 @@
                       maqamLex: maqamLex || null,
                       maqamPos: maqamPos || null,
                       maqamGloss: maqamGloss || null,
+                      maqamMorph,
                       pos: (seedW && seedW.pos) || maqamPos || auto.pos,
                       autoNote: auto.note
                     };
@@ -6892,6 +6978,134 @@
           });
         },
 
+        decodeMaqamMorph(morphStr) {
+          if (!morphStr || typeof morphStr !== 'string') return null;
+          const proclitics = [];
+          const inflection = [];
+          const enclitics = [];
+
+          const PRC_MAP = {
+            '>a_ques': { ar: 'أَ', label: 'Interrogative' },
+            'wa_conj': { ar: 'وَ', label: 'Conjunction (and)' },
+            'fa_conj': { ar: 'فَ', label: 'Conjunction (so/then)' },
+            'bi_prep': { ar: 'بِ', label: 'Preposition (in/with)' },
+            'li_prep': { ar: 'لِ', label: 'Preposition (to/for)' },
+            'la_emph': { ar: 'لَ', label: 'Emphatic Lām' },
+            'ka_prep': { ar: 'كَ', label: 'Preposition (like/as)' },
+            'la_rc': { ar: 'لَ', label: 'Result Lām' },
+            'sa_fut': { ar: 'سَ', label: 'Future Particle' },
+            'li_sub': { ar: 'لِ', label: 'Subjunctive Lām' },
+            'li_jus': { ar: 'لِ', label: 'Jussive Lām' },
+            'ta_prep': { ar: 'تَ', label: 'Oath Preposition' },
+            'wa_prep': { ar: 'وَ', label: 'Oath Preposition' },
+            'Al_det': { ar: 'ال', label: 'Definite Article' }
+          };
+          const SIMPLE = {
+            per: { '1': '1st Person', '2': '2nd Person', '3': '3rd Person' },
+            asp: { p: 'Perfect', i: 'Imperfect', c: 'Imperative' },
+            vox: { a: 'Active', p: 'Passive' },
+            mod: { i: 'Indicative', j: 'Jussive', s: 'Subjunctive', x: 'Energetic', e: 'Energetic' },
+            gen: { m: 'Masculine', f: 'Feminine' },
+            num: { s: 'Singular', d: 'Dual', p: 'Plural' },
+            stt: { d: 'Definite', i: 'Indefinite', c: 'Construct (Iḍāfah)' },
+            cas: { n: 'Nominative', a: 'Accusative', g: 'Genitive' }
+          };
+          const ENC_SPECIAL = {
+            lA_neg: 'لَا · Negative',
+            mA_rel: 'مَا · Relative (what)',
+            ma_interrog: 'مَا · Interrogative',
+            man_rel: 'مَن · Relative (who)'
+          };
+
+          const decodeEnc = (val) => {
+            if (ENC_SPECIAL[val]) return ENC_SPECIAL[val];
+            const m = val.match(/^([123])([mf])?([sdp])_(poss|dobj|pron)$/);
+            if (!m) return val.replace(/_/g, ' ');
+            const pMap = { '1': '1st', '2': '2nd', '3': '3rd' };
+            const gMap = { m: 'Masc.', f: 'Fem.' };
+            const nMap = { s: 'Sg.', d: 'Dual', p: 'Pl.' };
+            const rMap = { poss: 'Possessive', dobj: 'Direct Obj.', pron: 'Pronoun' };
+            return `${pMap[m[1]]}${m[2] ? ' ' + gMap[m[2]] : ''} ${nMap[m[3]]} ${rMap[m[4]]}`;
+          };
+
+          for (const part of morphStr.split('|')) {
+            const eq = part.indexOf('=');
+            if (eq === -1) continue;
+            const k = part.slice(0, eq).trim();
+            const v = part.slice(eq + 1).trim();
+            if (!v || v === '0' || v === 'na' || v === 'u') continue;
+            if (k === 'prc3' || k === 'prc2' || k === 'prc1' || k === 'prc0') {
+              const hit = PRC_MAP[v];
+              proclitics.push(hit ? `${hit.ar} · ${hit.label}` : v.replace(/_/g, ' '));
+            } else if (k === 'enc0' || k === 'enc1') {
+              enclitics.push(decodeEnc(v));
+            } else if (SIMPLE[k] && SIMPLE[k][v]) {
+              inflection.push({ key: k, label: SIMPLE[k][v] });
+            }
+          }
+          if (!proclitics.length && !inflection.length && !enclitics.length) return null;
+          return { proclitics, inflection, enclitics };
+        },
+
+        buildMaqamMorphHtml(wordObj, compact) {
+          if (!wordObj || !wordObj.maqamMorph) return '';
+          const parsed = this.decodeMaqamMorph(wordObj.maqamMorph);
+          if (!parsed) return '';
+
+          const chip = (txt, tone) => {
+            const cls = tone === 'prc'
+              ? 'bg-[var(--accent-crimson)]/10 text-[var(--accent-crimson)] border-[var(--accent-crimson)]/25'
+              : (tone === 'enc'
+                ? 'bg-[var(--accent-brass)]/15 text-[var(--ink-primary)] border-[var(--accent-brass)]/35'
+                : 'bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30');
+            return `<span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] font-medium ${cls}">${Sanctuary.Utils.escapeHtml(txt)}</span>`;
+          };
+
+          if (compact) {
+            const allChips = [
+              ...parsed.proclitics.map(p => chip(`+${p}`, 'prc')),
+              ...parsed.inflection.slice(0, 5).map(f => chip(f.label, 'inf')),
+              ...parsed.enclitics.map(e => chip(`+${e}`, 'enc'))
+            ].join('');
+            return `
+              <div class="space-y-1 pt-1" data-maqam-morph="compact">
+                <div class="text-[10px] uppercase tracking-wider font-semibold text-[var(--accent-olive)]">MAQAM Inflection &amp; Clitics</div>
+                <div class="flex flex-wrap gap-1">${allChips}</div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="panel-card p-3.5 text-xs space-y-2 border-s-4 border-s-[var(--accent-olive)]" data-maqam-morph="full">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-[10px] uppercase tracking-wider font-semibold text-[var(--accent-olive)]">MAQAM Inflection &amp; Clitics</span>
+                ${wordObj.maqamLex ? `<span class="inline-flex items-baseline gap-1 text-[11px] text-[var(--ink-secondary)]"><span>Lemma:</span><span class="font-ar text-sm font-semibold text-[var(--ink-primary)]" dir="rtl">${Sanctuary.Utils.escapeHtml(wordObj.maqamLex)}</span></span>` : ''}
+              </div>
+              ${parsed.proclitics.length ? `
+                <div class="space-y-1">
+                  <div class="text-[10px] text-[var(--ink-secondary)] font-medium">Proclitics (Prefixes)</div>
+                  <div class="flex flex-wrap gap-1">${parsed.proclitics.map(p => chip(p, 'prc')).join('')}</div>
+                </div>
+              ` : ''}
+              ${parsed.inflection.length ? `
+                <div class="space-y-1">
+                  <div class="text-[10px] text-[var(--ink-secondary)] font-medium">Inflectional Features</div>
+                  <div class="flex flex-wrap gap-1">${parsed.inflection.map(f => chip(f.label, 'inf')).join('')}</div>
+                </div>
+              ` : ''}
+              ${parsed.enclitics.length ? `
+                <div class="space-y-1">
+                  <div class="text-[10px] text-[var(--ink-secondary)] font-medium">Enclitics (Suffixes)</div>
+                  <div class="flex flex-wrap gap-1">${parsed.enclitics.map(e => chip(e, 'enc')).join('')}</div>
+                </div>
+              ` : ''}
+              <div class="text-[10px] text-[var(--ink-secondary)] pt-1 border-t border-[var(--border-hairline)]/60">
+                Source: <a href="https://github.com/CAMeL-Lab/MAQAM-Quranic-Corpus" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">CAMeL-Lab MAQAM</a> (NYU Abu Dhabi, CC BY 4.0)
+              </div>
+            </div>
+          `;
+        },
+
         renderCurrent() {
           const state = Sanctuary.AppState.morphState || 'minimized';
           this.renderDesktopSidebar(state);
@@ -6956,6 +7170,8 @@
           ).join('');
           const wordPlayHtml = this.buildWordPlayControlsHtml(scriptType);
           const concBtnHtml = this.buildConcordanceBtnHtml(scriptType, meta, wordObj);
+          const maqamCompactHtml = scriptType === 'ar' ? this.buildMaqamMorphHtml(wordObj, true) : '';
+          const maqamFullHtml = scriptType === 'ar' ? this.buildMaqamMorphHtml(wordObj, false) : '';
 
           if (state === 'expanded') {
             const corpSummary = this.buildCorpusSummaryBadges(meta.corpusEntry, scriptType);
@@ -6981,6 +7197,7 @@
                   <div class="font-semibold mt-0.5 text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(meta.displayPos)}</div>
                 </div>
               </div>
+              ${maqamCompactHtml}
               ${meta.displayNote ? `<p class="text-xs text-[var(--ink-secondary)] leading-relaxed line-clamp-3">${Sanctuary.Utils.escapeHtml(meta.displayNote)}</p>` : ''}
               ${corpSummary.attributionHtml}
               <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
@@ -7019,6 +7236,7 @@
               </div>
             </div>
             ${concBtnHtml ? `<div class="flex items-center justify-between gap-2 panel-card px-3 py-2 text-xs"><span class="text-[var(--ink-secondary)]">Explore this root across all 114 Surahs</span>${concBtnHtml}</div>` : ''}
+            ${maqamFullHtml}
             ${rootDetailsHtml}
             <div class="space-y-2 pb-1">
               <div class="flex items-center justify-between">
@@ -7139,6 +7357,8 @@
           ).join('');
           const wordPlayHtml = this.buildWordPlayControlsHtml(scriptType);
           const concBtnHtml = this.buildConcordanceBtnHtml(scriptType, meta, wordObj);
+          const maqamCompactHtml = scriptType === 'ar' ? this.buildMaqamMorphHtml(wordObj, true) : '';
+          const maqamFullHtml = scriptType === 'ar' ? this.buildMaqamMorphHtml(wordObj, false) : '';
 
           // STATE 2: EXPANDED (Summary view + Expand to Full button)
           if (state === 'expanded') {
@@ -7166,6 +7386,7 @@
                     ${corpSummary.attributionHtml}
                   </div>
                 </div>
+                ${maqamCompactHtml}
                 ${wordPlayHtml}
                 <div class="flex items-center justify-between gap-2 pt-0.5">
                   <div class="flex items-center gap-1.5 overflow-x-auto overflow-y-hidden px-0.5 py-0.5 min-w-0" dir="${dir}">${tilesHtml}</div>
@@ -7204,6 +7425,7 @@
                   ${wordPlayHtml}
                   ${concBtnHtml ? `<div class="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border-hairline)]/60 text-[11px]"><span class="text-[var(--ink-secondary)]">Qur'anic Root Concordance</span>${concBtnHtml}</div>` : ''}
                 </div>
+                ${maqamFullHtml}
                 ${rootDetailsHtml}
                 <div class="space-y-1.5 pb-1">
                   <div class="flex items-center justify-between">
@@ -8893,6 +9115,7 @@
                 </div>
                 <div class="flex items-center gap-1.5 flex-wrap">
                   ${isQ ? `
+                    <button type="button" class="btn-outline px-2 py-1 text-[11px] verse-tafsir-btn text-[var(--accent-olive)] border-[var(--accent-olive)]/45 hover:border-[var(--accent-crimson)] font-medium" data-surah="${sNum}" data-ayah="${Sanctuary.Utils.escapeHtml(String(v.num))}" title="Open verified Tafsir &amp; Lexical Cross-References for ${sNum}:${v.num}">Tafsir</button>
                     <button type="button" class="btn-outline px-2 py-1 text-[11px] verse-bookmark-btn ${isBookmarked ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)] border-[var(--accent-crimson)]' : ''}" data-surah="${sNum}" data-ayah="${Sanctuary.Utils.escapeHtml(String(v.num))}" data-vidx="${idx}" aria-pressed="${isBookmarked ? 'true' : 'false'}" title="${isBookmarked ? 'Remove bookmark' : 'Bookmark this verse'}">${isBookmarked ? '★' : '☆'}</button>
                     <button type="button" class="btn-outline px-2 py-1 text-[11px] verse-note-btn ${userNote ? 'border-[var(--accent-olive)] text-[var(--accent-olive)] font-semibold' : ''}" data-surah="${sNum}" data-ayah="${Sanctuary.Utils.escapeHtml(String(v.num))}" title="${userNote ? 'Edit personal note' : 'Add personal note'}">${userNote ? 'Note •' : 'Note'}</button>
                     <button type="button" class="btn-outline px-2 py-1 text-[11px] verse-copy-link-btn" data-surah="${sNum}" data-ayah="${Sanctuary.Utils.escapeHtml(String(v.num))}" title="Copy direct link to ${sNum}:${v.num}">Link</button>
@@ -9181,6 +9404,17 @@
                 vBox.innerHTML = visibleEntries.length
                   ? basmalaHtml + visibleEntries.map(({ v, i }) => this.renderVerseCard(v, i, 'ar', st.displayMode)).join('') + quranAttrFooter
                   : `<div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">No verses match the <strong>${Sanctuary.Utils.escapeHtml(st.hifzFilter)}</strong> filter in this Surah yet.</div>`;
+                if (
+                  st.surah === 1 &&
+                  data.verses[0] &&
+                  data.verses[0].words &&
+                  data.verses[0].words[0] &&
+                  data.verses[0].words[0].maqamMorph &&
+                  Sanctuary.MorphEngine &&
+                  Sanctuary.MorphEngine.currentWord === Sanctuary.SEED_DATA.quran[1].verses[0].words[0]
+                ) {
+                  Sanctuary.MorphEngine.inspectWord(data.verses[0].words[0], 'ar', 0, { vidx: 0, widx: 0 });
+                }
               }
               this.updateHifzProgressUI();
             }
@@ -10173,6 +10407,328 @@
             });
           }
           drawList();
+        },
+
+        _tafsirState: {
+          surah: 1,
+          ayah: 1,
+          tab: 'tafsir',
+          edition: (function () {
+            try {
+              const saved = localStorage.getItem('sanctuary_tafsir_edition');
+              return (saved === 'ar-baghawi' || saved === 'en-mukhtasar') ? saved : 'en-mukhtasar';
+            } catch (e) { return 'en-mukhtasar'; }
+          })(),
+          reqSeq: 0
+        },
+
+        async openTafsirDrawer(surahNum, ayahNum, initialTab) {
+          const sNum = Math.max(1, Math.min(114, Number(surahNum) || 1));
+          const sm = Sanctuary.Config.surahList.find(x => x[0] === sNum) || Sanctuary.Config.surahList[0];
+          const maxAyahs = sm ? sm[3] : 7;
+          const aNum = Math.max(1, Math.min(maxAyahs, Number(ayahNum) || 1));
+
+          this._tafsirState.surah = sNum;
+          this._tafsirState.ayah = aNum;
+          if (initialTab === 'tafsir' || initialTab === 'crossrefs') {
+            this._tafsirState.tab = initialTab;
+          }
+
+          if (!this._tafsirBound) {
+            this._tafsirBound = true;
+            const tabTaf = document.getElementById('tafsirTabCommentary');
+            const tabXref = document.getElementById('tafsirTabCrossRefs');
+            const prevBtn = document.getElementById('tafsirPrevAyahBtn');
+            const nextBtn = document.getElementById('tafsirNextAyahBtn');
+            if (tabTaf) tabTaf.addEventListener('click', () => {
+              this._tafsirState.tab = 'tafsir';
+              this._renderTafsirModal();
+            });
+            if (tabXref) tabXref.addEventListener('click', () => {
+              this._tafsirState.tab = 'crossrefs';
+              this._renderTafsirModal();
+            });
+            document.querySelectorAll('.tafsir-edition-btn').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const ed = btn.dataset.edition;
+                if (ed === 'en-mukhtasar' || ed === 'ar-baghawi') {
+                  this._tafsirState.edition = ed;
+                  try { localStorage.setItem('sanctuary_tafsir_edition', ed); } catch (e) {}
+                  this._renderTafsirModal();
+                }
+              });
+            });
+            if (prevBtn) prevBtn.addEventListener('click', () => {
+              if (this._tafsirState.ayah > 1) {
+                this._tafsirState.ayah -= 1;
+                this._renderTafsirModal();
+              }
+            });
+            if (nextBtn) nextBtn.addEventListener('click', () => {
+              const curMeta = Sanctuary.Config.surahList.find(x => x[0] === this._tafsirState.surah);
+              const maxA = curMeta ? curMeta[3] : 7;
+              if (this._tafsirState.ayah < maxA) {
+                this._tafsirState.ayah += 1;
+                this._renderTafsirModal();
+              }
+            });
+          }
+
+          this.open('tafsirModal');
+          await this._renderTafsirModal();
+        },
+
+        async _renderTafsirModal() {
+          const seq = ++this._tafsirState.reqSeq;
+          const { surah: sNum, ayah: aNum, tab, edition } = this._tafsirState;
+          const sm = Sanctuary.Config.surahList.find(x => x[0] === sNum) || Sanctuary.Config.surahList[0];
+          const surahName = sm ? sm[1] : `Surah ${sNum}`;
+          const maxAyahs = sm ? sm[3] : 7;
+
+          const refBadge = document.getElementById('tafsirModalRefBadge');
+          const subEl = document.getElementById('tafsirModalSub');
+          const previewEl = document.getElementById('tafsirVersePreview');
+          const bodyEl = document.getElementById('tafsirModalBody');
+          const footerEl = document.getElementById('tafsirModalFooter');
+          const edSwitcher = document.getElementById('tafsirEditionSwitcher');
+          const tabTaf = document.getElementById('tafsirTabCommentary');
+          const tabXref = document.getElementById('tafsirTabCrossRefs');
+          const prevBtn = document.getElementById('tafsirPrevAyahBtn');
+          const nextBtn = document.getElementById('tafsirNextAyahBtn');
+          if (!bodyEl) return;
+
+          if (refBadge) refBadge.textContent = `${surahName} ${sNum}:${aNum}`;
+          if (subEl) {
+            subEl.textContent = tab === 'tafsir'
+              ? 'Verbatim CC BY 4.0 Tafsir · Scholar & dataset version attributed below'
+              : 'Objective lexical cross-references computed strictly from shared CAMeL-Lab MAQAM roots';
+          }
+          if (prevBtn) prevBtn.disabled = aNum <= 1;
+          if (nextBtn) nextBtn.disabled = aNum >= maxAyahs;
+
+          if (tabTaf && tabXref) {
+            tabTaf.className = tab === 'tafsir' ? 'btn-crimson px-3 py-1.5 text-xs font-semibold' : 'btn-outline px-3 py-1.5 text-xs font-medium';
+            tabTaf.setAttribute('aria-selected', tab === 'tafsir' ? 'true' : 'false');
+            tabXref.className = tab === 'crossrefs' ? 'btn-crimson px-3 py-1.5 text-xs font-semibold' : 'btn-outline px-3 py-1.5 text-xs font-medium';
+            tabXref.setAttribute('aria-selected', tab === 'crossrefs' ? 'true' : 'false');
+          }
+          if (edSwitcher) {
+            edSwitcher.style.display = tab === 'tafsir' ? '' : 'none';
+            edSwitcher.querySelectorAll('.tafsir-edition-btn').forEach(btn => {
+              const active = btn.dataset.edition === edition;
+              btn.className = active
+                ? 'tafsir-edition-btn btn-crimson px-2.5 py-1 text-[11px] font-semibold'
+                : 'tafsir-edition-btn btn-outline px-2.5 py-1 text-[11px] font-medium';
+              btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+          }
+
+          // Render verse preview from loaded surah chunk (or active in-memory verses)
+          let verseData = null;
+          const offlineSurah = Sanctuary.MorphStore && Sanctuary.MorphStore.loadQuranSurah
+            ? await Sanctuary.MorphStore.loadQuranSurah(sNum)
+            : null;
+          if (seq !== this._tafsirState.reqSeq) return;
+          if (offlineSurah && Array.isArray(offlineSurah.verses)) {
+            verseData = offlineSurah.verses.find(v => v.n === aNum) || null;
+          }
+          const usePickthall = Sanctuary.AppState.quran.edition === 'en.pickthall';
+          if (previewEl) {
+            if (verseData) {
+              const enLine = usePickthall ? verseData.pk : verseData.ya;
+              previewEl.innerHTML = `
+                <div class="font-ar text-xl sm:text-2xl text-[var(--ink-primary)] text-end leading-[1.9]" dir="rtl">${Sanctuary.Utils.escapeHtml(verseData.ar)}</div>
+                <div class="font-serif-body text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">${Sanctuary.Utils.escapeHtml(enLine)}</div>
+              `;
+            } else {
+              previewEl.innerHTML = `<div class="text-xs text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(surahName)} ${sNum}:${aNum}</div>`;
+            }
+          }
+
+          if (tab === 'tafsir') {
+            bodyEl.innerHTML = `<div class="panel-card p-4 text-xs text-[var(--ink-secondary)] text-center">Loading verified Tafsir chunk for ${Sanctuary.Utils.escapeHtml(surahName)} ${sNum}:${aNum}…</div>`;
+            const chunk = Sanctuary.MorphStore && Sanctuary.MorphStore.loadQuranTafsir
+              ? await Sanctuary.MorphStore.loadQuranTafsir(edition, sNum)
+              : null;
+            if (seq !== this._tafsirState.reqSeq) return;
+            const entryText = chunk && chunk.verses ? chunk.verses[String(aNum)] : null;
+            if (!chunk || !entryText) {
+              bodyEl.innerHTML = `
+                <div class="panel-card p-4 text-xs text-[var(--ink-secondary)] space-y-2">
+                  <div class="font-semibold text-[var(--ink-primary)]">Tafsir entry unavailable</div>
+                  <p>Could not load the static Tafsir chunk for ${Sanctuary.Utils.escapeHtml(surahName)} ${sNum}:${aNum}. Please check your connection and try again.</p>
+                </div>
+              `;
+              if (footerEl) footerEl.innerHTML = '';
+              return;
+            }
+            const isRtl = chunk.direction === 'rtl';
+            const paragraphs = entryText.split(/\n+/).map(p => p.trim()).filter(Boolean);
+            const textBodyHtml = paragraphs.map(p =>
+              `<p class="${isRtl ? 'font-ar text-xl leading-[2.05] text-end' : 'font-serif-body text-sm sm:text-[15px] leading-relaxed'} text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(p)}</p>`
+            ).join('');
+            const prov = (chunk.provenance && chunk.provenance[0]) || null;
+            bodyEl.innerHTML = `
+              <div class="panel-card p-4 space-y-3 border-s-4 border-s-[var(--accent-crimson)]" data-tafsir-edition="${Sanctuary.Utils.escapeHtml(chunk.editionKey)}" dir="${isRtl ? 'rtl' : 'ltr'}">
+                <div class="flex items-center justify-between gap-2 flex-wrap border-b border-[var(--border-hairline)] pb-2" dir="ltr">
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(chunk.title)}</div>
+                    <div class="text-[11px] text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(chunk.scholar)}</div>
+                  </div>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border border-[var(--accent-olive)]/30 shrink-0">${Sanctuary.Utils.escapeHtml(prov ? prov.license : 'CC BY 4.0')} · ${Sanctuary.Utils.escapeHtml(chunk.version)}</span>
+                </div>
+                <div class="space-y-2.5">${textBodyHtml}</div>
+              </div>
+              <div class="panel-card p-3 text-[11px] text-[var(--ink-secondary)] leading-relaxed space-y-1">
+                <div><strong>Scholar &amp; Edition:</strong> ${Sanctuary.Utils.escapeHtml(chunk.title)} — ${Sanctuary.Utils.escapeHtml(chunk.scholar)} (verbatim, version <code>${Sanctuary.Utils.escapeHtml(chunk.version)}</code>).</div>
+                <div><strong>Source &amp; License:</strong> <a href="https://tafsir.net" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">Tafsir Center for Quranic Studies (tafsir.net)</a> via <a href="${Sanctuary.Utils.escapeHtml(prov ? prov.url : 'https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data')}" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">tafsircenter/tafsir-mcp-data</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">CC BY 4.0</a>.</div>
+              </div>
+            `;
+            if (footerEl) {
+              footerEl.innerHTML = 'Presented verbatim for study and reflection. DivineRightly does not issue fatwa; for formal legal or religious rulings (fiqh), please consult qualified scholars.';
+            }
+            return;
+          }
+
+          // TAB 2: Traceable Lexical Cross-References (100% computed from CAMeL-Lab MAQAM CC BY 4.0)
+          bodyEl.innerHTML = `<div class="panel-card p-4 text-xs text-[var(--ink-secondary)] text-center">Computing traceable lexical cross-references from CAMeL-Lab MAQAM roots…</div>`;
+          const verseRoots = [];
+          const rootGlossMap = new Map();
+          if (verseData && Array.isArray(verseData.w)) {
+            const seen = new Set();
+            for (const wt of verseData.w) {
+              const r = wt[1];
+              if (r && !seen.has(r)) {
+                seen.add(r);
+                verseRoots.push(r);
+                if (wt[4]) rootGlossMap.set(r, wt[4]);
+              }
+            }
+          }
+          if (!verseRoots.length) {
+            bodyEl.innerHTML = `<div class="panel-card p-4 text-xs text-[var(--ink-secondary)]">No content roots are tagged by CAMeL-Lab MAQAM for ${Sanctuary.Utils.escapeHtml(surahName)} ${sNum}:${aNum} (for example, disjoined letters / Muqaṭṭaʿāt).</div>`;
+            if (footerEl) {
+              footerEl.innerHTML = '<strong>Provenance:</strong> Objective lexical links computed strictly from <a href="https://github.com/CAMeL-Lab/MAQAM-Quranic-Corpus" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">CAMeL-Lab MAQAM</a> (NYU Abu Dhabi, CC BY 4.0).';
+            }
+            return;
+          }
+
+          const [concResults, searchIdx] = await Promise.all([
+            Promise.all(verseRoots.map(r => Sanctuary.MorphStore.loadRootConcordance(r))),
+            Sanctuary.MorphStore.loadQuranSearchIndex()
+          ]);
+          if (seq !== this._tafsirState.reqSeq) return;
+
+          const validRoots = concResults
+            .filter(res => res && res.entry && res.entry.verseCount >= 2)
+            .sort((a, b) => a.entry.verseCount - b.entry.verseCount);
+
+          if (!validRoots.length) {
+            bodyEl.innerHTML = `<div class="panel-card p-4 text-xs text-[var(--ink-secondary)]">The roots in ${Sanctuary.Utils.escapeHtml(surahName)} ${sNum}:${aNum} are unique to this verse in the CAMeL-Lab MAQAM dataset.</div>`;
+            return;
+          }
+
+          // Pick up to 4 most distinctive (rarest) shared roots in this verse
+          const topRoots = validRoots.slice(0, 4);
+          const candidateMap = new Map(); // "s:a" -> { surah, ayah, sharedRoots: [{ root, surface, gloss, verseCount }], score }
+          const currentKey = `${sNum}:${aNum}`;
+
+          for (const res of topRoots) {
+            const rootKey = res.matchedRoot;
+            const vc = res.entry.verseCount;
+            const rarityWeight = 1 / Math.log2(vc + 2);
+            const seenVerseForRoot = new Set();
+            for (const ref of res.entry.refs) {
+              const [rs, ra, , surface, gloss] = ref;
+              const k = `${rs}:${ra}`;
+              if (k === currentKey || seenVerseForRoot.has(k)) continue;
+              seenVerseForRoot.add(k);
+              let item = candidateMap.get(k);
+              if (!item) {
+                item = { surah: rs, ayah: ra, sharedRoots: [], score: 0 };
+                candidateMap.set(k, item);
+              }
+              item.sharedRoots.push({
+                root: rootKey,
+                surface,
+                gloss: gloss || rootGlossMap.get(rootKey) || '',
+                verseCount: vc
+              });
+              item.score += rarityWeight;
+            }
+          }
+
+          const ranked = [...candidateMap.values()]
+            .sort((a, b) => {
+              if (b.sharedRoots.length !== a.sharedRoots.length) return b.sharedRoots.length - a.sharedRoots.length;
+              if (Math.abs(b.score - a.score) > 0.0001) return b.score - a.score;
+              return a.surah !== b.surah ? a.surah - b.surah : a.ayah - b.ayah;
+            })
+            .slice(0, 15);
+
+          const rootPillsHtml = topRoots.map(res => {
+            const r = res.matchedRoot;
+            const g = rootGlossMap.get(r);
+            return `<button type="button" class="inline-flex items-center gap-1.5 max-w-full px-2.5 py-1 rounded-full bg-[var(--bg-panel)] border border-[var(--border-hairline)] hover:border-[var(--accent-crimson)] text-xs transition xref-open-conc-btn" data-root="${Sanctuary.Utils.escapeHtml(r)}" title="Open full concordance for root ${Sanctuary.Utils.escapeHtml(r)}">
+              <span class="font-ar text-sm font-bold text-[var(--accent-crimson)] whitespace-nowrap shrink-0" dir="rtl">${Sanctuary.Utils.escapeHtml(r)}</span>
+              ${g ? `<span class="text-[11px] text-[var(--ink-secondary)] truncate max-w-[160px]">“${Sanctuary.Utils.escapeHtml(g)}”</span>` : ''}
+              <span class="text-[10px] text-[var(--accent-olive)] font-semibold whitespace-nowrap shrink-0">${res.entry.verseCount}v</span>
+            </button>`;
+          }).join('');
+
+          const verseLookup = Sanctuary.MorphStore._quranVerseLookup;
+          const cardsHtml = ranked.map(item => {
+            const tMeta = Sanctuary.Config.surahList.find(x => x[0] === item.surah);
+            const tName = tMeta ? tMeta[1] : `Surah ${item.surah}`;
+            const vRow = verseLookup ? verseLookup.get(`${item.surah}:${item.ayah}`) : null;
+            const arText = vRow ? vRow[3] : '';
+            const enText = vRow ? (usePickthall ? vRow[5] : vRow[4]) : '';
+            const reasonBadges = item.sharedRoots.map(sr =>
+              `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--accent-olive)]/12 border border-[var(--accent-olive)]/30 text-[10px] font-medium text-[var(--accent-olive)]">Shares <span class="font-ar text-xs font-bold text-[var(--accent-crimson)]" dir="rtl">${Sanctuary.Utils.escapeHtml(sr.root)}</span> <span class="font-ar text-xs text-[var(--ink-primary)]" dir="rtl">(${Sanctuary.Utils.escapeHtml(sr.surface)})</span></span>`
+            ).join('');
+            return `
+              <button type="button" class="w-full text-start panel-card p-3 hover:border-[var(--accent-crimson)] transition space-y-1.5 xref-jump-btn" data-surah="${item.surah}" data-ayah="${item.ayah}">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(tName)} ${item.surah}:${item.ayah}</span>
+                  <div class="flex items-center gap-1 flex-wrap">${reasonBadges}</div>
+                </div>
+                ${arText ? `<div class="font-ar text-lg text-[var(--ink-primary)] text-end leading-relaxed line-clamp-2" dir="rtl">${Sanctuary.Utils.escapeHtml(arText)}</div>` : ''}
+                ${enText ? `<div class="text-xs text-[var(--ink-secondary)] line-clamp-2">${Sanctuary.Utils.escapeHtml(enText)}</div>` : ''}
+              </button>
+            `;
+          }).join('');
+
+          bodyEl.innerHTML = `
+            <div class="panel-card p-3 space-y-2">
+              <div class="text-[11px] uppercase tracking-wider font-semibold text-[var(--accent-olive)]">Distinctive Roots in ${Sanctuary.Utils.escapeHtml(surahName)} ${sNum}:${aNum} (Tap for full concordance)</div>
+              <div class="flex flex-wrap gap-1.5">${rootPillsHtml}</div>
+            </div>
+            <div class="space-y-2" data-lexical-crossrefs="true">${cardsHtml}</div>
+          `;
+
+          bodyEl.querySelectorAll('.xref-open-conc-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const r = btn.dataset.root;
+              this.close('tafsirModal');
+              if (r) this.openRootConcordance(r);
+            });
+          });
+          bodyEl.querySelectorAll('.xref-jump-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const ts = Number(btn.dataset.surah);
+              const ta = Number(btn.dataset.ayah);
+              this.close('tafsirModal');
+              Sanctuary.AppState.quran.surah = ts;
+              const vIdx = Math.max(0, ta - 1);
+              Sanctuary.AppState.activeVerseIdx = vIdx;
+              if (Sanctuary.AppState.activeTab !== 'quran') Sanctuary.UI.switchTab('quran');
+              Sanctuary.Views.renderQuran({ scrollToVerseIdx: vIdx });
+            });
+          });
+
+          if (footerEl) {
+            footerEl.innerHTML = '<strong>Provenance:</strong> Objective lexical cross-references computed strictly from shared Arabic roots in <a href="https://github.com/CAMeL-Lab/MAQAM-Quranic-Corpus" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">CAMeL-Lab MAQAM</a> (NYU Abu Dhabi, CC BY 4.0) · Verbatim text via <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">Tanzil Project</a> (v1.1, CC BY 3.0). No thematic or unverified links are fabricated.';
+          }
         },
 
         renderHafizQueue(activeFilter) {
@@ -11780,6 +12336,11 @@
               }
               return;
             }
+            const tafsirBtn = e.target.closest('.verse-tafsir-btn');
+            if (tafsirBtn) {
+              Sanctuary.Modals.openTafsirDrawer(Number(tafsirBtn.dataset.surah), Number(tafsirBtn.dataset.ayah), 'tafsir');
+              return;
+            }
             const bmBtn = e.target.closest('.verse-bookmark-btn');
             if (bmBtn) {
               const s = Number(bmBtn.dataset.surah);
@@ -12517,6 +13078,33 @@
               dcBtn.addEventListener('click', markSeen, { once: true });
             }
           } catch (e) {}
+        }
+
+        // Phase C: Installable Offline-First PWA ($0/mo static service worker, no nagging banner)
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')) {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        }
+        let deferredInstallPrompt = null;
+        const pwaCard = document.getElementById('pwaInstallCard');
+        const pwaBtn = document.getElementById('pwaInstallBtn');
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          if (pwaCard) pwaCard.classList.remove('hidden');
+        });
+        window.addEventListener('appinstalled', () => {
+          deferredInstallPrompt = null;
+          if (pwaCard) pwaCard.classList.add('hidden');
+          Sanctuary.Utils.toast('DivineRightly installed for offline study');
+        });
+        if (pwaBtn) {
+          pwaBtn.addEventListener('click', async () => {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            try { await deferredInstallPrompt.userChoice; } catch (err) {}
+            deferredInstallPrompt = null;
+            if (pwaCard) pwaCard.classList.add('hidden');
+          });
         }
       };
 
