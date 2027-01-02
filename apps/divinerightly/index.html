@@ -1083,6 +1083,8 @@
       <button type="button" class="btn-outline px-3 py-2 text-start font-medium mobile-jump-btn" data-jump="torah">Hebrew Torah</button>
       <button type="button" class="btn-outline px-3 py-2 text-start font-medium mobile-jump-btn" data-jump="gospels">Koine Gospels</button>
       <button type="button" class="btn-outline px-3 py-2 text-start font-medium" data-open-modal="bookmarksNotesModal">Bookmarks &amp; Notes</button>
+      <button type="button" class="btn-outline px-3 py-2 text-start font-medium" data-open-modal="khatmahModal">Khatmah Plan</button>
+      <button type="button" class="btn-outline px-3 py-2 text-start font-medium" data-open-modal="hafizQueueModal">Hafiz Queue</button>
     </div>
     <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border-hairline)] text-xs">
       <button type="button" class="btn-outline px-2.5 py-1.5 flex-1 whitespace-nowrap" data-open-modal="qiblaModal">Qibla</button>
@@ -1203,17 +1205,17 @@
         <label class="space-y-1">
           <span class="font-semibold text-[var(--ink-secondary)]">Quran Audio Reciter (MP3)</span>
           <select id="settingReciter" class="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2">
+            <option value="ar.abdurrahmaansudais" selected>Abdul Rahman As-Sudais (Default · Estimated sync)</option>
             <option value="ar.alafasy">Mishary Rashid Alafasy (Word-synced)</option>
             <option value="ar.abdulbasitmurattal">Abdul Basit Murattal (Word-synced)</option>
             <option value="ar.husary">Mahmoud Khalil Al-Husary (Word-synced)</option>
             <option value="ar.minshawi">Mohamed Siddiq Al-Minshawi (Word-synced)</option>
-            <option value="ar.abdurrahmaansudais">Abdul Rahman As-Sudais (Estimated sync)</option>
           </select>
         </label>
         <label class="space-y-1">
           <span class="font-semibold text-[var(--ink-secondary)]">Audio Translation Source</span>
           <select id="settingAudioTranslation" class="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2">
-            <option value="tts.en">Browser English TTS</option>
+            <option value="tts.en">Browser English TTS (Best Installed Voice)</option>
           </select>
         </label>
         <label class="space-y-1">
@@ -1244,7 +1246,7 @@
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
               <div class="font-semibold text-[var(--ink-primary)]">Personal Study Backup (On-Device JSON)</div>
-              <div class="text-[11px] text-[var(--ink-secondary)]">Bookmarks, verse notes, Hifz mastery, and preferences stay strictly in your browser.</div>
+              <div class="text-[11px] text-[var(--ink-secondary)]">Bookmarks, verse notes, Hifz mastery &amp; review queue, Khatmah plan, and preferences stay strictly in your browser.</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" id="exportBackupBtn" class="btn-crimson px-3 py-1.5 text-xs font-semibold">Export JSON</button>
@@ -1255,11 +1257,12 @@
         </div>
       </div>
       <div class="panel-card p-3 space-y-1.5 text-xs">
-        <div class="font-semibold text-[var(--ink-primary)]">Detected Web Speech Voices</div>
+        <div class="font-semibold text-[var(--ink-primary)]">Detected Web Speech Voices &amp; Honest Limits</div>
         <div id="voiceDiagnostics" class="text-[var(--ink-secondary)] leading-relaxed">Scanning browser speech synthesis...</div>
+        <div class="text-[11px] text-[var(--ink-secondary)] leading-relaxed">DivineRightly automatically selects the highest-quality installed OS voice per language with a calm reading cadence. Browser TTS quality varies by device (some OSes omit Arabic/Hebrew/Greek voices) and cannot replace classical Tajwid recitation.</div>
       </div>
       <div class="text-[11px] text-[var(--ink-secondary)] leading-relaxed border-t border-[var(--border-hairline)] pt-2.5 space-y-1">
-        <div><strong>Qur'an &amp; Audio:</strong> Uthmani text &amp; PD translations (Yusuf Ali 1934, Pickthall 1930) via <code>api.alquran.cloud</code> &amp; word glosses via <code>api.quran.com/api/v4</code> (offline verified seed Al-Fatiha 1:1–7). Per-word timestamps via <code>cpfair/quran-align</code> (CC BY 4.0); reciter MP3 CDN terms marked to-verify before public launch.</div>
+        <div><strong>Offline Qur'an &amp; Root Concordance:</strong> Verbatim Uthmani text via <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">Tanzil Project</a> (v1.1, CC BY 3.0); PD English translations by Abdullah Yusuf Ali (1934) &amp; Marmaduke Pickthall (1930); Arabic root concordance &amp; morphology via <a href="https://github.com/CAMeL-Lab/MAQAM-Quranic-Corpus" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">CAMeL-Lab MAQAM</a> (NYU Abu Dhabi, CC BY 4.0); per-word timestamps via <code>cpfair/quran-align</code> (CC BY 4.0). Reciter MP3 CDN terms remain flagged to-verify before public launch.</div>
         <div><strong>Lexicons &amp; Hadith:</strong> Hebrew via Open Scriptures BDB/OSHB &amp; STEPBible TBESH (CC BY 4.0); Koine Greek via Abbott-Smith 1922 (PD), Strong's 1890 (CC0) &amp; STEPBible TAGNT/TBESG (CC BY 4.0); Hadith via <code>HadeethEnc.com</code> (verbatim). Torah via Sefaria (seed Gen 1:1–5); Gospels via Bolls.life TR/WEB (seed John 1:1–5). Ge'ez/Amharic planned for a deliberate later stage.</div>
       </div>
     </div>
@@ -1297,6 +1300,55 @@
           <button type="button" id="verseNoteSaveBtn" class="btn-crimson px-4 py-1.5 text-xs font-semibold">Save Note</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Phase B: Provenance-Tagged Arabic Root Concordance Drawer Modal -->
+  <div id="rootConcordanceModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rootConcordanceTitle">
+    <div class="modal-dialog w-full max-w-2xl p-5 space-y-3.5">
+      <div class="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-2.5">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 id="rootConcordanceTitle" class="font-display text-2xl font-bold text-[var(--ink-primary)] leading-tight">Root Concordance</h3>
+            <span id="rootConcordanceArBadge" class="font-ar text-2xl font-bold text-[var(--accent-crimson)] leading-none" dir="rtl"></span>
+          </div>
+          <p id="rootConcordanceSub" class="text-xs text-[var(--ink-secondary)] mt-0.5">All Qur'anic occurrences across 114 Surahs</p>
+        </div>
+        <button type="button" data-close-modal="rootConcordanceModal" class="btn-outline px-2.5 py-1 text-xs shrink-0" aria-label="Close Root Concordance">✕</button>
+      </div>
+      <div id="rootConcordanceControls" class="flex flex-wrap items-center gap-2 text-xs"></div>
+      <div id="rootConcordanceBody" class="space-y-2 max-h-[55vh] overflow-y-auto pe-1"></div>
+      <div class="text-[10px] text-[var(--ink-secondary)] border-t border-[var(--border-hairline)] pt-2 leading-relaxed">
+        <strong>Provenance:</strong> Root annotations via <a href="https://github.com/CAMeL-Lab/MAQAM-Quranic-Corpus" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">CAMeL-Lab MAQAM</a> (NYU Abu Dhabi, CC BY 4.0) · Verbatim Uthmani text via <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">Tanzil Project</a> (v1.1, CC BY 3.0) · Yusuf Ali (1934) / Pickthall (1930) Public Domain.
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase B: Hafiz Cross-Surah Mastery & Review Queue Modal -->
+  <div id="hafizQueueModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hafizQueueTitle">
+    <div class="modal-dialog w-full max-w-2xl p-5 space-y-3.5">
+      <div class="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-2.5">
+        <div>
+          <h3 id="hafizQueueTitle" class="font-display text-2xl font-bold text-[var(--ink-primary)] leading-tight">Hafiz Mastery &amp; Review Queue</h3>
+          <p class="text-xs text-[var(--ink-secondary)] mt-0.5">Cross-surah memorization progress and spaced review · Stored privately on this device</p>
+        </div>
+        <button type="button" data-close-modal="hafizQueueModal" class="btn-outline px-2.5 py-1 text-xs shrink-0" aria-label="Close Hafiz Review Queue">✕</button>
+      </div>
+      <div id="hafizQueueBody" class="space-y-3.5 max-h-[62vh] overflow-y-auto pe-1"></div>
+    </div>
+  </div>
+
+  <!-- Phase B: Calm Local-Only Khatmah Reading Plan Modal -->
+  <div id="khatmahModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="khatmahModalTitle">
+    <div class="modal-dialog w-full max-w-2xl p-5 space-y-3.5">
+      <div class="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-2.5">
+        <div>
+          <h3 id="khatmahModalTitle" class="font-display text-2xl font-bold text-[var(--ink-primary)] leading-tight">Khatmah Reading Plan</h3>
+          <p class="text-xs text-[var(--ink-secondary)] mt-0.5">A quiet, self-paced companion through all 30 Juz · Stored privately on this device</p>
+        </div>
+        <button type="button" data-close-modal="khatmahModal" class="btn-outline px-2.5 py-1 text-xs shrink-0" aria-label="Close Khatmah Plan">✕</button>
+      </div>
+      <div id="khatmahModalBody" class="space-y-3.5 max-h-[62vh] overflow-y-auto pe-1"></div>
     </div>
   </div>
 
@@ -2924,6 +2976,142 @@
           }
           const loaded = await this.loadLexiconChunk(script, targetLetter);
           return Boolean(loaded);
+        },
+
+        // Stage 2 Phase B: Lazy offline Qur'an surahs, search index, and MAQAM root concordance
+        _quranSurahCache: new Map(),
+        _quranSearchCache: null,
+        _quranVerseLookup: null,
+        _concordanceCache: new Map(),
+
+        hasOfflineQuranSurah(surahNum) {
+          return Boolean(
+            this.manifest &&
+            this.manifest.quran &&
+            Array.isArray(this.manifest.quran.surahs) &&
+            this.manifest.quran.surahs.includes(String(surahNum))
+          );
+        },
+
+        hasOfflineQuranSearch() {
+          return Boolean(this.manifest && this.manifest.quran && this.manifest.quran.searchIndex === true);
+        },
+
+        rootBucketLetter(rootSpaced) {
+          const clean = String(rootSpaced || '').trim();
+          const first = clean.split(/[\s.]+/)[0] || clean.charAt(0) || '';
+          if (/[أإآٱء]/.test(first)) return 'ا';
+          if (first === 'ى' || first === 'ئ') return 'ي';
+          if (first === 'ؤ') return 'و';
+          if (first === 'ة') return 'ه';
+          return first;
+        },
+
+        async loadQuranSurah(surahNum) {
+          const sKey = String(Number(surahNum) || 0);
+          if (!sKey || sKey === '0') return null;
+          if (this._quranSurahCache.has(sKey)) return this._quranSurahCache.get(sKey);
+          await this.init();
+          if (!this.hasOfflineQuranSurah(sKey)) return null;
+          const inflightKey = `qsurah:${sKey}`;
+          if (this._inflight.has(inflightKey)) return this._inflight.get(inflightKey);
+          const url = `${this.baseUrl}/quran/surah/${encodeURIComponent(sKey)}.json`;
+          const p = this._fetchJson(url, 12000).then(chunk => {
+            this._inflight.delete(inflightKey);
+            if (chunk && chunk.schemaVersion === 1 && chunk.kind === 'quran-surah' && Array.isArray(chunk.verses)) {
+              this._quranSurahCache.set(sKey, chunk);
+              return chunk;
+            }
+            return null;
+          });
+          this._inflight.set(inflightKey, p);
+          return p;
+        },
+
+        async loadQuranSearchIndex() {
+          if (this._quranSearchCache) return this._quranSearchCache;
+          await this.init();
+          if (!this.hasOfflineQuranSearch()) return null;
+          const inflightKey = 'qsearch:index';
+          if (this._inflight.has(inflightKey)) return this._inflight.get(inflightKey);
+          const url = `${this.baseUrl}/quran/search-index.json`;
+          const p = this._fetchJson(url, 20000).then(chunk => {
+            this._inflight.delete(inflightKey);
+            if (chunk && chunk.schemaVersion === 1 && chunk.kind === 'quran-search-index' && Array.isArray(chunk.verses)) {
+              this._quranSearchCache = chunk;
+              const lookup = new Map();
+              for (const row of chunk.verses) {
+                lookup.set(`${row[0]}:${row[1]}`, row);
+              }
+              this._quranVerseLookup = lookup;
+              return chunk;
+            }
+            return null;
+          });
+          this._inflight.set(inflightKey, p);
+          return p;
+        },
+
+        async loadConcordanceChunk(letter) {
+          if (!letter) return null;
+          if (this._concordanceCache.has(letter)) return this._concordanceCache.get(letter);
+          await this.init();
+          if (
+            !this.manifest ||
+            !this.manifest.quran ||
+            !Array.isArray(this.manifest.quran.concordance) ||
+            !this.manifest.quran.concordance.includes(letter)
+          ) {
+            return null;
+          }
+          const inflightKey = `qconc:${letter}`;
+          if (this._inflight.has(inflightKey)) return this._inflight.get(inflightKey);
+          const url = `${this.baseUrl}/quran/concordance/${encodeURIComponent(letter)}.json`;
+          const p = this._fetchJson(url, 12000).then(chunk => {
+            this._inflight.delete(inflightKey);
+            if (chunk && chunk.schemaVersion === 1 && chunk.kind === 'quran-root-concordance' && chunk.roots) {
+              this._concordanceCache.set(letter, chunk);
+              return chunk;
+            }
+            return null;
+          });
+          this._inflight.set(inflightKey, p);
+          return p;
+        },
+
+        async loadRootConcordance(rootSpaced) {
+          const normSpaces = String(rootSpaced || '')
+            .replace(/[.،,]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (!normSpaces || normSpaces === '—') return null;
+          // Build exact candidate list (handles classical Basran vs MAQAM weak-radical variants cleanly)
+          const candidates = [normSpaces];
+          const altHamza = normSpaces.replace(/^ا /, 'أ ').replace(/^إ /, 'أ ');
+          if (altHamza !== normSpaces) candidates.push(altHamza);
+          const altAlif = normSpaces.replace(/^أ /, 'ا ');
+          if (altAlif !== normSpaces) candidates.push(altAlif);
+          if (normSpaces === 'س م و') candidates.push('س م ي');
+          if (normSpaces === 'س م ي') candidates.push('س م و');
+          if (normSpaces === 'و ق ي') candidates.push('ت ق ي');
+          if (normSpaces === 'ت ق ي') candidates.push('و ق ي');
+          if (normSpaces.endsWith(' و')) candidates.push(normSpaces.slice(0, -1) + 'ي');
+          if (normSpaces.endsWith(' ي')) candidates.push(normSpaces.slice(0, -1) + 'و');
+
+          const triedBuckets = new Set();
+          for (const cand of candidates) {
+            const bucket = this.rootBucketLetter(cand);
+            if (!bucket) continue;
+            let chunk = this._concordanceCache.get(bucket);
+            if (!chunk && !triedBuckets.has(bucket)) {
+              triedBuckets.add(bucket);
+              chunk = await this.loadConcordanceChunk(bucket);
+            }
+            if (chunk && chunk.roots && chunk.roots[cand]) {
+              return { entry: chunk.roots[cand], provenance: chunk.provenance, matchedRoot: cand, queriedRoot: normSpaces };
+            }
+          }
+          return null;
         }
       };
 
@@ -5471,6 +5659,7 @@
           hifzStreak: 0,
           hifzRevealed: {},   // key: "s:v:w"
           hifzMastery: {},    // key: "s:v" -> 'learning' | 'practicing' | 'memorized'
+          hifzMeta: {},       // key: "s:v" -> { updatedAt, nextReviewAt, reviews }
           search: '',
           data: null,
           loading: false
@@ -5490,12 +5679,13 @@
           mode: 'bilingual',
           speed: 1,
           repeat: false,
-          reciter: 'ar.alafasy',
+          reciter: 'ar.abdurrahmaansudais',
           audioTranslation: 'tts.en',
           pauseMs: 900
         },
         bookmarks: {},      // key: "quran:s:v" -> { tab, surah, ayah, label, excerpt, savedAt }
         notes: {},          // key: "quran:s:v" -> { tab, surah, ayah, label, text, updatedAt }
+        khatmah: { planDays: 30, completedJuz: [], startedAt: null },
         lastRead: null      // { tab, surah, ayah }
       };
 
@@ -5532,6 +5722,13 @@
         if (savedTasbih) Sanctuary.AppState.asma.tasbihCount = parseInt(savedTasbih, 10) || 0;
         const savedMastery = localStorage.getItem('sanctuary_hifz_mastery');
         if (savedMastery) Sanctuary.AppState.quran.hifzMastery = JSON.parse(savedMastery) || {};
+        const savedHifzMeta = localStorage.getItem('sanctuary_hifz_meta_v1');
+        if (savedHifzMeta) {
+          const parsedMeta = JSON.parse(savedHifzMeta);
+          if (parsedMeta && typeof parsedMeta === 'object' && !Array.isArray(parsedMeta)) {
+            Sanctuary.AppState.quran.hifzMeta = parsedMeta;
+          }
+        }
         const savedStreak = localStorage.getItem('sanctuary_hifz_streak');
         if (savedStreak) Sanctuary.AppState.quran.hifzStreak = parseInt(savedStreak, 10) || 0;
         const savedLoop = localStorage.getItem('sanctuary_hifz_loop');
@@ -5553,6 +5750,17 @@
           const parsedNotes = JSON.parse(savedNotes);
           if (parsedNotes && typeof parsedNotes === 'object' && !Array.isArray(parsedNotes)) {
             Sanctuary.AppState.notes = parsedNotes;
+          }
+        }
+        const savedKhatmah = localStorage.getItem('sanctuary_khatmah_v1');
+        if (savedKhatmah) {
+          const parsedK = JSON.parse(savedKhatmah);
+          if (parsedK && typeof parsedK === 'object') {
+            Sanctuary.AppState.khatmah = {
+              planDays: Math.max(7, Math.min(365, Number(parsedK.planDays) || 30)),
+              completedJuz: Array.isArray(parsedK.completedJuz) ? parsedK.completedJuz.filter(j => j >= 1 && j <= 30) : [],
+              startedAt: parsedK.startedAt || null
+            };
           }
         }
         const savedLast = localStorage.getItem('sanctuary_last_read');
@@ -5590,7 +5798,7 @@
 
         saveAudioPrefs() {
           try {
-            localStorage.setItem('sanctuary_audio_reciter', String(Sanctuary.AppState.audio.reciter || 'ar.alafasy'));
+            localStorage.setItem('sanctuary_audio_reciter', String(Sanctuary.AppState.audio.reciter || 'ar.abdurrahmaansudais'));
             localStorage.setItem('sanctuary_audio_mode', String(Sanctuary.AppState.audio.mode || 'bilingual'));
             localStorage.setItem('sanctuary_audio_speed', String(Sanctuary.AppState.audio.speed || 1));
             localStorage.setItem('sanctuary_audio_pause_ms', String(Sanctuary.AppState.audio.pauseMs || 900));
@@ -5686,18 +5894,128 @@
           return true;
         },
 
+        persistHifzMeta() {
+          try {
+            localStorage.setItem('sanctuary_hifz_mastery', JSON.stringify(Sanctuary.AppState.quran.hifzMastery || {}));
+            localStorage.setItem('sanctuary_hifz_meta_v1', JSON.stringify(Sanctuary.AppState.quran.hifzMeta || {}));
+          } catch (e) {}
+        },
+
+        recordHifzMastery(mkey, lvl) {
+          if (!mkey || !['learning', 'practicing', 'memorized'].includes(lvl)) return;
+          Sanctuary.AppState.quran.hifzMastery[mkey] = lvl;
+          const now = Date.now();
+          const prev = (Sanctuary.AppState.quran.hifzMeta && Sanctuary.AppState.quran.hifzMeta[mkey]) || { reviews: 0 };
+          const days = lvl === 'memorized' ? 14 : (lvl === 'practicing' ? 3 : 0);
+          Sanctuary.AppState.quran.hifzMeta[mkey] = {
+            updatedAt: new Date(now).toISOString(),
+            nextReviewAt: new Date(now + days * 86400000).toISOString(),
+            reviews: (prev.reviews || 0) + 1
+          };
+          this.persistHifzMeta();
+        },
+
+        markHifzReviewed(mkey) {
+          const lvl = (Sanctuary.AppState.quran.hifzMastery && Sanctuary.AppState.quran.hifzMastery[mkey]) || 'learning';
+          const prev = (Sanctuary.AppState.quran.hifzMeta && Sanctuary.AppState.quran.hifzMeta[mkey]) || { reviews: 0 };
+          const nextRev = (prev.reviews || 0) + 1;
+          const baseDays = lvl === 'memorized' ? 14 : (lvl === 'practicing' ? 3 : 1);
+          const intervalDays = Math.min(60, Math.round(baseDays * Math.pow(1.6, Math.min(4, nextRev - 1))));
+          const now = Date.now();
+          Sanctuary.AppState.quran.hifzMeta[mkey] = {
+            updatedAt: new Date(now).toISOString(),
+            nextReviewAt: new Date(now + intervalDays * 86400000).toISOString(),
+            reviews: nextRev
+          };
+          this.persistHifzMeta();
+          return intervalDays;
+        },
+
+        getHifzReviewStats() {
+          const mastery = Sanctuary.AppState.quran.hifzMastery || {};
+          const meta = Sanctuary.AppState.quran.hifzMeta || {};
+          const now = Date.now();
+          const items = [];
+          const bySurah = new Map();
+          let learning = 0, practicing = 0, memorized = 0, due = 0;
+
+          Object.entries(mastery).forEach(([key, lvl]) => {
+            const parts = key.split(':');
+            const surah = Number(parts[0]);
+            const ayah = Number(parts[1]);
+            if (!(surah >= 1 && surah <= 114 && ayah >= 1)) return;
+            if (lvl === 'memorized') memorized++;
+            else if (lvl === 'practicing') practicing++;
+            else learning++;
+            const m = meta[key] || null;
+            const nextAt = m && m.nextReviewAt ? Date.parse(m.nextReviewAt) : 0;
+            const isDue = !nextAt || nextAt <= now;
+            if (isDue) due++;
+            items.push({ key, surah, ayah, lvl, isDue, nextReviewAt: m ? m.nextReviewAt : null, reviews: m ? (m.reviews || 0) : 0 });
+            if (!bySurah.has(surah)) {
+              const sm = Sanctuary.Config.surahList.find(x => x[0] === surah);
+              bySurah.set(surah, { surah, name: sm ? sm[1] : `Surah ${surah}`, total: sm ? sm[3] : 1, learning: 0, practicing: 0, memorized: 0 });
+            }
+            const agg = bySurah.get(surah);
+            if (lvl === 'memorized') agg.memorized++;
+            else if (lvl === 'practicing') agg.practicing++;
+            else agg.learning++;
+          });
+
+          items.sort((a, b) => (Number(b.isDue) - Number(a.isDue)) || (a.surah - b.surah) || (a.ayah - b.ayah));
+          const surahSummaries = [...bySurah.values()].sort((a, b) => a.surah - b.surah);
+          return { total: items.length, learning, practicing, memorized, due, items, surahSummaries };
+        },
+
+        persistKhatmah() {
+          try { localStorage.setItem('sanctuary_khatmah_v1', JSON.stringify(Sanctuary.AppState.khatmah)); } catch (e) {}
+        },
+
+        toggleKhatmahJuz(juzNum) {
+          const j = Number(juzNum);
+          if (!(j >= 1 && j <= 30)) return false;
+          const k = Sanctuary.AppState.khatmah;
+          if (!k.startedAt) k.startedAt = new Date().toISOString();
+          const idx = k.completedJuz.indexOf(j);
+          if (idx >= 0) {
+            k.completedJuz.splice(idx, 1);
+            this.persistKhatmah();
+            return false;
+          }
+          k.completedJuz.push(j);
+          k.completedJuz.sort((a, b) => a - b);
+          this.persistKhatmah();
+          return true;
+        },
+
+        setKhatmahPlanDays(days) {
+          const d = Math.max(7, Math.min(365, Math.round(Number(days) || 30)));
+          Sanctuary.AppState.khatmah.planDays = d;
+          if (!Sanctuary.AppState.khatmah.startedAt) {
+            Sanctuary.AppState.khatmah.startedAt = new Date().toISOString();
+          }
+          this.persistKhatmah();
+        },
+
+        resetKhatmah() {
+          Sanctuary.AppState.khatmah = { planDays: Sanctuary.AppState.khatmah.planDays || 30, completedJuz: [], startedAt: null };
+          this.persistKhatmah();
+        },
+
         exportBackupPayload() {
           return {
             schema: 'divinerightly-study-backup',
-            version: 1,
+            version: 2,
             exportedAt: new Date().toISOString(),
             bookmarks: Sanctuary.AppState.bookmarks || {},
             notes: Sanctuary.AppState.notes || {},
             hifz: {
               mastery: Sanctuary.AppState.quran.hifzMastery || {},
+              meta: Sanctuary.AppState.quran.hifzMeta || {},
               streak: Sanctuary.AppState.quran.hifzStreak || 0,
               loop: Sanctuary.AppState.quran.hifzLoop || 3
             },
+            khatmah: Sanctuary.AppState.khatmah || { planDays: 30, completedJuz: [], startedAt: null },
             tasbihCount: Sanctuary.AppState.asma.tasbihCount || 0,
             lastRead: Sanctuary.AppState.lastRead || null,
             preferences: {
@@ -5708,7 +6026,7 @@
               speed: Sanctuary.AppState.audio.speed,
               pauseMs: Sanctuary.AppState.audio.pauseMs,
               repeat: Sanctuary.AppState.audio.repeat,
-              theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+              theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
               textScale: parseFloat(localStorage.getItem('sanctuary_text_scale') || '1') || 1
             }
           };
@@ -5729,8 +6047,11 @@
           if (raw.hifz && typeof raw.hifz === 'object') {
             if (raw.hifz.mastery && typeof raw.hifz.mastery === 'object') {
               Sanctuary.AppState.quran.hifzMastery = raw.hifz.mastery;
-              try { localStorage.setItem('sanctuary_hifz_mastery', JSON.stringify(raw.hifz.mastery)); } catch (e) {}
             }
+            if (raw.hifz.meta && typeof raw.hifz.meta === 'object') {
+              Sanctuary.AppState.quran.hifzMeta = raw.hifz.meta;
+            }
+            this.persistHifzMeta();
             if (typeof raw.hifz.streak === 'number') {
               Sanctuary.AppState.quran.hifzStreak = Math.max(0, Math.floor(raw.hifz.streak));
               try { localStorage.setItem('sanctuary_hifz_streak', String(Sanctuary.AppState.quran.hifzStreak)); } catch (e) {}
@@ -5739,6 +6060,14 @@
               Sanctuary.AppState.quran.hifzLoop = raw.hifz.loop === 'inf' ? 'inf' : Number(raw.hifz.loop);
               try { localStorage.setItem('sanctuary_hifz_loop', String(Sanctuary.AppState.quran.hifzLoop)); } catch (e) {}
             }
+          }
+          if (raw.khatmah && typeof raw.khatmah === 'object') {
+            Sanctuary.AppState.khatmah = {
+              planDays: Math.max(7, Math.min(365, Number(raw.khatmah.planDays) || 30)),
+              completedJuz: Array.isArray(raw.khatmah.completedJuz) ? raw.khatmah.completedJuz.filter(j => j >= 1 && j <= 30) : [],
+              startedAt: raw.khatmah.startedAt || null
+            };
+            this.persistKhatmah();
           }
           if (typeof raw.tasbihCount === 'number') {
             Sanctuary.AppState.asma.tasbihCount = Math.max(0, Math.floor(raw.tasbihCount));
@@ -5763,14 +6092,14 @@
             if (typeof p.textScale === 'number' && Sanctuary.UI && Sanctuary.UI.setTextScale) {
               Sanctuary.UI.setTextScale(p.textScale, true);
             }
-            if (p.theme === 'dark' || p.theme === 'light') {
-              document.documentElement.classList.toggle('dark', p.theme === 'dark');
-              try { localStorage.setItem('sanctuary_theme', p.theme); } catch (e) {}
+            if ((p.theme === 'dark' || p.theme === 'light') && Sanctuary.UI && Sanctuary.UI.setTheme) {
+              Sanctuary.UI.setTheme(p.theme);
             }
           }
           return {
             bookmarks: Object.keys(Sanctuary.AppState.bookmarks).length,
-            notes: Object.keys(Sanctuary.AppState.notes).length
+            notes: Object.keys(Sanctuary.AppState.notes).length,
+            khatmahJuz: (Sanctuary.AppState.khatmah && Sanctuary.AppState.khatmah.completedJuz.length) || 0
           };
         }
       };
@@ -5846,27 +6175,85 @@
           })();
         },
 
+        getGlobalAyahOffset(surahNum) {
+          let offset = 0;
+          for (const s of Sanctuary.Config.surahList) {
+            if (s[0] >= surahNum) break;
+            offset += s[3];
+          }
+          return offset;
+        },
+
         async loadQuranSurah(surahNum, editionId, opts) {
           const key = `quran:${surahNum}:${editionId}`;
           if (opts && opts.forceRetry) this.cache.delete(key);
           if (this.cache.has(key)) {
-            const cached = this.cache.get(key);
-            if (!cached._wordsEnriched && !(surahNum === 1 && editionId === 'en.pickthall')) {
-              this.enrichQuranWordsAsync(surahNum, cached, editionId);
-            }
-            return cached;
-          }
-
-          // Immediate verified offline seed ONLY when Pickthall Surah 1 is requested (exact match)
-          if (surahNum === 1 && editionId === 'en.pickthall' && Sanctuary.SEED_DATA.quran[1]) {
-            this.cache.set(key, Sanctuary.SEED_DATA.quran[1]);
-            return Sanctuary.SEED_DATA.quran[1];
+            return this.cache.get(key);
           }
 
           const surahMeta = Sanctuary.Config.surahList.find(s => s[0] === surahNum);
           const surahName = surahMeta ? surahMeta[1] : `Surah ${surahNum}`;
           const edLabel = (Sanctuary.Config.quranEditions.find(e => e.id === editionId) || {}).label || editionId;
 
+          // 1. Offline-first: load lazy static per-surah chunk (Tanzil CC BY 3.0 + PD Yusuf Ali/Pickthall + MAQAM CC BY 4.0)
+          if (Sanctuary.MorphStore && Sanctuary.MorphStore.loadQuranSurah) {
+            const offlineChunk = await Sanctuary.MorphStore.loadQuranSurah(surahNum);
+            if (offlineChunk && Array.isArray(offlineChunk.verses) && offlineChunk.verses.length) {
+              const globalOffset = this.getGlobalAyahOffset(surahNum);
+              const usePickthall = editionId === 'en.pickthall';
+              const seedFatiha = (surahNum === 1 && Sanctuary.SEED_DATA.quran[1]) ? Sanctuary.SEED_DATA.quran[1].verses : null;
+              const payload = {
+                sourceMeta: `Tanzil Uthmani (Offline) · ${edLabel}`,
+                _wordsEnriched: true,
+                _offline: true,
+                provenance: offlineChunk.provenance,
+                verses: offlineChunk.verses.map((v, vIdx) => {
+                  const seedV = seedFatiha && seedFatiha[vIdx];
+                  const words = v.w.map((wt, wIdx) => {
+                    const surface = wt[0];
+                    const maqamRoot = wt[1];
+                    const maqamLex = wt[2];
+                    const maqamPos = wt[3];
+                    const maqamGloss = wt[4];
+                    const seedW = (seedV && Array.isArray(seedV.words) && seedV.words[wIdx]) ? seedV.words[wIdx] : null;
+                    const auto = Sanctuary.Utils.analyzeArabicWord(surface, (seedW && seedW.g) || maqamGloss || '');
+                    // Prefer audited curated root if matched; otherwise preserve verified MAQAM root verbatim
+                    const effectiveRoot = (auto.root && auto.root !== '—') ? auto.root : (maqamRoot || '—');
+                    return {
+                      t: surface,
+                      tr: (seedW && seedW.tr) || '',
+                      g: (seedW && seedW.g) || maqamGloss || '',
+                      root: effectiveRoot,
+                      maqamRoot: maqamRoot || null,
+                      maqamLex: maqamLex || null,
+                      maqamPos: maqamPos || null,
+                      maqamGloss: maqamGloss || null,
+                      pos: (seedW && seedW.pos) || maqamPos || auto.pos,
+                      autoNote: auto.note
+                    };
+                  });
+                  return {
+                    num: v.n,
+                    globalNum: globalOffset + v.n,
+                    orig: v.ar,
+                    translit: (seedV && seedV.translit) || v.tr || '',
+                    en: usePickthall ? v.pk : v.ya,
+                    words
+                  };
+                })
+              };
+              this.cache.set(key, payload);
+              return payload;
+            }
+          }
+
+          // 2. Immediate verified offline seed fallback for Pickthall Surah 1
+          if (surahNum === 1 && editionId === 'en.pickthall' && Sanctuary.SEED_DATA.quran[1]) {
+            this.cache.set(key, Sanctuary.SEED_DATA.quran[1]);
+            return Sanctuary.SEED_DATA.quran[1];
+          }
+
+          // 3. Live network fallback if static chunk could not be reached
           try {
             const url = `https://api.alquran.cloud/v1/surah/${surahNum}/editions/quran-uthmani,${editionId},en.transliteration`;
             const res = await Sanctuary.Utils.fetchWithTimeout(url, 8000);
@@ -5896,16 +6283,14 @@
               })
             };
             this.cache.set(key, payload);
-            // Progressive gloss enrichment: paint verses immediately, enrich word glosses in background
             this.enrichQuranWordsAsync(surahNum, payload, editionId);
             return payload;
           } catch (err) {
-            // Never silently fall back to another surah or another translation edition
             return {
               offlineError: true,
-              sourceMeta: `Uthmani · ${edLabel} (Live fetch unavailable)`,
+              sourceMeta: `Uthmani · ${edLabel} (Unavailable)`,
               offlineTitle: `Could not load Surah ${surahNum} (${surahName})`,
-              offlineNotice: `Al-Quran Cloud did not respond for Surah ${surahNum} (${surahName}, ${edLabel}). Check your connection and retry, or open the offline Al-Fatiha seed.`,
+              offlineNotice: `Unable to load Surah ${surahNum} (${surahName}, ${edLabel}) right now. Retry or open Al-Fatiha.`,
               retryAction: { tab: 'quran', surah: surahNum, edition: editionId },
               fallbackAction: { label: 'Open Al-Fatiha 1 (Pickthall Offline)', tab: 'quran', surah: 1, edition: 'en.pickthall' },
               verses: []
@@ -6376,6 +6761,26 @@
           });
         },
 
+        buildConcordanceBtnHtml(scriptType, meta, wordObj) {
+          if (scriptType !== 'ar') return '';
+          const rootVal = (wordObj && wordObj.maqamRoot) || (meta && meta.effectiveRoot && meta.effectiveRoot !== '—' ? meta.effectiveRoot : '');
+          if (!rootVal || !/[\u0621-\u064A]/.test(rootVal)) return '';
+          return `<button type="button" class="btn-outline px-2.5 py-1 text-[11px] font-semibold text-[var(--accent-olive)] border-[var(--accent-olive)]/45 hover:border-[var(--accent-crimson)] open-root-concordance-btn" data-root="${Sanctuary.Utils.escapeHtml(rootVal)}" title="View all Qur'anic occurrences of root ${Sanctuary.Utils.escapeHtml(rootVal)} (MAQAM CC BY 4.0)">Concordance →</button>`;
+        },
+
+        bindConcordanceButtons(rootEl) {
+          if (!rootEl) return;
+          rootEl.querySelectorAll('.open-root-concordance-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const r = btn.dataset.root;
+              if (r && Sanctuary.Modals && Sanctuary.Modals.openRootConcordance) {
+                Sanctuary.Modals.openRootConcordance(r);
+              }
+            });
+          });
+        },
+
         renderCurrent() {
           const state = Sanctuary.AppState.morphState || 'minimized';
           this.renderDesktopSidebar(state);
@@ -6439,6 +6844,7 @@
             </button>`
           ).join('');
           const wordPlayHtml = this.buildWordPlayControlsHtml(scriptType);
+          const concBtnHtml = this.buildConcordanceBtnHtml(scriptType, meta, wordObj);
 
           if (state === 'expanded') {
             const corpSummary = this.buildCorpusSummaryBadges(meta.corpusEntry, scriptType);
@@ -6466,12 +6872,16 @@
               </div>
               ${meta.displayNote ? `<p class="text-xs text-[var(--ink-secondary)] leading-relaxed line-clamp-3">${Sanctuary.Utils.escapeHtml(meta.displayNote)}</p>` : ''}
               ${corpSummary.attributionHtml}
-              <div class="flex items-center justify-between gap-2 pt-1">
-                <button type="button" id="sidebarOpenFullBtn" class="morph-ctrl-btn is-primary">Full Context ↓</button>
+              <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" id="sidebarOpenFullBtn" class="morph-ctrl-btn is-primary">Full Context ↓</button>
+                  ${concBtnHtml}
+                </div>
                 <button type="button" id="inspectFirstLetterBtn" class="text-xs font-semibold text-[var(--accent-crimson)] hover:underline">Open Deep View</button>
               </div>
             `;
             this.bindWordPlayControls(container, scriptType);
+            this.bindConcordanceButtons(container);
             const fullBtn = document.getElementById('sidebarOpenFullBtn');
             if (fullBtn) fullBtn.onclick = () => Sanctuary.UI.setMorphState('full');
             const openBtn = document.getElementById('inspectFirstLetterBtn');
@@ -6497,6 +6907,7 @@
                 <div class="font-semibold mt-0.5 text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(meta.displayPos)}</div>
               </div>
             </div>
+            ${concBtnHtml ? `<div class="flex items-center justify-between gap-2 panel-card px-3 py-2 text-xs"><span class="text-[var(--ink-secondary)]">Explore this root across all 114 Surahs</span>${concBtnHtml}</div>` : ''}
             ${rootDetailsHtml}
             <div class="space-y-2 pb-1">
               <div class="flex items-center justify-between">
@@ -6508,6 +6919,7 @@
           `;
 
           this.bindWordPlayControls(container, scriptType);
+          this.bindConcordanceButtons(container);
           container.querySelectorAll('.letter-tile').forEach(btn => {
             btn.addEventListener('click', () => {
               const li = Number(btn.dataset.lidx);
@@ -6615,6 +7027,7 @@
             </button>`
           ).join('');
           const wordPlayHtml = this.buildWordPlayControlsHtml(scriptType);
+          const concBtnHtml = this.buildConcordanceBtnHtml(scriptType, meta, wordObj);
 
           // STATE 2: EXPANDED (Summary view + Expand to Full button)
           if (state === 'expanded') {
@@ -6644,7 +7057,10 @@
                 ${wordPlayHtml}
                 <div class="flex items-center justify-between gap-2 pt-0.5">
                   <div class="flex items-center gap-1.5 overflow-x-auto overflow-y-hidden px-0.5 py-0.5 min-w-0" dir="${dir}">${tilesHtml}</div>
-                  <button type="button" id="dockDeepLetterBtn" class="text-[11px] font-semibold text-[var(--accent-crimson)] hover:underline shrink-0">Deep View</button>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${concBtnHtml}
+                    <button type="button" id="dockDeepLetterBtn" class="text-[11px] font-semibold text-[var(--accent-crimson)] hover:underline shrink-0">Deep View</button>
+                  </div>
                 </div>
               </div>
             `;
@@ -6673,6 +7089,7 @@
                     <div class="${fontMed} text-[var(--accent-crimson)] font-bold shrink-0 leading-none" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
                   </div>
                   ${wordPlayHtml}
+                  ${concBtnHtml ? `<div class="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border-hairline)]/60 text-[11px]"><span class="text-[var(--ink-secondary)]">Qur'anic Root Concordance</span>${concBtnHtml}</div>` : ''}
                 </div>
                 ${rootDetailsHtml}
                 <div class="space-y-1.5 pb-1">
@@ -6687,6 +7104,7 @@
           }
 
           this.bindWordPlayControls(dockBody, scriptType);
+          this.bindConcordanceButtons(dockBody);
           dockBody.querySelectorAll('.letter-tile').forEach(btn => {
             btn.addEventListener('click', () => {
               const li = Number(btn.dataset.lidx);
@@ -6861,7 +7279,7 @@
         },
         getActiveVerseTimestamps(vidx) {
           if (Sanctuary.AppState.activeTab !== 'quran' || !Sanctuary.MorphStore) return null;
-          const reciterId = Sanctuary.AppState.audio.reciter || 'ar.alafasy';
+          const reciterId = Sanctuary.AppState.audio.reciter || 'ar.abdurrahmaansudais';
           const surahNum = Sanctuary.AppState.quran.surah;
           const chunk = Sanctuary.MorphStore.getCachedAudioTimestamps('ar', reciterId, surahNum);
           if (!chunk || !chunk.verses) return null;
@@ -6914,7 +7332,7 @@
             this.updateSyncBadge();
             return;
           }
-          const reciterId = Sanctuary.AppState.audio.reciter || 'ar.alafasy';
+          const reciterId = Sanctuary.AppState.audio.reciter || 'ar.abdurrahmaansudais';
           const surahNum = Sanctuary.AppState.quran.surah;
           if (Sanctuary.MorphStore.getCachedAudioTimestamps('ar', reciterId, surahNum)) {
             this.updateSyncBadge();
@@ -6925,7 +7343,7 @@
             if (
               chunk &&
               Sanctuary.AppState.activeTab === 'quran' &&
-              (Sanctuary.AppState.audio.reciter || 'ar.alafasy') === reciterId &&
+              (Sanctuary.AppState.audio.reciter || 'ar.abdurrahmaansudais') === reciterId &&
               Sanctuary.AppState.quran.surah === surahNum
             ) {
               this.updateSyncBadge();
@@ -7327,7 +7745,7 @@
           if (nextIdx === currentIdx) return; // Current ayah is already loaded in audioEl
           const nextVerse = verses[nextIdx];
           if (!nextVerse || !nextVerse.globalNum) return;
-          const builders = this.reciterSources[Sanctuary.AppState.audio.reciter] || this.reciterSources['ar.alafasy'];
+          const builders = this.reciterSources[Sanctuary.AppState.audio.reciter] || this.reciterSources['ar.abdurrahmaansudais'];
           if (builders && builders[0]) {
             this.preloadUrl(builders[0](nextVerse.globalNum, Sanctuary.AppState.quran.surah, nextVerse.num));
           }
@@ -7404,7 +7822,7 @@
         },
 
         async playReciterAyah(reciterId, globalNum, surahNum, ayahNum, sessionId) {
-          const builders = this.reciterSources[reciterId] || this.reciterSources['ar.alafasy'];
+          const builders = this.reciterSources[reciterId] || this.reciterSources['ar.abdurrahmaansudais'];
           for (const build of builders) {
             if (this.stopRequested || (typeof sessionId === 'number' && sessionId !== this.playSessionId)) return false;
             const ok = await this.playUrl(build(globalNum, surahNum, ayahNum), sessionId);
@@ -7434,7 +7852,7 @@
                   label: 'Reciter slice (Word-synced)',
                   startMs: matched[2],
                   endMs: matched[3],
-                  reciterId: Sanctuary.AppState.audio.reciter || 'ar.alafasy',
+                  reciterId: Sanctuary.AppState.audio.reciter || 'ar.abdurrahmaansudais',
                   globalNum: v.globalNum,
                   surahNum: Sanctuary.AppState.quran.surah,
                   ayahNum: v.num || (vidx + 1)
@@ -7542,7 +7960,7 @@
             let ok = false;
             if (info.mode === 'reciter-slice' && !usedFallbackTts) {
               setStatus(`${info.label}${totalPasses > 1 ? ` · ${pass}/${totalPasses}` : ''}`);
-              const builders = this.reciterSources[info.reciterId] || this.reciterSources['ar.alafasy'];
+              const builders = this.reciterSources[info.reciterId] || this.reciterSources['ar.abdurrahmaansudais'];
               for (const build of builders) {
                 if (isStale()) break;
                 ok = await this.playAudioSliceUrl(build(info.globalNum, info.surahNum, info.ayahNum), info.startMs, info.endMs, sessionId);
@@ -7579,6 +7997,64 @@
           });
         },
 
+        // Ranked platform/language voice selector preferring enhanced/neural/natural voices over robotic eSpeak fallbacks
+        getVoiceCadence(lang) {
+          const prefix = String(lang || 'en').slice(0, 2).toLowerCase();
+          const userSpeed = Sanctuary.AppState.audio.speed || 1;
+          const base = prefix === 'ar'
+            ? { rate: 0.86, pitch: 0.98 }
+            : (prefix === 'he'
+              ? { rate: 0.88, pitch: 1.0 }
+              : (prefix === 'el'
+                ? { rate: 0.90, pitch: 1.0 }
+                : { rate: 0.94, pitch: 0.98 }));
+          return {
+            rate: Math.max(0.5, Math.min(2.0, Number((userSpeed * base.rate).toFixed(2)))),
+            pitch: base.pitch
+          };
+        },
+
+        selectBestVoice(lang) {
+          if (typeof window === 'undefined' || !window.speechSynthesis || typeof window.speechSynthesis.getVoices !== 'function') {
+            return null;
+          }
+          const voices = window.speechSynthesis.getVoices() || [];
+          if (!voices.length) return null;
+          const target = String(lang || 'en-US').toLowerCase();
+          const prefix = target.slice(0, 2);
+          const matching = voices.filter(v => String(v.lang || '').toLowerCase().startsWith(prefix));
+          if (!matching.length) return null;
+
+          const scoreVoice = (v) => {
+            const name = String(v.name || '');
+            const vlang = String(v.lang || '').toLowerCase();
+            let s = 0;
+            if (vlang === target) s += 15;
+            if (/premium|enhanced|neural|natural|online/i.test(name)) s += 60;
+            if (/google/i.test(name)) s += 42;
+            if (/microsoft.*(aria|jenny|guy|steffan|ryan|sonia|zariyah|hamed|hila|avri|athina|nestoras)/i.test(name)) s += 48;
+            if (prefix === 'en' && /\b(samantha|daniel|karen|moira|serena|ava|allison|alex|tessa|oliver|libby|aria|jenny)\b/i.test(name)) s += 38;
+            if (prefix === 'ar' && /\b(majed|maged|tarik|laila|mariam|hamed|zariyah|salma|shakir|google.*arab)\b/i.test(name)) s += 45;
+            if (prefix === 'he' && /\b(carmit|hila|avri|avi|google.*hebrew)\b/i.test(name)) s += 45;
+            if (prefix === 'el' && /\b(melina|nikos|athina|nestoras|google.*greek)\b/i.test(name)) s += 45;
+            if (v.localService === false && /google|microsoft|neural|natural/i.test(name)) s += 12;
+            if (v.default) s += 6;
+            if (/espeak|festival|mbrola|compact|novelty|whisper|bells|zarvox|trinoids|boing|albert|bad news/i.test(name)) s -= 70;
+            return s;
+          };
+
+          let best = matching[0];
+          let bestScore = scoreVoice(best);
+          for (let i = 1; i < matching.length; i++) {
+            const sc = scoreVoice(matching[i]);
+            if (sc > bestScore) {
+              bestScore = sc;
+              best = matching[i];
+            }
+          }
+          return best;
+        },
+
         speak(text, lang) {
           return new Promise(resolve => {
             if (this.stopRequested || !window.speechSynthesis || !text) return resolve(false);
@@ -7598,19 +8074,15 @@
               window.speechSynthesis.cancel();
               const u = new SpeechSynthesisUtterance(String(text));
               u.lang = lang || 'en-US';
-              const rate = Math.max(0.5, Math.min(2, (Sanctuary.AppState.audio.speed || 1) * ((lang || '').startsWith('en') ? 0.96 : 0.9)));
-              u.rate = rate;
-              const voices = window.speechSynthesis.getVoices() || [];
-              const prefix = (lang || 'en').slice(0, 2).toLowerCase();
-              const preferred = voices.find(v =>
-                v.lang.toLowerCase().startsWith(prefix) &&
-                /natural|neural|google|samantha|daniel|karen|moira|aria|jenny|majed|tarik/i.test(v.name)
-              ) || voices.find(v => v.lang.toLowerCase().startsWith(prefix));
+              const cadence = this.getVoiceCadence(u.lang);
+              u.rate = cadence.rate;
+              u.pitch = cadence.pitch;
+              const preferred = this.selectBestVoice(u.lang);
               if (preferred) u.voice = preferred;
               u.onend = () => done(true);
               u.onerror = () => done(false);
               // Safety watchdogs prevent Chromium/WebKit speechSynthesis hangs from stalling Hafiz loops
-              const maxMs = Math.max(4500, Math.min(30000, Math.round((String(text).length * 140) / rate)));
+              const maxMs = Math.max(4500, Math.min(30000, Math.round((String(text).length * 140) / cadence.rate)));
               watchdogTimer = setTimeout(() => {
                 try { window.speechSynthesis.cancel(); } catch (e) {}
                 done(true);
@@ -7667,14 +8139,10 @@
               window.speechSynthesis.cancel();
               const u = new SpeechSynthesisUtterance(String(text));
               u.lang = lang || 'en-US';
-              const rate = Math.max(0.5, Math.min(2, (Sanctuary.AppState.audio.speed || 1) * 0.88));
-              u.rate = rate;
-              const voices = window.speechSynthesis.getVoices() || [];
-              const prefix = (lang || 'he').slice(0, 2).toLowerCase();
-              const preferred = voices.find(vc =>
-                vc.lang.toLowerCase().startsWith(prefix) &&
-                /natural|neural|google|carmit|avi|hebrew/i.test(vc.name)
-              ) || voices.find(vc => vc.lang.toLowerCase().startsWith(prefix));
+              const cadence = this.getVoiceCadence(u.lang);
+              u.rate = cadence.rate;
+              u.pitch = cadence.pitch;
+              const preferred = this.selectBestVoice(u.lang);
               if (preferred) u.voice = preferred;
               u.onboundary = (ev) => {
                 if (typeof ev.charIndex === 'number' && words.length) {
@@ -7686,7 +8154,7 @@
               };
               u.onend = () => done(true);
               u.onerror = () => done(false);
-              const maxMs = Math.max(5000, Math.min(35000, Math.round((String(text).length * 160) / rate)));
+              const maxMs = Math.max(5000, Math.min(35000, Math.round((String(text).length * 160) / cadence.rate)));
               watchdogTimer = setTimeout(() => {
                 try { window.speechSynthesis.cancel(); } catch (e) {}
                 done(true);
@@ -7818,7 +8286,7 @@
 
             if (mode === 'original' || mode === 'bilingual') {
               if (tab === 'quran' && v.globalNum) {
-                const reciterId = Sanctuary.AppState.audio.reciter || 'ar.alafasy';
+                const reciterId = Sanctuary.AppState.audio.reciter || 'ar.abdurrahmaansudais';
                 const surahNum = Sanctuary.AppState.quran.surah;
                 let verseSegs = null;
                 if (Sanctuary.MorphStore) {
@@ -8167,6 +8635,8 @@
             `<option value="${i + 1}" ${i === (Sanctuary.AppState.activeVerseIdx || 0) ? 'selected' : ''}>Ayah ${i + 1}</option>`
           ).join('');
           const savedTotal = Object.keys(Sanctuary.AppState.bookmarks || {}).length + Object.keys(Sanctuary.AppState.notes || {}).length;
+          const khatmahDone = (Sanctuary.AppState.khatmah && Array.isArray(Sanctuary.AppState.khatmah.completedJuz)) ? Sanctuary.AppState.khatmah.completedJuz.length : 0;
+          const hifzStats = Sanctuary.StudyStore ? Sanctuary.StudyStore.getHifzReviewStats() : { due: 0, total: 0 };
 
           const rangeFrom = Math.max(1, Math.min(maxAyahs, Number(st.hifzRangeFrom) || 1));
           const rangeTo = Math.max(rangeFrom, Math.min(maxAyahs, Number(st.hifzRangeTo) || Math.min(maxAyahs, rangeFrom + 4)));
@@ -8174,15 +8644,16 @@
           st.hifzRangeTo = rangeTo;
 
           // Slimmed in-panel controls: Surah selector, Display Mode, and Search live in sticky #studyToolbar;
-          // in-panel keeps unique Qur'an controls (Explorer/Memorize, Translation, Ayah Jump, Juz Jump, Bookmarks/Notes, Hafiz Recall).
+          // in-panel keeps unique Qur'an controls (Explorer/Memorize, Translation, Ayah Jump, Juz Jump, Saved, Khatmah, Hafiz Recall).
           vp.innerHTML = `
             <div class="surface-card p-3.5 sm:p-4 space-y-2.5 sm:space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 class="font-display text-xl sm:text-3xl font-bold leading-none">${isHifz ? 'Hafiz Memorization Studio' : 'Al-Qur\'an Al-Karim'}</h2>
-                  <p id="quranSourceMetaLabel" class="edition-folio-line mt-1">${isHifz ? `${Sanctuary.Utils.escapeHtml(`${curSurah[0]}. ${curSurah[1]}`)} · Active recall · Range loop · Streak &amp; mastery` : `${Sanctuary.Utils.escapeHtml(`${curSurah[0]}. ${curSurah[1]} (${curSurah[2]})`)} · ${maxAyahs} verses · Uthmani · ${Sanctuary.Utils.escapeHtml((Sanctuary.Config.quranEditions.find(e => e.id === st.edition) || {}).label || st.edition)}`}</p>
+                  <p id="quranSourceMetaLabel" class="edition-folio-line mt-1">${isHifz ? `${Sanctuary.Utils.escapeHtml(`${curSurah[0]}. ${curSurah[1]}`)} · Active recall · Range loop · Cross-surah mastery` : `${Sanctuary.Utils.escapeHtml(`${curSurah[0]}. ${curSurah[1]} (${curSurah[2]})`)} · ${maxAyahs} verses · Uthmani · ${Sanctuary.Utils.escapeHtml((Sanctuary.Config.quranEditions.find(e => e.id === st.edition) || {}).label || st.edition)}`}</p>
                 </div>
                 <div class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" data-open-modal="khatmahModal" class="btn-outline px-2.5 py-1.5 text-xs font-medium" title="Open quiet 30-Juz Khatmah reading plan">Khatmah (${khatmahDone}/30)</button>
                   <button type="button" data-open-modal="bookmarksNotesModal" class="btn-outline px-2.5 py-1.5 text-xs font-medium" title="Open saved bookmarks and personal notes">Saved (${savedTotal})</button>
                   <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs" role="group" aria-label="Qur'an study mode">
                     <button type="button" class="px-2.5 py-1.5 q-submode-btn ${!isHifz ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-medium' : 'bg-[var(--bg-canvas)]'}" data-submode="explore" aria-pressed="${!isHifz ? 'true' : 'false'}">Explorer</button>
@@ -8206,7 +8677,8 @@
                     Hafiz Recall Controls <span class="font-normal text-[var(--ink-secondary)]">· ${curSurah[1]} (${maxAyahs} verses)</span>
                     <span id="hifzLoopStatusBadge" class="hidden ms-1.5 inline-flex items-center px-2 py-0.5 rounded-full bg-[var(--accent-crimson)] text-[var(--accent-contrast)] text-[10px] font-semibold"></span>
                   </div>
-                  <div class="flex items-center gap-2 text-[11px]">
+                  <div class="flex items-center gap-1.5 flex-wrap text-[11px]">
+                    <button type="button" data-open-modal="hafizQueueModal" class="btn-outline px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-olive)] border-[var(--accent-olive)]/45" title="Open cross-surah mastery dashboard and review queue">Review Queue (${hifzStats.due} due)</button>
                     <span class="px-2 py-0.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] font-medium text-[var(--accent-brass)]" id="hifzStreakBadge">${st.hifzStreak}★ Streak</span>
                     <div class="font-semibold text-[var(--accent-crimson)]" id="hifzProgressLabel">Calculating progress…</div>
                   </div>
@@ -8391,8 +8863,11 @@
                 const basmalaHtml = (!isHifz || st.hifzFilter === 'all')
                   ? this.renderBasmalaBanner(st.surah, st.displayMode, isHifz && st.hifzHideEn)
                   : '';
+                const quranAttrFooter = data._offline
+                  ? `<div class="panel-card p-3 text-[11px] text-[var(--ink-secondary)] leading-relaxed flex flex-wrap items-center justify-between gap-2"><span><strong>Offline Text &amp; Morphology:</strong> Verbatim Uthmani via <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">Tanzil Project</a> (CC BY 3.0) · PD ${Sanctuary.Utils.escapeHtml((Sanctuary.Config.quranEditions.find(e => e.id === st.edition) || {}).label || st.edition)} · Roots via <a href="https://github.com/CAMeL-Lab/MAQAM-Quranic-Corpus" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-crimson)]">CAMeL-Lab MAQAM</a> (CC BY 4.0).</span></div>`
+                  : '';
                 vBox.innerHTML = visibleEntries.length
-                  ? basmalaHtml + visibleEntries.map(({ v, i }) => this.renderVerseCard(v, i, 'ar', st.displayMode)).join('')
+                  ? basmalaHtml + visibleEntries.map(({ v, i }) => this.renderVerseCard(v, i, 'ar', st.displayMode)).join('') + quranAttrFooter
                   : `<div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">No verses match the <strong>${Sanctuary.Utils.escapeHtml(st.hifzFilter)}</strong> filter in this Surah yet.</div>`;
               }
               this.updateHifzProgressUI();
@@ -9264,9 +9739,360 @@
           if (id === 'zakatModal') this.updateZakatCalc();
           if (id === 'sawmModal') this.startRamadanCountdown();
           if (id === 'bookmarksNotesModal') this.renderBookmarksNotes();
+          if (id === 'hafizQueueModal') this.renderHafizQueue();
+          if (id === 'khatmahModal') this.renderKhatmah();
           requestAnimationFrame(() => {
             const focusables = this.getFocusable(el);
             if (focusables.length) focusables[0].focus();
+          });
+        },
+        async openRootConcordance(rootSpaced) {
+          const arBadge = document.getElementById('rootConcordanceArBadge');
+          const subEl = document.getElementById('rootConcordanceSub');
+          const ctrlEl = document.getElementById('rootConcordanceControls');
+          const bodyEl = document.getElementById('rootConcordanceBody');
+          if (!bodyEl) return;
+          if (arBadge) arBadge.textContent = rootSpaced;
+          if (subEl) subEl.textContent = 'Loading MAQAM root concordance…';
+          if (ctrlEl) ctrlEl.innerHTML = '';
+          bodyEl.innerHTML = `<div class="panel-card p-4 text-xs text-[var(--ink-secondary)] text-center">Loading provenance-tagged occurrences for root <span class="font-ar text-base text-[var(--accent-crimson)]" dir="rtl">${Sanctuary.Utils.escapeHtml(rootSpaced)}</span>…</div>`;
+          this.open('rootConcordanceModal');
+
+          const [res, searchIdx] = await Promise.all([
+            Sanctuary.MorphStore.loadRootConcordance(rootSpaced),
+            Sanctuary.MorphStore.loadQuranSearchIndex()
+          ]);
+          if (!res || !res.entry) {
+            if (subEl) subEl.textContent = 'No MAQAM concordance entry found for this root.';
+            bodyEl.innerHTML = `<div class="panel-card p-4 text-xs text-[var(--ink-secondary)]">No root occurrences were found in the CAMeL-Lab MAQAM dataset for <strong>${Sanctuary.Utils.escapeHtml(rootSpaced)}</strong>.</div>`;
+            return;
+          }
+          const { entry, matchedRoot, queriedRoot } = res;
+          if (arBadge) arBadge.textContent = matchedRoot;
+          const variantNote = matchedRoot !== queriedRoot ? ` · matched MAQAM spelling ${matchedRoot}` : '';
+          if (subEl) {
+            subEl.textContent = `${entry.count} occurrences across ${entry.verseCount} verses${variantNote}`;
+          }
+
+          const surahCounts = new Map();
+          for (const ref of entry.refs) {
+            surahCounts.set(ref[0], (surahCounts.get(ref[0]) || 0) + 1);
+          }
+          const surahFilterOpts = [...surahCounts.entries()]
+            .sort((a, b) => a[0] - b[0])
+            .map(([sNum, cnt]) => {
+              const sm = Sanctuary.Config.surahList.find(x => x[0] === sNum);
+              return `<option value="${sNum}">${sNum}. ${Sanctuary.Utils.escapeHtml(sm ? sm[1] : 'Surah ' + sNum)} (${cnt})</option>`;
+            }).join('');
+
+          const lemmasHtml = (entry.lemmas || []).slice(0, 8).map(l =>
+            `<span class="inline-flex px-2 py-0.5 rounded-full bg-[var(--bg-panel)] border border-[var(--border-hairline)] font-ar text-sm text-[var(--ink-primary)]" dir="rtl">${Sanctuary.Utils.escapeHtml(l)}</span>`
+          ).join('');
+
+          if (ctrlEl) {
+            ctrlEl.innerHTML = `
+              <select id="concSurahFilter" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs" aria-label="Filter concordance by Surah">
+                <option value="all">All Surahs (${surahCounts.size} surahs · ${entry.count} hits)</option>
+                ${surahFilterOpts}
+              </select>
+              ${lemmasHtml ? `<div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] text-[var(--ink-secondary)]">Lemmas:</span>${lemmasHtml}</div>` : ''}
+            `;
+          }
+
+          const verseLookup = Sanctuary.MorphStore._quranVerseLookup;
+          const usePickthall = Sanctuary.AppState.quran.edition === 'en.pickthall';
+          let activeSurahFilter = 'all';
+          let shownLimit = 25;
+
+          const drawList = () => {
+            const filtered = activeSurahFilter === 'all'
+              ? entry.refs
+              : entry.refs.filter(r => r[0] === Number(activeSurahFilter));
+            const slice = filtered.slice(0, shownLimit);
+            const itemsHtml = slice.map(ref => {
+              const [sNum, aNum, wIdx, surface, gloss] = ref;
+              const sm = Sanctuary.Config.surahList.find(x => x[0] === sNum);
+              const vRow = verseLookup ? verseLookup.get(`${sNum}:${aNum}`) : null;
+              const enText = vRow ? (usePickthall ? vRow[5] : vRow[4]) : '';
+              const arText = vRow ? vRow[3] : surface;
+              return `
+                <button type="button" class="w-full text-start panel-card p-3 hover:border-[var(--accent-crimson)] transition space-y-1.5 conc-jump-btn" data-surah="${sNum}" data-ayah="${aNum}" data-widx="${wIdx}">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-xs font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(sm ? sm[1] : 'Surah ' + sNum)} ${sNum}:${aNum}</span>
+                    <span class="inline-flex items-center gap-1.5 text-[11px]">
+                      <span class="font-ar text-base font-bold text-[var(--accent-crimson)] bg-[var(--accent-crimson)]/10 px-1.5 rounded" dir="rtl">${Sanctuary.Utils.escapeHtml(surface)}</span>
+                      ${gloss ? `<span class="text-[var(--ink-secondary)]">“${Sanctuary.Utils.escapeHtml(gloss)}”</span>` : ''}
+                    </span>
+                  </div>
+                  <div class="font-ar text-lg text-[var(--ink-primary)] text-end leading-relaxed line-clamp-2" dir="rtl">${Sanctuary.Utils.escapeHtml(arText)}</div>
+                  ${enText ? `<div class="text-xs text-[var(--ink-secondary)] line-clamp-2">${Sanctuary.Utils.escapeHtml(enText)}</div>` : ''}
+                </button>
+              `;
+            }).join('');
+            const moreBtn = shownLimit < filtered.length
+              ? `<button type="button" id="concShowMoreBtn" class="w-full btn-outline py-2 text-xs font-medium">Show more (${filtered.length - shownLimit} remaining)</button>`
+              : '';
+            bodyEl.innerHTML = itemsHtml + moreBtn;
+
+            bodyEl.querySelectorAll('.conc-jump-btn').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const s = Number(btn.dataset.surah);
+                const a = Number(btn.dataset.ayah);
+                this.close('rootConcordanceModal');
+                Sanctuary.AppState.quran.surah = s;
+                const vIdx = Math.max(0, a - 1);
+                Sanctuary.AppState.activeVerseIdx = vIdx;
+                if (Sanctuary.AppState.activeTab !== 'quran') {
+                  Sanctuary.UI.switchTab('quran');
+                }
+                Sanctuary.Views.renderQuran({ scrollToVerseIdx: vIdx });
+              });
+            });
+            const mb = document.getElementById('concShowMoreBtn');
+            if (mb) mb.addEventListener('click', () => { shownLimit += 25; drawList(); });
+          };
+
+          const sel = document.getElementById('concSurahFilter');
+          if (sel) {
+            sel.addEventListener('change', (e) => {
+              activeSurahFilter = e.target.value;
+              shownLimit = 25;
+              drawList();
+            });
+          }
+          drawList();
+        },
+
+        renderHafizQueue(activeFilter) {
+          const box = document.getElementById('hafizQueueBody');
+          if (!box || !Sanctuary.StudyStore) return;
+          const filter = activeFilter || this._hafizQueueFilter || 'due';
+          this._hafizQueueFilter = filter;
+          const stats = Sanctuary.StudyStore.getHifzReviewStats();
+
+          const filteredItems = stats.items.filter(it => {
+            if (filter === 'due') return it.isDue;
+            if (filter === 'all') return true;
+            return it.lvl === filter;
+          });
+
+          const surahCardsHtml = stats.surahSummaries.length
+            ? `<div class="space-y-2">
+                <div class="text-[11px] uppercase tracking-wider font-semibold text-[var(--ink-secondary)]">Cross-Surah Progress (${stats.surahSummaries.length} ${stats.surahSummaries.length === 1 ? 'Surah' : 'Surahs'})</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${stats.surahSummaries.map(s => {
+                    const pct = Math.round((s.memorized / Math.max(1, s.total)) * 100);
+                    return `
+                      <div class="panel-card p-2.5 space-y-1.5">
+                        <div class="flex items-center justify-between text-xs">
+                          <span class="font-semibold text-[var(--ink-primary)]">${s.surah}. ${Sanctuary.Utils.escapeHtml(s.name)}</span>
+                          <span class="text-[11px] text-[var(--accent-olive)] font-semibold">${s.memorized}/${s.total} (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-[var(--border-hairline)]/60 overflow-hidden">
+                          <div class="h-full bg-[var(--accent-olive)]" style="width:${pct}%"></div>
+                        </div>
+                        <div class="text-[10px] text-[var(--ink-secondary)]">${s.learning} learning · ${s.practicing} practicing · ${s.memorized} memorized</div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>`
+            : '';
+
+          const itemsHtml = filteredItems.length
+            ? filteredItems.map(it => {
+                const sm = Sanctuary.Config.surahList.find(x => x[0] === it.surah);
+                const sName = sm ? sm[1] : `Surah ${it.surah}`;
+                const nextLabel = it.isDue
+                  ? 'Due for review'
+                  : (it.nextReviewAt ? `Next review ${new Date(it.nextReviewAt).toLocaleDateString()}` : 'Scheduled');
+                const lvlCls = it.lvl === 'memorized'
+                  ? 'bg-[var(--accent-olive)]/15 text-[var(--accent-olive)] border-[var(--accent-olive)]/35'
+                  : (it.lvl === 'practicing'
+                    ? 'bg-[var(--accent-brass)]/15 text-[var(--accent-brass)] border-[var(--accent-brass)]/35'
+                    : 'bg-[var(--accent-crimson)]/12 text-[var(--accent-crimson)] border-[var(--accent-crimson)]/35');
+                return `
+                  <div class="panel-card p-3 flex items-center justify-between gap-2 flex-wrap">
+                    <div class="min-w-0 space-y-0.5">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs font-semibold text-[var(--ink-primary)]">${Sanctuary.Utils.escapeHtml(sName)} ${it.surah}:${it.ayah}</span>
+                        <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold capitalize ${lvlCls}">${Sanctuary.Utils.escapeHtml(it.lvl)}</span>
+                      </div>
+                      <div class="text-[11px] text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(nextLabel)} · ${it.reviews} ${it.reviews === 1 ? 'review' : 'reviews'}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" class="btn-outline px-2.5 py-1 text-[11px] font-medium hq-review-done-btn" data-mkey="${Sanctuary.Utils.escapeHtml(it.key)}">Reviewed ✓</button>
+                      <button type="button" class="btn-crimson px-2.5 py-1 text-[11px] font-semibold hq-practice-btn" data-surah="${it.surah}" data-ayah="${it.ayah}">Practice →</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')
+            : `<div class="panel-card p-4 text-xs text-[var(--ink-secondary)] text-center">${stats.total === 0 ? 'No verses tracked yet. Switch to Memorize mode and mark any verse Learning, Practicing, or Memorized to build your cross-surah review queue.' : 'No verses in this filter right now.'}</div>`;
+
+          box.innerHTML = `
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+              <div class="panel-card p-2.5"><div class="text-lg font-bold text-[var(--accent-crimson)]">${stats.due}</div><div class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">Due Now</div></div>
+              <div class="panel-card p-2.5"><div class="text-lg font-bold text-[var(--ink-primary)]">${stats.learning}</div><div class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">Learning</div></div>
+              <div class="panel-card p-2.5"><div class="text-lg font-bold text-[var(--accent-brass)]">${stats.practicing}</div><div class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">Practicing</div></div>
+              <div class="panel-card p-2.5"><div class="text-lg font-bold text-[var(--accent-olive)]">${stats.memorized}</div><div class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">Memorized</div></div>
+            </div>
+            ${surahCardsHtml}
+            <div class="flex flex-wrap items-center gap-1.5 text-xs pt-1 border-t border-[var(--border-hairline)]">
+              ${[['due', `Due Now (${stats.due})`], ['all', `All (${stats.total})`], ['learning', 'Learning'], ['practicing', 'Practicing'], ['memorized', 'Memorized']].map(([k, lbl]) =>
+                `<button type="button" class="btn-outline px-2.5 py-1 text-[11px] hq-filter-btn ${filter === k ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)] border-[var(--accent-crimson)] font-semibold' : ''}" data-filter="${k}">${lbl}</button>`
+              ).join('')}
+            </div>
+            <div class="space-y-2">${itemsHtml}</div>
+          `;
+
+          box.querySelectorAll('.hq-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => this.renderHafizQueue(btn.dataset.filter));
+          });
+          box.querySelectorAll('.hq-review-done-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const days = Sanctuary.StudyStore.markHifzReviewed(btn.dataset.mkey);
+              Sanctuary.Utils.toast(`Marked reviewed · next review in ${days} ${days === 1 ? 'day' : 'days'}`);
+              this.renderHafizQueue(filter);
+              if (Sanctuary.AppState.activeTab === 'quran') Sanctuary.Views.renderQuran();
+            });
+          });
+          box.querySelectorAll('.hq-practice-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const s = Number(btn.dataset.surah);
+              const a = Number(btn.dataset.ayah);
+              this.close('hafizQueueModal');
+              Sanctuary.AppState.quran.surah = s;
+              Sanctuary.AppState.quran.subMode = 'memorize';
+              if (Sanctuary.AppState.quran.hifzMask === 'none') Sanctuary.AppState.quran.hifzMask = 'partial';
+              const vIdx = Math.max(0, a - 1);
+              Sanctuary.AppState.activeVerseIdx = vIdx;
+              if (Sanctuary.AppState.activeTab !== 'quran') Sanctuary.UI.switchTab('quran');
+              Sanctuary.UI.syncQuranDropdownState();
+              Sanctuary.Views.renderQuran({ scrollToVerseIdx: vIdx });
+            });
+          });
+        },
+
+        renderKhatmah() {
+          const box = document.getElementById('khatmahModalBody');
+          if (!box || !Sanctuary.StudyStore) return;
+          const k = Sanctuary.AppState.khatmah || { planDays: 30, completedJuz: [], startedAt: null };
+          const doneSet = new Set(k.completedJuz || []);
+          const doneCount = doneSet.size;
+          const pct = Math.round((doneCount / 30) * 100);
+          let nextUnread = null;
+          for (let j = 1; j <= 30; j++) {
+            if (!doneSet.has(j)) { nextUnread = j; break; }
+          }
+          const dailyJuz = (30 / Math.max(1, k.planDays || 30));
+          const daysPerHizb = (0.5 / dailyJuz).toFixed(1).replace(/\.0$/, '');
+          const paceLabel = dailyJuz >= 0.95
+            ? `${dailyJuz.toFixed(1).replace(/\.0$/, '')} Juz/day`
+            : (daysPerHizb === '1' ? '1 Hizb/day' : `1 Hizb every ${daysPerHizb} days`);
+
+          const juzGridHtml = Sanctuary.Config.juzStarts.map((start, idx) => {
+            const jNum = idx + 1;
+            const isDone = doneSet.has(jNum);
+            const sm = Sanctuary.Config.surahList.find(x => x[0] === start[0]);
+            return `
+              <div class="panel-card p-2.5 flex items-center justify-between gap-2 ${isDone ? 'border-[var(--accent-olive)] bg-[var(--accent-olive)]/8' : ''}">
+                <button type="button" class="flex items-center gap-2 text-start min-w-0 flex-1 khatmah-toggle-btn" data-juz="${jNum}" aria-pressed="${isDone ? 'true' : 'false'}">
+                  <span class="inline-flex h-5 w-5 items-center justify-center rounded-full border text-[11px] shrink-0 ${isDone ? 'bg-[var(--accent-olive)] text-[var(--accent-olive-contrast)] border-[var(--accent-olive)]' : 'border-[var(--border-hairline)] text-[var(--ink-secondary)]'}">${isDone ? '✓' : jNum}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold text-[var(--ink-primary)] truncate">Juz ${jNum}</div>
+                    <div class="text-[10px] text-[var(--ink-secondary)] truncate">${Sanctuary.Utils.escapeHtml(sm ? sm[1] : 'Surah ' + start[0])} ${start[0]}:${start[1]}</div>
+                  </div>
+                </button>
+                <button type="button" class="text-[11px] font-semibold text-[var(--accent-crimson)] hover:underline shrink-0 khatmah-read-btn" data-surah="${start[0]}" data-ayah="${start[1]}" title="Open Juz ${jNum} in Qur'an Explorer">Read</button>
+              </div>
+            `;
+          }).join('');
+
+          box.innerHTML = `
+            <div class="panel-card p-3.5 space-y-2.5 border-s-4 border-s-[var(--accent-olive)]">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <div class="text-sm font-semibold text-[var(--ink-primary)]">${doneCount} of 30 Juz completed (${pct}%)</div>
+                  <div class="text-[11px] text-[var(--ink-secondary)]">${k.planDays}-day gentle pace · ${Sanctuary.Utils.escapeHtml(paceLabel)} · Resume at your own rhythm</div>
+                </div>
+                ${nextUnread ? `<button type="button" id="khatmahContinueBtn" class="btn-crimson px-3 py-1.5 text-xs font-semibold" data-juz="${nextUnread}">Continue Juz ${nextUnread} →</button>` : `<span class="px-2.5 py-1 rounded-full bg-[var(--accent-olive)] text-[var(--accent-olive-contrast)] text-xs font-semibold">Khatmah Complete</span>`}
+              </div>
+              <div class="w-full h-2 rounded-full bg-[var(--border-hairline)]/60 overflow-hidden">
+                <div class="h-full bg-[var(--accent-olive)] transition-all duration-300" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[var(--ink-secondary)] font-medium">Pace:</span>
+                ${[[30, '30-Day Juz'], [60, '60-Day Hizb'], [90, '90-Day Calm']].map(([d, lbl]) =>
+                  `<button type="button" class="btn-outline px-2.5 py-1 text-[11px] khatmah-pace-btn ${k.planDays === d ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)] border-[var(--accent-crimson)] font-semibold' : ''}" data-days="${d}">${lbl}</button>`
+                ).join('')}
+                <label class="inline-flex items-center gap-1 text-[11px] text-[var(--ink-secondary)]">
+                  <span>Custom:</span>
+                  <input id="khatmahCustomDays" type="number" min="7" max="365" value="${k.planDays}" class="w-14 rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-center text-xs text-[var(--ink-primary)]" aria-label="Custom Khatmah days" />
+                  <span>days</span>
+                </label>
+              </div>
+              <button type="button" id="khatmahResetBtn" class="btn-outline px-2.5 py-1 text-[11px] text-[var(--ink-secondary)]">Reset</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${juzGridHtml}</div>
+          `;
+
+          const contBtn = document.getElementById('khatmahContinueBtn');
+          if (contBtn) {
+            contBtn.addEventListener('click', () => {
+              const j = Number(contBtn.dataset.juz);
+              const start = Sanctuary.Config.juzStarts[j - 1];
+              if (!start) return;
+              this.close('khatmahModal');
+              Sanctuary.AppState.quran.surah = start[0];
+              const vIdx = Math.max(0, start[1] - 1);
+              Sanctuary.AppState.activeVerseIdx = vIdx;
+              if (Sanctuary.AppState.activeTab !== 'quran') Sanctuary.UI.switchTab('quran');
+              Sanctuary.Views.renderQuran({ scrollToVerseIdx: vIdx });
+            });
+          }
+          box.querySelectorAll('.khatmah-pace-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              Sanctuary.StudyStore.setKhatmahPlanDays(Number(btn.dataset.days));
+              this.renderKhatmah();
+            });
+          });
+          const customInp = document.getElementById('khatmahCustomDays');
+          if (customInp) {
+            customInp.addEventListener('change', () => {
+              Sanctuary.StudyStore.setKhatmahPlanDays(Number(customInp.value));
+              this.renderKhatmah();
+            });
+          }
+          const resetBtn = document.getElementById('khatmahResetBtn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              Sanctuary.StudyStore.resetKhatmah();
+              this.renderKhatmah();
+              if (Sanctuary.AppState.activeTab === 'quran') Sanctuary.Views.renderQuran();
+            });
+          }
+          box.querySelectorAll('.khatmah-toggle-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const j = Number(btn.dataset.juz);
+              const done = Sanctuary.StudyStore.toggleKhatmahJuz(j);
+              Sanctuary.Utils.toast(done ? `Marked Juz ${j} read` : `Unmarked Juz ${j}`);
+              this.renderKhatmah();
+              if (Sanctuary.AppState.activeTab === 'quran') Sanctuary.Views.renderQuran();
+            });
+          });
+          box.querySelectorAll('.khatmah-read-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const s = Number(btn.dataset.surah);
+              const a = Number(btn.dataset.ayah);
+              this.close('khatmahModal');
+              Sanctuary.AppState.quran.surah = s;
+              const vIdx = Math.max(0, a - 1);
+              Sanctuary.AppState.activeVerseIdx = vIdx;
+              if (Sanctuary.AppState.activeTab !== 'quran') Sanctuary.UI.switchTab('quran');
+              Sanctuary.Views.renderQuran({ scrollToVerseIdx: vIdx });
+            });
           });
         },
         close(id) {
@@ -9691,16 +10517,18 @@
         },
         scanVoices() {
           const el = document.getElementById('voiceDiagnostics');
+          if (!el) return;
           if (!window.speechSynthesis) {
             el.textContent = 'Web Speech Synthesis is not supported in this browser.';
             return;
           }
           const vs = window.speechSynthesis.getVoices() || [];
-          const ar = vs.filter(v => v.lang.toLowerCase().startsWith('ar')).length;
-          const he = vs.filter(v => v.lang.toLowerCase().startsWith('he')).length;
-          const gr = vs.filter(v => v.lang.toLowerCase().startsWith('el')).length;
-          const en = vs.filter(v => v.lang.toLowerCase().startsWith('en')).length;
-          el.textContent = `${vs.length} total voices detected · Arabic: ${ar} · Hebrew: ${he} · Greek: ${gr} · English: ${en}. (Qur'an playback always prefers high-definition CDN MP3 streams first.)`;
+          const bestEn = Sanctuary.AudioEngine && Sanctuary.AudioEngine.selectBestVoice('en-US');
+          const bestAr = Sanctuary.AudioEngine && Sanctuary.AudioEngine.selectBestVoice('ar-SA');
+          const bestHe = Sanctuary.AudioEngine && Sanctuary.AudioEngine.selectBestVoice('he-IL');
+          const bestEl = Sanctuary.AudioEngine && Sanctuary.AudioEngine.selectBestVoice('el-GR');
+          const fmt = (v) => v ? `${v.name} (${v.lang})` : 'None installed';
+          el.textContent = `${vs.length} browser voices detected · Selected EN: ${fmt(bestEn)} · AR: ${fmt(bestAr)} · HE: ${fmt(bestHe)} · EL: ${fmt(bestEl)}.`;
         },
         openAsma(n) {
           document.getElementById('asmaModalAr').textContent = n[1];
@@ -10258,27 +11086,49 @@
             return;
           }
 
-          // 2. Instant local search in current surah + live Al-Quran Cloud search (Arabic or English edition)
-          const localHits = this.searchCurrentQuranLocal(q);
+          // 2. Instant offline multi-script Qur'an search across all 6,236 verses (Arabic, Root, Yusuf Ali 1934, Pickthall 1930)
           const hasAr = /[\u0600-\u06FF]/.test(q);
-          const searchEd = hasAr ? 'quran-simple-clean' : Sanctuary.AppState.quran.edition;
-          const qClean = hasAr ? Sanctuary.Utils.stripArabicDiacritics(q).replace(/\s+/g, ' ').trim() : q;
+          const isSpacedRootQuery = /^[\u0621-\u064A](?:[\s.]+[\u0621-\u064A]){2,4}$/.test(q.trim());
+          const rootNormQuery = isSpacedRootQuery ? q.trim().replace(/[.]+/g, ' ').replace(/\s+/g, ' ') : '';
+          const qPlainAr = hasAr
+            ? q.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+               .replace(/[أإآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه')
+               .replace(/\s+/g, ' ').trim()
+            : '';
+          const qLower = q.toLowerCase();
 
-          const renderQuranMatches = (allMatches, totalCount, noteText) => {
+          const renderQuranMatches = (allMatches, totalCount, noteText, matchedRootForBanner) => {
             let shownLimit = 10;
             const draw = () => {
               const slice = allMatches.slice(0, shownLimit);
+              const rootBannerHtml = matchedRootForBanner
+                ? `<div class="panel-card p-2.5 flex items-center justify-between gap-2 border-s-4 border-s-[var(--accent-olive)]">
+                     <div class="text-xs text-[var(--ink-primary)]">Matched Arabic root <span class="font-ar text-base font-bold text-[var(--accent-crimson)]" dir="rtl">${Sanctuary.Utils.escapeHtml(matchedRootForBanner)}</span> across Qur'an</div>
+                     <button type="button" id="stickyOpenRootConcBtn" class="btn-crimson px-2.5 py-1 text-[11px] font-semibold shrink-0" data-root="${Sanctuary.Utils.escapeHtml(matchedRootForBanner)}">Open Concordance →</button>
+                   </div>`
+                : '';
               const headerHtml = `<div class="flex items-center justify-between text-[11px] text-[var(--ink-secondary)] px-1"><span>${totalCount} ${totalCount === 1 ? 'match' : 'matches'}${noteText ? ' · ' + Sanctuary.Utils.escapeHtml(noteText) : ''}</span><span>Showing ${slice.length} of ${allMatches.length}</span></div>`;
               const itemsHtml = slice.map(m => `
                 <button type="button" class="w-full text-start panel-card p-2 hover:border-[var(--accent-crimson)] sticky-q-hit" data-surah="${Sanctuary.Utils.escapeHtml(String(m.surah.number))}" data-ayah="${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}">
-                  <div class="text-[11px] font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(String(m.surah.englishName))} ${Sanctuary.Utils.escapeHtml(String(m.surah.number))}:${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}${m.isLocal ? ' · Current Surah' : ''}</div>
-                  <div class="text-xs text-[var(--ink-primary)] line-clamp-2 ${hasAr ? 'font-ar text-base text-end' : ''}" ${hasAr ? 'dir="rtl"' : ''}>${Sanctuary.Utils.escapeHtml(m.text)}</div>
+                  <div class="text-[11px] font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(String(m.surah.englishName))} ${Sanctuary.Utils.escapeHtml(String(m.surah.number))}:${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}${m.badge ? ' · ' + Sanctuary.Utils.escapeHtml(m.badge) : ''}</div>
+                  ${m.arText ? `<div class="font-ar text-base text-[var(--ink-primary)] text-end line-clamp-1" dir="rtl">${Sanctuary.Utils.escapeHtml(m.arText)}</div>` : ''}
+                  <div class="text-xs text-[var(--ink-primary)] line-clamp-2 ${hasAr && !m.enText ? 'font-ar text-base text-end' : ''}" ${hasAr && !m.enText ? 'dir="rtl"' : ''}>${Sanctuary.Utils.escapeHtml(m.enText || m.text)}</div>
                 </button>
               `).join('');
               const moreBtn = shownLimit < allMatches.length
                 ? `<button type="button" id="stickySearchMoreBtn" class="w-full btn-outline py-1.5 text-xs font-medium">Show more (${allMatches.length - shownLimit} remaining)</button>`
                 : '';
-              resBox.innerHTML = headerHtml + itemsHtml + moreBtn;
+              resBox.innerHTML = rootBannerHtml + headerHtml + itemsHtml + moreBtn;
+              const concBtn = document.getElementById('stickyOpenRootConcBtn');
+              if (concBtn) {
+                concBtn.addEventListener('click', () => {
+                  const r = concBtn.dataset.root;
+                  this.setStickySearchOpen(false);
+                  if (Sanctuary.Modals && Sanctuary.Modals.openRootConcordance) {
+                    Sanctuary.Modals.openRootConcordance(r);
+                  }
+                });
+              }
               resBox.querySelectorAll('.sticky-q-hit').forEach(btn => {
                 btn.addEventListener('click', () => {
                   const targetS = Number(btn.dataset.surah);
@@ -10295,37 +11145,91 @@
             draw();
           };
 
-          resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Searching Qur’an…</div>`;
-          try {
-            const r = await Sanctuary.Utils.fetchWithTimeout(`https://api.alquran.cloud/v1/search/${encodeURIComponent(qClean)}/all/${searchEd}`, 8000);
-            if (r.status === 404) {
-              // Al-Quran Cloud returns HTTP 404 when zero matches exist — NOT a network outage
-              if (localHits.length) {
-                renderQuranMatches(localHits, localHits.length, 'Current Surah');
+          resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Searching offline Qur’an index (6,236 verses)…</div>`;
+          const offlineIdx = Sanctuary.MorphStore && Sanctuary.MorphStore.loadQuranSearchIndex
+            ? await Sanctuary.MorphStore.loadQuranSearchIndex()
+            : null;
+
+          if (offlineIdx && Array.isArray(offlineIdx.verses) && offlineIdx.verses.length) {
+            const usePickthall = Sanctuary.AppState.quran.edition === 'en.pickthall';
+            const matches = [];
+            let detectedRoot = rootNormQuery || '';
+            const rootAlt = rootNormQuery
+              ? [rootNormQuery, rootNormQuery.replace(/^ا /, 'أ '), rootNormQuery === 'س م و' ? 'س م ي' : '', rootNormQuery === 'و ق ي' ? 'ت ق ي' : ''].filter(Boolean)
+              : [];
+
+            for (const row of offlineIdx.verses) {
+              // row = [surah, ayah, arPlain, arUthmani, ya, pk, rootsPipeDelimited]
+              const sNum = row[0];
+              const aNum = row[1];
+              const arPlain = row[2];
+              const arUth = row[3];
+              const ya = row[4];
+              const pk = row[5];
+              const rootsStr = row[6] || '';
+              let matched = false;
+              let badge = '';
+
+              if (isSpacedRootQuery) {
+                const rList = rootsStr ? rootsStr.split('|') : [];
+                if (rootAlt.some(rc => rList.includes(rc))) {
+                  matched = true;
+                  badge = `Root ${rootNormQuery}`;
+                }
+              } else if (hasAr) {
+                if (arPlain.includes(qPlainAr)) {
+                  matched = true;
+                  badge = 'Arabic';
+                } else if (qPlainAr.length === 3) {
+                  const spaced3 = qPlainAr.split('').join(' ');
+                  const rList = rootsStr ? rootsStr.split('|') : [];
+                  if (rList.includes(spaced3) || rList.includes(spaced3.replace(/^ا /, 'أ '))) {
+                    matched = true;
+                    detectedRoot = spaced3;
+                    badge = `Root ${spaced3}`;
+                  }
+                }
               } else {
-                resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">No matches found for “${Sanctuary.Utils.escapeHtml(q)}”. Try an English keyword, Arabic word without spaces, or a reference like <code>2:255</code>.</div>`;
+                const primaryEn = usePickthall ? pk : ya;
+                const secondaryEn = usePickthall ? ya : pk;
+                if (primaryEn.toLowerCase().includes(qLower)) {
+                  matched = true;
+                } else if (secondaryEn.toLowerCase().includes(qLower)) {
+                  matched = true;
+                  badge = usePickthall ? 'Yusuf Ali' : 'Pickthall';
+                }
               }
+
+              if (matched) {
+                const sm = Sanctuary.Config.surahList.find(x => x[0] === sNum);
+                matches.push({
+                  surah: { number: sNum, englishName: sm ? sm[1] : `Surah ${sNum}` },
+                  numberInSurah: aNum,
+                  arText: arUth,
+                  enText: usePickthall ? pk : ya,
+                  text: usePickthall ? pk : ya,
+                  badge
+                });
+              }
+            }
+
+            if (!matches.length) {
+              resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">No matches found for “${Sanctuary.Utils.escapeHtml(q)}” across 6,236 verses. Try an English keyword, Arabic word, spaced root like <code>ر ح م</code>, or reference like <code>2:255</code>.</div>`;
               return;
             }
-            if (!r.ok) throw new Error(`HTTP ${r.status}`);
-            const j = await r.json();
-            const remoteMatches = (j.data && Array.isArray(j.data.matches)) ? j.data.matches : [];
-            const total = (j.data && typeof j.data.count === 'number') ? j.data.count : remoteMatches.length;
-            if (!remoteMatches.length) {
-              if (localHits.length) {
-                renderQuranMatches(localHits, localHits.length, 'Current Surah');
-              } else {
-                resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">No matches found for “${Sanctuary.Utils.escapeHtml(q)}”.</div>`;
-              }
-              return;
-            }
-            renderQuranMatches(remoteMatches, total, hasAr ? 'Arabic text' : '');
-          } catch (err) {
-            if (localHits.length) {
-              renderQuranMatches(localHits, localHits.length, 'Current Surah only · Live search unreachable');
-            } else {
-              resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Search could not reach Al-Quran Cloud right now. You can still jump directly to any verse (e.g. <code>2:255</code>) or search words in the currently open Surah.</div>`;
-            }
+            const note = isSpacedRootQuery
+              ? 'Offline MAQAM Root Index'
+              : (hasAr ? 'Offline Arabic Index' : 'Offline Full Qur’an');
+            renderQuranMatches(matches, matches.length, note, detectedRoot || null);
+            return;
+          }
+
+          // Fallback if static search index is unavailable
+          const localHits = this.searchCurrentQuranLocal(q);
+          if (localHits.length) {
+            renderQuranMatches(localHits, localHits.length, 'Current Surah only', null);
+          } else {
+            resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">No matches found for “${Sanctuary.Utils.escapeHtml(q)}”. Try a reference like <code>2:255</code>.</div>`;
           }
         },
 
@@ -10592,13 +11496,17 @@
               const key = masteryBtn.dataset.mkey;
               const lvl = masteryBtn.dataset.lvl;
               const prev = Sanctuary.AppState.quran.hifzMastery[key];
-              Sanctuary.AppState.quran.hifzMastery[key] = lvl;
+              if (Sanctuary.StudyStore && Sanctuary.StudyStore.recordHifzMastery) {
+                Sanctuary.StudyStore.recordHifzMastery(key, lvl);
+              } else {
+                Sanctuary.AppState.quran.hifzMastery[key] = lvl;
+                try { localStorage.setItem('sanctuary_hifz_mastery', JSON.stringify(Sanctuary.AppState.quran.hifzMastery)); } catch (err) {}
+              }
               if (lvl === 'memorized' && prev !== 'memorized') {
                 Sanctuary.AppState.quran.hifzStreak = (Sanctuary.AppState.quran.hifzStreak || 0) + 1;
                 try { localStorage.setItem('sanctuary_hifz_streak', String(Sanctuary.AppState.quran.hifzStreak)); } catch (err) {}
-                Sanctuary.Utils.toast(`Memorized! Streak: ${Sanctuary.AppState.quran.hifzStreak}★`);
+                Sanctuary.Utils.toast(`Marked memorized · Added to spaced review queue · Streak: ${Sanctuary.AppState.quran.hifzStreak}★`);
               }
-              try { localStorage.setItem('sanctuary_hifz_mastery', JSON.stringify(Sanctuary.AppState.quran.hifzMastery)); } catch (err) {}
               Sanctuary.Views.renderQuran();
               return;
             }
@@ -11134,7 +12042,7 @@
           const modeSel = document.getElementById('audioModeSelect');
           const spdSel = document.getElementById('audioSpeedSelect');
           const repBtn = document.getElementById('audioRepeatBtn');
-          if (recSel) recSel.value = stA.reciter || 'ar.alafasy';
+          if (recSel) recSel.value = stA.reciter || 'ar.abdurrahmaansudais';
           if (pauseSel) pauseSel.value = String(stA.pauseMs || 900);
           if (modeSel) modeSel.value = stA.mode || 'bilingual';
           if (spdSel) spdSel.value = String(stA.speed || 1);
@@ -11152,6 +12060,12 @@
       Sanctuary.Bootstrap = function () {
         Sanctuary.UI.bindEvents();
         Sanctuary.UI.syncAudioControlsFromState();
+        if (window.speechSynthesis && typeof window.speechSynthesis.addEventListener === 'function') {
+          window.speechSynthesis.addEventListener('voiceschanged', () => {
+            const sm = document.getElementById('settingsModal');
+            if (sm && sm.classList.contains('open')) Sanctuary.Modals.scanVoices();
+          });
+        }
         const isDesktopCodex = window.innerWidth >= 1280;
         let morphPref = isDesktopCodex ? 'full' : 'minimized';
         try {
