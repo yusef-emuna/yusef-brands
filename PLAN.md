@@ -355,14 +355,15 @@ No corpus tables are inlined into `index.html`. All Track 2 datasets are built b
 
 ## Summary & Single Next Step
 
-**Current state (2027-01-01):**
+**Current state (2027-01-02):**
 - **Monorepo foundation** complete (`99639fc`).
-- **`DivineRightly` production (`main`, Track 2 merged @ `3609ad2`):** Stage 2 cleanup, Track 1 UX overhaul, layering fix, Yusuf Ali default & contact email, Daily Contemplation label, `17/17` seed verification + `49:13` Easter egg with hidden founder-intention slot, **plus Track 2 (`track2-fortify`: Phases 2A–2D, Fortification Pass, HadeethEnc import)** — **`14,579` verified HE/EL lexicon entries, `456` Quran word-timestamp chunks, `9` verified / `1` hidden Hadith cards, `0` ShareAlike**.
-- **Hosting:** **Cloudflare Pages** is the live production host at **`https://divinerightly.pages.dev/`** (verified pre-merge; GitHub `yusef-emuna/yusef-brands`, branch `main`, build `pnpm --filter @yusef-brands/divinerightly build`, publish `apps/divinerightly/dist`). **Netlify** stays live untouched as paused fallback (credits exhausted until Jan 16).
-- **Integrity:** `17/17` verified offline seed verses (`SEED_DATA` SHA-256 `e4cb544420b3dbd3ee9776bb425d336d26ebb75a978c1bcfeda2e4e3fb2973fb`), `0` external CDNs, `$0/mo`.
+- **`DivineRightly` production (`main` @ `0139275`, Track 2 + UI wiring + Arabic root audit merged):** Stage 2 cleanup, Track 1 UX overhaul, Track 2 corpus (`14,579` verified HE/EL lexicon entries, `456` Quran word-timestamp chunks, `9` verified / `1` hidden `HadeethEnc.com` Hadith cards, `0` ShareAlike), UI wiring fixes (`b8c2b11`), and Arabic curated-root accuracy audit (`0139275`, `189` roots audited, `63/63` regression cases).
+- **Stage 2 Tool Refinement #1 (Proposal ready, awaiting approval):** Full Qur'an Explorer depth audit & phased plan (Phase A / B / C) written in [`docs/stage2-quran-explorer.md`](./docs/stage2-quran-explorer.md) — zero code changes made yet.
+- **Hosting:** **Cloudflare Pages** is the live production host at **`https://divinerightly.pages.dev/`** (verified live; GitHub `yusef-emuna/yusef-brands`, branch `main`, build `pnpm --filter @yusef-brands/divinerightly build`, publish `apps/divinerightly/dist`). **Netlify** stays live untouched as paused fallback (credits exhausted until Jan 16).
+- **Integrity:** `17/17` verified offline seed verses (`SEED_DATA` SHA-256 `e4cb544420b3dbd3ee9776bb425d336d26ebb75a978c1bcfeda2e4e3fb2973fb`), `63/63` Arabic root checks, `0` external CDNs, `$0/mo`.
 
 **Exact next steps:**
-1. **Verify post-merge Cloudflare Pages deploy** at `https://divinerightly.pages.dev/` once `origin/main` finishes building (confirm lazy lexicon word-taps in Torah/Gospels, `Word-synced` Quran audio badge, and attributed Hadith cards).
+1. **Await approval of Stage 2 Tool Refinement #1 ([`docs/stage2-quran-explorer.md`](./docs/stage2-quran-explorer.md)):** Start **Phase A** on a new branch once approved (core reading/Basmala/display/scroll/search/a11y fixes + deep links + local bookmarks/notes), followed by license-gated **Phase B** (Tanzil + PD Yusuf Ali/Pickthall offline text + MASAQ `CC BY 4.0` root concordance + Hafiz/Khatmah) and **Phase C** (QuranEnc *Al-Mukhtasar* Tafsir + PWA).
 2. **Future media/Arabic tracks (when ready):** Verify Karvounakis TR PD audio dedication for Greek MFA alignment, verify `everyayah.com`/`cdn.islamic.network` MP3 reuse rights before public launch, and run layout-aware bilingual OCR + QA on 1863–1893 PD Lane scans for Arabic roots.
 3. **Quiet-presence editorial build (`Collective.Remembering`)** whenever ready, pending owner's selected repo-uploaded photos, one-line essence statement, and Stage 1 offerings/focus areas.
 
