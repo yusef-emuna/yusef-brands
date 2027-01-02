@@ -11,6 +11,9 @@ import {
   HadithCollectionsChunkSchema,
   LexiconChunkSchema,
   LexiconIndexSchema,
+  QuranSearchIndexSchema,
+  QuranSurahChunkSchema,
+  RootConcordanceChunkSchema,
 } from "../../../packages/content-schemas/dist/index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -28,6 +31,9 @@ const SCHEMAS = {
   morph: ChapterMorphChunkSchema,
   timestamps: AudioTimestampChunkSchema,
   "hadith-collections": HadithCollectionsChunkSchema,
+  "quran-surah": QuranSurahChunkSchema,
+  "quran-search-index": QuranSearchIndexSchema,
+  "quran-root-concordance": RootConcordanceChunkSchema,
 };
 
 function fail(msg) {
@@ -129,6 +135,17 @@ if (Array.isArray(manifest.hadith)) {
     declaredRelPaths.add(path.join("hadith", `${name}.json`));
   }
 }
+if (manifest.quran) {
+  for (const s of manifest.quran.surahs) {
+    declaredRelPaths.add(path.join("quran", "surah", `${s}.json`));
+  }
+  if (manifest.quran.searchIndex) {
+    declaredRelPaths.add(path.join("quran", "search-index.json"));
+  }
+  for (const letter of manifest.quran.concordance) {
+    declaredRelPaths.add(path.join("quran", "concordance", `${letter}.json`));
+  }
+}
 
 for (const rel of declaredRelPaths) {
   const full = path.join(dataRoot, rel);
@@ -145,6 +162,11 @@ let totalEntries = 0;
 let timestampChunks = 0;
 let hadithVerifiedCount = 0;
 let hadithHiddenCount = 0;
+let quranSurahChunks = 0;
+let quranVerseTotal = 0;
+let concordanceChunks = 0;
+let concordanceRootsTotal = 0;
+let searchIndexVerses = 0;
 
 for (const file of diskFiles) {
   const rel = path.relative(dataRoot, file);
@@ -180,6 +202,14 @@ for (const file of diskFiles) {
         else hadithHiddenCount++;
       }
     }
+  } else if (data.kind === "quran-surah") {
+    quranSurahChunks++;
+    quranVerseTotal += data.verses.length;
+  } else if (data.kind === "quran-search-index") {
+    searchIndexVerses = data.verses.length;
+  } else if (data.kind === "quran-root-concordance") {
+    concordanceChunks++;
+    concordanceRootsTotal += Object.keys(data.roots).length;
   }
   validatedChunks++;
 }
@@ -197,8 +227,12 @@ for (const { rel, data } of lexiconIndexes) {
   }
 }
 
+const quranSummary = quranSurahChunks > 0
+  ? `, ${quranSurahChunks} offline Qur'an surahs (${quranVerseTotal} verses), ${searchIndexVerses} indexed verses, ${concordanceChunks} root concordance chunks (${concordanceRootsTotal} roots)`
+  : "";
+
 console.log(
-  `PASS | public/data/manifest.json valid (${validatedChunks} chunks validated, ${totalEntries} provenance-tagged lexicon entries, ${lexiconIndexes.length} surface indexes, ${timestampChunks} timestamp chunks, ${hadithVerifiedCount} verified / ${hadithHiddenCount} hidden Hadith refs)`
+  `PASS | public/data/manifest.json valid (${validatedChunks} chunks validated, ${totalEntries} provenance-tagged lexicon entries, ${lexiconIndexes.length} surface indexes, ${timestampChunks} timestamp chunks, ${hadithVerifiedCount} verified / ${hadithHiddenCount} hidden Hadith refs${quranSummary})`
 );
 
 // 4. Verify Greek 'εν' vs 'h:εν' disambiguation & zero duplicate keys in index.html
