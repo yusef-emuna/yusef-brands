@@ -325,7 +325,58 @@ async function runTests() {
     );
   }
 
-  console.log('✓ Audio loop & word-tap playback regression suite passed (6/6 scenarios).');
+  // Test 7: Media Session API metadata, playbackState, and lock-screen handlers
+  {
+    const handlers = {};
+    const positionStates = [];
+    const mockMediaSession = {
+      metadata: null,
+      playbackState: 'none',
+      setActionHandler(action, fn) { handlers[action] = fn; },
+      setPositionState(st) { positionStates.push(st); }
+    };
+    class MockMediaMetadata {
+      constructor(init) { Object.assign(this, init); }
+    }
+    const playLog = [];
+    const speechLog = [];
+    const { Sanctuary } = buildSandbox({ playLog, speechLog });
+    // Re-create a dedicated MediaSession-enabled sandbox cleanly
+    const msCtx = vm.createContext({
+      Sanctuary,
+      Audio: createMockAudioClass(playLog, { enforceSingleUnlockedElement: true }),
+      SpeechSynthesisUtterance: class { constructor(t) { this.text = t; this.lang = 'en-US'; this.rate = 1; } },
+      window: { speechSynthesis: { cancel() {}, getVoices: () => [], speak() {} } },
+      navigator: { mediaSession: mockMediaSession },
+      MediaMetadata: MockMediaMetadata,
+      document: {
+        hidden: false,
+        addEventListener() {},
+        getElementById: () => ({ textContent: '', value: '', style: { setProperty() {} }, classList: { toggle() {}, add() {}, remove() {} }, setAttribute() {} }),
+        querySelectorAll: () => []
+      },
+      setTimeout, clearTimeout, setInterval, clearInterval
+    });
+    vm.runInContext(engineSource, msCtx);
+    Sanctuary.AudioEngine.sleep = () => Promise.resolve();
+    Sanctuary.AppState.audio.reciter = 'ar.abdurrahmaansudais';
+    Sanctuary.AudioEngine.initMediaSession();
+    for (const act of ['play', 'pause', 'stop', 'previoustrack', 'nexttrack', 'seekbackward', 'seekforward', 'seekto']) {
+      assert.equal(typeof handlers[act], 'function', `Expected Media Session handler for ${act}`);
+    }
+    Sanctuary.AppState.audio.playing = true;
+    Sanctuary.AudioEngine.updateMediaSession('playing');
+    assert.equal(mockMediaSession.playbackState, 'playing');
+    assert.equal(mockMediaSession.metadata.title, 'Al-Fatihah 1:1');
+    assert.equal(mockMediaSession.metadata.artist, 'Sheikh Abdul Rahman As-Sudais');
+    handlers.pause();
+    assert.equal(Sanctuary.AppState.audio.playing, false, 'Lock-screen pause must stop playback');
+    assert.equal(mockMediaSession.playbackState, 'paused', 'Lock-screen pause must set playbackState=paused');
+    handlers.stop();
+    assert.equal(mockMediaSession.playbackState, 'none', 'Lock-screen stop must set playbackState=none');
+  }
+
+  console.log('✓ Audio loop, voice ranking & Media Session regression suite passed (7/7 scenarios).');
 }
 
 runTests().catch(err => {

@@ -99,6 +99,17 @@
     #mainViewport .verse-card .verse-translit.verse-translit-focus {
       font-size: calc(1.125rem * var(--text-scale));
     }
+    #mainViewport .verse-card .verse-en-body.verse-en-subtle {
+      font-size: calc(0.84rem * var(--text-scale));
+      color: var(--ink-secondary);
+      opacity: 0.86;
+    }
+    #mainViewport .verse-card .verse-orig-expanded-box {
+      border-inline-start: 3px solid var(--accent-crimson);
+      background-color: var(--bg-panel);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+    }
     @media (min-width: 640px) {
       #mainViewport .verse-card .font-ar {
         font-size: calc(2rem * var(--text-scale));
@@ -1049,6 +1060,7 @@
             <option value="1.25">1.25×</option>
             <option value="1.5">1.5×</option>
           </select>
+          <button type="button" id="audioEnSyncBtn" class="btn-outline px-2 py-1 text-[11px] font-medium !bg-[var(--accent-olive)] !text-[var(--accent-olive-contrast)] !border-[var(--accent-olive)] whitespace-nowrap" aria-pressed="true" title="Highlight English translation words following recitation (where explicit word alignment exists)">EN Sync</button>
           <button type="button" id="audioRepeatBtn" class="btn-outline px-2 py-1 text-[11px] font-medium" title="Repeat Verse">Repeat</button>
           <button type="button" id="audioMinimizeBtn" class="btn-outline px-2 py-1 text-[11px]" title="Hide Audio Player">Hide</button>
         </div>
@@ -1230,6 +1242,13 @@
           <span class="font-semibold text-[var(--ink-secondary)]">Local Cache</span>
           <button type="button" id="clearCacheBtn" class="w-full btn-outline px-2.5 py-2 text-xs">Clear Session Cache &amp; Tasbih</button>
         </div>
+        <label class="sm:col-span-2 panel-card px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+          <div class="min-w-0">
+            <div class="font-semibold text-[var(--ink-primary)]">Highlight English translation during recitation</div>
+            <div class="text-[11px] text-[var(--ink-secondary)]">Follows timestamped reciters where explicit word-to-gloss alignment exists (also toggleable via EN Sync in the audio bar).</div>
+          </div>
+          <input type="checkbox" id="settingEnHighlightToggle" checked class="accent-[var(--accent-olive)] shrink-0 h-4 w-4" />
+        </label>
         <div class="space-y-1 sm:col-span-2">
           <div class="flex items-center justify-between">
             <span class="font-semibold text-[var(--ink-secondary)]">Reading Text Size</span>
@@ -2326,6 +2345,84 @@
         'ר': { name: 'Resh', tr: 'r', sound: 'r', gem: 200, forms: ['ר','ר','ר','ר'], meaning: 'Head, beginning (rosh / reshit).' },
         'ש': { name: 'Shin / Sin', tr: 'sh / s', sound: 'sh (shin dot right) or s (sin dot left)', gem: 300, forms: ['ש','ש','ש','ש'], meaning: 'Tooth, fire, peace (shalom), heavens (shamayim).' },
         'ת': { name: 'Tav', tr: 't', sound: 't as in truth', gem: 400, forms: ['ת','ת','ת','ת'], meaning: 'Mark, sign, seal (tav); completion and truth (emet).' }
+      };
+
+      // Deterministic scholarly transliteration for diacritized Uthmani Arabic tokens
+      Sanctuary.Utils.transliterateArabicWord = function (rawWord) {
+        const w = String(rawWord || '').replace(/[\u06D6-\u06ED\u0640\u0653\u0654\u0655\u06DF-\u06E4]/g, '').trim();
+        if (!w) return '';
+        const AR_CONS = {
+          'ء': 'ʾ', 'أ': 'ʾ', 'إ': 'ʾ', 'ؤ': 'ʾ', 'ئ': 'ʾ', 'آ': 'ʾā',
+          'ا': 'ā', 'ٱ': '', 'ب': 'b', 'ت': 't', 'ث': 'th', 'ج': 'j',
+          'ح': 'ḥ', 'خ': 'kh', 'د': 'd', 'ذ': 'dh', 'ر': 'r', 'ز': 'z',
+          'س': 's', 'ش': 'sh', 'ص': 'ṣ', 'ض': 'ḍ', 'ط': 'ṭ', 'ظ': 'ẓ',
+          'ع': 'ʿ', 'غ': 'gh', 'ف': 'f', 'ق': 'q', 'ك': 'k', 'ل': 'l',
+          'م': 'm', 'ن': 'n', 'ه': 'h', 'و': 'w', 'ي': 'y', 'ى': 'ā', 'ة': 'h'
+        };
+        const AR_VOWELS = {
+          '\u064E': 'a', '\u064F': 'u', '\u0650': 'i',
+          '\u064B': 'an', '\u064C': 'un', '\u064D': 'in',
+          '\u0670': 'ā'
+        };
+        const SUN_LETTERS = new Set(['ت', 'ث', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ل', 'ن']);
+        let out = '';
+        const chars = Array.from(w);
+        for (let i = 0; i < chars.length; i++) {
+          const ch = chars[i];
+          const next = chars[i + 1] || '';
+          const next2 = chars[i + 2] || '';
+          if (i === 0 && (ch === 'ٱ' || ch === 'ا') && next === 'ل') {
+            const afterLamIdx = next2 === '\u0652' ? 3 : 2;
+            const sunChar = chars[afterLamIdx] || '';
+            if (SUN_LETTERS.has(sunChar) && chars[afterLamIdx + 1] === '\u0651') {
+              const sc = AR_CONS[sunChar] || '';
+              out += `a${sc}-`;
+              i = afterLamIdx - 1;
+              continue;
+            }
+            if (next2 === '\u0652') {
+              out += 'al-';
+              i = 2;
+              continue;
+            }
+          }
+          if (ch === '\u0651') {
+            const prevCons = chars[i - 1];
+            if (prevCons && AR_CONS[prevCons] && AR_CONS[prevCons].length <= 2) {
+              out += AR_CONS[prevCons];
+            }
+            continue;
+          }
+          if (ch === '\u0652') continue;
+          if (AR_VOWELS[ch]) {
+            out += AR_VOWELS[ch];
+            continue;
+          }
+          if (ch === 'ا' && out.endsWith('a') && !AR_VOWELS[next] && next !== '\u0651') {
+            out = out.slice(0, -1) + 'ā';
+            continue;
+          }
+          if (ch === 'ي' && out.endsWith('i') && (!next || next === '\u0652' || (!AR_VOWELS[next] && next !== '\u0651'))) {
+            out = out.slice(0, -1) + 'ī';
+            continue;
+          }
+          if (ch === 'و' && out.endsWith('u') && (!next || next === '\u0652' || (!AR_VOWELS[next] && next !== '\u0651'))) {
+            out = out.slice(0, -1) + 'ū';
+            continue;
+          }
+          if (ch === 'ى' && out.endsWith('a')) {
+            out = out.slice(0, -1) + 'ā';
+            continue;
+          }
+          if (ch === 'ة' && (next === '\u064E' || next === '\u064F' || next === '\u0650' || next === '\u064B' || next === '\u064C' || next === '\u064D')) {
+            out += 't';
+            continue;
+          }
+          if (AR_CONS[ch] !== undefined) {
+            out += AR_CONS[ch];
+          }
+        }
+        return out.replace(/^ʾ([auiāīū])/, '$1').replace(/--+/g, '-').trim();
       };
 
       Sanctuary.Utils.stripHebrewNiqqud = function (str) {
@@ -5679,6 +5776,7 @@
           mode: 'bilingual',
           speed: 1,
           repeat: false,
+          enHighlight: true,
           reciter: 'ar.abdurrahmaansudais',
           audioTranslation: 'tts.en',
           pauseMs: 900
@@ -5717,6 +5815,10 @@
         const savedRepeat = localStorage.getItem('sanctuary_audio_repeat');
         if (savedRepeat === '1' || savedRepeat === '0') {
           Sanctuary.AppState.audio.repeat = savedRepeat === '1';
+        }
+        const savedEnHighlight = localStorage.getItem('sanctuary_audio_en_highlight');
+        if (savedEnHighlight === '1' || savedEnHighlight === '0') {
+          Sanctuary.AppState.audio.enHighlight = savedEnHighlight === '1';
         }
         const savedTasbih = localStorage.getItem('sanctuary_tasbih');
         if (savedTasbih) Sanctuary.AppState.asma.tasbihCount = parseInt(savedTasbih, 10) || 0;
@@ -5803,6 +5905,7 @@
             localStorage.setItem('sanctuary_audio_speed', String(Sanctuary.AppState.audio.speed || 1));
             localStorage.setItem('sanctuary_audio_pause_ms', String(Sanctuary.AppState.audio.pauseMs || 900));
             localStorage.setItem('sanctuary_audio_repeat', Sanctuary.AppState.audio.repeat ? '1' : '0');
+            localStorage.setItem('sanctuary_audio_en_highlight', Sanctuary.AppState.audio.enHighlight === false ? '0' : '1');
           } catch (e) {}
         },
 
@@ -6026,6 +6129,7 @@
               speed: Sanctuary.AppState.audio.speed,
               pauseMs: Sanctuary.AppState.audio.pauseMs,
               repeat: Sanctuary.AppState.audio.repeat,
+              enHighlight: Sanctuary.AppState.audio.enHighlight !== false,
               theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
               textScale: parseFloat(localStorage.getItem('sanctuary_text_scale') || '1') || 1
             }
@@ -6083,11 +6187,14 @@
               Sanctuary.AppState.quran.displayMode = p.displayMode;
               try { localStorage.setItem('sanctuary_quran_display_mode', p.displayMode); } catch (e) {}
             }
-            if (p.reciter) Sanctuary.AppState.audio.reciter = p.reciter;
+            if (p.reciter && ['ar.alafasy', 'ar.abdulbasitmurattal', 'ar.husary', 'ar.minshawi', 'ar.abdurrahmaansudais'].includes(p.reciter)) {
+              Sanctuary.AppState.audio.reciter = p.reciter;
+            }
             if (['bilingual', 'original', 'english'].includes(p.audioMode)) Sanctuary.AppState.audio.mode = p.audioMode;
             if ([0.75, 1, 1.25, 1.5].includes(Number(p.speed))) Sanctuary.AppState.audio.speed = Number(p.speed);
             if ([400, 900, 1600].includes(Number(p.pauseMs))) Sanctuary.AppState.audio.pauseMs = Number(p.pauseMs);
             if (typeof p.repeat === 'boolean') Sanctuary.AppState.audio.repeat = p.repeat;
+            if (typeof p.enHighlight === 'boolean') Sanctuary.AppState.audio.enHighlight = p.enHighlight;
             this.saveAudioPrefs();
             if (typeof p.textScale === 'number' && Sanctuary.UI && Sanctuary.UI.setTextScale) {
               Sanctuary.UI.setTextScale(p.textScale, true);
@@ -6506,7 +6613,11 @@
                   ? wordObj.root
                   : (greekInfo ? greekInfo.root : (hebrewInfo ? hebrewInfo.root : '—'))));
           const isGenericPos = (p) => !p || p === '—' || /(Biblical Hebrew Token|Koine Greek Token|Hebrew Token|Greek Token)$/i.test(String(p).trim());
-          const displayTranslit = wordObj.tr || (corpusEntry ? corpusEntry.transliteration : '') || (greekInfo ? greekInfo.tr : (hebrewInfo ? hebrewInfo.tr : ''));
+          const displayTranslit = wordObj.tr
+            || (corpusEntry ? corpusEntry.transliteration : '')
+            || (scriptType === 'ar' ? Sanctuary.Utils.transliterateArabicWord(wordObj.t) : '')
+            || (greekInfo ? greekInfo.tr : (hebrewInfo ? hebrewInfo.tr : ''))
+            || (scriptType === 'he' ? Sanctuary.Utils.transliterateHebrew(wordObj.t) : (scriptType === 'el' ? Sanctuary.Utils.transliterateGreekWord(wordObj.t) : ''));
           const displayGloss = (corpusEntry && corpusEntry.core) ? corpusEntry.core : (wordObj.g || (greekInfo ? greekInfo.g : (hebrewInfo ? hebrewInfo.g : '')));
           const displayPos = (corpusEntry && corpusEntry.pos && isGenericPos(wordObj.pos))
             ? corpusEntry.pos
@@ -6854,7 +6965,7 @@
                   <div class="${fontSm} text-[var(--accent-crimson)] font-bold leading-none shrink-0" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
                   <div class="min-w-0 flex-1 space-y-0.5">
                     ${corpSummary.badgeHtml ? `<div class="mb-1">${corpSummary.badgeHtml}</div>` : ''}
-                    ${meta.displayTranslit ? `<div class="text-xs italic text-[var(--ink-secondary)] truncate">${Sanctuary.Utils.escapeHtml(meta.displayTranslit)}</div>` : ''}
+                    ${meta.displayTranslit ? `<div data-morph-translit="true" class="text-xs italic font-medium text-[var(--ink-secondary)] truncate">${Sanctuary.Utils.escapeHtml(meta.displayTranslit)}</div>` : ''}
                     ${meta.displayGloss ? `<div class="font-serif-body text-sm font-semibold text-[var(--ink-primary)]">“${Sanctuary.Utils.escapeHtml(meta.displayGloss)}”</div>` : ''}
                   </div>
                 </div>
@@ -6893,7 +7004,7 @@
           container.innerHTML = `
             <div class="panel-card p-4 text-center space-y-2">
               <div class="${fontLg} text-[var(--accent-crimson)] font-bold leading-relaxed" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
-              ${meta.displayTranslit ? `<div class="text-sm italic text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(meta.displayTranslit)}</div>` : ''}
+              ${meta.displayTranslit ? `<div data-morph-translit="true" class="text-sm italic font-medium text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(meta.displayTranslit)}</div>` : ''}
               ${meta.displayGloss ? `<div class="font-serif-body text-base font-semibold text-[var(--ink-primary)]">“${Sanctuary.Utils.escapeHtml(meta.displayGloss)}”</div>` : ''}
               ${wordPlayHtml}
             </div>
@@ -7048,7 +7159,8 @@
                 <div class="flex items-start gap-3 min-w-0">
                   <div class="${fontMed} text-[var(--accent-crimson)] font-bold shrink-0 leading-none pt-0.5" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
                   <div class="min-w-0 flex-1 space-y-0.5">
-                    <div class="text-sm font-semibold text-[var(--ink-primary)] truncate">${displayTranslit ? Sanctuary.Utils.escapeHtml(displayTranslit) + ' · ' : ''}${displayGloss ? '“' + Sanctuary.Utils.escapeHtml(displayGloss) + '”' : ''}</div>
+                    ${displayTranslit ? `<div data-morph-translit="true" class="text-xs italic font-medium text-[var(--ink-secondary)] truncate">${Sanctuary.Utils.escapeHtml(displayTranslit)}</div>` : ''}
+                    ${displayGloss ? `<div class="text-sm font-semibold text-[var(--ink-primary)] truncate">“${Sanctuary.Utils.escapeHtml(displayGloss)}”</div>` : ''}
                     <div class="text-xs text-[var(--ink-secondary)]">Root: <span class="font-semibold text-[var(--ink-primary)]" dir="${dir}">${Sanctuary.Utils.escapeHtml(effectiveRoot)}</span>${arAssoc ? ' · ' + Sanctuary.Utils.escapeHtml(arAssoc.field) : ''} · ${Sanctuary.Utils.escapeHtml(displayPos)}</div>
                     ${displayNote ? `<div class="text-xs text-[var(--ink-primary)]/90 leading-snug line-clamp-2">${Sanctuary.Utils.escapeHtml(displayNote)}</div>` : ''}
                     ${corpSummary.attributionHtml}
@@ -7083,6 +7195,7 @@
                 <div class="panel-card p-3 space-y-2">
                   <div class="flex items-center justify-between gap-3">
                     <div class="min-w-0 space-y-0.5">
+                      ${displayTranslit ? `<div data-morph-translit="true" class="text-xs italic font-medium text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(displayTranslit)}</div>` : ''}
                       ${displayGloss ? `<div class="font-serif-body text-base font-semibold text-[var(--ink-primary)]">“${Sanctuary.Utils.escapeHtml(displayGloss)}”</div>` : ''}
                       <div class="text-xs text-[var(--ink-secondary)]">Root: <strong class="text-[var(--ink-primary)]" dir="${dir}">${Sanctuary.Utils.escapeHtml(effectiveRoot)}</strong> · ${Sanctuary.Utils.escapeHtml(displayPos)}</div>
                     </div>
@@ -7160,8 +7273,8 @@
           return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         },
 
-        // Explicit word-to-gloss alignment ONLY: matches literal whole-word gloss phrases inside v.en
-        // within a clause-scoped window. Never falls back to naive index matching.
+        // Explicit word-to-gloss alignment ONLY: matches literal whole-word gloss phrases (including MAQAM semicolon glosses)
+        // inside v.en within a clause-scoped window. Never falls back to naive index matching.
         computeExplicitAlignedSpans(enText, words) {
           if (!enText || !Array.isArray(words) || !words.length) return [];
           const claimed = [];
@@ -7170,19 +7283,24 @@
           const totalLen = Math.max(1, enText.length);
 
           words.forEach((w, widx) => {
-            const rawGloss = String((w && w.g) || '').trim();
+            const rawGloss = String((w && (w.g || w.maqamGloss)) || '').trim();
             if (!rawGloss || rawGloss.startsWith('(')) return;
-            const candidates = rawGloss
-              .split('/')
+            const rawParts = rawGloss
+              .split(/[\/;,]/)
               .map(p => p.replace(/\([^)]*\)/g, '').trim())
-              .filter(p => p.length >= 2 || /^[aI]$/i.test(p));
+              .filter(Boolean);
+            const candidateSet = new Set();
+            for (const p of rawParts) {
+              if (p.length >= 2 || /^[aI]$/i.test(p)) candidateSet.add(p);
+              const stripped = p.replace(/^(?:to|be|the|a|an|of)\s+/i, '').trim();
+              if (stripped.length >= 3) candidateSet.add(stripped);
+            }
+            const candidates = [...candidateSet];
             if (!candidates.length) return;
 
             const expectedPos = words.length > 1 ? (widx / (words.length - 1)) * totalLen : 0;
             let best = null;
-            for (const cand of candidates) {
-              const isTinyFunc = this._shortFuncWords.has(cand.toLowerCase());
-              const rx = new RegExp(`(?<![A-Za-z0-9'’])${this._escapeRegExp(cand)}(?![A-Za-z0-9'’])`, 'gi');
+            const scanRegex = (rx, isTinyFunc, penalty) => {
               let match;
               while ((match = rx.exec(enText)) !== null) {
                 const start = match.index;
@@ -7191,12 +7309,25 @@
                 if (isTinyFunc) {
                   if (start < cursor - 2 || start > cursor + 8) continue;
                 } else {
-                  const clauseWindow = Math.max(32, totalLen * 0.34);
-                  if (Math.abs(start - expectedPos) > clauseWindow && Math.abs(start - cursor) > 32) continue;
+                  const clauseWindow = Math.max(36, totalLen * 0.38);
+                  if (Math.abs(start - expectedPos) > clauseWindow && Math.abs(start - cursor) > 36) continue;
                 }
-                const dist = start >= cursor ? (start - cursor) : (cursor - start) + 14;
+                const dist = (start >= cursor ? (start - cursor) : (cursor - start) + 14) + penalty;
                 if (!best || dist < best.dist || (dist === best.dist && (end - start) > (best.end - best.start))) {
                   best = { start, end, widx, dist };
+                }
+              }
+            };
+
+            for (const cand of candidates) {
+              const isTinyFunc = this._shortFuncWords.has(cand.toLowerCase());
+              const exactRx = new RegExp(`(?<![A-Za-z0-9'’])${this._escapeRegExp(cand)}(?![A-Za-z0-9'’])`, 'gi');
+              scanRegex(exactRx, isTinyFunc, 0);
+              if (!best && !isTinyFunc && /^[A-Za-z]{4,}$/.test(cand)) {
+                const stem = cand.replace(/(?:ing|ed|es|er|ly|e|s)$/i, '');
+                if (stem.length >= 4) {
+                  const inflRx = new RegExp(`(?<![A-Za-z0-9'’])${this._escapeRegExp(stem)}(?:e|s|es|ed|ing|er|ers|eth|est|ly|ful|ness|ion|ation|ance|ence|y|ous)?(?![A-Za-z0-9'’])`, 'gi');
+                  scanRegex(inflRx, false, 6);
                 }
               }
             }
@@ -7224,7 +7355,7 @@
               out += Sanctuary.Utils.escapeHtml(enText.slice(pos, sp.start));
             }
             const seg = enText.slice(sp.start, sp.end);
-            out += `<span class="en-token" tabindex="0" role="button" data-vidx="${vidx}" data-widx="${sp.widx}" title="Linked translation phrase — tap or press Enter to inspect original word">${Sanctuary.Utils.escapeHtml(seg)}</span>`;
+            out += `<span class="en-token" tabindex="0" role="button" data-vidx="${vidx}" data-widx="${sp.widx}" title="Linked translation phrase — tap or press Enter to expand original word and inspect morphology">${Sanctuary.Utils.escapeHtml(seg)}</span>`;
             pos = sp.end;
           }
           if (pos < enText.length) {
@@ -7248,6 +7379,19 @@
             }
           });
         },
+        expandOriginalForVerse(vidx) {
+          const card = document.querySelector(`.verse-card[data-verse-idx="${vidx}"]`);
+          if (!card) return;
+          const panel = card.querySelector('.verse-orig-panel');
+          const btn = card.querySelector('.verse-expand-orig-btn');
+          if (panel && panel.classList.contains('hidden')) {
+            panel.classList.remove('hidden');
+            if (btn) {
+              btn.setAttribute('aria-expanded', 'true');
+              btn.textContent = 'Hide Original ▴';
+            }
+          }
+        },
         highlightWord(vidx, widx, opts) {
           const verses = Sanctuary.AudioEngine.getCurrentVerses();
           const v = verses[vidx];
@@ -7258,11 +7402,17 @@
           document.querySelectorAll('.verse-card').forEach(card => {
             card.classList.toggle('active-verse', Number(card.dataset.verseIdx) === vidx);
           });
+          if (opts && opts.expandOrig) {
+            this.expandOriginalForVerse(vidx);
+          }
           const wordEl = document.querySelector(`.word-token[data-vidx="${vidx}"][data-widx="${widx}"]`);
           if (wordEl) wordEl.classList.add('active-word');
-          // Dual-script highlight: highlight English translation span ONLY where explicit word-to-gloss alignment exists
-          const enEl = document.querySelector(`.en-token[data-vidx="${vidx}"][data-widx="${widx}"]`);
-          if (enEl) enEl.classList.add('active-en');
+          // Dual-script highlight: follow recitation in English ONLY when EN Sync is enabled and explicit word-to-gloss alignment exists
+          const allowEnHighlight = (opts && opts.fromClick) || (Sanctuary.AppState.audio.enHighlight !== false);
+          if (allowEnHighlight) {
+            const enEl = document.querySelector(`.en-token[data-vidx="${vidx}"][data-widx="${widx}"]`);
+            if (enEl) enEl.classList.add('active-en');
+          }
           const script = Sanctuary.AppState.activeTab === 'quran' ? 'ar' : (Sanctuary.AppState.activeTab === 'torah' ? 'he' : 'el');
           if ((opts && opts.fromClick) || Sanctuary.AppState.followAudio) {
             Sanctuary.MorphEngine.inspectWord(v.words[widx], script, 0, Object.assign({}, opts || {}, { vidx, widx }));
@@ -7601,6 +7751,152 @@
           ]
         },
 
+        reciterLabels: {
+          'ar.abdurrahmaansudais': 'Sheikh Abdul Rahman As-Sudais',
+          'ar.alafasy': 'Sheikh Mishary Rashid Alafasy',
+          'ar.abdulbasitmurattal': 'Sheikh Abdul Basit Abdus-Samad',
+          'ar.husary': 'Sheikh Mahmoud Khalil Al-Husary',
+          'ar.minshawi': 'Sheikh Mohamed Siddiq Al-Minshawi'
+        },
+
+        _mediaSessionInitialized: false,
+        _mediaArtworkUri: 'data:image/svg+xml,' + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
+          '<rect width="512" height="512" rx="96" fill="#9E2A2B"/>' +
+          '<circle cx="256" cy="256" r="168" fill="none" stroke="#FAF5ED" stroke-width="18" opacity="0.9"/>' +
+          '<path d="M256 118 L294 218 L394 256 L294 294 L256 394 L218 294 L118 256 L218 218 Z" fill="#FAF5ED"/>' +
+          '</svg>'
+        ),
+
+        initMediaSession() {
+          if (this._mediaSessionInitialized) return;
+          this._mediaSessionInitialized = true;
+          if (typeof navigator !== 'undefined' && navigator.mediaSession && typeof navigator.mediaSession.setActionHandler === 'function') {
+            const safeBind = (action, handler) => {
+              try { navigator.mediaSession.setActionHandler(action, handler); } catch (e) {}
+            };
+            safeBind('play', () => {
+              if (!Sanctuary.AppState.audio.playing) {
+                this.togglePlay();
+              }
+            });
+            safeBind('pause', () => {
+              if (Sanctuary.AppState.audio.playing) {
+                this.stop('paused');
+              }
+            });
+            safeBind('stop', () => {
+              this.stop('none');
+            });
+            safeBind('previoustrack', () => {
+              this.step(-1);
+            });
+            safeBind('nexttrack', () => {
+              this.step(1);
+            });
+            safeBind('seekbackward', (details) => {
+              const offset = (details && typeof details.seekOffset === 'number') ? details.seekOffset : 5;
+              const dur = this.audioEl && this.audioEl.duration;
+              if (dur && isFinite(dur)) {
+                try {
+                  this.audioEl.currentTime = Math.max(0, (this.audioEl.currentTime || 0) - offset);
+                  this.updateMediaSessionPosition();
+                } catch (e) {}
+              }
+            });
+            safeBind('seekforward', (details) => {
+              const offset = (details && typeof details.seekOffset === 'number') ? details.seekOffset : 5;
+              const dur = this.audioEl && this.audioEl.duration;
+              if (dur && isFinite(dur)) {
+                try {
+                  this.audioEl.currentTime = Math.min(dur, (this.audioEl.currentTime || 0) + offset);
+                  this.updateMediaSessionPosition();
+                } catch (e) {}
+              }
+            });
+            safeBind('seekto', (details) => {
+              if (!details || typeof details.seekTime !== 'number') return;
+              const dur = this.audioEl && this.audioEl.duration;
+              if (dur && isFinite(dur)) {
+                try {
+                  this.audioEl.currentTime = Math.max(0, Math.min(dur, details.seekTime));
+                  this.updateMediaSessionPosition();
+                } catch (e) {}
+              }
+            });
+          }
+          // When returning from screen-off / backgrounded tab, refresh active verse highlight without interrupting audio
+          if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+            document.addEventListener('visibilitychange', () => {
+              if (!document.hidden && Sanctuary.AppState.audio.playing) {
+                Sanctuary.SyncEngine.highlightVerse(Sanctuary.AppState.activeVerseIdx || 0);
+                this.updateBarUI();
+              }
+            });
+          }
+        },
+
+        updateMediaSession(explicitState) {
+          if (typeof navigator === 'undefined' || !navigator.mediaSession) return;
+          const ms = navigator.mediaSession;
+          const t = Sanctuary.AppState.activeTab;
+          const idx = (Sanctuary.AppState.activeVerseIdx || 0) + 1;
+          let title = 'DivineRightly';
+          let artist = 'DivineRightly';
+          let album = 'DivineRightly · Scripture Study';
+          if (t === 'quran') {
+            const s = Sanctuary.Config.surahList.find(x => x[0] === Sanctuary.AppState.quran.surah);
+            const sNum = Sanctuary.AppState.quran.surah;
+            const recId = Sanctuary.AppState.audio.reciter || 'ar.abdurrahmaansudais';
+            title = `${s ? s[1] : 'Surah ' + sNum} ${sNum}:${idx}`;
+            artist = this.reciterLabels[recId] || 'Qur’an Reciter';
+            album = 'DivineRightly · Al-Qur’an Al-Karim';
+          } else if (t === 'torah') {
+            title = `${Sanctuary.AppState.torah.book} ${Sanctuary.AppState.torah.chapter}:${idx}`;
+            artist = 'Hebrew Torah Reader';
+            album = 'DivineRightly · Tanakh';
+          } else if (t === 'gospels') {
+            title = `${Sanctuary.AppState.gospels.book} ${Sanctuary.AppState.gospels.chapter}:${idx}`;
+            artist = 'Koine Greek Gospels Reader';
+            album = 'DivineRightly · Gospels';
+          } else if (t === 'asma') {
+            const n = Sanctuary.SEED_DATA.asma.find(x => x[0] === (Sanctuary.AppState.activeAsmaNum || 1)) || Sanctuary.SEED_DATA.asma[0];
+            title = n ? `#${n[0]} ${n[2]}` : 'Asma-ul-Husna';
+            artist = '99 Names of Allah';
+            album = 'DivineRightly · Asma-ul-Husna';
+          }
+          try {
+            if (typeof MediaMetadata === 'function') {
+              ms.metadata = new MediaMetadata({
+                title,
+                artist,
+                album,
+                artwork: [
+                  { src: this._mediaArtworkUri, sizes: '512x512', type: 'image/svg+xml' }
+                ]
+              });
+            }
+          } catch (e) {}
+          try {
+            ms.playbackState = explicitState || (Sanctuary.AppState.audio.playing ? 'playing' : 'paused');
+          } catch (e) {}
+          this.updateMediaSessionPosition();
+        },
+
+        updateMediaSessionPosition() {
+          if (typeof navigator === 'undefined' || !navigator.mediaSession || typeof navigator.mediaSession.setPositionState !== 'function') return;
+          const dur = this.audioEl && this.audioEl.duration;
+          const pos = this.audioEl && this.audioEl.currentTime;
+          if (!dur || !isFinite(dur) || dur <= 0 || !isFinite(pos)) return;
+          try {
+            navigator.mediaSession.setPositionState({
+              duration: dur,
+              playbackRate: Sanctuary.AppState.audio.speed || 1,
+              position: Math.max(0, Math.min(dur, pos))
+            });
+          } catch (e) {}
+        },
+
         getCurrentVerses() {
           const t = Sanctuary.AppState.activeTab;
           if (t === 'quran' && Sanctuary.AppState.quran.data) return Sanctuary.AppState.quran.data.verses;
@@ -7653,6 +7949,7 @@
           }
           this.updateHifzLoopBadge();
           Sanctuary.SyncEngine.updateSyncBadge();
+          this.updateMediaSession();
         },
 
         updateHifzLoopBadge() {
@@ -7751,17 +8048,18 @@
           }
         },
 
-        stop() {
+        stop(mediaState) {
           this.stopRequested = true;
           this.playSessionId++;
           this.activeLoop = null;
           Sanctuary.AppState.audio.playing = false;
           this.cancelPending();
           this.updateBarUI();
+          if (mediaState) this.updateMediaSession(mediaState);
         },
         togglePlay() {
           if (Sanctuary.AppState.audio.playing) {
-            this.stop();
+            this.stop('paused');
             return;
           }
           if (Sanctuary.AppState.activeTab === 'asma') {
@@ -7782,6 +8080,7 @@
               this.audioEl.onended = null;
               this.audioEl.onerror = null;
               this.audioEl.ontimeupdate = null;
+              this.audioEl.onloadedmetadata = null;
               resolve(val);
             };
             this._audioResolve = done;
@@ -7800,11 +8099,14 @@
                   if (typeof this.audioEl.load === 'function') this.audioEl.load();
                 }
                 this.audioEl.playbackRate = Sanctuary.AppState.audio.speed || 1;
+                this.audioEl.onloadedmetadata = () => this.updateMediaSessionPosition();
                 this.audioEl.onended = () => done(true);
                 this.audioEl.onerror = () => done(false);
                 const playPromise = this.audioEl.play();
-                if (playPromise && typeof playPromise.catch === 'function') {
-                  playPromise.catch(() => {
+                if (playPromise && typeof playPromise.then === 'function') {
+                  playPromise.then(() => {
+                    this.updateMediaSession('playing');
+                  }).catch(() => {
                     if (sameUrl && !retriedLoad && !settled && !this.stopRequested) {
                       retriedLoad = true;
                       startPlay(true);
@@ -8233,6 +8535,7 @@
             return;
           }
           // Cleanly cancel any prior session before starting the new loop
+          this.initMediaSession();
           this.cancelPending();
           const sessionId = ++this.playSessionId;
           this.stopRequested = false;
@@ -8281,7 +8584,9 @@
             const mode = Sanctuary.AppState.audio.mode;
             const tab = Sanctuary.AppState.activeTab;
             const isHifzHiddenEn = tab === 'quran' && Sanctuary.AppState.quran.subMode === 'memorize' && Sanctuary.AppState.quran.hifzHideEn;
-            const speakEn = (mode === 'english' || (mode === 'bilingual' && !isHifzHiddenEn));
+            const isBackgrounded = typeof document !== 'undefined' && document.hidden === true;
+            // Mobile OSes suspend speechSynthesis when screen is off; skip background TTS in bilingual Qur'an mode so MP3 recitation stays continuous
+            const speakEn = (mode === 'english' || (mode === 'bilingual' && !isHifzHiddenEn && !(isBackgrounded && tab === 'quran')));
             let versePlayedOk = false;
 
             if (mode === 'original' || mode === 'bilingual') {
@@ -8449,13 +8754,13 @@
         renderBasmalaBanner(surahNum, displayMode, hideEn) {
           if (surahNum === 1 || surahNum === 9) return '';
           const showOrig = displayMode !== 'en';
-          const showEn = (displayMode === 'both' || displayMode === 'en') && !hideEn;
+          const showEn = (displayMode === 'both' || displayMode === 'en' || displayMode === 'translit') && !hideEn;
           const showTr = (displayMode === 'both' || displayMode === 'translit') && !hideEn;
           return `
             <div id="surahBasmalaBanner" class="surface-card px-4 py-3.5 text-center space-y-1 border-t-2 border-t-[var(--accent-crimson)]/40" aria-label="Basmala">
               ${showOrig ? `<div class="font-ar text-[26px] sm:text-[30px] leading-[1.95] text-[var(--ink-primary)]" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>` : ''}
-              ${showTr ? `<div class="text-xs italic text-[var(--ink-secondary)]">Bismi Allāhi ar-Raḥmāni ar-Raḥīm</div>` : ''}
-              ${showEn ? `<div class="font-serif-body text-xs sm:text-sm text-[var(--ink-secondary)]">In the name of Allah, Most Gracious, Most Merciful.</div>` : ''}
+              ${showTr ? `<div class="${displayMode === 'translit' ? 'text-sm font-medium text-[var(--ink-primary)]' : 'text-xs italic text-[var(--ink-secondary)]'}">Bismi Allāhi ar-Raḥmāni ar-Raḥīm</div>` : ''}
+              ${showEn ? `<div class="font-serif-body ${displayMode === 'translit' ? 'text-[11px] text-[var(--ink-secondary)] opacity-80' : 'text-xs sm:text-sm text-[var(--ink-secondary)]'}">In the name of Allah, Most Gracious, Most Merciful.</div>` : ''}
             </div>
           `;
         },
@@ -8471,7 +8776,7 @@
           if (!vBox) return;
           const st = Sanctuary.AppState.quran;
           const isHifz = st.subMode === 'memorize';
-          const showEn = (st.displayMode === 'both' || st.displayMode === 'en') && !(isHifz && st.hifzHideEn);
+          const showEn = (st.displayMode === 'both' || st.displayMode === 'en' || st.displayMode === 'translit') && !(isHifz && st.hifzHideEn);
           payload.verses.forEach((v, idx) => {
             const card = vBox.querySelector(`.verse-card[data-verse-idx="${idx}"]`);
             if (!card) return;
@@ -8566,10 +8871,10 @@
           }).join('');
 
           // Distinct 4-mode display controls:
-          // both = Original + Translit + EN | orig = Original only | translit = Original + prominent Translit | en = EN only
+          // both = Original + Translit + EN | orig = Original only | translit = Original + prominent Translit + subtle EN | en = EN + expandable Original
           const showOrig = displayMode !== 'en';
           const showTranslit = (displayMode === 'both' || displayMode === 'translit') && !hideEn && Boolean(v.translit);
-          const showEn = (displayMode === 'both' || displayMode === 'en') && !hideEn;
+          const showEn = (displayMode === 'both' || displayMode === 'en' || displayMode === 'translit') && !hideEn;
           const masteryBtnCls = (lvl) => mastery === lvl
             ? (lvl === 'memorized'
               ? 'bg-[var(--accent-olive)] text-[var(--accent-olive-contrast)] border-[var(--accent-olive)]'
@@ -8584,6 +8889,7 @@
                 <div class="flex items-center gap-2">
                   <span class="inline-flex h-7 min-w-[2rem] px-2 items-center justify-center rounded-full bg-[var(--bg-panel)] border border-[var(--border-hairline)] text-xs font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(String(v.num))}</span>
                   ${isQ && displayMode !== 'en' ? `<span class="hidden sm:inline text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">Tap word for morphology</span>` : ''}
+                  ${displayMode === 'en' ? `<button type="button" class="btn-outline px-2 py-0.5 text-[11px] font-medium verse-expand-orig-btn" data-vidx="${idx}" aria-expanded="false" title="Expand original script and transliteration inline for this verse">Original ▾</button>` : ''}
                 </div>
                 <div class="flex items-center gap-1.5 flex-wrap">
                   ${isQ ? `
@@ -8602,9 +8908,15 @@
                   <button type="button" class="btn-outline px-2.5 py-1 text-[11px] play-verse-btn" data-vidx="${idx}">Play Verse</button>
                 </div>
               </div>
-              ${showOrig ? `<div class="${textCls} text-[var(--ink-primary)] text-end ${scriptType === 'el' ? '!text-start' : ''}" dir="${dir}">${origWords}</div>` : ''}
+              ${showOrig
+                ? `<div class="${textCls} text-[var(--ink-primary)] text-end ${scriptType === 'el' ? '!text-start' : ''}" dir="${dir}">${origWords}</div>`
+                : `<div class="verse-orig-panel verse-orig-expanded-box hidden space-y-1.5" data-vidx="${idx}">
+                     <div class="${textCls} text-[var(--ink-primary)] text-end ${scriptType === 'el' ? '!text-start' : ''}" dir="${dir}">${origWords}</div>
+                     ${v.translit ? `<div class="verse-translit italic text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(v.translit)}</div>` : ''}
+                   </div>`
+              }
               ${showTranslit ? `<div class="verse-translit ${displayMode === 'translit' ? 'verse-translit-focus font-medium text-[var(--ink-primary)] leading-relaxed' : 'italic text-[var(--ink-secondary)]'}">${Sanctuary.Utils.escapeHtml(v.translit)}</div>` : ''}
-              ${showEn ? `<p class="verse-en-body font-serif-body text-[var(--ink-primary)] leading-relaxed">${Sanctuary.SyncEngine.renderAlignedTranslation(v, idx)}</p>` : ''}
+              ${showEn ? `<p class="verse-en-body font-serif-body leading-relaxed ${displayMode === 'translit' ? 'verse-en-subtle' : 'text-[var(--ink-primary)]'}">${Sanctuary.SyncEngine.renderAlignedTranslation(v, idx)}</p>` : ''}
               ${isHifz && hideEn ? `<p class="text-[11px] italic text-[var(--ink-secondary)]">Translation hidden for recall mode.</p>` : ''}
               ${userNote ? `
                 <div class="panel-card p-2.5 text-xs text-[var(--ink-primary)] border-s-4 border-s-[var(--accent-olive)] flex items-start justify-between gap-2">
@@ -11446,7 +11758,7 @@
             const enEl = e.target.closest('.en-token');
             if (enEl) {
               e.preventDefault();
-              Sanctuary.SyncEngine.highlightWord(Number(enEl.dataset.vidx), Number(enEl.dataset.widx), { fromClick: true });
+              Sanctuary.SyncEngine.highlightWord(Number(enEl.dataset.vidx), Number(enEl.dataset.widx), { fromClick: true, expandOrig: true });
             }
           });
 
@@ -11454,6 +11766,18 @@
             const modalTrigger = e.target.closest('[data-open-modal]');
             if (modalTrigger) {
               Sanctuary.Modals.open(modalTrigger.dataset.openModal);
+              return;
+            }
+            const expandOrigBtn = e.target.closest('.verse-expand-orig-btn');
+            if (expandOrigBtn) {
+              const card = expandOrigBtn.closest('.verse-card');
+              const panel = card && card.querySelector('.verse-orig-panel');
+              if (panel) {
+                const opening = panel.classList.contains('hidden');
+                panel.classList.toggle('hidden', !opening);
+                expandOrigBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+                expandOrigBtn.textContent = opening ? 'Hide Original ▴' : 'Original ▾';
+              }
               return;
             }
             const bmBtn = e.target.closest('.verse-bookmark-btn');
@@ -11539,7 +11863,7 @@
             if (enEl) {
               const vidx = Number(enEl.dataset.vidx);
               const widx = Number(enEl.dataset.widx);
-              Sanctuary.SyncEngine.highlightWord(vidx, widx, { fromClick: true });
+              Sanctuary.SyncEngine.highlightWord(vidx, widx, { fromClick: true, expandOrig: true });
               return;
             }
             const playBtn = e.target.closest('.play-verse-btn');
@@ -11607,7 +11931,7 @@
 
           // Audio Bar Controls (Phase 4: Verse/Word Skip + Scrubber)
           document.getElementById('audioPlayBtn').addEventListener('click', () => Sanctuary.AudioEngine.togglePlay());
-          document.getElementById('audioStopBtn').addEventListener('click', () => Sanctuary.AudioEngine.stop());
+          document.getElementById('audioStopBtn').addEventListener('click', () => Sanctuary.AudioEngine.stop('none'));
           document.getElementById('audioPrevBtn').addEventListener('click', () => Sanctuary.AudioEngine.step(-1));
           document.getElementById('audioNextBtn').addEventListener('click', () => Sanctuary.AudioEngine.step(1));
           const prevWordBtn = document.getElementById('audioPrevWordBtn');
@@ -11641,8 +11965,35 @@
             const s = Number(e.target.value);
             Sanctuary.AppState.audio.speed = s;
             Sanctuary.AudioEngine.audioEl.playbackRate = s;
+            Sanctuary.AudioEngine.updateMediaSessionPosition();
             if (Sanctuary.StudyStore) Sanctuary.StudyStore.saveAudioPrefs();
           });
+          const applyEnHighlightPref = (enabled) => {
+            Sanctuary.AppState.audio.enHighlight = !!enabled;
+            if (Sanctuary.StudyStore) Sanctuary.StudyStore.saveAudioPrefs();
+            this.syncAudioControlsFromState();
+            if (!enabled) {
+              document.querySelectorAll('.en-token.active-en').forEach(el => el.classList.remove('active-en'));
+            } else {
+              const vidx = Sanctuary.AppState.activeVerseIdx || 0;
+              const widx = Sanctuary.SyncEngine.activeWordIdx || 0;
+              const enEl = document.querySelector(`.en-token[data-vidx="${vidx}"][data-widx="${widx}"]`);
+              if (enEl) enEl.classList.add('active-en');
+            }
+          };
+          const enSyncBtn = document.getElementById('audioEnSyncBtn');
+          if (enSyncBtn) {
+            enSyncBtn.addEventListener('click', () => {
+              applyEnHighlightPref(Sanctuary.AppState.audio.enHighlight === false);
+              Sanctuary.Utils.toast(Sanctuary.AppState.audio.enHighlight ? 'English word highlight on' : 'English word highlight off');
+            });
+          }
+          const enSyncChk = document.getElementById('settingEnHighlightToggle');
+          if (enSyncChk) {
+            enSyncChk.addEventListener('change', (e) => {
+              applyEnHighlightPref(e.target.checked);
+            });
+          }
           document.getElementById('audioRepeatBtn').addEventListener('click', (e) => {
             Sanctuary.AppState.audio.repeat = !Sanctuary.AppState.audio.repeat;
             e.target.classList.toggle('bg-[var(--accent-crimson)]', Sanctuary.AppState.audio.repeat);
@@ -11972,6 +12323,7 @@
             if (Sanctuary.StudyStore) Sanctuary.StudyStore.saveAudioPrefs();
             Sanctuary.SyncEngine.updateSyncBadge();
             Sanctuary.SyncEngine.ensureActiveTimestamps();
+            Sanctuary.AudioEngine.updateMediaSession();
             Sanctuary.Utils.toast('Reciter saved');
           });
           document.getElementById('settingAudioTranslation').addEventListener('change', (e) => {
@@ -12042,6 +12394,8 @@
           const modeSel = document.getElementById('audioModeSelect');
           const spdSel = document.getElementById('audioSpeedSelect');
           const repBtn = document.getElementById('audioRepeatBtn');
+          const enBtn = document.getElementById('audioEnSyncBtn');
+          const enChk = document.getElementById('settingEnHighlightToggle');
           if (recSel) recSel.value = stA.reciter || 'ar.abdurrahmaansudais';
           if (pauseSel) pauseSel.value = String(stA.pauseMs || 900);
           if (modeSel) modeSel.value = stA.mode || 'bilingual';
@@ -12051,6 +12405,14 @@
             repBtn.classList.toggle('text-[var(--accent-contrast)]', !!stA.repeat);
             repBtn.setAttribute('aria-pressed', stA.repeat ? 'true' : 'false');
           }
+          const enOn = stA.enHighlight !== false;
+          if (enBtn) {
+            enBtn.classList.toggle('!bg-[var(--accent-olive)]', enOn);
+            enBtn.classList.toggle('!text-[var(--accent-olive-contrast)]', enOn);
+            enBtn.classList.toggle('!border-[var(--accent-olive)]', enOn);
+            enBtn.setAttribute('aria-pressed', enOn ? 'true' : 'false');
+          }
+          if (enChk) enChk.checked = enOn;
         }
       };
 
@@ -12060,6 +12422,9 @@
       Sanctuary.Bootstrap = function () {
         Sanctuary.UI.bindEvents();
         Sanctuary.UI.syncAudioControlsFromState();
+        if (Sanctuary.AudioEngine && Sanctuary.AudioEngine.initMediaSession) {
+          Sanctuary.AudioEngine.initMediaSession();
+        }
         if (window.speechSynthesis && typeof window.speechSynthesis.addEventListener === 'function') {
           window.speechSynthesis.addEventListener('voiceschanged', () => {
             const sm = document.getElementById('settingsModal');
