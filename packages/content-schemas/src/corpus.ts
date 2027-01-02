@@ -103,6 +103,34 @@ export const APPROVED_CORPUS_SOURCES = {
     attribution: "HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths)",
     scripts: ["ar"] as const,
   },
+  "tanzil-uthmani-ccby3": {
+    name: "Tanzil Project Quran Uthmani Text (v1.1)",
+    license: "CC BY 3.0",
+    url: "https://tanzil.net/download/",
+    attribution: "Tanzil Project (https://tanzil.net, Uthmani v1.1, CC BY 3.0 — verbatim)",
+    scripts: ["ar"] as const,
+  },
+  "yusufali-1934-pd": {
+    name: "Abdullah Yusuf Ali — The Holy Qur'an (1934-38 original Lahore edition)",
+    license: "Public Domain",
+    url: "https://api.alquran.cloud/v1/quran/en.yusufali",
+    attribution: "Abdullah Yusuf Ali (1934-38 original edition, Public Domain)",
+    scripts: ["ar"] as const,
+  },
+  "pickthall-1930-pd": {
+    name: "Marmaduke Pickthall — The Meaning of the Glorious Koran (1930 first edition)",
+    license: "Public Domain",
+    url: "https://api.alquran.cloud/v1/quran/en.pickthall",
+    attribution: "Mohammed Marmaduke William Pickthall (1930 first edition, Public Domain)",
+    scripts: ["ar"] as const,
+  },
+  "camel-maqam-ccby4": {
+    name: "CAMeL-Lab MAQAM Quranic Arabic Morphological Corpus (NYU Abu Dhabi, 2026)",
+    license: "CC BY 4.0",
+    url: "https://github.com/CAMeL-Lab/MAQAM-Quranic-Corpus",
+    attribution: "MAQAM © 2026 New York University Abu Dhabi / CAMeL Lab (CC BY 4.0); based on Tanzil Project (CC BY 3.0)",
+    scripts: ["ar"] as const,
+  },
 } as const;
 
 export type ApprovedCorpusSourceId = keyof typeof APPROVED_CORPUS_SOURCES;
@@ -394,6 +422,160 @@ export const HadithCollectionsChunkSchema = z
   });
 export type HadithCollectionsChunk = z.infer<typeof HadithCollectionsChunkSchema>;
 
+/** Compact word tuple `[surfaceUthmani, rootOrNull, lemmaOrNull, posOrNull, glossOrNull]` inside offline surah chunks. */
+export const QuranSurahWordSchema = z.tuple([
+  z.string().min(1),
+  z.string().min(1).nullable(),
+  z.string().min(1).nullable(),
+  z.string().min(1).nullable(),
+  z.string().min(1).nullable(),
+]);
+export type QuranSurahWord = z.infer<typeof QuranSurahWordSchema>;
+
+/** Single verse inside an offline lazy-loaded Qur'an surah chunk (`public/data/quran/surah/<1..114>.json`). */
+export const QuranSurahVerseSchema = z
+  .object({
+    n: z.number().int().positive(),
+    ar: z.string().min(1),
+    tr: z.string().min(1),
+    ya: z.string().min(1),
+    pk: z.string().min(1),
+    w: z.array(QuranSurahWordSchema).min(1),
+  })
+  .strict();
+export type QuranSurahVerse = z.infer<typeof QuranSurahVerseSchema>;
+
+/** Lazy-loaded per-surah offline Qur'an chunk (`public/data/quran/surah/<1..114>.json`). */
+export const QuranSurahChunkSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    kind: z.literal("quran-surah"),
+    surah: z.number().int().min(1).max(114),
+    nameAr: z.string().min(1),
+    nameEn: z.string().min(1),
+    revelationType: z.enum(["Meccan", "Medinan"]),
+    ayahCount: z.number().int().positive(),
+    basmala: z.string().min(1).nullable(),
+    generatedAt: z.string().datetime(),
+    sources: z.array(ApprovedCorpusSourceIdSchema).min(1),
+    provenance: z.array(ProvenanceRecordSchema).min(1),
+    verses: z.array(QuranSurahVerseSchema).min(1),
+  })
+  .strict()
+  .superRefine((chunk, ctx) => {
+    if (chunk.verses.length !== chunk.ayahCount) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["verses"],
+        message: `Surah ${chunk.surah} declares ayahCount=${chunk.ayahCount} but has ${chunk.verses.length} verses`,
+      });
+    }
+    const declared = new Set(chunk.sources);
+    for (const p of chunk.provenance) {
+      if (!declared.has(p.sourceId)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["provenance"],
+          message: `Provenance cites sourceId "${p.sourceId}" not listed in chunk.sources`,
+        });
+      }
+    }
+  });
+export type QuranSurahChunk = z.infer<typeof QuranSurahChunkSchema>;
+
+/** Compact verse entry `[surah, ayah, arPlain, arUthmani, ya, pk, rootsSpaceDelimited]` for offline search. */
+export const QuranSearchEntrySchema = z.tuple([
+  z.number().int().min(1).max(114),
+  z.number().int().positive(),
+  z.string().min(1),
+  z.string().min(1),
+  z.string().min(1),
+  z.string().min(1),
+  z.string(),
+]);
+export type QuranSearchEntry = z.infer<typeof QuranSearchEntrySchema>;
+
+/** Lazy-loaded multi-script offline Qur'an search index (`public/data/quran/search-index.json`). */
+export const QuranSearchIndexSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    kind: z.literal("quran-search-index"),
+    verseCount: z.number().int().positive(),
+    generatedAt: z.string().datetime(),
+    sources: z.array(ApprovedCorpusSourceIdSchema).min(1),
+    provenance: z.array(ProvenanceRecordSchema).min(1),
+    verses: z.array(QuranSearchEntrySchema).min(1),
+  })
+  .strict()
+  .superRefine((chunk, ctx) => {
+    if (chunk.verses.length !== chunk.verseCount) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["verses"],
+        message: `Search index declares verseCount=${chunk.verseCount} but has ${chunk.verses.length} verses`,
+      });
+    }
+    const declared = new Set(chunk.sources);
+    for (const p of chunk.provenance) {
+      if (!declared.has(p.sourceId)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["provenance"],
+          message: `Provenance cites sourceId "${p.sourceId}" not listed in chunk.sources`,
+        });
+      }
+    }
+  });
+export type QuranSearchIndex = z.infer<typeof QuranSearchIndexSchema>;
+
+/** Single root occurrence `[surah, ayah, wordIdx0Based, surfaceUthmani, glossOrNull]`. */
+export const RootOccurrenceSchema = z.tuple([
+  z.number().int().min(1).max(114),
+  z.number().int().positive(),
+  z.number().int().nonnegative(),
+  z.string().min(1),
+  z.string().min(1).nullable(),
+]);
+export type RootOccurrence = z.infer<typeof RootOccurrenceSchema>;
+
+/** Provenance-tagged Arabic root concordance entry inside a per-letter chunk. */
+export const RootConcordanceEntrySchema = z
+  .object({
+    root: z.string().min(1),
+    count: z.number().int().positive(),
+    verseCount: z.number().int().positive(),
+    lemmas: z.array(z.string().min(1)).max(24),
+    refs: z.array(RootOccurrenceSchema).min(1),
+  })
+  .strict();
+export type RootConcordanceEntry = z.infer<typeof RootConcordanceEntrySchema>;
+
+/** Lazy-loaded per-first-radical Arabic Root Concordance chunk (`public/data/quran/concordance/<letter>.json`). */
+export const RootConcordanceChunkSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    kind: z.literal("quran-root-concordance"),
+    letter: z.string().min(1),
+    generatedAt: z.string().datetime(),
+    sources: z.array(ApprovedCorpusSourceIdSchema).min(1),
+    provenance: z.array(ProvenanceRecordSchema).min(1),
+    roots: z.record(z.string().min(1), RootConcordanceEntrySchema),
+  })
+  .strict()
+  .superRefine((chunk, ctx) => {
+    const declared = new Set(chunk.sources);
+    for (const p of chunk.provenance) {
+      if (!declared.has(p.sourceId)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["provenance"],
+          message: `Provenance cites sourceId "${p.sourceId}" not listed in chunk.sources`,
+        });
+      }
+    }
+  });
+export type RootConcordanceChunk = z.infer<typeof RootConcordanceChunkSchema>;
+
 /** Static index manifest (`public/data/manifest.json`) so MorphStore never fires 404s for unpopulated chunks. */
 export const CorpusManifestSchema = z
   .object({
@@ -423,6 +605,14 @@ export const CorpusManifestSchema = z
       el: z.record(z.string().min(1), z.array(z.string().min(1))),
     }).strict(),
     hadith: z.array(z.string().min(1)).optional(),
+    quran: z
+      .object({
+        surahs: z.array(z.string().regex(/^\d+$/)),
+        searchIndex: z.boolean(),
+        concordance: z.array(z.string().min(1)),
+      })
+      .strict()
+      .optional(),
     sources: z.array(ApprovedCorpusSourceIdSchema),
   })
   .strict();

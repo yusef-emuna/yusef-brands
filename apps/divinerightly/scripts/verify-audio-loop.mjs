@@ -80,7 +80,7 @@ function createMockAudioClass(playLog, opts = {}) {
   };
 }
 
-function buildSandbox({ playLog, speechLog, hangSpeech = false, timestamps = null, enforceSingleUnlockedElement = true }) {
+function buildSandbox({ playLog, speechLog, hangSpeech = false, timestamps = null, enforceSingleUnlockedElement = true, voices = [] }) {
   const MockAudio = createMockAudioClass(playLog, { enforceSingleUnlockedElement });
   const toasts = [];
   const statusUpdates = [];
@@ -158,7 +158,7 @@ function buildSandbox({ playLog, speechLog, hangSpeech = false, timestamps = nul
       speaking: false,
       pending: false,
       cancel() { this.speaking = false; this.pending = false; },
-      getVoices() { return []; },
+      getVoices() { return voices; },
       speak(u) {
         speechLog.push({ text: u.text, lang: u.lang });
         if (hangSpeech) {
@@ -279,7 +279,53 @@ async function runTests() {
     assert.ok(status2.some(s => s.includes('Browser TTS (Estimated)')), 'Must label TTS fallback honestly');
   }
 
-  console.log('✓ Audio loop & word-tap playback regression suite passed (5/5 scenarios).');
+  // Test 6: Ranked TTS voice selection & per-language calm cadence
+  {
+    const mockVoices = [
+      { name: 'eSpeak English', lang: 'en-US', default: true, localService: true },
+      { name: 'Samantha (Compact)', lang: 'en-US', default: false, localService: true },
+      { name: 'Microsoft Aria Online (Natural) - English (United States)', lang: 'en-US', default: false, localService: false },
+      { name: 'eSpeak Arabic', lang: 'ar-SA', default: true, localService: true },
+      { name: 'Majed (Enhanced)', lang: 'ar-SA', default: false, localService: true },
+      { name: 'Carmit', lang: 'he-IL', default: false, localService: true },
+      { name: 'eSpeak Hebrew', lang: 'he-IL', default: true, localService: true }
+    ];
+    const playLog = [];
+    const speechLog = [];
+    const { Sanctuary } = buildSandbox({ playLog, speechLog, voices: mockVoices });
+    // Test calm cadence defaults per language at 1.0x speed
+    Sanctuary.AppState.audio.speed = 1;
+    const arCad = Sanctuary.AudioEngine.getVoiceCadence('ar-SA');
+    const enCad = Sanctuary.AudioEngine.getVoiceCadence('en-US');
+    const heCad = Sanctuary.AudioEngine.getVoiceCadence('he-IL');
+    const elCad = Sanctuary.AudioEngine.getVoiceCadence('el-GR');
+    assert.ok(arCad.rate < 0.9 && arCad.rate >= 0.8, `Expected calm Arabic TTS rate ~0.86, got ${arCad.rate}`);
+    assert.ok(enCad.rate <= 0.96 && enCad.rate >= 0.9, `Expected calm English TTS rate ~0.94, got ${enCad.rate}`);
+    assert.ok(heCad.rate < 0.92 && elCad.rate <= 0.92, 'Expected calm Hebrew/Greek TTS cadence');
+
+    assert.equal(
+      Sanctuary.AudioEngine.selectBestVoice('en-US')?.name,
+      'Microsoft Aria Online (Natural) - English (United States)',
+      'Must prefer Natural/Online English voice over eSpeak/Compact'
+    );
+    assert.equal(
+      Sanctuary.AudioEngine.selectBestVoice('ar-SA')?.name,
+      'Majed (Enhanced)',
+      'Must prefer Enhanced Arabic voice over eSpeak'
+    );
+    assert.equal(
+      Sanctuary.AudioEngine.selectBestVoice('he-IL')?.name,
+      'Carmit',
+      'Must prefer Carmit over eSpeak Hebrew'
+    );
+    assert.equal(
+      Sanctuary.AudioEngine.selectBestVoice('el-GR'),
+      null,
+      'Must return null cleanly when no Greek voice is installed'
+    );
+  }
+
+  console.log('✓ Audio loop & word-tap playback regression suite passed (6/6 scenarios).');
 }
 
 runTests().catch(err => {
