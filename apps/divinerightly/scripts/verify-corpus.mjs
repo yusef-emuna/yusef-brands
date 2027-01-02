@@ -13,6 +13,7 @@ import {
   LexiconIndexSchema,
   QuranSearchIndexSchema,
   QuranSurahChunkSchema,
+  QuranTafsirChunkSchema,
   RootConcordanceChunkSchema,
 } from "../../../packages/content-schemas/dist/index.js";
 
@@ -34,6 +35,7 @@ const SCHEMAS = {
   "quran-surah": QuranSurahChunkSchema,
   "quran-search-index": QuranSearchIndexSchema,
   "quran-root-concordance": RootConcordanceChunkSchema,
+  "quran-tafsir": QuranTafsirChunkSchema,
 };
 
 function fail(msg) {
@@ -59,8 +61,8 @@ for (const id of APPROVED_CORPUS_SOURCE_IDS) {
     fail(`Approved schema sourceId "${id}" is NOT logged in DECISIONS.md Approved Track 2 Registry`);
   }
   const lic = APPROVED_CORPUS_SOURCES[id].license;
-  if (/BY-SA|GPL|AGPL/i.test(lic)) {
-    fail(`ShareAlike/copyleft license "${lic}" is prohibited in APPROVED_CORPUS_SOURCES ("${id}")`);
+  if (/BY-SA|GPL|AGPL|\bNC\b|Non-?Commercial/i.test(lic)) {
+    fail(`ShareAlike/copyleft/NC license "${lic}" is prohibited in APPROVED_CORPUS_SOURCES ("${id}")`);
   }
 }
 for (const id of loggedIds) {
@@ -68,7 +70,7 @@ for (const id of loggedIds) {
     fail(`DECISIONS.md lists sourceId "${id}" that is missing from packages/content-schemas APPROVED_CORPUS_SOURCES`);
   }
 }
-console.log(`PASS | DECISIONS.md <-> content-schemas registry synced (${APPROVED_CORPUS_SOURCE_IDS.length} approved sources, 0 ShareAlike)`);
+console.log(`PASS | DECISIONS.md <-> content-schemas registry synced (${APPROVED_CORPUS_SOURCE_IDS.length} approved sources, 0 ShareAlike, 0 NC)`);
 
 // 2. Validate positive & negative provenance fixtures (proves gate rejects unlogged/rejected sources)
 const fixtures = JSON.parse(fs.readFileSync(fixturesPath, "utf8"));
@@ -145,6 +147,13 @@ if (manifest.quran) {
   for (const letter of manifest.quran.concordance) {
     declaredRelPaths.add(path.join("quran", "concordance", `${letter}.json`));
   }
+  if (manifest.quran.tafsir) {
+    for (const [editionKey, editionMeta] of Object.entries(manifest.quran.tafsir)) {
+      for (const s of editionMeta.surahs) {
+        declaredRelPaths.add(path.join("quran", "tafsir", editionKey, `${s}.json`));
+      }
+    }
+  }
 }
 
 for (const rel of declaredRelPaths) {
@@ -167,6 +176,8 @@ let quranVerseTotal = 0;
 let concordanceChunks = 0;
 let concordanceRootsTotal = 0;
 let searchIndexVerses = 0;
+let tafsirChunks = 0;
+let tafsirVerseTotal = 0;
 
 for (const file of diskFiles) {
   const rel = path.relative(dataRoot, file);
@@ -210,6 +221,9 @@ for (const file of diskFiles) {
   } else if (data.kind === "quran-root-concordance") {
     concordanceChunks++;
     concordanceRootsTotal += Object.keys(data.roots).length;
+  } else if (data.kind === "quran-tafsir") {
+    tafsirChunks++;
+    tafsirVerseTotal += Object.keys(data.verses).length;
   }
   validatedChunks++;
 }
@@ -227,8 +241,9 @@ for (const { rel, data } of lexiconIndexes) {
   }
 }
 
+const tafsirSummary = tafsirChunks > 0 ? `, ${tafsirChunks} tafsir chunks (${tafsirVerseTotal} entries)` : "";
 const quranSummary = quranSurahChunks > 0
-  ? `, ${quranSurahChunks} offline Qur'an surahs (${quranVerseTotal} verses), ${searchIndexVerses} indexed verses, ${concordanceChunks} root concordance chunks (${concordanceRootsTotal} roots)`
+  ? `, ${quranSurahChunks} offline Qur'an surahs (${quranVerseTotal} verses), ${searchIndexVerses} indexed verses, ${concordanceChunks} root concordance chunks (${concordanceRootsTotal} roots)${tafsirSummary}`
   : "";
 
 console.log(

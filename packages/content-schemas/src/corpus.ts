@@ -10,6 +10,7 @@ import { z } from "zod";
  * - Quranic Arabic Corpus v0.4 (conflicting GPL / no-mod / non-commercial — to-verify)
  * - Tarteel QUL unverified packs (per-resource license — to-verify)
  * - Sahih International / Ibrahim Walk (copyrighted — removed)
+ * - Darussalam Ibn Kathir EN / Fons Vitae Jalalayn EN / Ma'ariful Qur'an EN (copyrighted — excluded)
  */
 export const APPROVED_CORPUS_SOURCES = {
   "lane-1863-pd": {
@@ -129,6 +130,20 @@ export const APPROVED_CORPUS_SOURCES = {
     license: "CC BY 4.0",
     url: "https://github.com/CAMeL-Lab/MAQAM-Quranic-Corpus",
     attribution: "MAQAM © 2026 New York University Abu Dhabi / CAMeL Lab (CC BY 4.0); based on Tanzil Project (CC BY 3.0)",
+    scripts: ["ar"] as const,
+  },
+  "tafsirnet-en-mukhtasar-ccby4": {
+    name: "Al-Mukhtasar fi al-Tafsir (English Concise Quran Commentary, Tafsir Center)",
+    license: "CC BY 4.0",
+    url: "https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data",
+    attribution: "Tafsir Center for Quranic Studies (https://tafsir.net, CC BY 4.0)",
+    scripts: ["ar"] as const,
+  },
+  "tafsirnet-ar-baghawi-ccby4": {
+    name: "Tafsir al-Baghawi — Ma'alim al-Tanzil (Arabic, Imam al-Baghawi d. 510H, Tafsir Center)",
+    license: "CC BY 4.0",
+    url: "https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data",
+    attribution: "Imam al-Baghawi (d. 510H); digitized & verified by Tafsir Center for Quranic Studies (https://tafsir.net, CC BY 4.0)",
     scripts: ["ar"] as const,
   },
 } as const;
@@ -422,13 +437,28 @@ export const HadithCollectionsChunkSchema = z
   });
 export type HadithCollectionsChunk = z.infer<typeof HadithCollectionsChunkSchema>;
 
-/** Compact word tuple `[surfaceUthmani, rootOrNull, lemmaOrNull, posOrNull, glossOrNull]` inside offline surah chunks. */
-export const QuranSurahWordSchema = z.tuple([
-  z.string().min(1),
-  z.string().min(1).nullable(),
-  z.string().min(1).nullable(),
-  z.string().min(1).nullable(),
-  z.string().min(1).nullable(),
+/**
+ * Compact word tuple inside offline surah chunks:
+ * `[surfaceUthmani, rootOrNull, lemmaOrNull, posOrNull, glossOrNull]`
+ * or 6-tuple with compact MAQAM inflectional/clitic feature string:
+ * `[surfaceUthmani, rootOrNull, lemmaOrNull, posOrNull, glossOrNull, morphFeaturesOrNull]`.
+ */
+export const QuranSurahWordSchema = z.union([
+  z.tuple([
+    z.string().min(1),
+    z.string().min(1).nullable(),
+    z.string().min(1).nullable(),
+    z.string().min(1).nullable(),
+    z.string().min(1).nullable(),
+  ]),
+  z.tuple([
+    z.string().min(1),
+    z.string().min(1).nullable(),
+    z.string().min(1).nullable(),
+    z.string().min(1).nullable(),
+    z.string().min(1).nullable(),
+    z.string().min(1).nullable(),
+  ]),
 ]);
 export type QuranSurahWord = z.infer<typeof QuranSurahWordSchema>;
 
@@ -576,6 +606,42 @@ export const RootConcordanceChunkSchema = z
   });
 export type RootConcordanceChunk = z.infer<typeof RootConcordanceChunkSchema>;
 
+/** Approved license-clean Tafsir edition keys. */
+export const QuranTafsirEditionKeySchema = z.enum(["en-mukhtasar", "ar-baghawi"]);
+export type QuranTafsirEditionKey = z.infer<typeof QuranTafsirEditionKeySchema>;
+
+/** Lazy-loaded per-surah Qur'an Tafsir chunk (`public/data/quran/tafsir/<edition>/<1..114>.json`). */
+export const QuranTafsirChunkSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    kind: z.literal("quran-tafsir"),
+    editionKey: QuranTafsirEditionKeySchema,
+    language: z.enum(["en", "ar"]),
+    direction: z.enum(["ltr", "rtl"]),
+    title: z.string().min(1),
+    scholar: z.string().min(1),
+    version: z.string().min(1),
+    surah: z.number().int().min(1).max(114),
+    generatedAt: z.string().datetime(),
+    sources: z.array(ApprovedCorpusSourceIdSchema).min(1),
+    provenance: z.array(ProvenanceRecordSchema).min(1),
+    verses: z.record(z.string().regex(/^\d+$/), z.string().min(1)),
+  })
+  .strict()
+  .superRefine((chunk, ctx) => {
+    const declared = new Set(chunk.sources);
+    for (const p of chunk.provenance) {
+      if (!declared.has(p.sourceId)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["provenance"],
+          message: `Provenance cites sourceId "${p.sourceId}" not listed in chunk.sources`,
+        });
+      }
+    }
+  });
+export type QuranTafsirChunk = z.infer<typeof QuranTafsirChunkSchema>;
+
 /** Static index manifest (`public/data/manifest.json`) so MorphStore never fires 404s for unpopulated chunks. */
 export const CorpusManifestSchema = z
   .object({
@@ -610,6 +676,25 @@ export const CorpusManifestSchema = z
         surahs: z.array(z.string().regex(/^\d+$/)),
         searchIndex: z.boolean(),
         concordance: z.array(z.string().min(1)),
+        tafsir: z
+          .record(
+            QuranTafsirEditionKeySchema,
+            z
+              .object({
+                title: z.string().min(1),
+                scholar: z.string().min(1),
+                language: z.enum(["en", "ar"]),
+                direction: z.enum(["ltr", "rtl"]),
+                version: z.string().min(1),
+                sourceId: ApprovedCorpusSourceIdSchema,
+                license: z.string().min(1),
+                attribution: z.string().min(1),
+                url: z.string().url(),
+                surahs: z.array(z.string().regex(/^\d+$/)),
+              })
+              .strict()
+          )
+          .optional(),
       })
       .strict()
       .optional(),

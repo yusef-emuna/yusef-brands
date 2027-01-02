@@ -161,26 +161,82 @@
         "chapterKey": "1",
         "generatedAt": "2026-12-31T00:00:00.000Z",
         "sources": ["cpfair-quran-align"],
-        "provenance": [
-          {
-            "sourceId": "cpfair-quran-align",
-            "entryRef": "quran-align Alafasy Surah 1",
-            "license": "CC BY 4.0",
-            "url": "https://github.com/cpfair/quran-align"
+            "provenance": [
+              {
+                "sourceId": "cpfair-quran-align",
+                "entryRef": "quran-align Alafasy Surah 1",
+                "license": "CC BY 4.0",
+                "url": "https://github.com/cpfair/quran-align"
+              }
+            ],
+            "verses": {
+              "1": [
+                [0, 1, 0, 620],
+                [1, 2, 620, 1450]
+              ]
+            }
           }
-        ],
-        "verses": {
-          "1": [
-            [0, 1, 0, 620],
-            [1, 2, 620, 1450]
-          ]
+        },
+        {
+          "label": "Tafsir Center Al-Mukhtasar English chunk (approved CC BY 4.0)",
+          "schema": "quran-tafsir",
+          "payload": {
+            "schemaVersion": 1,
+            "kind": "quran-tafsir",
+            "editionKey": "en-mukhtasar",
+            "language": "en",
+            "direction": "ltr",
+            "title": "Al-Mukhtasar fi al-Tafsir (English)",
+            "scholar": "Tafsir Center for Quranic Studies",
+            "version": "tafsir-mcp-data@dbbfa775",
+            "surah": 1,
+            "generatedAt": "2027-01-02T00:00:00.000Z",
+            "sources": ["tafsirnet-en-mukhtasar-ccby4"],
+            "provenance": [
+              {
+                "sourceId": "tafsirnet-en-mukhtasar-ccby4",
+                "entryRef": "QuranTafseer.Mukhtasaren Surah 1 (rev dbbfa775)",
+                "license": "CC BY 4.0",
+                "url": "https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data"
+              }
+            ],
+            "verses": {
+              "1": "Sample verified verbatim tafsir entry."
+            }
+          }
         }
-      }
-    }
-  ],
-  "invalid": [
-    {
-      "label": "Rejected MorphGNT ShareAlike source",
+      ],
+      "invalid": [
+        {
+          "label": "Rejected copyrighted Darussalam English Ibn Kathir tafsir",
+          "schema": "quran-tafsir",
+          "payload": {
+            "schemaVersion": 1,
+            "kind": "quran-tafsir",
+            "editionKey": "en-mukhtasar",
+            "language": "en",
+            "direction": "ltr",
+            "title": "Tafsir Ibn Kathir (Darussalam)",
+            "scholar": "Darussalam Publishers",
+            "version": "1.0",
+            "surah": 1,
+            "generatedAt": "2027-01-02T00:00:00.000Z",
+            "sources": ["darussalam-ibn-kathir-en"],
+            "provenance": [
+              {
+                "sourceId": "darussalam-ibn-kathir-en",
+                "entryRef": "Ibn Kathir 1:1",
+                "license": "All Rights Reserved",
+                "url": "https://example.com/ibn-kathir"
+              }
+            ],
+            "verses": {
+              "1": "Unlicensed copyrighted text must fail."
+            }
+          }
+        },
+        {
+          "label": "Rejected MorphGNT ShareAlike source",
       "schema": "morph",
       "payload": {
         "schemaVersion": 1,
