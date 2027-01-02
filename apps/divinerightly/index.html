@@ -6438,6 +6438,7 @@
             Sanctuary.MorphEngine.inspectWord(v.words[widx], script, 0, opts);
           }
           if (!opts || !opts.fromAudioLoop) {
+            Sanctuary.AudioEngine.updateBarUI();
             Sanctuary.AudioEngine.updateScrubberForWord(vidx, widx);
           }
         },
@@ -6596,6 +6597,7 @@
       Sanctuary.AudioEngine = {
         audioEl: new Audio(),
         preloadEl: new Audio(),
+        _currentSrc: '',
         _preloadedUrl: null,
         _preloadedReady: false,
         stopRequested: false,
@@ -6605,6 +6607,8 @@
         _sleepResolve: null,
         _audioResolve: null,
         _speechResolve: null,
+        _wordSliceTimer: null,
+        _wordPlayActive: false,
         _isScrubbing: false,
 
         formatTime(sec) {
@@ -6843,6 +6847,11 @@
             clearTimeout(this._sleepTimer);
             this._sleepTimer = null;
           }
+          if (this._wordSliceTimer) {
+            clearTimeout(this._wordSliceTimer);
+            this._wordSliceTimer = null;
+          }
+          this._wordPlayActive = false;
           if (this._sleepResolve) {
             const resolveSleep = this._sleepResolve;
             this._sleepResolve = null;
@@ -6859,14 +6868,21 @@
             resolveSpeech(false);
           }
           Sanctuary.SyncEngine.stopAudioSyncLoop();
-          try { this.audioEl.pause(); this.audioEl.currentTime = 0; } catch (e) {}
+          try {
+            this.audioEl.onended = null;
+            this.audioEl.onerror = null;
+            this.audioEl.ontimeupdate = null;
+            this.audioEl.pause();
+            this.audioEl.currentTime = 0;
+          } catch (e) {}
           try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
         },
 
         preloadUrl(url) {
-          if (!url || url === this._preloadedUrl) return;
+          if (!url || url === this._preloadedUrl || url === this._currentSrc) return;
           this._preloadedUrl = url;
           this._preloadedReady = false;
+          // Warm HTTP cache only; NEVER swap preloadEl into audioEl (preserves mobile autoplay gesture unlock)
           try {
             this.preloadEl.preload = 'auto';
             this.preloadEl.src = url;
@@ -6889,6 +6905,7 @@
           } else if (Sanctuary.AppState.audio.repeat) {
             nextIdx = currentIdx;
           }
+          if (nextIdx === currentIdx) return; // Current ayah is already loaded in audioEl
           const nextVerse = verses[nextIdx];
           if (!nextVerse || !nextVerse.globalNum) return;
           const builders = this.reciterSources[Sanctuary.AppState.audio.reciter] || this.reciterSources['ar.alafasy'];
@@ -6920,39 +6937,50 @@
           return new Promise(resolve => {
             if (this.stopRequested || (typeof sessionId === 'number' && sessionId !== this.playSessionId)) return resolve(false);
             let settled = false;
+            let retriedLoad = false;
             const done = (val) => {
               if (settled) return;
               settled = true;
               if (this._audioResolve === done) this._audioResolve = null;
               this.audioEl.onended = null;
               this.audioEl.onerror = null;
+              this.audioEl.ontimeupdate = null;
               resolve(val);
             };
             this._audioResolve = done;
-            try {
-              // Swap in the preloaded buffer immediately for seamless, gapless transitions
-              if (url === this._preloadedUrl && this._preloadedReady) {
-                const oldMain = this.audioEl;
-                try { oldMain.pause(); oldMain.onended = null; oldMain.onerror = null; } catch (e) {}
-                this.audioEl = this.preloadEl;
-                this.preloadEl = oldMain;
-                this._preloadedUrl = null;
-                this._preloadedReady = false;
-                this.audioEl.currentTime = 0;
-              } else {
+            const startPlay = (forceReload) => {
+              try {
                 this.audioEl.pause();
-                this.audioEl.src = url;
+                this.audioEl.ontimeupdate = null;
+                const sameUrl = !forceReload && this._currentSrc === url && this.audioEl.readyState >= 2;
+                if (sameUrl) {
+                  // Replay directly from 0 on the same gesture-unlocked audio element
+                  this.audioEl.currentTime = 0;
+                } else {
+                  this.audioEl.src = url;
+                  this._currentSrc = url;
+                  try { this.audioEl.currentTime = 0; } catch (e) {}
+                  if (typeof this.audioEl.load === 'function') this.audioEl.load();
+                }
+                this.audioEl.playbackRate = Sanctuary.AppState.audio.speed || 1;
+                this.audioEl.onended = () => done(true);
+                this.audioEl.onerror = () => done(false);
+                const playPromise = this.audioEl.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                  playPromise.catch(() => {
+                    if (sameUrl && !retriedLoad && !settled && !this.stopRequested) {
+                      retriedLoad = true;
+                      startPlay(true);
+                    } else {
+                      done(false);
+                    }
+                  });
+                }
+              } catch (e) {
+                done(false);
               }
-              this.audioEl.playbackRate = Sanctuary.AppState.audio.speed || 1;
-              this.audioEl.onended = () => done(true);
-              this.audioEl.onerror = () => done(false);
-              const playPromise = this.audioEl.play();
-              if (playPromise && typeof playPromise.catch === 'function') {
-                playPromise.catch(() => done(false));
-              }
-            } catch (e) {
-              done(false);
-            }
+            };
+            startPlay(false);
           });
         },
 
@@ -6967,6 +6995,158 @@
             Sanctuary.Utils.toast('Audio stream unavailable for this ayah; try switching reciter.');
           }
           return false;
+        },
+
+        getWordAudioInfo(vidx, widx, scriptType) {
+          const verses = this.getCurrentVerses();
+          const v = Array.isArray(verses) ? verses[vidx] : null;
+          if (
+            scriptType === 'ar' &&
+            Sanctuary.AppState.activeTab === 'quran' &&
+            v &&
+            v.globalNum
+          ) {
+            const segs = Sanctuary.SyncEngine.getActiveVerseTimestamps(vidx);
+            if (Array.isArray(segs) && segs.length) {
+              const matched = segs.find(s => widx >= s[0] && widx < s[1]) || segs[Math.min(widx, segs.length - 1)];
+              if (matched && typeof matched[2] === 'number' && typeof matched[3] === 'number' && matched[3] > matched[2]) {
+                return {
+                  mode: 'reciter-slice',
+                  label: 'Reciter slice (Word-synced)',
+                  startMs: matched[2],
+                  endMs: matched[3],
+                  reciterId: Sanctuary.AppState.audio.reciter || 'ar.alafasy',
+                  globalNum: v.globalNum,
+                  surahNum: Sanctuary.AppState.quran.surah,
+                  ayahNum: v.num || (vidx + 1)
+                };
+              }
+            }
+          }
+          return {
+            mode: 'tts',
+            label: 'Browser TTS (Estimated)'
+          };
+        },
+
+        playAudioSliceUrl(url, startMs, endMs, sessionId) {
+          return new Promise(resolve => {
+            if (this.stopRequested || sessionId !== this.playSessionId) return resolve(false);
+            let settled = false;
+            const startSec = Math.max(0, (startMs - 25) / 1000);
+            const endSec = (endMs + 35) / 1000;
+            const speed = Sanctuary.AppState.audio.speed || 1;
+            const maxDurMs = Math.max(350, Math.round(((endSec - startSec) * 1000) / speed) + 450);
+
+            const done = (val) => {
+              if (settled) return;
+              settled = true;
+              if (this._wordSliceTimer) {
+                clearTimeout(this._wordSliceTimer);
+                this._wordSliceTimer = null;
+              }
+              if (this._audioResolve === done) this._audioResolve = null;
+              this.audioEl.onended = null;
+              this.audioEl.onerror = null;
+              this.audioEl.ontimeupdate = null;
+              this.audioEl.onloadedmetadata = null;
+              try { this.audioEl.pause(); } catch (e) {}
+              resolve(val);
+            };
+            this._audioResolve = done;
+
+            const beginAtStart = () => {
+              if (settled || this.stopRequested || sessionId !== this.playSessionId) return done(false);
+              try {
+                const dur = this.audioEl.duration;
+                const clampedStart = (dur && isFinite(dur)) ? Math.min(Math.max(0, dur - 0.05), startSec) : startSec;
+                this.audioEl.currentTime = clampedStart;
+                this.audioEl.playbackRate = speed;
+                this.audioEl.ontimeupdate = () => {
+                  if (this.audioEl.currentTime >= endSec) done(true);
+                };
+                this.audioEl.onended = () => done(true);
+                this.audioEl.onerror = () => done(false);
+                this._wordSliceTimer = setTimeout(() => done(true), maxDurMs);
+                const p = this.audioEl.play();
+                if (p && typeof p.catch === 'function') {
+                  p.catch(() => done(false));
+                }
+              } catch (e) {
+                done(false);
+              }
+            };
+
+            try {
+              this.audioEl.pause();
+              if (this._currentSrc === url && this.audioEl.readyState >= 1) {
+                beginAtStart();
+              } else {
+                this.audioEl.src = url;
+                this._currentSrc = url;
+                this.audioEl.onloadedmetadata = () => beginAtStart();
+                this.audioEl.onerror = () => done(false);
+                if (typeof this.audioEl.load === 'function') this.audioEl.load();
+              }
+            } catch (e) {
+              done(false);
+            }
+          });
+        },
+
+        async playWord(vidx, widx, scriptType, repeatCount) {
+          const verses = this.getCurrentVerses();
+          const v = Array.isArray(verses) ? verses[vidx] : null;
+          const wordObj = v && Array.isArray(v.words) ? v.words[widx] : null;
+          if (!wordObj || !wordObj.t) return;
+
+          this.cancelPending();
+          const sessionId = ++this.playSessionId;
+          this.stopRequested = false;
+          this.activeLoop = null;
+          Sanctuary.AppState.audio.playing = false;
+          this._wordPlayActive = true;
+          this.updateBarUI();
+
+          const totalPasses = Math.max(1, Math.min(7, Number(repeatCount) || 1));
+          const info = this.getWordAudioInfo(vidx, widx, scriptType);
+          const lang = scriptType === 'ar' ? 'ar-SA' : (scriptType === 'he' ? 'he-IL' : 'el-GR');
+          const isStale = () => this.stopRequested || sessionId !== this.playSessionId;
+
+          const setStatus = (txt) => {
+            document.querySelectorAll('.word-play-status').forEach(el => { el.textContent = txt; });
+          };
+
+          let usedFallbackTts = false;
+          for (let pass = 1; pass <= totalPasses; pass++) {
+            if (isStale()) break;
+            let ok = false;
+            if (info.mode === 'reciter-slice' && !usedFallbackTts) {
+              setStatus(`${info.label}${totalPasses > 1 ? ` · ${pass}/${totalPasses}` : ''}`);
+              const builders = this.reciterSources[info.reciterId] || this.reciterSources['ar.alafasy'];
+              for (const build of builders) {
+                if (isStale()) break;
+                ok = await this.playAudioSliceUrl(build(info.globalNum, info.surahNum, info.ayahNum), info.startMs, info.endMs, sessionId);
+                if (ok) break;
+              }
+              if (!ok && !isStale()) {
+                usedFallbackTts = true;
+              }
+            }
+            if (!ok && !isStale()) {
+              setStatus(`Browser TTS (Estimated)${totalPasses > 1 ? ` · ${pass}/${totalPasses}` : ''}`);
+              await this.speak(wordObj.t, lang);
+            }
+            if (isStale()) break;
+            if (pass < totalPasses) {
+              await this.sleep(360);
+            }
+          }
+
+          if (sessionId === this.playSessionId) {
+            this._wordPlayActive = false;
+            setStatus(usedFallbackTts ? 'Browser TTS (Estimated)' : info.label);
+          }
         },
 
         sleep(ms) {
@@ -6984,9 +7164,13 @@
           return new Promise(resolve => {
             if (this.stopRequested || !window.speechSynthesis || !text) return resolve(false);
             let settled = false;
+            let watchdogTimer = null;
+            let idleCheckTimer = null;
             const done = (val) => {
               if (settled) return;
               settled = true;
+              if (watchdogTimer) { clearTimeout(watchdogTimer); watchdogTimer = null; }
+              if (idleCheckTimer) { clearTimeout(idleCheckTimer); idleCheckTimer = null; }
               if (this._speechResolve === done) this._speechResolve = null;
               resolve(val);
             };
@@ -6995,7 +7179,8 @@
               window.speechSynthesis.cancel();
               const u = new SpeechSynthesisUtterance(String(text));
               u.lang = lang || 'en-US';
-              u.rate = Math.max(0.5, Math.min(2, (Sanctuary.AppState.audio.speed || 1) * ((lang || '').startsWith('en') ? 0.96 : 0.9)));
+              const rate = Math.max(0.5, Math.min(2, (Sanctuary.AppState.audio.speed || 1) * ((lang || '').startsWith('en') ? 0.96 : 0.9)));
+              u.rate = rate;
               const voices = window.speechSynthesis.getVoices() || [];
               const prefix = (lang || 'en').slice(0, 2).toLowerCase();
               const preferred = voices.find(v =>
@@ -7005,6 +7190,17 @@
               if (preferred) u.voice = preferred;
               u.onend = () => done(true);
               u.onerror = () => done(false);
+              // Safety watchdogs prevent Chromium/WebKit speechSynthesis hangs from stalling Hafiz loops
+              const maxMs = Math.max(4500, Math.min(30000, Math.round((String(text).length * 140) / rate)));
+              watchdogTimer = setTimeout(() => {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+                done(true);
+              }, maxMs);
+              idleCheckTimer = setTimeout(() => {
+                if (!settled && window.speechSynthesis && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+                  done(false);
+                }
+              }, 1400);
               window.speechSynthesis.speak(u);
             } catch (e) {
               done(false);
@@ -7037,9 +7233,13 @@
           const ok = await new Promise(resolve => {
             if (this.stopRequested || !window.speechSynthesis || !text) return resolve(false);
             let settled = false;
+            let watchdogTimer = null;
+            let idleCheckTimer = null;
             const done = (val) => {
               if (settled) return;
               settled = true;
+              if (watchdogTimer) { clearTimeout(watchdogTimer); watchdogTimer = null; }
+              if (idleCheckTimer) { clearTimeout(idleCheckTimer); idleCheckTimer = null; }
               if (this._speechResolve === done) this._speechResolve = null;
               resolve(val);
             };
@@ -7048,7 +7248,8 @@
               window.speechSynthesis.cancel();
               const u = new SpeechSynthesisUtterance(String(text));
               u.lang = lang || 'en-US';
-              u.rate = Math.max(0.5, Math.min(2, (Sanctuary.AppState.audio.speed || 1) * 0.88));
+              const rate = Math.max(0.5, Math.min(2, (Sanctuary.AppState.audio.speed || 1) * 0.88));
+              u.rate = rate;
               const voices = window.speechSynthesis.getVoices() || [];
               const prefix = (lang || 'he').slice(0, 2).toLowerCase();
               const preferred = voices.find(vc =>
@@ -7066,6 +7267,16 @@
               };
               u.onend = () => done(true);
               u.onerror = () => done(false);
+              const maxMs = Math.max(5000, Math.min(35000, Math.round((String(text).length * 160) / rate)));
+              watchdogTimer = setTimeout(() => {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+                done(true);
+              }, maxMs);
+              idleCheckTimer = setTimeout(() => {
+                if (!settled && window.speechSynthesis && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+                  done(false);
+                }
+              }, 1600);
               window.speechSynthesis.speak(u);
             } catch (e) {
               done(false);
@@ -7182,6 +7393,8 @@
             const v = currentVerses[idx];
             const mode = Sanctuary.AppState.audio.mode;
             const tab = Sanctuary.AppState.activeTab;
+            const isHifzHiddenEn = tab === 'quran' && Sanctuary.AppState.quran.subMode === 'memorize' && Sanctuary.AppState.quran.hifzHideEn;
+            const speakEn = (mode === 'english' || (mode === 'bilingual' && !isHifzHiddenEn));
             let versePlayedOk = false;
 
             if (mode === 'original' || mode === 'bilingual') {
@@ -7197,7 +7410,7 @@
                     if (Array.isArray(segs) && segs.length) verseSegs = segs;
                   }
                 }
-                // Preload the next ayah in the background while the current ayah plays
+                // Preload the next distinct ayah in the background while the current ayah plays
                 this.preloadNextAyah(idx);
                 Sanctuary.SyncEngine.startAudioSyncLoop(idx, 'ar', verseSegs);
                 const ok = await this.playReciterAyah(
@@ -7218,18 +7431,18 @@
             }
             if (isStale()) break;
 
-            if (mode === 'bilingual') {
+            if (mode === 'bilingual' && speakEn) {
               await this.sleep(Sanctuary.AppState.audio.pauseMs || 900);
             }
             if (isStale()) break;
 
-            if (mode === 'english' || mode === 'bilingual') {
+            if (speakEn) {
               const sOk = await this.speak(v.en, 'en-US');
               if (sOk) versePlayedOk = true;
             }
             if (isStale()) break;
 
-            // Avoid infinite rapid retry loops when offline / audio blocked
+            // Avoid infinite rapid retry loops when offline / audio blocked; do NOT advance loop pass on failure
             if (versePlayedOk) {
               consecutiveFailures = 0;
             } else {
@@ -7240,6 +7453,7 @@
               }
               await this.sleep(350);
               if (isStale()) break;
+              continue;
             }
 
             if (activeLoop) {
@@ -7249,6 +7463,8 @@
                 activeLoop.pass++;
                 idx = activeLoop.fromIdx;
                 this.updateBarUI();
+                await this.sleep(260);
+                if (isStale()) break;
               } else {
                 const label = activeLoop.type === 'ayah'
                   ? `Ayah ${idx + 1}`
@@ -7256,7 +7472,10 @@
                 Sanctuary.Utils.toast(`Completed ${activeLoop.target}× loop · ${label}`);
                 break;
               }
-            } else if (!Sanctuary.AppState.audio.repeat) {
+            } else if (Sanctuary.AppState.audio.repeat) {
+              await this.sleep(260);
+              if (isStale()) break;
+            } else {
               idx++;
             }
           }
@@ -9579,7 +9798,21 @@
             const playBtn = e.target.closest('.play-verse-btn');
             if (playBtn) {
               const vidx = Number(playBtn.dataset.vidx);
-              Sanctuary.AudioEngine.playFrom(vidx);
+              if (
+                Sanctuary.AppState.activeTab === 'quran' &&
+                Sanctuary.AppState.quran.subMode === 'memorize' &&
+                Sanctuary.AppState.quran.hifzLoop !== 1
+              ) {
+                const targetCount = Sanctuary.AppState.quran.hifzLoop === 'inf' ? Infinity : Number(Sanctuary.AppState.quran.hifzLoop) || 3;
+                Sanctuary.AudioEngine.playFrom(vidx, {
+                  type: 'ayah',
+                  fromIdx: vidx,
+                  toIdx: vidx,
+                  target: targetCount
+                });
+              } else {
+                Sanctuary.AudioEngine.playFrom(vidx);
+              }
             }
           });
 
