@@ -202,6 +202,12 @@
     .word-token:hover {
       background-color: rgba(168, 132, 74, 0.16);
     }
+    .word-token:focus-visible,
+    .en-token:focus-visible {
+      outline: 2px solid var(--accent-crimson);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
 
     /* Cursive-preserving crimson gradient sweep for Arabic words */
     .word-token.ar-word.active-word {
@@ -767,16 +773,20 @@
     </g>
   </svg>
 
-  <!-- Toast Notification -->
-  <div id="toastBox" class="fixed top-4 end-4 z-[80] hidden max-w-sm rounded-xl border border-[#A8844A] bg-[#241C17] px-4 py-2.5 text-sm text-[#FAF5ED] shadow-lg"></div>
+  <!-- Accessibility: Skip Link & Polite Screen-Reader Announcer -->
+  <a href="#mainViewport" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[90] focus:rounded-lg focus:bg-[var(--accent-crimson)] focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-[var(--accent-contrast)] focus:shadow-lg">Skip to scripture</a>
+  <div id="srStatusAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Top Header (scrolls away cleanly on mobile < 1024px so only slim #studyToolbar stays pinned) -->
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed top-4 end-4 z-[80] hidden max-w-sm rounded-xl border border-[#A8844A] bg-[#241C17] px-4 py-2.5 text-sm text-[#FAF5ED] shadow-lg" role="status" aria-live="polite"></div>
+
+  <!-- Top Header (slim single/two-row on mobile < 768px; secondary controls live in Aa, Audio, and More) -->
   <header id="siteTopHeader" class="relative z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur lg:sticky lg:top-0">
-    <div class="mx-auto max-w-7xl px-3 sm:px-6 py-2.5 sm:py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-2.5 gap-y-2.5">
+    <div class="mx-auto max-w-7xl px-3 sm:px-6 py-2 sm:py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-2 gap-y-2">
       <!-- Unified Daily Contemplation Trigger (crimson symbol + quiet adjacent label, tappable as one unit) -->
-      <button type="button" id="dailyContemplationTrigger" data-open-modal="contemplationModal" class="order-3 sm:order-1 group inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/85 hover:border-[var(--accent-crimson)] active:scale-[0.98] ps-1 pe-2.5 py-1 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--accent-brass)] shrink-0" title="Daily Contemplation" aria-label="Open Daily Contemplation">
-        <span class="h-7 w-7 sm:h-9 sm:w-9 rounded-lg bg-[var(--accent-sanctuary)] group-hover:bg-[var(--accent-sanctuary-deep)] transition flex items-center justify-center text-[var(--accent-sanctuary-contrast)] shadow-sm shrink-0">
-          <svg width="18" height="18" class="sm:w-[20px] sm:h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <button type="button" id="dailyContemplationTrigger" data-open-modal="contemplationModal" class="order-2 sm:order-1 group inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/85 hover:border-[var(--accent-crimson)] active:scale-[0.98] ps-1 pe-2 sm:pe-2.5 py-0.5 sm:py-1 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--accent-brass)] shrink-0" title="Daily Contemplation" aria-label="Open Daily Contemplation">
+        <span class="h-6 w-6 sm:h-9 sm:w-9 rounded-lg bg-[var(--accent-sanctuary)] group-hover:bg-[var(--accent-sanctuary-deep)] transition flex items-center justify-center text-[var(--accent-sanctuary-contrast)] shadow-sm shrink-0">
+          <svg width="16" height="16" class="sm:w-[20px] sm:h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <circle cx="12" cy="12" r="9" />
             <polygon points="12,4 14.8,9.2 20,12 14.8,14.8 12,20 9.2,14.8 4,12 9.2,9.2" />
           </svg>
@@ -786,34 +796,34 @@
 
       <!-- Brand Wordmark -->
       <div id="brandWordmark" class="order-1 sm:order-2 select-none">
-        <h1 class="font-display text-xl sm:text-2xl font-bold leading-none tracking-tight text-[var(--ink-primary)]">
+        <h1 class="font-display text-lg sm:text-2xl font-bold leading-none tracking-tight text-[var(--ink-primary)]">
           Divine Rightly
         </h1>
-        <p class="text-[11px] sm:text-xs text-[var(--ink-secondary)] mt-0.5 tracking-wide">
+        <p class="hidden sm:block text-xs text-[var(--ink-secondary)] mt-0.5 tracking-wide">
           Scriptural Analysis Tool
         </p>
       </div>
 
-      <!-- Mobile Utility Row (< 1024px) -->
-      <div class="order-2 sm:order-3 ms-auto flex lg:hidden items-center gap-1.5 shrink-0">
-        <div class="flex items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] overflow-hidden" role="group" aria-label="Text Size">
+      <!-- Mobile / Tablet Utility Row (< 1024px; slimmed on < 640px where Aa + More handle Text Size/Qibla/Settings) -->
+      <div class="order-3 sm:order-3 ms-auto sm:ms-0 flex lg:hidden items-center gap-1.5 shrink-0">
+        <div class="hidden md:flex items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] overflow-hidden" role="group" aria-label="Text Size">
           <button type="button" id="hdrTextDecMobile" class="px-2 py-1.5 text-[11px] font-bold hover:bg-[var(--bg-panel)]" title="Decrease text size" aria-label="Decrease text size">A−</button>
           <span id="hdrTextValMobile" class="px-1 text-[10px] font-semibold text-[var(--accent-crimson)] min-w-[30px] text-center">100%</span>
           <button type="button" id="hdrTextIncMobile" class="px-2 py-1.5 text-[11px] font-bold hover:bg-[var(--bg-panel)]" title="Increase text size" aria-label="Increase text size">A+</button>
         </div>
-        <button type="button" id="themeToggleBtnMobile" class="btn-outline p-2 flex items-center justify-center" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+        <button type="button" id="themeToggleBtnMobile" class="btn-outline p-1.5 sm:p-2 flex items-center justify-center" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button type="button" data-open-modal="qiblaModal" class="btn-outline p-2 flex items-center justify-center" title="Qibla Compass" aria-label="Qibla Compass">
+        <button type="button" data-open-modal="qiblaModal" class="hidden md:flex btn-outline p-2 items-center justify-center" title="Qibla Compass" aria-label="Qibla Compass">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
         </button>
-        <button type="button" data-open-modal="settingsModal" class="btn-outline p-2 flex items-center justify-center" title="Voices &amp; Audio" aria-label="Voices &amp; Audio">
+        <button type="button" data-open-modal="settingsModal" class="hidden md:flex btn-outline p-2 items-center justify-center" title="Voices &amp; Audio" aria-label="Voices &amp; Audio">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
         </button>
       </div>
 
-      <!-- Main Navigation Tabs -->
-      <nav class="order-4 sm:w-full lg:w-auto lg:order-3 lg:mx-auto flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5 lg:pb-0" aria-label="Primary Navigation">
+      <!-- Main Navigation Tabs (compact single row on mobile) -->
+      <nav class="order-4 w-full lg:w-auto lg:order-3 lg:mx-auto flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5 lg:pb-0" aria-label="Primary Navigation">
         <div class="nav-dropdown-wrap">
           <button type="button" class="nav-tab active flex items-center justify-center" data-tab="quran" id="quranTabBtn" aria-haspopup="true" aria-expanded="false">
             <span>Islam</span>
@@ -901,12 +911,12 @@
         <!-- Display Mode Controls + Always-Reachable Search -->
         <div class="flex items-center gap-1.5 shrink-0">
           <div id="stickyDisplayGroup" class="hidden md:inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-[11px]" role="group" aria-label="Text display mode">
-            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-medium" data-mode="both">Both</button>
-            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="orig">Orig</button>
-            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="translit">Translit</button>
-            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="en">EN</button>
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-medium" data-mode="both" aria-pressed="true">Both</button>
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="orig" aria-pressed="false">Orig</button>
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="translit" aria-pressed="false">Translit</button>
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="en" aria-pressed="false">EN</button>
           </div>
-          <button type="button" id="stickyDisplayMobileBtn" class="study-toolbar-btn md:hidden px-2 text-xs font-serif-body font-bold" title="Text display options" aria-label="Text display options" aria-expanded="false">Aa</button>
+          <button type="button" id="stickyDisplayMobileBtn" class="study-toolbar-btn md:hidden px-2 text-xs font-serif-body font-bold" title="Text display and size options" aria-label="Text display and size options" aria-expanded="false">Aa</button>
           <button type="button" id="stickyMorphRestoreBtn" class="hidden sm:inline-flex study-toolbar-btn px-2.5 gap-1.5 text-xs font-medium" title="Toggle Live Morphology inspector" aria-label="Toggle Live Morphology inspector" aria-pressed="false">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
             <span>Morph</span>
@@ -918,15 +928,23 @@
         </div>
       </div>
 
-      <!-- Mobile Display Mode Strip (toggled by Aa on < 768px) -->
-      <div id="stickyDisplayMobileBar" class="hidden md:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-panel)]/70 px-3 py-2">
+      <!-- Mobile Display Mode & Font Size Strip (toggled by Aa on < 768px) -->
+      <div id="stickyDisplayMobileBar" class="hidden md:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-panel)]/80 px-3 py-2 space-y-2">
         <div class="mx-auto max-w-7xl flex items-center justify-between gap-2">
           <span class="text-[11px] font-medium text-[var(--ink-secondary)]">Display:</span>
           <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-[11px]" role="group" aria-label="Mobile text display mode">
-            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-medium" data-mode="both">Both</button>
-            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="orig">Orig</button>
-            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="translit">Translit</button>
-            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="en">EN</button>
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-medium" data-mode="both" aria-pressed="true">Both</button>
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="orig" aria-pressed="false">Orig</button>
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="translit" aria-pressed="false">Translit</button>
+            <button type="button" class="px-2.5 py-1.5 sticky-display-btn bg-[var(--bg-canvas)] text-[var(--ink-primary)]" data-mode="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+        <div class="mx-auto max-w-7xl flex items-center justify-between gap-2 pt-1 border-t border-[var(--border-hairline)]/60">
+          <span class="text-[11px] font-medium text-[var(--ink-secondary)]">Text size:</span>
+          <div class="inline-flex items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] overflow-hidden" role="group" aria-label="Mobile text size">
+            <button type="button" id="stickyTextDecBtn" class="px-2.5 py-1 text-xs font-bold hover:bg-[var(--bg-panel)]" title="Decrease text size" aria-label="Decrease text size">A−</button>
+            <span id="stickyTextVal" class="px-2 text-[11px] font-semibold text-[var(--accent-crimson)] min-w-[40px] text-center">100%</span>
+            <button type="button" id="stickyTextIncBtn" class="px-2.5 py-1 text-xs font-bold hover:bg-[var(--bg-panel)]" title="Increase text size" aria-label="Increase text size">A+</button>
           </div>
         </div>
       </div>
@@ -935,11 +953,11 @@
       <div id="stickySearchPanel" class="hidden border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 sm:px-6 py-2.5">
         <div class="mx-auto max-w-7xl space-y-2">
           <div class="flex items-center gap-2">
-            <input id="stickySearchInput" type="search" placeholder="Search verses, words, or translations…" class="flex-1 min-w-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs text-[var(--ink-primary)]" />
+            <input id="stickySearchInput" type="search" placeholder="Search verses, words, or jump (e.g. 2:255, mercy, رحم)…" class="flex-1 min-w-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs text-[var(--ink-primary)]" aria-label="Search scripture or jump to verse" />
             <button type="button" id="stickySearchRunBtn" class="btn-crimson px-3.5 py-1.5 text-xs font-semibold shrink-0">Find</button>
             <button type="button" id="stickySearchCloseBtn" class="btn-outline px-2.5 py-1.5 text-xs shrink-0" aria-label="Close search">✕</button>
           </div>
-          <div id="stickySearchResults" class="hidden max-h-60 overflow-y-auto space-y-1.5"></div>
+          <div id="stickySearchResults" class="hidden max-h-64 overflow-y-auto space-y-1.5" aria-live="polite"></div>
         </div>
       </div>
     </div>
@@ -1064,12 +1082,12 @@
       <button type="button" class="btn-outline px-3 py-2 text-start font-medium mobile-jump-btn" data-jump="library">Library</button>
       <button type="button" class="btn-outline px-3 py-2 text-start font-medium mobile-jump-btn" data-jump="torah">Hebrew Torah</button>
       <button type="button" class="btn-outline px-3 py-2 text-start font-medium mobile-jump-btn" data-jump="gospels">Koine Gospels</button>
-      <button type="button" class="btn-outline px-3 py-2 text-start font-medium" data-open-modal="contemplationModal">Daily Contemplation</button>
+      <button type="button" class="btn-outline px-3 py-2 text-start font-medium" data-open-modal="bookmarksNotesModal">Bookmarks &amp; Notes</button>
     </div>
     <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border-hairline)] text-xs">
-      <button type="button" class="btn-outline px-2.5 py-1.5 flex-1" data-open-modal="qiblaModal">Qibla</button>
-      <button type="button" class="btn-outline px-2.5 py-1.5 flex-1" data-open-modal="settingsModal">Audio Settings</button>
-      <button type="button" id="mobileMoreThemeBtn" class="btn-outline px-2.5 py-1.5 flex-1">Theme</button>
+      <button type="button" class="btn-outline px-2.5 py-1.5 flex-1 whitespace-nowrap" data-open-modal="qiblaModal">Qibla</button>
+      <button type="button" class="btn-outline px-2.5 py-1.5 flex-1 whitespace-nowrap" data-open-modal="settingsModal">Settings</button>
+      <button type="button" id="mobileMoreThemeBtn" class="btn-outline px-2.5 py-1.5 flex-1 whitespace-nowrap">Theme</button>
     </div>
   </div>
 
@@ -1174,22 +1192,22 @@
     </div>
   </div>
 
-  <!-- Voices & Audio Settings Modal -->
+  <!-- Voices, Audio & Study Backup Settings Modal -->
   <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal-dialog w-full max-w-xl p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-2.5">
-        <h3 id="settingsModalTitle" class="font-display text-2xl font-bold">Voices &amp; Audio Diagnostics</h3>
-        <button type="button" data-close-modal="settingsModal" class="btn-outline px-2.5 py-1 text-xs">✕</button>
+        <h3 id="settingsModalTitle" class="font-display text-2xl font-bold">Settings, Audio &amp; Study Backup</h3>
+        <button type="button" data-close-modal="settingsModal" class="btn-outline px-2.5 py-1 text-xs" aria-label="Close Settings">✕</button>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
         <label class="space-y-1">
           <span class="font-semibold text-[var(--ink-secondary)]">Quran Audio Reciter (MP3)</span>
           <select id="settingReciter" class="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-2">
-            <option value="ar.alafasy">Mishary Rashid Alafasy</option>
-            <option value="ar.abdulbasitmurattal">Abdul Basit (Murattal)</option>
-            <option value="ar.husary">Mahmoud Khalil Al-Husary</option>
-            <option value="ar.minshawi">Mohamed Siddiq Al-Minshawi</option>
-            <option value="ar.abdurrahmaansudais">Sheikh Abdul Rahman As-Sudais</option>
+            <option value="ar.alafasy">Mishary Rashid Alafasy (Word-synced)</option>
+            <option value="ar.abdulbasitmurattal">Abdul Basit Murattal (Word-synced)</option>
+            <option value="ar.husary">Mahmoud Khalil Al-Husary (Word-synced)</option>
+            <option value="ar.minshawi">Mohamed Siddiq Al-Minshawi (Word-synced)</option>
+            <option value="ar.abdurrahmaansudais">Abdul Rahman As-Sudais (Estimated sync)</option>
           </select>
         </label>
         <label class="space-y-1">
@@ -1207,8 +1225,8 @@
           </select>
         </label>
         <div class="space-y-1">
-          <span class="font-semibold text-[var(--ink-secondary)]">Cache &amp; Provenance</span>
-          <button type="button" id="clearCacheBtn" class="w-full btn-outline px-2.5 py-2 text-xs">Clear Local Cache &amp; Reset</button>
+          <span class="font-semibold text-[var(--ink-secondary)]">Local Cache</span>
+          <button type="button" id="clearCacheBtn" class="w-full btn-outline px-2.5 py-2 text-xs">Clear Session Cache &amp; Tasbih</button>
         </div>
         <div class="space-y-1 sm:col-span-2">
           <div class="flex items-center justify-between">
@@ -1222,13 +1240,62 @@
             <button type="button" id="textScaleResetBtn" class="btn-outline px-2.5 py-1.5 text-[11px]" title="Reset to default size">Reset</button>
           </div>
         </div>
+        <div class="panel-card p-3 space-y-2 sm:col-span-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <div class="font-semibold text-[var(--ink-primary)]">Personal Study Backup (On-Device JSON)</div>
+              <div class="text-[11px] text-[var(--ink-secondary)]">Bookmarks, verse notes, Hifz mastery, and preferences stay strictly in your browser.</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="exportBackupBtn" class="btn-crimson px-3 py-1.5 text-xs font-semibold">Export JSON</button>
+              <button type="button" id="importBackupBtn" class="btn-outline px-3 py-1.5 text-xs font-medium">Import JSON</button>
+              <input type="file" id="importBackupInput" accept="application/json,.json" class="hidden" aria-label="Import study backup JSON file" />
+            </div>
+          </div>
+        </div>
       </div>
       <div class="panel-card p-3 space-y-1.5 text-xs">
         <div class="font-semibold text-[var(--ink-primary)]">Detected Web Speech Voices</div>
         <div id="voiceDiagnostics" class="text-[var(--ink-secondary)] leading-relaxed">Scanning browser speech synthesis...</div>
       </div>
-      <div class="text-[11px] text-[var(--ink-secondary)] leading-relaxed border-t border-[var(--border-hairline)] pt-2.5">
-        <strong>Data Sources:</strong> Quran via <code>api.alquran.cloud</code> &amp; <code>api.quran.com/api/v4</code> (offline verified seed for Al-Fatiha 1:1–7). Hebrew Torah via Sefaria / Bolls.life WLC (offline seed Gen 1:1–5). Koine Gospels via Bolls.life TR / WEB (offline seed John 1:1–5). Ethiopian Orthodox Bible, Ge'ez, and Amharic content is planned for a deliberate later stage.
+      <div class="text-[11px] text-[var(--ink-secondary)] leading-relaxed border-t border-[var(--border-hairline)] pt-2.5 space-y-1">
+        <div><strong>Qur'an &amp; Audio:</strong> Uthmani text &amp; PD translations (Yusuf Ali 1934, Pickthall 1930) via <code>api.alquran.cloud</code> &amp; word glosses via <code>api.quran.com/api/v4</code> (offline verified seed Al-Fatiha 1:1–7). Per-word timestamps via <code>cpfair/quran-align</code> (CC BY 4.0); reciter MP3 CDN terms marked to-verify before public launch.</div>
+        <div><strong>Lexicons &amp; Hadith:</strong> Hebrew via Open Scriptures BDB/OSHB &amp; STEPBible TBESH (CC BY 4.0); Koine Greek via Abbott-Smith 1922 (PD), Strong's 1890 (CC0) &amp; STEPBible TAGNT/TBESG (CC BY 4.0); Hadith via <code>HadeethEnc.com</code> (verbatim). Torah via Sefaria (seed Gen 1:1–5); Gospels via Bolls.life TR/WEB (seed John 1:1–5). Ge'ez/Amharic planned for a deliberate later stage.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bookmarks & Personal Notes Drawer Modal -->
+  <div id="bookmarksNotesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bookmarksNotesTitle">
+    <div class="modal-dialog w-full max-w-xl p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-2.5">
+        <div>
+          <h3 id="bookmarksNotesTitle" class="font-display text-2xl font-bold text-[var(--ink-primary)]">Bookmarks &amp; Personal Notes</h3>
+          <p class="text-[11px] text-[var(--ink-secondary)]">Stored privately on this device · Export anytime in Settings</p>
+        </div>
+        <button type="button" data-close-modal="bookmarksNotesModal" class="btn-outline px-2.5 py-1 text-xs" aria-label="Close Bookmarks and Notes">✕</button>
+      </div>
+      <div id="bookmarksNotesBody" class="space-y-4 max-h-[60vh] overflow-y-auto pe-1"></div>
+    </div>
+  </div>
+
+  <!-- Per-Verse Personal Note Editor Modal -->
+  <div id="verseNoteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="verseNoteModalTitle">
+    <div class="modal-dialog w-full max-w-lg p-5 space-y-3">
+      <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-2">
+        <div>
+          <h3 id="verseNoteModalTitle" class="font-display text-xl font-bold text-[var(--ink-primary)]">Personal Verse Note</h3>
+          <p id="verseNoteModalRef" class="text-xs text-[var(--accent-crimson)] font-medium"></p>
+        </div>
+        <button type="button" data-close-modal="verseNoteModal" class="btn-outline px-2.5 py-1 text-xs" aria-label="Close note editor">✕</button>
+      </div>
+      <textarea id="verseNoteTextarea" rows="5" maxlength="4000" placeholder="Write your reflection, linguistic observation, or study question…" class="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 text-sm text-[var(--ink-primary)] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[var(--accent-crimson)]/40"></textarea>
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button type="button" id="verseNoteDeleteBtn" class="btn-outline px-3 py-1.5 text-xs text-[var(--accent-crimson)]">Delete Note</button>
+        <div class="flex items-center gap-2">
+          <button type="button" data-close-modal="verseNoteModal" class="btn-outline px-3 py-1.5 text-xs">Cancel</button>
+          <button type="button" id="verseNoteSaveBtn" class="btn-crimson px-4 py-1.5 text-xs font-semibold">Save Note</button>
+        </div>
       </div>
     </div>
   </div>
@@ -5426,13 +5493,40 @@
           reciter: 'ar.alafasy',
           audioTranslation: 'tts.en',
           pauseMs: 900
-        }
+        },
+        bookmarks: {},      // key: "quran:s:v" -> { tab, surah, ayah, label, excerpt, savedAt }
+        notes: {},          // key: "quran:s:v" -> { tab, surah, ayah, label, text, updatedAt }
+        lastRead: null      // { tab, surah, ayah }
       };
 
       try {
         const savedEdition = localStorage.getItem('sanctuary_quran_edition');
         if (savedEdition && Sanctuary.Config.quranEditions.some(e => e.id === savedEdition)) {
           Sanctuary.AppState.quran.edition = savedEdition;
+        }
+        const savedDisplay = localStorage.getItem('sanctuary_quran_display_mode');
+        if (['both', 'orig', 'translit', 'en'].includes(savedDisplay)) {
+          Sanctuary.AppState.quran.displayMode = savedDisplay;
+        }
+        const savedReciter = localStorage.getItem('sanctuary_audio_reciter');
+        if (savedReciter && ['ar.alafasy', 'ar.abdulbasitmurattal', 'ar.husary', 'ar.minshawi', 'ar.abdurrahmaansudais'].includes(savedReciter)) {
+          Sanctuary.AppState.audio.reciter = savedReciter;
+        }
+        const savedAudioMode = localStorage.getItem('sanctuary_audio_mode');
+        if (['bilingual', 'original', 'english'].includes(savedAudioMode)) {
+          Sanctuary.AppState.audio.mode = savedAudioMode;
+        }
+        const savedSpeed = parseFloat(localStorage.getItem('sanctuary_audio_speed'));
+        if ([0.75, 1, 1.25, 1.5].includes(savedSpeed)) {
+          Sanctuary.AppState.audio.speed = savedSpeed;
+        }
+        const savedPause = parseInt(localStorage.getItem('sanctuary_audio_pause_ms'), 10);
+        if ([400, 900, 1600].includes(savedPause)) {
+          Sanctuary.AppState.audio.pauseMs = savedPause;
+        }
+        const savedRepeat = localStorage.getItem('sanctuary_audio_repeat');
+        if (savedRepeat === '1' || savedRepeat === '0') {
+          Sanctuary.AppState.audio.repeat = savedRepeat === '1';
         }
         const savedTasbih = localStorage.getItem('sanctuary_tasbih');
         if (savedTasbih) Sanctuary.AppState.asma.tasbihCount = parseInt(savedTasbih, 10) || 0;
@@ -5447,18 +5541,321 @@
           Sanctuary.AppState.quran.hifzLoop = Number(savedLoop);
           Sanctuary.AppState.quran.hifzLastFiniteLoop = Number(savedLoop);
         }
+        const savedBookmarks = localStorage.getItem('sanctuary_bookmarks');
+        if (savedBookmarks) {
+          const parsedBm = JSON.parse(savedBookmarks);
+          if (parsedBm && typeof parsedBm === 'object' && !Array.isArray(parsedBm)) {
+            Sanctuary.AppState.bookmarks = parsedBm;
+          }
+        }
+        const savedNotes = localStorage.getItem('sanctuary_verse_notes');
+        if (savedNotes) {
+          const parsedNotes = JSON.parse(savedNotes);
+          if (parsedNotes && typeof parsedNotes === 'object' && !Array.isArray(parsedNotes)) {
+            Sanctuary.AppState.notes = parsedNotes;
+          }
+        }
+        const savedLast = localStorage.getItem('sanctuary_last_read');
+        if (savedLast) {
+          const parsedLast = JSON.parse(savedLast);
+          if (parsedLast && typeof parsedLast === 'object') {
+            Sanctuary.AppState.lastRead = parsedLast;
+          }
+        }
       } catch (e) {}
+
+      /* ---------------------------------------------------------
+         4b. StudyStore (Local Bookmarks, Notes, Prefs, Deep Links & JSON Backup)
+      --------------------------------------------------------- */
+      Sanctuary.StudyStore = {
+        announce(msg) {
+          const el = document.getElementById('srStatusAnnouncer');
+          if (!el || !msg) return;
+          el.textContent = '';
+          setTimeout(() => { el.textContent = String(msg); }, 20);
+        },
+
+        verseKey(tab, surahOrBook, ayahOrChapter, verseNum) {
+          if (tab === 'quran') return `quran:${surahOrBook}:${ayahOrChapter}`;
+          return `${tab}:${surahOrBook}:${ayahOrChapter}:${verseNum}`;
+        },
+
+        persistBookmarks() {
+          try { localStorage.setItem('sanctuary_bookmarks', JSON.stringify(Sanctuary.AppState.bookmarks)); } catch (e) {}
+        },
+
+        persistNotes() {
+          try { localStorage.setItem('sanctuary_verse_notes', JSON.stringify(Sanctuary.AppState.notes)); } catch (e) {}
+        },
+
+        saveAudioPrefs() {
+          try {
+            localStorage.setItem('sanctuary_audio_reciter', String(Sanctuary.AppState.audio.reciter || 'ar.alafasy'));
+            localStorage.setItem('sanctuary_audio_mode', String(Sanctuary.AppState.audio.mode || 'bilingual'));
+            localStorage.setItem('sanctuary_audio_speed', String(Sanctuary.AppState.audio.speed || 1));
+            localStorage.setItem('sanctuary_audio_pause_ms', String(Sanctuary.AppState.audio.pauseMs || 900));
+            localStorage.setItem('sanctuary_audio_repeat', Sanctuary.AppState.audio.repeat ? '1' : '0');
+          } catch (e) {}
+        },
+
+        saveLastRead(tab, surah, ayah) {
+          if (tab !== 'quran') return;
+          const payload = { tab: 'quran', surah: Number(surah) || 1, ayah: Math.max(1, Number(ayah) || 1), savedAt: new Date().toISOString() };
+          Sanctuary.AppState.lastRead = payload;
+          try { localStorage.setItem('sanctuary_last_read', JSON.stringify(payload)); } catch (e) {}
+        },
+
+        updateHash(tab, a, b) {
+          try {
+            let nextHash = '';
+            if (tab === 'quran') {
+              const s = Number(a) || 1;
+              const v = Math.max(1, Number(b) || 1);
+              nextHash = v > 1 ? `#quran/${s}/${v}` : `#quran/${s}`;
+            } else if (tab === 'torah' || tab === 'gospels') {
+              nextHash = `#${tab}/${encodeURIComponent(String(a || ''))}/${Number(b) || 1}`;
+            } else {
+              nextHash = `#${tab}`;
+            }
+            if (nextHash && window.location.hash !== nextHash && window.history && window.history.replaceState) {
+              window.history.replaceState(null, '', nextHash);
+            }
+          } catch (e) {}
+        },
+
+        parseHash(hashStr) {
+          const raw = String(hashStr || window.location.hash || '').replace(/^#\/?/, '').trim();
+          if (!raw) return null;
+          // Support #quran/2/255, #quran/2:255, #2:255, #quran/36
+          const qMatch = raw.match(/^quran\/(\d+)(?:\/(\d+))?$/i) || raw.match(/^(\d+):(\d+)$/);
+          if (qMatch) {
+            const surah = Math.max(1, Math.min(114, parseInt(qMatch[1], 10)));
+            const surahMeta = Sanctuary.Config.surahList.find(x => x[0] === surah);
+            const maxA = surahMeta ? surahMeta[3] : 286;
+            const ayah = qMatch[2] ? Math.max(1, Math.min(maxA, parseInt(qMatch[2], 10))) : 1;
+            return { tab: 'quran', surah, ayah };
+          }
+          const tMatch = raw.match(/^(torah|gospels)\/([^/]+)(?:\/(\d+))?$/i);
+          if (tMatch) {
+            return { tab: tMatch[1].toLowerCase(), book: decodeURIComponent(tMatch[2]), chapter: Math.max(1, parseInt(tMatch[3] || '1', 10)) };
+          }
+          if (['asma', 'arabic', 'library'].includes(raw.toLowerCase())) {
+            return { tab: raw.toLowerCase() };
+          }
+          return null;
+        },
+
+        toggleQuranBookmark(surahNum, ayahNum, excerpt) {
+          const key = `quran:${surahNum}:${ayahNum}`;
+          if (Sanctuary.AppState.bookmarks[key]) {
+            delete Sanctuary.AppState.bookmarks[key];
+            this.persistBookmarks();
+            return false;
+          }
+          const sMeta = Sanctuary.Config.surahList.find(x => x[0] === surahNum);
+          Sanctuary.AppState.bookmarks[key] = {
+            tab: 'quran',
+            surah: surahNum,
+            ayah: ayahNum,
+            label: `${sMeta ? sMeta[1] : 'Surah ' + surahNum} ${surahNum}:${ayahNum}`,
+            excerpt: String(excerpt || '').slice(0, 140),
+            savedAt: new Date().toISOString()
+          };
+          this.persistBookmarks();
+          return true;
+        },
+
+        saveQuranNote(surahNum, ayahNum, text) {
+          const key = `quran:${surahNum}:${ayahNum}`;
+          const trimmed = String(text || '').trim();
+          if (!trimmed) {
+            delete Sanctuary.AppState.notes[key];
+            this.persistNotes();
+            return false;
+          }
+          const sMeta = Sanctuary.Config.surahList.find(x => x[0] === surahNum);
+          Sanctuary.AppState.notes[key] = {
+            tab: 'quran',
+            surah: surahNum,
+            ayah: ayahNum,
+            label: `${sMeta ? sMeta[1] : 'Surah ' + surahNum} ${surahNum}:${ayahNum}`,
+            text: trimmed.slice(0, 4000),
+            updatedAt: new Date().toISOString()
+          };
+          this.persistNotes();
+          return true;
+        },
+
+        exportBackupPayload() {
+          return {
+            schema: 'divinerightly-study-backup',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            bookmarks: Sanctuary.AppState.bookmarks || {},
+            notes: Sanctuary.AppState.notes || {},
+            hifz: {
+              mastery: Sanctuary.AppState.quran.hifzMastery || {},
+              streak: Sanctuary.AppState.quran.hifzStreak || 0,
+              loop: Sanctuary.AppState.quran.hifzLoop || 3
+            },
+            tasbihCount: Sanctuary.AppState.asma.tasbihCount || 0,
+            lastRead: Sanctuary.AppState.lastRead || null,
+            preferences: {
+              edition: Sanctuary.AppState.quran.edition,
+              displayMode: Sanctuary.AppState.quran.displayMode,
+              reciter: Sanctuary.AppState.audio.reciter,
+              audioMode: Sanctuary.AppState.audio.mode,
+              speed: Sanctuary.AppState.audio.speed,
+              pauseMs: Sanctuary.AppState.audio.pauseMs,
+              repeat: Sanctuary.AppState.audio.repeat,
+              theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+              textScale: parseFloat(localStorage.getItem('sanctuary_text_scale') || '1') || 1
+            }
+          };
+        },
+
+        importBackupPayload(raw) {
+          if (!raw || typeof raw !== 'object' || raw.schema !== 'divinerightly-study-backup') {
+            throw new Error('Not a valid DivineRightly study backup JSON file.');
+          }
+          if (raw.bookmarks && typeof raw.bookmarks === 'object' && !Array.isArray(raw.bookmarks)) {
+            Sanctuary.AppState.bookmarks = raw.bookmarks;
+            this.persistBookmarks();
+          }
+          if (raw.notes && typeof raw.notes === 'object' && !Array.isArray(raw.notes)) {
+            Sanctuary.AppState.notes = raw.notes;
+            this.persistNotes();
+          }
+          if (raw.hifz && typeof raw.hifz === 'object') {
+            if (raw.hifz.mastery && typeof raw.hifz.mastery === 'object') {
+              Sanctuary.AppState.quran.hifzMastery = raw.hifz.mastery;
+              try { localStorage.setItem('sanctuary_hifz_mastery', JSON.stringify(raw.hifz.mastery)); } catch (e) {}
+            }
+            if (typeof raw.hifz.streak === 'number') {
+              Sanctuary.AppState.quran.hifzStreak = Math.max(0, Math.floor(raw.hifz.streak));
+              try { localStorage.setItem('sanctuary_hifz_streak', String(Sanctuary.AppState.quran.hifzStreak)); } catch (e) {}
+            }
+            if (raw.hifz.loop === 'inf' || [1, 3, 5, 7].includes(Number(raw.hifz.loop))) {
+              Sanctuary.AppState.quran.hifzLoop = raw.hifz.loop === 'inf' ? 'inf' : Number(raw.hifz.loop);
+              try { localStorage.setItem('sanctuary_hifz_loop', String(Sanctuary.AppState.quran.hifzLoop)); } catch (e) {}
+            }
+          }
+          if (typeof raw.tasbihCount === 'number') {
+            Sanctuary.AppState.asma.tasbihCount = Math.max(0, Math.floor(raw.tasbihCount));
+            try { localStorage.setItem('sanctuary_tasbih', String(Sanctuary.AppState.asma.tasbihCount)); } catch (e) {}
+          }
+          if (raw.preferences && typeof raw.preferences === 'object') {
+            const p = raw.preferences;
+            if (p.edition && Sanctuary.Config.quranEditions.some(e => e.id === p.edition)) {
+              Sanctuary.AppState.quran.edition = p.edition;
+              try { localStorage.setItem('sanctuary_quran_edition', p.edition); } catch (e) {}
+            }
+            if (['both', 'orig', 'translit', 'en'].includes(p.displayMode)) {
+              Sanctuary.AppState.quran.displayMode = p.displayMode;
+              try { localStorage.setItem('sanctuary_quran_display_mode', p.displayMode); } catch (e) {}
+            }
+            if (p.reciter) Sanctuary.AppState.audio.reciter = p.reciter;
+            if (['bilingual', 'original', 'english'].includes(p.audioMode)) Sanctuary.AppState.audio.mode = p.audioMode;
+            if ([0.75, 1, 1.25, 1.5].includes(Number(p.speed))) Sanctuary.AppState.audio.speed = Number(p.speed);
+            if ([400, 900, 1600].includes(Number(p.pauseMs))) Sanctuary.AppState.audio.pauseMs = Number(p.pauseMs);
+            if (typeof p.repeat === 'boolean') Sanctuary.AppState.audio.repeat = p.repeat;
+            this.saveAudioPrefs();
+            if (typeof p.textScale === 'number' && Sanctuary.UI && Sanctuary.UI.setTextScale) {
+              Sanctuary.UI.setTextScale(p.textScale, true);
+            }
+            if (p.theme === 'dark' || p.theme === 'light') {
+              document.documentElement.classList.toggle('dark', p.theme === 'dark');
+              try { localStorage.setItem('sanctuary_theme', p.theme); } catch (e) {}
+            }
+          }
+          return {
+            bookmarks: Object.keys(Sanctuary.AppState.bookmarks).length,
+            notes: Object.keys(Sanctuary.AppState.notes).length
+          };
+        }
+      };
 
       /* ---------------------------------------------------------
          5. DataRegistry (Live APIs + Verified Offline Seeds)
       --------------------------------------------------------- */
       Sanctuary.DataRegistry = {
         cache: new Map(),
+        _enrichmentInFlight: new Set(),
+
+        stripLeadingBasmala(text, surahNum) {
+          // Surah 1 (Al-Fatiha) includes Basmala as Ayah 1; Surah 9 (At-Tawbah) has no Basmala.
+          if (surahNum === 1 || surahNum === 9 || !text) return text;
+          const tokens = String(text).trim().split(/\s+/).filter(Boolean);
+          if (tokens.length <= 4) return text;
+          const norm4 = tokens.slice(0, 4).map(t => Sanctuary.Utils.stripArabicDiacritics(t).replace(/[ٱأإآ]/g, 'ا')).join(' ');
+          if (norm4 === 'بسم الله الرحمن الرحيم' || norm4 === 'بسم الله الرحمـن الرحيم' || /^بسم الله الرحم.?ن الرحيم$/.test(norm4)) {
+            return tokens.slice(4).join(' ');
+          }
+          return text;
+        },
+
+        enrichQuranWordsAsync(surahNum, payload, editionId) {
+          const enrichKey = `${surahNum}:${editionId}`;
+          if (!payload || payload._wordsEnriched || this._enrichmentInFlight.has(enrichKey)) return;
+          this._enrichmentInFlight.add(enrichKey);
+          (async () => {
+            try {
+              const wRes = await Sanctuary.Utils.fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_chapter/${surahNum}?words=true&word_fields=text_uthmani,transliteration,translation&per_page=50&page=1`, 8000);
+              if (!wRes.ok) return;
+              const wJson = await wRes.json();
+              const allVerses = Array.isArray(wJson.verses) ? wJson.verses.slice() : [];
+              const totalPages = (wJson.pagination && wJson.pagination.total_pages) || 1;
+              if (totalPages > 1) {
+                const extra = await Promise.all(
+                  Array.from({ length: Math.min(totalPages - 1, 5) }, (_, i) =>
+                    Sanctuary.Utils.fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_chapter/${surahNum}?words=true&word_fields=text_uthmani,transliteration,translation&per_page=50&page=${i + 2}`, 8000)
+                      .then(r => r.ok ? r.json() : null).catch(() => null)
+                  )
+                );
+                extra.forEach(p => { if (p && Array.isArray(p.verses)) allVerses.push(...p.verses); });
+              }
+              let updatedCount = 0;
+              allVerses.forEach((qv, i) => {
+                if (!payload.verses[i] || !Array.isArray(qv.words)) return;
+                const cleanWords = qv.words.filter(wd => wd.char_type_name === 'word');
+                if (!cleanWords.length) return;
+                payload.verses[i].words = cleanWords.map(wd => {
+                  const txt = wd.text_uthmani || wd.text || '';
+                  const gloss = (wd.translation && wd.translation.text) || '';
+                  const auto = Sanctuary.Utils.analyzeArabicWord(txt, gloss);
+                  return {
+                    t: txt,
+                    tr: (wd.transliteration && wd.transliteration.text) || '',
+                    g: gloss,
+                    root: auto.root,
+                    pos: auto.pos,
+                    autoNote: auto.note
+                  };
+                });
+                updatedCount++;
+              });
+              payload._wordsEnriched = true;
+              if (updatedCount > 0 && Sanctuary.Views && Sanctuary.Views.patchQuranEnrichedDOM) {
+                Sanctuary.Views.patchQuranEnrichedDOM(surahNum, editionId, payload);
+              }
+            } catch (enrichErr) {
+              // Keep algorithmic word analysis cleanly if Quran.com v4 is unreachable
+            } finally {
+              this._enrichmentInFlight.delete(enrichKey);
+            }
+          })();
+        },
 
         async loadQuranSurah(surahNum, editionId, opts) {
           const key = `quran:${surahNum}:${editionId}`;
           if (opts && opts.forceRetry) this.cache.delete(key);
-          if (this.cache.has(key)) return this.cache.get(key);
+          if (this.cache.has(key)) {
+            const cached = this.cache.get(key);
+            if (!cached._wordsEnriched && !(surahNum === 1 && editionId === 'en.pickthall')) {
+              this.enrichQuranWordsAsync(surahNum, cached, editionId);
+            }
+            return cached;
+          }
 
           // Immediate verified offline seed ONLY when Pickthall Surah 1 is requested (exact match)
           if (surahNum === 1 && editionId === 'en.pickthall' && Sanctuary.SEED_DATA.quran[1]) {
@@ -5482,57 +5879,25 @@
             if (!Array.isArray(arAyahs) || !arAyahs.length) throw new Error('Empty surah response');
             const payload = {
               sourceMeta: `Uthmani · ${edLabel}`,
-              verses: arAyahs.map((a, idx) => ({
-                num: a.numberInSurah,
-                globalNum: a.number,
-                orig: a.text,
-                translit: (trAyahs[idx] && trAyahs[idx].text) || '',
-                en: (enAyahs[idx] && enAyahs[idx].text) || '',
-                words: a.text.split(/\s+/).filter(Boolean).map(w => {
-                  const auto = Sanctuary.Utils.analyzeArabicWord(w);
-                  return { t: w, tr: '', g: '', root: auto.root, pos: auto.pos, autoNote: auto.note };
-                })
-              }))
+              _wordsEnriched: false,
+              verses: arAyahs.map((a, idx) => {
+                const origClean = idx === 0 ? this.stripLeadingBasmala(a.text, surahNum) : a.text;
+                return {
+                  num: a.numberInSurah,
+                  globalNum: a.number,
+                  orig: origClean,
+                  translit: (trAyahs[idx] && trAyahs[idx].text) || '',
+                  en: (enAyahs[idx] && enAyahs[idx].text) || '',
+                  words: origClean.split(/\s+/).filter(Boolean).map(w => {
+                    const auto = Sanctuary.Utils.analyzeArabicWord(w);
+                    return { t: w, tr: '', g: '', root: auto.root, pos: auto.pos, autoNote: auto.note };
+                  })
+                };
+              })
             };
-            // Best-effort live word-by-word enrichment from Quran.com v4 (transliteration + English gloss)
-            try {
-              const wRes = await Sanctuary.Utils.fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_chapter/${surahNum}?words=true&word_fields=text_uthmani,transliteration,translation&per_page=50&page=1`, 8000);
-              if (wRes.ok) {
-                const wJson = await wRes.json();
-                const allVerses = Array.isArray(wJson.verses) ? wJson.verses.slice() : [];
-                const totalPages = (wJson.pagination && wJson.pagination.total_pages) || 1;
-                if (totalPages > 1) {
-                  const extra = await Promise.all(
-                    Array.from({ length: Math.min(totalPages - 1, 5) }, (_, i) =>
-                      Sanctuary.Utils.fetchWithTimeout(`https://api.quran.com/api/v4/verses/by_chapter/${surahNum}?words=true&word_fields=text_uthmani,transliteration,translation&per_page=50&page=${i + 2}`, 8000)
-                        .then(r => r.ok ? r.json() : null).catch(() => null)
-                    )
-                  );
-                  extra.forEach(p => { if (p && Array.isArray(p.verses)) allVerses.push(...p.verses); });
-                }
-                allVerses.forEach((qv, i) => {
-                  if (!payload.verses[i] || !Array.isArray(qv.words)) return;
-                  const cleanWords = qv.words.filter(wd => wd.char_type_name === 'word');
-                  if (!cleanWords.length) return;
-                  payload.verses[i].words = cleanWords.map(wd => {
-                    const txt = wd.text_uthmani || wd.text || '';
-                    const gloss = (wd.translation && wd.translation.text) || '';
-                    const auto = Sanctuary.Utils.analyzeArabicWord(txt, gloss);
-                    return {
-                      t: txt,
-                      tr: (wd.transliteration && wd.transliteration.text) || '',
-                      g: gloss,
-                      root: auto.root,
-                      pos: auto.pos,
-                      autoNote: auto.note
-                    };
-                  });
-                });
-              }
-            } catch (enrichErr) {
-              // Keep algorithmic word analysis cleanly if Quran.com v4 is unreachable
-            }
             this.cache.set(key, payload);
+            // Progressive gloss enrichment: paint verses immediately, enrich word glosses in background
+            this.enrichQuranWordsAsync(surahNum, payload, editionId);
             return payload;
           } catch (err) {
             // Never silently fall back to another surah or another translation edition
@@ -5946,12 +6311,17 @@
           if (!wordObj) return;
           const locale = scriptType === 'ar' ? 'ar' : (scriptType === 'he' ? 'he' : 'el');
           const rawChars = Sanctuary.Utils.segmentGraphemes(wordObj.t, locale);
-          const letterChars = rawChars.filter(ch => !/^[\s.,;:!?·«»"“”()\[\]־׃\-،؛؟]+$/.test(ch));
+          // Exclude punctuation and Quranic Uthmani waqf/pause annotation marks (e.g. ۛ ۖ ۗ ۚ ۙ ۘ ۜ ۞) from letter tiles
+          const letterChars = rawChars.filter(ch => !/^[\s.,;:!?·«»"“”()\[\]־׃\-،؛؟\u06D6-\u06ED]+$/.test(ch));
           const chars = letterChars.length ? letterChars : rawChars;
           this.currentWord = wordObj;
           this.currentChars = chars;
           this.currentScript = scriptType;
           this.currentLetterIdx = typeof activeLetterIdx === 'number' ? activeLetterIdx : 0;
+          if (opts && typeof opts.vidx === 'number') this.currentVidx = opts.vidx;
+          else this.currentVidx = Sanctuary.AppState.activeVerseIdx || 0;
+          if (opts && typeof opts.widx === 'number') this.currentWidx = opts.widx;
+          else this.currentWidx = Sanctuary.SyncEngine.activeWordIdx || 0;
           this.currentMeta = this.computeWordMeta(wordObj, scriptType);
 
           if (Sanctuary.MorphStore) {
@@ -5975,6 +6345,35 @@
             }
           }
           this.renderCurrent();
+        },
+
+        buildWordPlayControlsHtml(scriptType) {
+          const info = (Sanctuary.AudioEngine && Sanctuary.AudioEngine.getWordAudioInfo)
+            ? Sanctuary.AudioEngine.getWordAudioInfo(this.currentVidx || 0, this.currentWidx || 0, scriptType)
+            : { mode: 'tts', label: 'Browser TTS (Estimated)' };
+          const isSynced = info.mode === 'reciter-slice';
+          return `
+            <div class="flex items-center justify-between gap-2 flex-wrap pt-1.5 border-t border-[var(--border-hairline)]/70">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" class="btn-crimson px-2.5 py-1 text-[11px] font-semibold word-play-btn" data-repeat="1" title="Listen to this word">▶ Play Word</button>
+                <button type="button" class="btn-outline px-2 py-1 text-[11px] font-medium word-play-btn" data-repeat="3" title="Repeat this word 3 times">↻ 3×</button>
+              </div>
+              <span class="word-play-status text-[10px] font-medium px-2 py-0.5 rounded-full border ${isSynced ? 'bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30' : 'bg-[var(--bg-panel)] text-[var(--ink-secondary)] border-[var(--border-hairline)]'}">${Sanctuary.Utils.escapeHtml(info.label)}</span>
+            </div>
+          `;
+        },
+
+        bindWordPlayControls(rootEl, scriptType) {
+          if (!rootEl) return;
+          rootEl.querySelectorAll('.word-play-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const rep = Number(btn.dataset.repeat) || 1;
+              if (Sanctuary.AudioEngine && Sanctuary.AudioEngine.playWord) {
+                Sanctuary.AudioEngine.playWord(this.currentVidx || 0, this.currentWidx || 0, scriptType, rep);
+              }
+            });
+          });
         },
 
         renderCurrent() {
@@ -6039,17 +6438,21 @@
               <span class="text-[10px] opacity-75 mt-1">${idx + 1}</span>
             </button>`
           ).join('');
+          const wordPlayHtml = this.buildWordPlayControlsHtml(scriptType);
 
           if (state === 'expanded') {
             const corpSummary = this.buildCorpusSummaryBadges(meta.corpusEntry, scriptType);
             container.innerHTML = `
-              <div class="panel-card p-3.5 flex items-center gap-3">
-                <div class="${fontSm} text-[var(--accent-crimson)] font-bold leading-none shrink-0" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
-                <div class="min-w-0 flex-1 space-y-0.5">
-                  ${corpSummary.badgeHtml ? `<div class="mb-1">${corpSummary.badgeHtml}</div>` : ''}
-                  ${meta.displayTranslit ? `<div class="text-xs italic text-[var(--ink-secondary)] truncate">${Sanctuary.Utils.escapeHtml(meta.displayTranslit)}</div>` : ''}
-                  ${meta.displayGloss ? `<div class="font-serif-body text-sm font-semibold text-[var(--ink-primary)]">“${Sanctuary.Utils.escapeHtml(meta.displayGloss)}”</div>` : ''}
+              <div class="panel-card p-3.5 space-y-2.5">
+                <div class="flex items-center gap-3">
+                  <div class="${fontSm} text-[var(--accent-crimson)] font-bold leading-none shrink-0" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
+                  <div class="min-w-0 flex-1 space-y-0.5">
+                    ${corpSummary.badgeHtml ? `<div class="mb-1">${corpSummary.badgeHtml}</div>` : ''}
+                    ${meta.displayTranslit ? `<div class="text-xs italic text-[var(--ink-secondary)] truncate">${Sanctuary.Utils.escapeHtml(meta.displayTranslit)}</div>` : ''}
+                    ${meta.displayGloss ? `<div class="font-serif-body text-sm font-semibold text-[var(--ink-primary)]">“${Sanctuary.Utils.escapeHtml(meta.displayGloss)}”</div>` : ''}
+                  </div>
                 </div>
+                ${wordPlayHtml}
               </div>
               <div class="grid grid-cols-2 gap-2 text-xs">
                 <div class="panel-card p-2.5">
@@ -6068,6 +6471,7 @@
                 <button type="button" id="inspectFirstLetterBtn" class="text-xs font-semibold text-[var(--accent-crimson)] hover:underline">Open Deep View</button>
               </div>
             `;
+            this.bindWordPlayControls(container, scriptType);
             const fullBtn = document.getElementById('sidebarOpenFullBtn');
             if (fullBtn) fullBtn.onclick = () => Sanctuary.UI.setMorphState('full');
             const openBtn = document.getElementById('inspectFirstLetterBtn');
@@ -6077,10 +6481,11 @@
 
           const rootDetailsHtml = this.buildRootDetailsHtml(wordObj, meta);
           container.innerHTML = `
-            <div class="panel-card p-4 text-center space-y-1.5">
+            <div class="panel-card p-4 text-center space-y-2">
               <div class="${fontLg} text-[var(--accent-crimson)] font-bold leading-relaxed" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
               ${meta.displayTranslit ? `<div class="text-sm italic text-[var(--ink-secondary)]">${Sanctuary.Utils.escapeHtml(meta.displayTranslit)}</div>` : ''}
               ${meta.displayGloss ? `<div class="font-serif-body text-base font-semibold text-[var(--ink-primary)]">“${Sanctuary.Utils.escapeHtml(meta.displayGloss)}”</div>` : ''}
+              ${wordPlayHtml}
             </div>
             <div class="grid grid-cols-2 gap-2.5 text-sm">
               <div class="panel-card p-3">
@@ -6102,6 +6507,7 @@
             </div>
           `;
 
+          this.bindWordPlayControls(container, scriptType);
           container.querySelectorAll('.letter-tile').forEach(btn => {
             btn.addEventListener('click', () => {
               const li = Number(btn.dataset.lidx);
@@ -6198,9 +6604,9 @@
           const { arAssoc, corpusEntry, effectiveRoot, displayTranslit, displayGloss, displayPos, displayNote } = meta;
           const corpSummary = this.buildCorpusSummaryBadges(corpusEntry, scriptType);
           const dockBadge = corpusEntry
-            ? `<span class="inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-full text-[9px] uppercase tracking-wider font-semibold border bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30">Verified</span>`
+            ? `<span class="inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-full text-[9px] uppercase tracking-wider font-semibold border bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30 shrink-0">Verified</span>`
             : (arAssoc
-              ? `<span class="inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-full text-[9px] uppercase tracking-wider font-semibold border ${arAssoc.sourceType === 'lexicon' ? 'bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30' : (arAssoc.sourceType === 'particle' ? 'bg-[var(--accent-brass)]/15 text-[var(--accent-brass)] border-[var(--accent-brass)]/35' : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-hairline)]')}">${arAssoc.sourceType === 'lexicon' ? 'Root Lexicon' : (arAssoc.sourceType === 'particle' ? 'Particle' : (arAssoc.sourceType === 'waqf' ? 'Waqf' : 'In Formation'))}</span>`
+              ? `<span class="inline-flex items-center whitespace-nowrap px-1.5 py-0.5 rounded-full text-[9px] uppercase tracking-wider font-semibold border shrink-0 ${arAssoc.sourceType === 'lexicon' ? 'bg-[var(--accent-olive)]/12 text-[var(--accent-olive)] border-[var(--accent-olive)]/30' : (arAssoc.sourceType === 'particle' ? 'bg-[var(--accent-brass)]/15 text-[var(--accent-brass)] border-[var(--accent-brass)]/35' : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-hairline)]')}">${arAssoc.sourceType === 'lexicon' ? 'Root Lexicon' : (arAssoc.sourceType === 'particle' ? 'Particle' : (arAssoc.sourceType === 'waqf' ? 'Waqf' : 'In Formation'))}</span>`
               : '');
 
           const tilesHtml = chars.map((ch, idx) =>
@@ -6208,17 +6614,18 @@
               <span class="${scriptType === 'ar' ? 'font-ar text-xl' : (scriptType === 'he' ? 'font-he text-xl' : 'font-el text-lg')} leading-none">${Sanctuary.Utils.escapeHtml(ch)}</span>
             </button>`
           ).join('');
+          const wordPlayHtml = this.buildWordPlayControlsHtml(scriptType);
 
           // STATE 2: EXPANDED (Summary view + Expand to Full button)
           if (state === 'expanded') {
             dockBody.innerHTML = `
-              <div class="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-[var(--border-hairline)] bg-[var(--bg-panel)]/55 shrink-0">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-[11px] uppercase tracking-wider font-semibold text-[var(--ink-secondary)]">Morphology</span>
+              <div class="flex items-center justify-between gap-2 px-3 py-2 border-b border-[var(--border-hairline)] bg-[var(--bg-panel)]/55 shrink-0">
+                <div class="flex items-center gap-1.5 min-w-0 flex-1 overflow-hidden">
+                  <span class="text-[11px] uppercase tracking-wider font-semibold text-[var(--ink-secondary)] truncate">Morphology</span>
                   ${dockBadge}
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" id="dockFullBtn" class="morph-ctrl-btn is-primary" title="Expand to full context with scrolling">Full Context ↑</button>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" id="dockFullBtn" class="morph-ctrl-btn is-primary" title="Expand to full context with scrolling">Full<span class="hidden sm:inline"> Context</span> ↑</button>
                   <button type="button" id="dockMinBtn" class="morph-ctrl-btn" title="Minimize to slim bar">Min</button>
                   <button type="button" id="dockCloseBtn" class="morph-ctrl-btn" title="Hide Live Morphology Dock" aria-label="Hide Live Morphology Dock">✕</button>
                 </div>
@@ -6234,8 +6641,9 @@
                     ${corpSummary.attributionHtml}
                   </div>
                 </div>
+                ${wordPlayHtml}
                 <div class="flex items-center justify-between gap-2 pt-0.5">
-                  <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" dir="${dir}">${tilesHtml}</div>
+                  <div class="flex items-center gap-1.5 overflow-x-auto overflow-y-hidden px-0.5 py-0.5 min-w-0" dir="${dir}">${tilesHtml}</div>
                   <button type="button" id="dockDeepLetterBtn" class="text-[11px] font-semibold text-[var(--accent-crimson)] hover:underline shrink-0">Deep View</button>
                 </div>
               </div>
@@ -6244,24 +6652,27 @@
             // STATE 3: FULL (Complete etymology & root context, internally scrollable)
             const rootDetailsHtml = this.buildRootDetailsHtml(wordObj, meta);
             dockBody.innerHTML = `
-              <div class="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-[var(--border-hairline)] bg-[var(--bg-panel)]/70 shrink-0">
-                <div class="flex items-center gap-2 min-w-0">
+              <div class="flex items-center justify-between gap-2 px-3 py-2 border-b border-[var(--border-hairline)] bg-[var(--bg-panel)]/70 shrink-0">
+                <div class="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
                   <span class="${fontMin} font-bold text-[var(--accent-crimson)] leading-none shrink-0" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</span>
                   <span class="text-xs font-semibold text-[var(--ink-primary)] truncate">${displayTranslit ? Sanctuary.Utils.escapeHtml(displayTranslit) : prompt.label}</span>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
+                <div class="flex items-center gap-1 shrink-0">
                   <button type="button" id="dockSummaryBtn" class="morph-ctrl-btn" title="Collapse to summary view">Summary ↓</button>
                   <button type="button" id="dockMinBtn" class="morph-ctrl-btn" title="Minimize to slim bar">Min</button>
                   <button type="button" id="dockCloseBtn" class="morph-ctrl-btn" title="Hide Live Morphology Dock" aria-label="Hide Live Morphology Dock">✕</button>
                 </div>
               </div>
               <div class="morph-scroll-area px-3.5 py-3 space-y-3">
-                <div class="panel-card p-3 flex items-center justify-between gap-3">
-                  <div class="min-w-0 space-y-0.5">
-                    ${displayGloss ? `<div class="font-serif-body text-base font-semibold text-[var(--ink-primary)]">“${Sanctuary.Utils.escapeHtml(displayGloss)}”</div>` : ''}
-                    <div class="text-xs text-[var(--ink-secondary)]">Root: <strong class="text-[var(--ink-primary)]" dir="${dir}">${Sanctuary.Utils.escapeHtml(effectiveRoot)}</strong> · ${Sanctuary.Utils.escapeHtml(displayPos)}</div>
+                <div class="panel-card p-3 space-y-2">
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="min-w-0 space-y-0.5">
+                      ${displayGloss ? `<div class="font-serif-body text-base font-semibold text-[var(--ink-primary)]">“${Sanctuary.Utils.escapeHtml(displayGloss)}”</div>` : ''}
+                      <div class="text-xs text-[var(--ink-secondary)]">Root: <strong class="text-[var(--ink-primary)]" dir="${dir}">${Sanctuary.Utils.escapeHtml(effectiveRoot)}</strong> · ${Sanctuary.Utils.escapeHtml(displayPos)}</div>
+                    </div>
+                    <div class="${fontMed} text-[var(--accent-crimson)] font-bold shrink-0 leading-none" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
                   </div>
-                  <div class="${fontMed} text-[var(--accent-crimson)] font-bold shrink-0 leading-none" dir="${dir}">${Sanctuary.Utils.escapeHtml(wordObj.t)}</div>
+                  ${wordPlayHtml}
                 </div>
                 ${rootDetailsHtml}
                 <div class="space-y-1.5 pb-1">
@@ -6275,6 +6686,7 @@
             `;
           }
 
+          this.bindWordPlayControls(dockBody, scriptType);
           dockBody.querySelectorAll('.letter-tile').forEach(btn => {
             btn.addEventListener('click', () => {
               const li = Number(btn.dataset.lidx);
@@ -6394,7 +6806,7 @@
               out += Sanctuary.Utils.escapeHtml(enText.slice(pos, sp.start));
             }
             const seg = enText.slice(sp.start, sp.end);
-            out += `<span class="en-token" data-vidx="${vidx}" data-widx="${sp.widx}" title="Linked translation phrase — tap to inspect original word">${Sanctuary.Utils.escapeHtml(seg)}</span>`;
+            out += `<span class="en-token" tabindex="0" role="button" data-vidx="${vidx}" data-widx="${sp.widx}" title="Linked translation phrase — tap or press Enter to inspect original word">${Sanctuary.Utils.escapeHtml(seg)}</span>`;
             pos = sp.end;
           }
           if (pos < enText.length) {
@@ -6435,9 +6847,15 @@
           if (enEl) enEl.classList.add('active-en');
           const script = Sanctuary.AppState.activeTab === 'quran' ? 'ar' : (Sanctuary.AppState.activeTab === 'torah' ? 'he' : 'el');
           if ((opts && opts.fromClick) || Sanctuary.AppState.followAudio) {
-            Sanctuary.MorphEngine.inspectWord(v.words[widx], script, 0, opts);
+            Sanctuary.MorphEngine.inspectWord(v.words[widx], script, 0, Object.assign({}, opts || {}, { vidx, widx }));
+          }
+          if (opts && opts.fromClick && Sanctuary.AppState.activeTab === 'quran' && Sanctuary.StudyStore) {
+            const ayahNum = v.num || (vidx + 1);
+            Sanctuary.StudyStore.saveLastRead('quran', Sanctuary.AppState.quran.surah, ayahNum);
+            Sanctuary.StudyStore.updateHash('quran', Sanctuary.AppState.quran.surah, ayahNum);
           }
           if (!opts || !opts.fromAudioLoop) {
+            Sanctuary.AudioEngine.updateBarUI();
             Sanctuary.AudioEngine.updateScrubberForWord(vidx, widx);
           }
         },
@@ -6500,6 +6918,7 @@
           const surahNum = Sanctuary.AppState.quran.surah;
           if (Sanctuary.MorphStore.getCachedAudioTimestamps('ar', reciterId, surahNum)) {
             this.updateSyncBadge();
+            if (Sanctuary.MorphEngine && Sanctuary.MorphEngine.currentWord) Sanctuary.MorphEngine.renderCurrent();
             return;
           }
           Sanctuary.MorphStore.loadAudioTimestamps('ar', reciterId, surahNum).then(chunk => {
@@ -6510,6 +6929,7 @@
               Sanctuary.AppState.quran.surah === surahNum
             ) {
               this.updateSyncBadge();
+              if (Sanctuary.MorphEngine && Sanctuary.MorphEngine.currentWord) Sanctuary.MorphEngine.renderCurrent();
             }
           }).catch(() => {});
         },
@@ -6596,6 +7016,7 @@
       Sanctuary.AudioEngine = {
         audioEl: new Audio(),
         preloadEl: new Audio(),
+        _currentSrc: '',
         _preloadedUrl: null,
         _preloadedReady: false,
         stopRequested: false,
@@ -6605,6 +7026,8 @@
         _sleepResolve: null,
         _audioResolve: null,
         _speechResolve: null,
+        _wordSliceTimer: null,
+        _wordPlayActive: false,
         _isScrubbing: false,
 
         formatTime(sec) {
@@ -6843,6 +7266,11 @@
             clearTimeout(this._sleepTimer);
             this._sleepTimer = null;
           }
+          if (this._wordSliceTimer) {
+            clearTimeout(this._wordSliceTimer);
+            this._wordSliceTimer = null;
+          }
+          this._wordPlayActive = false;
           if (this._sleepResolve) {
             const resolveSleep = this._sleepResolve;
             this._sleepResolve = null;
@@ -6859,14 +7287,21 @@
             resolveSpeech(false);
           }
           Sanctuary.SyncEngine.stopAudioSyncLoop();
-          try { this.audioEl.pause(); this.audioEl.currentTime = 0; } catch (e) {}
+          try {
+            this.audioEl.onended = null;
+            this.audioEl.onerror = null;
+            this.audioEl.ontimeupdate = null;
+            this.audioEl.pause();
+            this.audioEl.currentTime = 0;
+          } catch (e) {}
           try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
         },
 
         preloadUrl(url) {
-          if (!url || url === this._preloadedUrl) return;
+          if (!url || url === this._preloadedUrl || url === this._currentSrc) return;
           this._preloadedUrl = url;
           this._preloadedReady = false;
+          // Warm HTTP cache only; NEVER swap preloadEl into audioEl (preserves mobile autoplay gesture unlock)
           try {
             this.preloadEl.preload = 'auto';
             this.preloadEl.src = url;
@@ -6889,6 +7324,7 @@
           } else if (Sanctuary.AppState.audio.repeat) {
             nextIdx = currentIdx;
           }
+          if (nextIdx === currentIdx) return; // Current ayah is already loaded in audioEl
           const nextVerse = verses[nextIdx];
           if (!nextVerse || !nextVerse.globalNum) return;
           const builders = this.reciterSources[Sanctuary.AppState.audio.reciter] || this.reciterSources['ar.alafasy'];
@@ -6920,39 +7356,50 @@
           return new Promise(resolve => {
             if (this.stopRequested || (typeof sessionId === 'number' && sessionId !== this.playSessionId)) return resolve(false);
             let settled = false;
+            let retriedLoad = false;
             const done = (val) => {
               if (settled) return;
               settled = true;
               if (this._audioResolve === done) this._audioResolve = null;
               this.audioEl.onended = null;
               this.audioEl.onerror = null;
+              this.audioEl.ontimeupdate = null;
               resolve(val);
             };
             this._audioResolve = done;
-            try {
-              // Swap in the preloaded buffer immediately for seamless, gapless transitions
-              if (url === this._preloadedUrl && this._preloadedReady) {
-                const oldMain = this.audioEl;
-                try { oldMain.pause(); oldMain.onended = null; oldMain.onerror = null; } catch (e) {}
-                this.audioEl = this.preloadEl;
-                this.preloadEl = oldMain;
-                this._preloadedUrl = null;
-                this._preloadedReady = false;
-                this.audioEl.currentTime = 0;
-              } else {
+            const startPlay = (forceReload) => {
+              try {
                 this.audioEl.pause();
-                this.audioEl.src = url;
+                this.audioEl.ontimeupdate = null;
+                const sameUrl = !forceReload && this._currentSrc === url && this.audioEl.readyState >= 2;
+                if (sameUrl) {
+                  // Replay directly from 0 on the same gesture-unlocked audio element
+                  this.audioEl.currentTime = 0;
+                } else {
+                  this.audioEl.src = url;
+                  this._currentSrc = url;
+                  try { this.audioEl.currentTime = 0; } catch (e) {}
+                  if (typeof this.audioEl.load === 'function') this.audioEl.load();
+                }
+                this.audioEl.playbackRate = Sanctuary.AppState.audio.speed || 1;
+                this.audioEl.onended = () => done(true);
+                this.audioEl.onerror = () => done(false);
+                const playPromise = this.audioEl.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                  playPromise.catch(() => {
+                    if (sameUrl && !retriedLoad && !settled && !this.stopRequested) {
+                      retriedLoad = true;
+                      startPlay(true);
+                    } else {
+                      done(false);
+                    }
+                  });
+                }
+              } catch (e) {
+                done(false);
               }
-              this.audioEl.playbackRate = Sanctuary.AppState.audio.speed || 1;
-              this.audioEl.onended = () => done(true);
-              this.audioEl.onerror = () => done(false);
-              const playPromise = this.audioEl.play();
-              if (playPromise && typeof playPromise.catch === 'function') {
-                playPromise.catch(() => done(false));
-              }
-            } catch (e) {
-              done(false);
-            }
+            };
+            startPlay(false);
           });
         },
 
@@ -6967,6 +7414,158 @@
             Sanctuary.Utils.toast('Audio stream unavailable for this ayah; try switching reciter.');
           }
           return false;
+        },
+
+        getWordAudioInfo(vidx, widx, scriptType) {
+          const verses = this.getCurrentVerses();
+          const v = Array.isArray(verses) ? verses[vidx] : null;
+          if (
+            scriptType === 'ar' &&
+            Sanctuary.AppState.activeTab === 'quran' &&
+            v &&
+            v.globalNum
+          ) {
+            const segs = Sanctuary.SyncEngine.getActiveVerseTimestamps(vidx);
+            if (Array.isArray(segs) && segs.length) {
+              const matched = segs.find(s => widx >= s[0] && widx < s[1]) || segs[Math.min(widx, segs.length - 1)];
+              if (matched && typeof matched[2] === 'number' && typeof matched[3] === 'number' && matched[3] > matched[2]) {
+                return {
+                  mode: 'reciter-slice',
+                  label: 'Reciter slice (Word-synced)',
+                  startMs: matched[2],
+                  endMs: matched[3],
+                  reciterId: Sanctuary.AppState.audio.reciter || 'ar.alafasy',
+                  globalNum: v.globalNum,
+                  surahNum: Sanctuary.AppState.quran.surah,
+                  ayahNum: v.num || (vidx + 1)
+                };
+              }
+            }
+          }
+          return {
+            mode: 'tts',
+            label: 'Browser TTS (Estimated)'
+          };
+        },
+
+        playAudioSliceUrl(url, startMs, endMs, sessionId) {
+          return new Promise(resolve => {
+            if (this.stopRequested || sessionId !== this.playSessionId) return resolve(false);
+            let settled = false;
+            const startSec = Math.max(0, (startMs - 25) / 1000);
+            const endSec = (endMs + 35) / 1000;
+            const speed = Sanctuary.AppState.audio.speed || 1;
+            const maxDurMs = Math.max(350, Math.round(((endSec - startSec) * 1000) / speed) + 450);
+
+            const done = (val) => {
+              if (settled) return;
+              settled = true;
+              if (this._wordSliceTimer) {
+                clearTimeout(this._wordSliceTimer);
+                this._wordSliceTimer = null;
+              }
+              if (this._audioResolve === done) this._audioResolve = null;
+              this.audioEl.onended = null;
+              this.audioEl.onerror = null;
+              this.audioEl.ontimeupdate = null;
+              this.audioEl.onloadedmetadata = null;
+              try { this.audioEl.pause(); } catch (e) {}
+              resolve(val);
+            };
+            this._audioResolve = done;
+
+            const beginAtStart = () => {
+              if (settled || this.stopRequested || sessionId !== this.playSessionId) return done(false);
+              try {
+                const dur = this.audioEl.duration;
+                const clampedStart = (dur && isFinite(dur)) ? Math.min(Math.max(0, dur - 0.05), startSec) : startSec;
+                this.audioEl.currentTime = clampedStart;
+                this.audioEl.playbackRate = speed;
+                this.audioEl.ontimeupdate = () => {
+                  if (this.audioEl.currentTime >= endSec) done(true);
+                };
+                this.audioEl.onended = () => done(true);
+                this.audioEl.onerror = () => done(false);
+                this._wordSliceTimer = setTimeout(() => done(true), maxDurMs);
+                const p = this.audioEl.play();
+                if (p && typeof p.catch === 'function') {
+                  p.catch(() => done(false));
+                }
+              } catch (e) {
+                done(false);
+              }
+            };
+
+            try {
+              this.audioEl.pause();
+              if (this._currentSrc === url && this.audioEl.readyState >= 1) {
+                beginAtStart();
+              } else {
+                this.audioEl.src = url;
+                this._currentSrc = url;
+                this.audioEl.onloadedmetadata = () => beginAtStart();
+                this.audioEl.onerror = () => done(false);
+                if (typeof this.audioEl.load === 'function') this.audioEl.load();
+              }
+            } catch (e) {
+              done(false);
+            }
+          });
+        },
+
+        async playWord(vidx, widx, scriptType, repeatCount) {
+          const verses = this.getCurrentVerses();
+          const v = Array.isArray(verses) ? verses[vidx] : null;
+          const wordObj = v && Array.isArray(v.words) ? v.words[widx] : null;
+          if (!wordObj || !wordObj.t) return;
+
+          this.cancelPending();
+          const sessionId = ++this.playSessionId;
+          this.stopRequested = false;
+          this.activeLoop = null;
+          Sanctuary.AppState.audio.playing = false;
+          this._wordPlayActive = true;
+          this.updateBarUI();
+
+          const totalPasses = Math.max(1, Math.min(7, Number(repeatCount) || 1));
+          const info = this.getWordAudioInfo(vidx, widx, scriptType);
+          const lang = scriptType === 'ar' ? 'ar-SA' : (scriptType === 'he' ? 'he-IL' : 'el-GR');
+          const isStale = () => this.stopRequested || sessionId !== this.playSessionId;
+
+          const setStatus = (txt) => {
+            document.querySelectorAll('.word-play-status').forEach(el => { el.textContent = txt; });
+          };
+
+          let usedFallbackTts = false;
+          for (let pass = 1; pass <= totalPasses; pass++) {
+            if (isStale()) break;
+            let ok = false;
+            if (info.mode === 'reciter-slice' && !usedFallbackTts) {
+              setStatus(`${info.label}${totalPasses > 1 ? ` · ${pass}/${totalPasses}` : ''}`);
+              const builders = this.reciterSources[info.reciterId] || this.reciterSources['ar.alafasy'];
+              for (const build of builders) {
+                if (isStale()) break;
+                ok = await this.playAudioSliceUrl(build(info.globalNum, info.surahNum, info.ayahNum), info.startMs, info.endMs, sessionId);
+                if (ok) break;
+              }
+              if (!ok && !isStale()) {
+                usedFallbackTts = true;
+              }
+            }
+            if (!ok && !isStale()) {
+              setStatus(`Browser TTS (Estimated)${totalPasses > 1 ? ` · ${pass}/${totalPasses}` : ''}`);
+              await this.speak(wordObj.t, lang);
+            }
+            if (isStale()) break;
+            if (pass < totalPasses) {
+              await this.sleep(360);
+            }
+          }
+
+          if (sessionId === this.playSessionId) {
+            this._wordPlayActive = false;
+            setStatus(usedFallbackTts ? 'Browser TTS (Estimated)' : info.label);
+          }
         },
 
         sleep(ms) {
@@ -6984,9 +7583,13 @@
           return new Promise(resolve => {
             if (this.stopRequested || !window.speechSynthesis || !text) return resolve(false);
             let settled = false;
+            let watchdogTimer = null;
+            let idleCheckTimer = null;
             const done = (val) => {
               if (settled) return;
               settled = true;
+              if (watchdogTimer) { clearTimeout(watchdogTimer); watchdogTimer = null; }
+              if (idleCheckTimer) { clearTimeout(idleCheckTimer); idleCheckTimer = null; }
               if (this._speechResolve === done) this._speechResolve = null;
               resolve(val);
             };
@@ -6995,7 +7598,8 @@
               window.speechSynthesis.cancel();
               const u = new SpeechSynthesisUtterance(String(text));
               u.lang = lang || 'en-US';
-              u.rate = Math.max(0.5, Math.min(2, (Sanctuary.AppState.audio.speed || 1) * ((lang || '').startsWith('en') ? 0.96 : 0.9)));
+              const rate = Math.max(0.5, Math.min(2, (Sanctuary.AppState.audio.speed || 1) * ((lang || '').startsWith('en') ? 0.96 : 0.9)));
+              u.rate = rate;
               const voices = window.speechSynthesis.getVoices() || [];
               const prefix = (lang || 'en').slice(0, 2).toLowerCase();
               const preferred = voices.find(v =>
@@ -7005,6 +7609,17 @@
               if (preferred) u.voice = preferred;
               u.onend = () => done(true);
               u.onerror = () => done(false);
+              // Safety watchdogs prevent Chromium/WebKit speechSynthesis hangs from stalling Hafiz loops
+              const maxMs = Math.max(4500, Math.min(30000, Math.round((String(text).length * 140) / rate)));
+              watchdogTimer = setTimeout(() => {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+                done(true);
+              }, maxMs);
+              idleCheckTimer = setTimeout(() => {
+                if (!settled && window.speechSynthesis && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+                  done(false);
+                }
+              }, 1400);
               window.speechSynthesis.speak(u);
             } catch (e) {
               done(false);
@@ -7037,9 +7652,13 @@
           const ok = await new Promise(resolve => {
             if (this.stopRequested || !window.speechSynthesis || !text) return resolve(false);
             let settled = false;
+            let watchdogTimer = null;
+            let idleCheckTimer = null;
             const done = (val) => {
               if (settled) return;
               settled = true;
+              if (watchdogTimer) { clearTimeout(watchdogTimer); watchdogTimer = null; }
+              if (idleCheckTimer) { clearTimeout(idleCheckTimer); idleCheckTimer = null; }
               if (this._speechResolve === done) this._speechResolve = null;
               resolve(val);
             };
@@ -7048,7 +7667,8 @@
               window.speechSynthesis.cancel();
               const u = new SpeechSynthesisUtterance(String(text));
               u.lang = lang || 'en-US';
-              u.rate = Math.max(0.5, Math.min(2, (Sanctuary.AppState.audio.speed || 1) * 0.88));
+              const rate = Math.max(0.5, Math.min(2, (Sanctuary.AppState.audio.speed || 1) * 0.88));
+              u.rate = rate;
               const voices = window.speechSynthesis.getVoices() || [];
               const prefix = (lang || 'he').slice(0, 2).toLowerCase();
               const preferred = voices.find(vc =>
@@ -7066,6 +7686,16 @@
               };
               u.onend = () => done(true);
               u.onerror = () => done(false);
+              const maxMs = Math.max(5000, Math.min(35000, Math.round((String(text).length * 160) / rate)));
+              watchdogTimer = setTimeout(() => {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+                done(true);
+              }, maxMs);
+              idleCheckTimer = setTimeout(() => {
+                if (!settled && window.speechSynthesis && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+                  done(false);
+                }
+              }, 1600);
               window.speechSynthesis.speak(u);
             } catch (e) {
               done(false);
@@ -7182,6 +7812,8 @@
             const v = currentVerses[idx];
             const mode = Sanctuary.AppState.audio.mode;
             const tab = Sanctuary.AppState.activeTab;
+            const isHifzHiddenEn = tab === 'quran' && Sanctuary.AppState.quran.subMode === 'memorize' && Sanctuary.AppState.quran.hifzHideEn;
+            const speakEn = (mode === 'english' || (mode === 'bilingual' && !isHifzHiddenEn));
             let versePlayedOk = false;
 
             if (mode === 'original' || mode === 'bilingual') {
@@ -7197,7 +7829,7 @@
                     if (Array.isArray(segs) && segs.length) verseSegs = segs;
                   }
                 }
-                // Preload the next ayah in the background while the current ayah plays
+                // Preload the next distinct ayah in the background while the current ayah plays
                 this.preloadNextAyah(idx);
                 Sanctuary.SyncEngine.startAudioSyncLoop(idx, 'ar', verseSegs);
                 const ok = await this.playReciterAyah(
@@ -7218,18 +7850,18 @@
             }
             if (isStale()) break;
 
-            if (mode === 'bilingual') {
+            if (mode === 'bilingual' && speakEn) {
               await this.sleep(Sanctuary.AppState.audio.pauseMs || 900);
             }
             if (isStale()) break;
 
-            if (mode === 'english' || mode === 'bilingual') {
+            if (speakEn) {
               const sOk = await this.speak(v.en, 'en-US');
               if (sOk) versePlayedOk = true;
             }
             if (isStale()) break;
 
-            // Avoid infinite rapid retry loops when offline / audio blocked
+            // Avoid infinite rapid retry loops when offline / audio blocked; do NOT advance loop pass on failure
             if (versePlayedOk) {
               consecutiveFailures = 0;
             } else {
@@ -7240,6 +7872,7 @@
               }
               await this.sleep(350);
               if (isStale()) break;
+              continue;
             }
 
             if (activeLoop) {
@@ -7249,6 +7882,8 @@
                 activeLoop.pass++;
                 idx = activeLoop.fromIdx;
                 this.updateBarUI();
+                await this.sleep(260);
+                if (isStale()) break;
               } else {
                 const label = activeLoop.type === 'ayah'
                   ? `Ayah ${idx + 1}`
@@ -7256,7 +7891,10 @@
                 Sanctuary.Utils.toast(`Completed ${activeLoop.target}× loop · ${label}`);
                 break;
               }
-            } else if (!Sanctuary.AppState.audio.repeat) {
+            } else if (Sanctuary.AppState.audio.repeat) {
+              await this.sleep(260);
+              if (isStale()) break;
+            } else {
               idx++;
             }
           }
@@ -7340,6 +7978,87 @@
             });
           }
         },
+        renderBasmalaBanner(surahNum, displayMode, hideEn) {
+          if (surahNum === 1 || surahNum === 9) return '';
+          const showOrig = displayMode !== 'en';
+          const showEn = (displayMode === 'both' || displayMode === 'en') && !hideEn;
+          const showTr = (displayMode === 'both' || displayMode === 'translit') && !hideEn;
+          return `
+            <div id="surahBasmalaBanner" class="surface-card px-4 py-3.5 text-center space-y-1 border-t-2 border-t-[var(--accent-crimson)]/40" aria-label="Basmala">
+              ${showOrig ? `<div class="font-ar text-[26px] sm:text-[30px] leading-[1.95] text-[var(--ink-primary)]" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>` : ''}
+              ${showTr ? `<div class="text-xs italic text-[var(--ink-secondary)]">Bismi Allāhi ar-Raḥmāni ar-Raḥīm</div>` : ''}
+              ${showEn ? `<div class="font-serif-body text-xs sm:text-sm text-[var(--ink-secondary)]">In the name of Allah, Most Gracious, Most Merciful.</div>` : ''}
+            </div>
+          `;
+        },
+
+        patchQuranEnrichedDOM(surahNum, editionId, payload) {
+          if (
+            Sanctuary.AppState.activeTab !== 'quran' ||
+            Sanctuary.AppState.quran.surah !== surahNum ||
+            Sanctuary.AppState.quran.edition !== editionId ||
+            !payload || !Array.isArray(payload.verses)
+          ) return;
+          const vBox = document.getElementById('quranVersesContainer');
+          if (!vBox) return;
+          const st = Sanctuary.AppState.quran;
+          const isHifz = st.subMode === 'memorize';
+          const showEn = (st.displayMode === 'both' || st.displayMode === 'en') && !(isHifz && st.hifzHideEn);
+          payload.verses.forEach((v, idx) => {
+            const card = vBox.querySelector(`.verse-card[data-verse-idx="${idx}"]`);
+            if (!card) return;
+            if (showEn) {
+              const enP = card.querySelector('.verse-en-body');
+              if (enP) enP.innerHTML = Sanctuary.SyncEngine.renderAlignedTranslation(v, idx);
+            }
+          });
+          // Refresh currently inspected word if it belongs to this surah
+          if (Sanctuary.MorphEngine && Sanctuary.MorphEngine.currentScript === 'ar' && typeof Sanctuary.MorphEngine.currentVidx === 'number') {
+            const v = payload.verses[Sanctuary.MorphEngine.currentVidx];
+            const w = v && v.words && v.words[Sanctuary.MorphEngine.currentWidx];
+            if (w && w !== Sanctuary.MorphEngine.currentWord) {
+              Sanctuary.MorphEngine.inspectWord(w, 'ar', Sanctuary.MorphEngine.currentLetterIdx || 0, {
+                vidx: Sanctuary.MorphEngine.currentVidx,
+                widx: Sanctuary.MorphEngine.currentWidx
+              });
+            }
+          }
+        },
+
+        scrollToVerseCard(idx, opts) {
+          if (typeof idx !== 'number' || idx < 0) return;
+          const seq = this._renderSeq.quran;
+          const alignCard = (forceInstant) => {
+            if (seq !== this._renderSeq.quran) return false;
+            const card = document.querySelector(`.verse-card[data-verse-idx="${idx}"]`);
+            if (!card) return false;
+            const hdr = document.getElementById('siteTopHeader');
+            const bar = document.getElementById('studyToolbar');
+            const stickyOffset = (hdr ? hdr.getBoundingClientRect().height : 0) + (bar ? bar.getBoundingClientRect().height : 0) + 16;
+            const rect = card.getBoundingClientRect();
+            const targetTop = Math.max(0, Math.round(window.scrollY + rect.top - stickyOffset));
+            const useInstant = Boolean(forceInstant || (opts && opts.instant) || Math.abs(targetTop - window.scrollY) > 1800);
+            window.scrollTo({ top: targetTop, behavior: useInstant ? 'auto' : 'smooth' });
+            document.querySelectorAll('.verse-card').forEach(c => {
+              c.classList.toggle('active-verse', Number(c.dataset.verseIdx) === idx);
+            });
+            return true;
+          };
+          requestAnimationFrame(() => {
+            alignCard(false);
+            if (opts && opts.resyncOnFonts) {
+              requestAnimationFrame(() => alignCard(true));
+              if (document.fonts && document.fonts.ready && document.fonts.status !== 'loaded') {
+                document.fonts.ready.then(() => {
+                  if (seq === this._renderSeq.quran && Sanctuary.AppState.activeVerseIdx === idx) {
+                    alignCard(true);
+                  }
+                }).catch(() => {});
+              }
+            }
+          });
+        },
+
         renderVerseCard(v, idx, scriptType, displayMode) {
           const dir = scriptType === 'el' ? 'ltr' : 'rtl';
           const textCls = scriptType === 'ar'
@@ -7352,6 +8071,9 @@
           const hideEn = isHifz && Sanctuary.AppState.quran.hifzHideEn;
           const masteryKey = `${sNum}:${v.num}`;
           const mastery = isQ ? (Sanctuary.AppState.quran.hifzMastery[masteryKey] || 'learning') : '';
+          const studyKey = isQ ? `quran:${sNum}:${v.num}` : '';
+          const isBookmarked = isQ && Boolean(Sanctuary.AppState.bookmarks && Sanctuary.AppState.bookmarks[studyKey]);
+          const userNote = isQ && Sanctuary.AppState.notes && Sanctuary.AppState.notes[studyKey];
           const vWords = (v.words && v.words.length) ? v.words : v.orig.split(/\s+/).filter(Boolean).map(t => ({ t, tr: '', g: '', root: '—', pos: '' }));
           const origWords = vWords.map((w, wIdx) => {
             const revKey = `${sNum}:${v.num}:${wIdx}`;
@@ -7367,14 +8089,19 @@
             } else if (shouldMask) {
               maskCls = isRevealed ? 'hifz-revealed' : 'hifz-masked';
             }
-            const spanHtml = `<span class="word-token ${scriptType === 'ar' ? 'ar-word' : ''} ${maskCls}" data-vidx="${idx}" data-widx="${wIdx}" data-script="${scriptType}" data-revkey="${Sanctuary.Utils.escapeHtml(revKey)}" title="${shouldMask || firstLetterMode ? 'Tap to reveal word' : 'Click to inspect morphology'}">${Sanctuary.Utils.escapeHtml(dispText)}</span>`;
+            const ariaLbl = (shouldMask || firstLetterMode)
+              ? `Hidden word ${wIdx + 1}, press Enter to reveal`
+              : `${w.t}${w.g ? ' — ' + w.g : ''}, press Enter to inspect morphology`;
+            const spanHtml = `<span class="word-token ${scriptType === 'ar' ? 'ar-word' : ''} ${maskCls}" tabindex="0" role="button" aria-label="${Sanctuary.Utils.escapeHtml(ariaLbl)}" data-vidx="${idx}" data-widx="${wIdx}" data-script="${scriptType}" data-revkey="${Sanctuary.Utils.escapeHtml(revKey)}" title="${shouldMask || firstLetterMode ? 'Tap or press Enter to reveal word' : 'Click or press Enter to inspect morphology'}">${Sanctuary.Utils.escapeHtml(dispText)}</span>`;
             const sep = (scriptType === 'he' && String(w.t || '').endsWith('־')) ? '' : ' ';
             return wIdx < vWords.length - 1 ? spanHtml + sep : spanHtml;
           }).join('');
 
+          // Distinct 4-mode display controls:
+          // both = Original + Translit + EN | orig = Original only | translit = Original + prominent Translit | en = EN only
           const showOrig = displayMode !== 'en';
-          const showEn = displayMode !== 'orig' && !hideEn;
-          const showTranslit = !hideEn && v.translit;
+          const showTranslit = (displayMode === 'both' || displayMode === 'translit') && !hideEn && Boolean(v.translit);
+          const showEn = (displayMode === 'both' || displayMode === 'en') && !hideEn;
           const masteryBtnCls = (lvl) => mastery === lvl
             ? (lvl === 'memorized'
               ? 'bg-[var(--accent-olive)] text-[var(--accent-olive-contrast)] border-[var(--accent-olive)]'
@@ -7384,18 +8111,23 @@
             : 'bg-[var(--bg-canvas)] text-[var(--ink-secondary)] border-[var(--border-hairline)] hover:border-[var(--accent-brass)]';
 
           return `
-            <article class="verse-card surface-card p-4 sm:p-5 space-y-3 ${idx === Sanctuary.AppState.activeVerseIdx ? 'active-verse' : ''}" data-verse-idx="${idx}">
+            <article class="verse-card surface-card p-4 sm:p-5 space-y-3 ${idx === Sanctuary.AppState.activeVerseIdx ? 'active-verse' : ''}" data-verse-idx="${idx}" data-ayah-num="${Sanctuary.Utils.escapeHtml(String(v.num))}">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <div class="flex items-center gap-2">
                   <span class="inline-flex h-7 min-w-[2rem] px-2 items-center justify-center rounded-full bg-[var(--bg-panel)] border border-[var(--border-hairline)] text-xs font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(String(v.num))}</span>
-                  ${isQ && displayMode !== 'en' ? `<span class="text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">Tap word for morphology</span>` : ''}
+                  ${isQ && displayMode !== 'en' ? `<span class="hidden sm:inline text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">Tap word for morphology</span>` : ''}
                 </div>
                 <div class="flex items-center gap-1.5 flex-wrap">
+                  ${isQ ? `
+                    <button type="button" class="btn-outline px-2 py-1 text-[11px] verse-bookmark-btn ${isBookmarked ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)] border-[var(--accent-crimson)]' : ''}" data-surah="${sNum}" data-ayah="${Sanctuary.Utils.escapeHtml(String(v.num))}" data-vidx="${idx}" aria-pressed="${isBookmarked ? 'true' : 'false'}" title="${isBookmarked ? 'Remove bookmark' : 'Bookmark this verse'}">${isBookmarked ? '★' : '☆'}</button>
+                    <button type="button" class="btn-outline px-2 py-1 text-[11px] verse-note-btn ${userNote ? 'border-[var(--accent-olive)] text-[var(--accent-olive)] font-semibold' : ''}" data-surah="${sNum}" data-ayah="${Sanctuary.Utils.escapeHtml(String(v.num))}" title="${userNote ? 'Edit personal note' : 'Add personal note'}">${userNote ? 'Note •' : 'Note'}</button>
+                    <button type="button" class="btn-outline px-2 py-1 text-[11px] verse-copy-link-btn" data-surah="${sNum}" data-ayah="${Sanctuary.Utils.escapeHtml(String(v.num))}" title="Copy direct link to ${sNum}:${v.num}">Link</button>
+                  ` : ''}
                   ${isHifz ? `
                     <div class="inline-flex items-center gap-1 me-1" role="group" aria-label="Memorization mastery">
-                      <button type="button" class="hifz-mastery-btn px-2 py-0.5 rounded-full border text-[10px] font-medium transition ${masteryBtnCls('learning')}" data-mkey="${Sanctuary.Utils.escapeHtml(masteryKey)}" data-lvl="learning">Learning</button>
-                      <button type="button" class="hifz-mastery-btn px-2 py-0.5 rounded-full border text-[10px] font-medium transition ${masteryBtnCls('practicing')}" data-mkey="${Sanctuary.Utils.escapeHtml(masteryKey)}" data-lvl="practicing">Practicing</button>
-                      <button type="button" class="hifz-mastery-btn px-2 py-0.5 rounded-full border text-[10px] font-medium transition ${masteryBtnCls('memorized')}" data-mkey="${Sanctuary.Utils.escapeHtml(masteryKey)}" data-lvl="memorized">Memorized</button>
+                      <button type="button" class="hifz-mastery-btn px-2 py-0.5 rounded-full border text-[10px] font-medium transition ${masteryBtnCls('learning')}" data-mkey="${Sanctuary.Utils.escapeHtml(masteryKey)}" data-lvl="learning" aria-pressed="${mastery === 'learning' ? 'true' : 'false'}">Learning</button>
+                      <button type="button" class="hifz-mastery-btn px-2 py-0.5 rounded-full border text-[10px] font-medium transition ${masteryBtnCls('practicing')}" data-mkey="${Sanctuary.Utils.escapeHtml(masteryKey)}" data-lvl="practicing" aria-pressed="${mastery === 'practicing' ? 'true' : 'false'}">Practicing</button>
+                      <button type="button" class="hifz-mastery-btn px-2 py-0.5 rounded-full border text-[10px] font-medium transition ${masteryBtnCls('memorized')}" data-mkey="${Sanctuary.Utils.escapeHtml(masteryKey)}" data-lvl="memorized" aria-pressed="${mastery === 'memorized' ? 'true' : 'false'}">Memorized</button>
                     </div>
                     <button type="button" class="btn-outline px-2.5 py-1 text-[11px] hifz-loop-btn" data-vidx="${idx}" title="Loop this ayah for memorization">${Sanctuary.AppState.quran.hifzLoop === 'inf' ? '∞ Loop' : Sanctuary.AppState.quran.hifzLoop + '× Loop'}</button>
                   ` : ''}
@@ -7404,8 +8136,14 @@
               </div>
               ${showOrig ? `<div class="${textCls} text-[var(--ink-primary)] text-end ${scriptType === 'el' ? '!text-start' : ''}" dir="${dir}">${origWords}</div>` : ''}
               ${showTranslit ? `<div class="verse-translit ${displayMode === 'translit' ? 'verse-translit-focus font-medium text-[var(--ink-primary)] leading-relaxed' : 'italic text-[var(--ink-secondary)]'}">${Sanctuary.Utils.escapeHtml(v.translit)}</div>` : ''}
-              ${showEn ? `<p class="font-serif-body text-[var(--ink-primary)] leading-relaxed">${Sanctuary.SyncEngine.renderAlignedTranslation(v, idx)}</p>` : ''}
+              ${showEn ? `<p class="verse-en-body font-serif-body text-[var(--ink-primary)] leading-relaxed">${Sanctuary.SyncEngine.renderAlignedTranslation(v, idx)}</p>` : ''}
               ${isHifz && hideEn ? `<p class="text-[11px] italic text-[var(--ink-secondary)]">Translation hidden for recall mode.</p>` : ''}
+              ${userNote ? `
+                <div class="panel-card p-2.5 text-xs text-[var(--ink-primary)] border-s-4 border-s-[var(--accent-olive)] flex items-start justify-between gap-2">
+                  <div class="min-w-0 leading-relaxed"><span class="text-[10px] uppercase tracking-wider font-semibold text-[var(--accent-olive)] me-1.5">Personal Note</span>${Sanctuary.Utils.escapeHtml(userNote.text)}</div>
+                  <button type="button" class="text-[11px] font-semibold text-[var(--accent-crimson)] hover:underline shrink-0 verse-note-btn" data-surah="${sNum}" data-ayah="${Sanctuary.Utils.escapeHtml(String(v.num))}">Edit</button>
+                </div>
+              ` : ''}
               ${v.commentary ? `<div class="panel-card p-3 text-xs text-[var(--ink-secondary)] border-s-4 border-s-[var(--accent-brass)]">${Sanctuary.Utils.escapeHtml(v.commentary)}</div>` : ''}
             </article>
           `;
@@ -7425,32 +8163,41 @@
           const juzOpts = Sanctuary.Config.juzStarts.map((j, i) =>
             `<option value="${i + 1}">Juz ${i + 1} (${j[0]}:${j[1]})</option>`
           ).join('');
+          const ayahOpts = Array.from({ length: maxAyahs }, (_, i) =>
+            `<option value="${i + 1}" ${i === (Sanctuary.AppState.activeVerseIdx || 0) ? 'selected' : ''}>Ayah ${i + 1}</option>`
+          ).join('');
+          const savedTotal = Object.keys(Sanctuary.AppState.bookmarks || {}).length + Object.keys(Sanctuary.AppState.notes || {}).length;
 
           const rangeFrom = Math.max(1, Math.min(maxAyahs, Number(st.hifzRangeFrom) || 1));
           const rangeTo = Math.max(rangeFrom, Math.min(maxAyahs, Number(st.hifzRangeTo) || Math.min(maxAyahs, rangeFrom + 4)));
           st.hifzRangeFrom = rangeFrom;
           st.hifzRangeTo = rangeTo;
 
-          // Slimmed in-panel controls (Fortification Pass): Surah selector, Display Mode, and Search
-          // live in the sticky #studyToolbar; in-panel keeps unique Qur'an controls (Explorer/Memorize,
-          // Translation selector, Juz jump, and Hafiz Recall controls).
+          // Slimmed in-panel controls: Surah selector, Display Mode, and Search live in sticky #studyToolbar;
+          // in-panel keeps unique Qur'an controls (Explorer/Memorize, Translation, Ayah Jump, Juz Jump, Bookmarks/Notes, Hafiz Recall).
           vp.innerHTML = `
-            <div class="surface-card p-4 space-y-3">
+            <div class="surface-card p-3.5 sm:p-4 space-y-2.5 sm:space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 class="font-display text-2xl sm:text-3xl font-bold leading-none">${isHifz ? 'Hafiz Memorization Studio' : 'Al-Qur\'an Al-Karim'}</h2>
-                  <p id="quranSourceMetaLabel" class="edition-folio-line mt-1">${isHifz ? `${Sanctuary.Utils.escapeHtml(`${curSurah[0]}. ${curSurah[1]}`)} · Active recall · Range loop · Streak &amp; mastery` : `${Sanctuary.Utils.escapeHtml(`${curSurah[0]}. ${curSurah[1]} (${curSurah[2]})`)} · Uthmani · ${Sanctuary.Utils.escapeHtml((Sanctuary.Config.quranEditions.find(e => e.id === st.edition) || {}).label || st.edition)}`}</p>
+                  <h2 class="font-display text-xl sm:text-3xl font-bold leading-none">${isHifz ? 'Hafiz Memorization Studio' : 'Al-Qur\'an Al-Karim'}</h2>
+                  <p id="quranSourceMetaLabel" class="edition-folio-line mt-1">${isHifz ? `${Sanctuary.Utils.escapeHtml(`${curSurah[0]}. ${curSurah[1]}`)} · Active recall · Range loop · Streak &amp; mastery` : `${Sanctuary.Utils.escapeHtml(`${curSurah[0]}. ${curSurah[1]} (${curSurah[2]})`)} · ${maxAyahs} verses · Uthmani · ${Sanctuary.Utils.escapeHtml((Sanctuary.Config.quranEditions.find(e => e.id === st.edition) || {}).label || st.edition)}`}</p>
                 </div>
-                <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs" role="group" aria-label="Qur'an study mode">
-                  <button type="button" class="px-2.5 py-1.5 q-submode-btn ${!isHifz ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-medium' : 'bg-[var(--bg-canvas)]'}" data-submode="explore">Explorer</button>
-                  <button type="button" class="px-2.5 py-1.5 q-submode-btn ${isHifz ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-medium' : 'bg-[var(--bg-canvas)]'}" data-submode="memorize">Memorize</button>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" data-open-modal="bookmarksNotesModal" class="btn-outline px-2.5 py-1.5 text-xs font-medium" title="Open saved bookmarks and personal notes">Saved (${savedTotal})</button>
+                  <div class="inline-flex rounded-lg border border-[var(--border-hairline)] overflow-hidden text-xs" role="group" aria-label="Qur'an study mode">
+                    <button type="button" class="px-2.5 py-1.5 q-submode-btn ${!isHifz ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-medium' : 'bg-[var(--bg-canvas)]'}" data-submode="explore" aria-pressed="${!isHifz ? 'true' : 'false'}">Explorer</button>
+                    <button type="button" class="px-2.5 py-1.5 q-submode-btn ${isHifz ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)] font-medium' : 'bg-[var(--bg-canvas)]'}" data-submode="memorize" aria-pressed="${isHifz ? 'true' : 'false'}">Memorize</button>
+                  </div>
                 </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <select id="qEditionSelect" class="sm:col-span-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs" aria-label="Select Qur'an translation">${edOpts}</select>
-                <select id="qJuzSelect" class="sm:col-span-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs" aria-label="Jump to Juz">
-                  <option value="">Jump to Juz…</option>${juzOpts}
-                </select>
+                <select id="qEditionSelect" class="sm:col-span-6 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs" aria-label="Select Qur'an translation">${edOpts}</select>
+                <div class="sm:col-span-6 grid grid-cols-2 gap-2">
+                  <select id="qAyahJumpSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs" aria-label="Jump to Ayah">${ayahOpts}</select>
+                  <select id="qJuzSelect" class="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs" aria-label="Jump to Juz">
+                    <option value="">Jump to Juz…</option>${juzOpts}
+                  </select>
+                </div>
               </div>
               ${isHifz ? `
               <div class="panel-card p-3 space-y-2.5 border-s-4 border-s-[var(--accent-crimson)]">
@@ -7482,9 +8229,9 @@
                     ${[1,3,5,7,'inf'].map(c => `<button type="button" class="btn-outline px-2 py-0.5 hifz-loop-count-btn ${st.hifzLoop === c ? 'bg-[var(--accent-crimson)] text-[var(--accent-contrast)]' : ''}" data-count="${c}" title="${c === 'inf' ? 'Repeat continuously until Stop' : `Repeat ${c} times`}">${c === 'inf' ? '∞' : `${c}×`}</button>`).join('')}
                     <button type="button" id="hifzLoopSurahBtn" class="btn-outline px-2.5 py-0.5 font-medium" title="Loop the entire Surah">Loop Surah</button>
                     <span class="text-[var(--ink-secondary)] ms-1">Range:</span>
-                    <input id="hifzRangeFrom" type="number" min="1" max="${maxAyahs}" value="${rangeFrom}" class="w-12 rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-center" />
+                    <input id="hifzRangeFrom" type="number" min="1" max="${maxAyahs}" value="${rangeFrom}" class="w-12 rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-center" aria-label="Loop range start ayah" />
                     <span>–</span>
-                    <input id="hifzRangeTo" type="number" min="1" max="${maxAyahs}" value="${rangeTo}" class="w-12 rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-center" />
+                    <input id="hifzRangeTo" type="number" min="1" max="${maxAyahs}" value="${rangeTo}" class="w-12 rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-center" aria-label="Loop range end ayah" />
                     <button type="button" id="hifzPlayRangeBtn" class="btn-crimson px-2.5 py-0.5 font-medium">▶ Loop Range</button>
                   </div>
                   <div class="flex items-center gap-1">
@@ -7507,13 +8254,25 @@
             try { localStorage.setItem('sanctuary_quran_edition', st.edition); } catch (err) {}
             this.renderQuran();
           });
+          document.getElementById('qAyahJumpSelect').addEventListener('change', (e) => {
+            const ayahNum = Math.max(1, Math.min(maxAyahs, Number(e.target.value) || 1));
+            const targetIdx = ayahNum - 1;
+            Sanctuary.AppState.activeVerseIdx = targetIdx;
+            if (Sanctuary.StudyStore) {
+              Sanctuary.StudyStore.saveLastRead('quran', st.surah, ayahNum);
+              Sanctuary.StudyStore.updateHash('quran', st.surah, ayahNum);
+            }
+            Sanctuary.AudioEngine.updateBarUI();
+            this.scrollToVerseCard(targetIdx);
+          });
           document.getElementById('qJuzSelect').addEventListener('change', (e) => {
             const j = Number(e.target.value);
             if (j >= 1 && j <= 30) {
               const target = Sanctuary.Config.juzStarts[j - 1];
               st.surah = target[0];
-              Sanctuary.AppState.activeVerseIdx = Math.max(0, target[1] - 1);
-              this.renderQuran();
+              const targetIdx = Math.max(0, target[1] - 1);
+              Sanctuary.AppState.activeVerseIdx = targetIdx;
+              this.renderQuran({ scrollToVerseIdx: targetIdx });
             }
           });
           vp.querySelectorAll('.q-submode-btn').forEach(btn => {
@@ -7613,7 +8372,7 @@
             st.data = data;
             const metaLbl = document.getElementById('quranSourceMetaLabel');
             if (metaLbl && !isHifz && data && data.sourceMeta) {
-              metaLbl.textContent = `${curSurah[0]}. ${curSurah[1]} (${curSurah[2]}) · ${data.sourceMeta}`;
+              metaLbl.textContent = `${curSurah[0]}. ${curSurah[1]} (${curSurah[2]}) · ${maxAyahs} verses · ${data.sourceMeta}`;
             }
             const vBox = document.getElementById('quranVersesContainer');
             if (vBox) {
@@ -7629,11 +8388,26 @@
                     const lvl = st.hifzMastery[`${st.surah}:${v.num}`] || 'learning';
                     return lvl === st.hifzFilter;
                   });
+                const basmalaHtml = (!isHifz || st.hifzFilter === 'all')
+                  ? this.renderBasmalaBanner(st.surah, st.displayMode, isHifz && st.hifzHideEn)
+                  : '';
                 vBox.innerHTML = visibleEntries.length
-                  ? visibleEntries.map(({ v, i }) => this.renderVerseCard(v, i, 'ar', st.displayMode)).join('')
+                  ? basmalaHtml + visibleEntries.map(({ v, i }) => this.renderVerseCard(v, i, 'ar', st.displayMode)).join('')
                   : `<div class="surface-card p-6 text-center text-sm text-[var(--ink-secondary)]">No verses match the <strong>${Sanctuary.Utils.escapeHtml(st.hifzFilter)}</strong> filter in this Surah yet.</div>`;
               }
               this.updateHifzProgressUI();
+            }
+            const activeAyah = Math.max(1, Math.min(maxAyahs, (Sanctuary.AppState.activeVerseIdx || 0) + 1));
+            if (Sanctuary.StudyStore) {
+              Sanctuary.StudyStore.saveLastRead('quran', st.surah, activeAyah);
+              Sanctuary.StudyStore.updateHash('quran', st.surah, activeAyah);
+              Sanctuary.StudyStore.announce(`Loaded Surah ${curSurah[0]} ${curSurah[1]}, verse ${activeAyah}`);
+            }
+            const targetScroll = (opts && typeof opts.scrollToVerseIdx === 'number') ? opts.scrollToVerseIdx : null;
+            if (targetScroll !== null) {
+              const ayahSel = document.getElementById('qAyahJumpSelect');
+              if (ayahSel) ayahSel.value = String(Math.max(1, Math.min(maxAyahs, targetScroll + 1)));
+              this.scrollToVerseCard(targetScroll, { instant: true, resyncOnFonts: true });
             }
           } catch (err) {
             if (seq !== this._renderSeq.quran || Sanctuary.AppState.activeTab !== 'quran') return;
@@ -8468,15 +9242,32 @@
         contemplationTarget: { tab: 'quran', surah: 1, verseIdx: 0 },
         currentLetterCtx: null,
         letterPausedAudio: false,
+        _lastTrigger: null,
+        _noteTarget: null,
+
+        getFocusable(container) {
+          if (!container) return [];
+          return Array.from(container.querySelectorAll('a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+            .filter(el => el.offsetParent !== null);
+        },
 
         open(id) {
           const el = document.getElementById(id);
-          if (el) el.classList.add('open');
+          if (!el) return;
+          if (!document.querySelector('.modal-backdrop.open')) {
+            this._lastTrigger = document.activeElement;
+          }
+          el.classList.add('open');
           if (id === 'contemplationModal') this.drawContemplation();
           if (id === 'settingsModal') this.scanVoices();
           if (id === 'salahModal') this.renderSalahStep(this.salahStepIdx || 0);
           if (id === 'zakatModal') this.updateZakatCalc();
           if (id === 'sawmModal') this.startRamadanCountdown();
+          if (id === 'bookmarksNotesModal') this.renderBookmarksNotes();
+          requestAnimationFrame(() => {
+            const focusables = this.getFocusable(el);
+            if (focusables.length) focusables[0].focus();
+          });
         },
         close(id) {
           const el = document.getElementById(id);
@@ -8489,6 +9280,100 @@
             this.letterPausedAudio = false;
             Sanctuary.AudioEngine.playFrom(Sanctuary.AppState.activeVerseIdx || 0);
           }
+          if (!document.querySelector('.modal-backdrop.open') && this._lastTrigger && typeof this._lastTrigger.focus === 'function') {
+            try { this._lastTrigger.focus(); } catch (e) {}
+            this._lastTrigger = null;
+          }
+        },
+        openVerseNote(surahNum, ayahNum) {
+          const sMeta = Sanctuary.Config.surahList.find(x => x[0] === surahNum);
+          const key = `quran:${surahNum}:${ayahNum}`;
+          const existing = (Sanctuary.AppState.notes && Sanctuary.AppState.notes[key]) || null;
+          this._noteTarget = { surah: surahNum, ayah: ayahNum };
+          const refEl = document.getElementById('verseNoteModalRef');
+          const ta = document.getElementById('verseNoteTextarea');
+          const delBtn = document.getElementById('verseNoteDeleteBtn');
+          if (refEl) refEl.textContent = `${sMeta ? sMeta[1] : 'Surah ' + surahNum} ${surahNum}:${ayahNum}`;
+          if (ta) ta.value = existing ? existing.text : '';
+          if (delBtn) delBtn.classList.toggle('hidden', !existing);
+          this.open('verseNoteModal');
+          if (ta) requestAnimationFrame(() => ta.focus());
+        },
+        renderBookmarksNotes() {
+          const box = document.getElementById('bookmarksNotesBody');
+          if (!box) return;
+          const bms = Object.values(Sanctuary.AppState.bookmarks || {}).sort((a, b) => (a.surah - b.surah) || (a.ayah - b.ayah));
+          const notes = Object.values(Sanctuary.AppState.notes || {}).sort((a, b) => (a.surah - b.surah) || (a.ayah - b.ayah));
+          const bmHtml = bms.length
+            ? bms.map(b => `
+                <div class="panel-card p-3 flex items-start justify-between gap-2">
+                  <button type="button" class="text-start min-w-0 flex-1 space-y-0.5 saved-jump-btn" data-surah="${b.surah}" data-ayah="${b.ayah}">
+                    <div class="text-xs font-semibold text-[var(--accent-crimson)]">★ ${Sanctuary.Utils.escapeHtml(b.label)}</div>
+                    ${b.excerpt ? `<div class="text-xs text-[var(--ink-secondary)] line-clamp-2">${Sanctuary.Utils.escapeHtml(b.excerpt)}</div>` : ''}
+                  </button>
+                  <button type="button" class="btn-outline px-2 py-1 text-[11px] shrink-0 saved-rm-bm-btn" data-surah="${b.surah}" data-ayah="${b.ayah}" aria-label="Remove bookmark">✕</button>
+                </div>
+              `).join('')
+            : `<p class="text-xs text-[var(--ink-secondary)] italic">No bookmarks yet. Tap ☆ on any Qur'an verse card to save it here.</p>`;
+          const notesHtml = notes.length
+            ? notes.map(n => `
+                <div class="panel-card p-3 space-y-1.5 border-s-4 border-s-[var(--accent-olive)]">
+                  <div class="flex items-center justify-between gap-2">
+                    <button type="button" class="text-xs font-semibold text-[var(--accent-crimson)] hover:underline saved-jump-btn" data-surah="${n.surah}" data-ayah="${n.ayah}">${Sanctuary.Utils.escapeHtml(n.label)}</button>
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" class="text-[11px] font-medium text-[var(--accent-olive)] hover:underline saved-edit-note-btn" data-surah="${n.surah}" data-ayah="${n.ayah}">Edit</button>
+                      <button type="button" class="text-[11px] text-[var(--ink-secondary)] hover:text-[var(--accent-crimson)] saved-rm-note-btn" data-surah="${n.surah}" data-ayah="${n.ayah}" aria-label="Delete note">✕</button>
+                    </div>
+                  </div>
+                  <p class="text-xs text-[var(--ink-primary)] leading-relaxed whitespace-pre-wrap">${Sanctuary.Utils.escapeHtml(n.text)}</p>
+                </div>
+              `).join('')
+            : `<p class="text-xs text-[var(--ink-secondary)] italic">No personal notes yet. Tap “Note” on any verse card to write a reflection.</p>`;
+
+          box.innerHTML = `
+            <div class="space-y-2">
+              <div class="text-[11px] uppercase tracking-wider font-semibold text-[var(--ink-secondary)]">Bookmarks (${bms.length})</div>
+              ${bmHtml}
+            </div>
+            <div class="space-y-2 pt-2 border-t border-[var(--border-hairline)]">
+              <div class="text-[11px] uppercase tracking-wider font-semibold text-[var(--ink-secondary)]">Personal Notes (${notes.length})</div>
+              ${notesHtml}
+            </div>
+          `;
+          box.querySelectorAll('.saved-jump-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const s = Number(btn.dataset.surah);
+              const a = Number(btn.dataset.ayah);
+              this.close('bookmarksNotesModal');
+              Sanctuary.AppState.quran.surah = s;
+              const vIdx = Math.max(0, a - 1);
+              Sanctuary.AppState.activeVerseIdx = vIdx;
+              if (Sanctuary.AppState.activeTab !== 'quran') {
+                Sanctuary.UI.switchTab('quran');
+              }
+              Sanctuary.Views.renderQuran({ scrollToVerseIdx: vIdx });
+            });
+          });
+          box.querySelectorAll('.saved-rm-bm-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              Sanctuary.StudyStore.toggleQuranBookmark(Number(btn.dataset.surah), Number(btn.dataset.ayah));
+              this.renderBookmarksNotes();
+              if (Sanctuary.AppState.activeTab === 'quran') Sanctuary.Views.renderQuran();
+            });
+          });
+          box.querySelectorAll('.saved-edit-note-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              this.close('bookmarksNotesModal');
+              this.openVerseNote(Number(btn.dataset.surah), Number(btn.dataset.ayah));
+            });
+          });
+          box.querySelectorAll('.saved-rm-note-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              Sanctuary.StudyStore.saveQuranNote(Number(btn.dataset.surah), Number(btn.dataset.ayah), '');
+              this.renderBookmarksNotes();
+              if (Sanctuary.AppState.activeTab === 'quran') Sanctuary.Views.renderQuran();
+            });
+          });
         },
         salahStepIdx: 0,
         salahSteps: [
@@ -8872,10 +9757,12 @@
           const sld = document.getElementById('textScaleSlider');
           const hdrD = document.getElementById('hdrTextValDesktop');
           const hdrM = document.getElementById('hdrTextValMobile');
+          const stVal = document.getElementById('stickyTextVal');
           if (lbl) lbl.textContent = pct;
           if (sld) sld.value = String(clamped);
           if (hdrD) hdrD.textContent = pct;
           if (hdrM) hdrM.textContent = pct;
+          if (stVal) stVal.textContent = pct;
           try { localStorage.setItem('sanctuary_text_scale', String(clamped)); } catch (e) {}
         },
 
@@ -9197,6 +10084,7 @@
             btn.classList.toggle('font-medium', isAct);
             btn.classList.toggle('bg-[var(--bg-canvas)]', !isAct);
             btn.classList.toggle('text-[var(--ink-primary)]', !isAct);
+            btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
           });
         },
 
@@ -9232,6 +10120,68 @@
             else Sanctuary.Views.renderGospels();
           }
           window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        parseQuranRef(raw) {
+          const q = String(raw || '').trim();
+          // 1. Direct Surah:Ayah (e.g. "2:255", "36:1", "surah 2:255")
+          const colonMatch = q.match(/^(?:surah\s+)?(\d{1,3})\s*[:.,]\s*(\d{1,3})$/i);
+          if (colonMatch) {
+            const s = parseInt(colonMatch[1], 10);
+            const a = parseInt(colonMatch[2], 10);
+            const meta = Sanctuary.Config.surahList.find(x => x[0] === s);
+            if (meta && a >= 1 && a <= meta[3]) return { surah: s, ayah: a, meta };
+          }
+          // 2. Bare Surah number (e.g. "36" or "Surah 36")
+          const numMatch = q.match(/^(?:surah\s+)?(\d{1,3})$/i);
+          if (numMatch) {
+            const s = parseInt(numMatch[1], 10);
+            const meta = Sanctuary.Config.surahList.find(x => x[0] === s);
+            if (meta) return { surah: s, ayah: 1, meta };
+          }
+          // 3. Surah name + optional Ayah (e.g. "Al-Kahf 10", "Baqarah 255", "Yasin")
+          const nameMatch = q.match(/^(?:surah\s+)?([a-zA-Z'\-\s]{3,}?)(?:\s+(\d{1,3}))?$/);
+          if (nameMatch) {
+            const norm = s => s.toLowerCase().replace(/^al[- ]?/, '').replace(/[^a-z]/g, '');
+            const needle = norm(nameMatch[1]);
+            const ayahNum = nameMatch[2] ? parseInt(nameMatch[2], 10) : 1;
+            if (needle.length >= 3) {
+              const meta = Sanctuary.Config.surahList.find(x => {
+                const candidate = norm(x[1]);
+                return candidate === needle || candidate.startsWith(needle) || (needle === 'yasin' && x[0] === 36);
+              });
+              if (meta && ayahNum >= 1 && ayahNum <= meta[3]) return { surah: meta[0], ayah: ayahNum, meta };
+            }
+          }
+          return null;
+        },
+
+        searchCurrentQuranLocal(q) {
+          const verses = (Sanctuary.AppState.quran.data && Sanctuary.AppState.quran.data.verses) || [];
+          if (!verses.length) return [];
+          const hasAr = /[\u0600-\u06FF]/.test(q);
+          const qNorm = hasAr
+            ? Sanctuary.Utils.stripArabicDiacritics(q).replace(/[ٱأإآ]/g, 'ا').replace(/\s+/g, ' ').trim()
+            : q.toLowerCase();
+          if (!qNorm) return [];
+          const surahNum = Sanctuary.AppState.quran.surah;
+          const sMeta = Sanctuary.Config.surahList.find(x => x[0] === surahNum);
+          const sName = sMeta ? sMeta[1] : `Surah ${surahNum}`;
+          return verses.filter(v => {
+            if (hasAr) {
+              const origNorm = Sanctuary.Utils.stripArabicDiacritics(String(v.orig || '')).replace(/[ٱأإآ]/g, 'ا');
+              return origNorm.includes(qNorm);
+            }
+            return (
+              String(v.en || '').toLowerCase().includes(qNorm) ||
+              String(v.translit || '').toLowerCase().includes(qNorm)
+            );
+          }).map(v => ({
+            surah: { number: surahNum, englishName: sName },
+            numberInSurah: v.num,
+            text: hasAr ? v.orig : (v.en || v.orig),
+            isLocal: true
+          }));
         },
 
         async runStickySearch() {
@@ -9296,33 +10246,86 @@
             return;
           }
 
-          // Quran live search via Al-Quran Cloud (timeout-guarded & escaped)
-          resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Searching Al-Quran Cloud…</div>`;
+          // 1. Direct Qur'an reference jump (e.g. 2:255, 36, Al-Kahf 10) — zero 404 requests
+          const ref = this.parseQuranRef(q);
+          if (ref) {
+            const vIdx = Math.max(0, ref.ayah - 1);
+            Sanctuary.AppState.quran.surah = ref.surah;
+            Sanctuary.AppState.activeVerseIdx = vIdx;
+            this.setStickySearchOpen(false);
+            Sanctuary.Views.renderQuran({ scrollToVerseIdx: vIdx });
+            Sanctuary.Utils.toast(`Jumped to ${ref.meta[1]} ${ref.surah}:${ref.ayah}`);
+            return;
+          }
+
+          // 2. Instant local search in current surah + live Al-Quran Cloud search (Arabic or English edition)
+          const localHits = this.searchCurrentQuranLocal(q);
+          const hasAr = /[\u0600-\u06FF]/.test(q);
+          const searchEd = hasAr ? 'quran-simple-clean' : Sanctuary.AppState.quran.edition;
+          const qClean = hasAr ? Sanctuary.Utils.stripArabicDiacritics(q).replace(/\s+/g, ' ').trim() : q;
+
+          const renderQuranMatches = (allMatches, totalCount, noteText) => {
+            let shownLimit = 10;
+            const draw = () => {
+              const slice = allMatches.slice(0, shownLimit);
+              const headerHtml = `<div class="flex items-center justify-between text-[11px] text-[var(--ink-secondary)] px-1"><span>${totalCount} ${totalCount === 1 ? 'match' : 'matches'}${noteText ? ' · ' + Sanctuary.Utils.escapeHtml(noteText) : ''}</span><span>Showing ${slice.length} of ${allMatches.length}</span></div>`;
+              const itemsHtml = slice.map(m => `
+                <button type="button" class="w-full text-start panel-card p-2 hover:border-[var(--accent-crimson)] sticky-q-hit" data-surah="${Sanctuary.Utils.escapeHtml(String(m.surah.number))}" data-ayah="${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}">
+                  <div class="text-[11px] font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(String(m.surah.englishName))} ${Sanctuary.Utils.escapeHtml(String(m.surah.number))}:${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}${m.isLocal ? ' · Current Surah' : ''}</div>
+                  <div class="text-xs text-[var(--ink-primary)] line-clamp-2 ${hasAr ? 'font-ar text-base text-end' : ''}" ${hasAr ? 'dir="rtl"' : ''}>${Sanctuary.Utils.escapeHtml(m.text)}</div>
+                </button>
+              `).join('');
+              const moreBtn = shownLimit < allMatches.length
+                ? `<button type="button" id="stickySearchMoreBtn" class="w-full btn-outline py-1.5 text-xs font-medium">Show more (${allMatches.length - shownLimit} remaining)</button>`
+                : '';
+              resBox.innerHTML = headerHtml + itemsHtml + moreBtn;
+              resBox.querySelectorAll('.sticky-q-hit').forEach(btn => {
+                btn.addEventListener('click', () => {
+                  const targetS = Number(btn.dataset.surah);
+                  const targetVIdx = Math.max(0, Number(btn.dataset.ayah) - 1);
+                  Sanctuary.AppState.quran.surah = targetS;
+                  Sanctuary.AppState.activeVerseIdx = targetVIdx;
+                  this.setStickySearchOpen(false);
+                  Sanctuary.Views.renderQuran({ scrollToVerseIdx: targetVIdx });
+                });
+              });
+              const mb = document.getElementById('stickySearchMoreBtn');
+              if (mb) mb.addEventListener('click', () => { shownLimit += 15; draw(); });
+            };
+            draw();
+          };
+
+          resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Searching Qur’an…</div>`;
           try {
-            const r = await Sanctuary.Utils.fetchWithTimeout(`https://api.alquran.cloud/v1/search/${encodeURIComponent(q)}/all/${Sanctuary.AppState.quran.edition}`, 8000);
-            if (!r.ok) throw new Error('Search unavailable');
-            const j = await r.json();
-            const matches = (j.data && j.data.matches) ? j.data.matches.slice(0, 10) : [];
-            if (!matches.length) {
-              resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">No matches found for “${Sanctuary.Utils.escapeHtml(q)}”.</div>`;
+            const r = await Sanctuary.Utils.fetchWithTimeout(`https://api.alquran.cloud/v1/search/${encodeURIComponent(qClean)}/all/${searchEd}`, 8000);
+            if (r.status === 404) {
+              // Al-Quran Cloud returns HTTP 404 when zero matches exist — NOT a network outage
+              if (localHits.length) {
+                renderQuranMatches(localHits, localHits.length, 'Current Surah');
+              } else {
+                resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">No matches found for “${Sanctuary.Utils.escapeHtml(q)}”. Try an English keyword, Arabic word without spaces, or a reference like <code>2:255</code>.</div>`;
+              }
               return;
             }
-            resBox.innerHTML = matches.map(m => `
-              <button type="button" class="w-full text-start panel-card p-2 hover:border-[var(--accent-crimson)] sticky-q-hit" data-surah="${Sanctuary.Utils.escapeHtml(String(m.surah.number))}" data-ayah="${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}">
-                <div class="text-[11px] font-semibold text-[var(--accent-crimson)]">${Sanctuary.Utils.escapeHtml(String(m.surah.englishName))} ${Sanctuary.Utils.escapeHtml(String(m.surah.number))}:${Sanctuary.Utils.escapeHtml(String(m.numberInSurah))}</div>
-                <div class="text-xs text-[var(--ink-primary)] line-clamp-2">${Sanctuary.Utils.escapeHtml(m.text)}</div>
-              </button>
-            `).join('');
-            resBox.querySelectorAll('.sticky-q-hit').forEach(btn => {
-              btn.addEventListener('click', () => {
-                Sanctuary.AppState.quran.surah = Number(btn.dataset.surah);
-                Sanctuary.AppState.activeVerseIdx = Math.max(0, Number(btn.dataset.ayah) - 1);
-                this.setStickySearchOpen(false);
-                Sanctuary.Views.renderQuran();
-              });
-            });
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            const j = await r.json();
+            const remoteMatches = (j.data && Array.isArray(j.data.matches)) ? j.data.matches : [];
+            const total = (j.data && typeof j.data.count === 'number') ? j.data.count : remoteMatches.length;
+            if (!remoteMatches.length) {
+              if (localHits.length) {
+                renderQuranMatches(localHits, localHits.length, 'Current Surah');
+              } else {
+                resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">No matches found for “${Sanctuary.Utils.escapeHtml(q)}”.</div>`;
+              }
+              return;
+            }
+            renderQuranMatches(remoteMatches, total, hasAr ? 'Arabic text' : '');
           } catch (err) {
-            resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Search could not reach Al-Quran Cloud right now.</div>`;
+            if (localHits.length) {
+              renderQuranMatches(localHits, localHits.length, 'Current Surah only · Live search unreachable');
+            } else {
+              resBox.innerHTML = `<div class="text-xs text-[var(--ink-secondary)] p-2">Search could not reach Al-Quran Cloud right now. You can still jump directly to any verse (e.g. <code>2:255</code>) or search words in the currently open Surah.</div>`;
+            }
           }
         },
 
@@ -9403,11 +10406,11 @@
           if (tsInc) tsInc.addEventListener('click', () => this.adjustTextScale(0.1));
           const tsReset = document.getElementById('textScaleResetBtn');
           if (tsReset) tsReset.addEventListener('click', () => this.setTextScale(1));
-          ['hdrTextDecDesktop', 'hdrTextDecMobile'].forEach(id => {
+          ['hdrTextDecDesktop', 'hdrTextDecMobile', 'stickyTextDecBtn'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.addEventListener('click', () => this.adjustTextScale(-0.1));
           });
-          ['hdrTextIncDesktop', 'hdrTextIncMobile'].forEach(id => {
+          ['hdrTextIncDesktop', 'hdrTextIncMobile', 'stickyTextIncBtn'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.addEventListener('click', () => this.adjustTextScale(0.1));
           });
@@ -9497,11 +10500,91 @@
             btn.addEventListener('click', () => this.switchTab(btn.dataset.tab));
           });
 
-          // Delegated interactions inside #mainViewport (words, play buttons, modals)
-          document.getElementById('mainViewport').addEventListener('click', (e) => {
+          const activateWordToken = (wordEl) => {
+            const vidx = Number(wordEl.dataset.vidx);
+            const widx = Number(wordEl.dataset.widx);
+            const script = wordEl.dataset.script;
+            const revKey = wordEl.dataset.revkey;
+            if (script === 'ar' && Sanctuary.AppState.quran.subMode === 'memorize' && Sanctuary.AppState.quran.hifzMask !== 'none' && revKey) {
+              const nowRevealed = !Sanctuary.AppState.quran.hifzRevealed[revKey];
+              Sanctuary.AppState.quran.hifzRevealed[revKey] = nowRevealed;
+              if (Sanctuary.AppState.quran.hifzMask === 'first-letter') {
+                const vs = Sanctuary.AudioEngine.getCurrentVerses();
+                const wd = vs[vidx] && vs[vidx].words && vs[vidx].words[widx];
+                if (wd) {
+                  const segs = Sanctuary.Utils.segmentGraphemes(wd.t, 'ar');
+                  wordEl.textContent = nowRevealed ? wd.t : (segs.length ? `${segs[0]}•••` : wd.t);
+                  wordEl.classList.toggle('bg-[var(--accent-crimson)]/10', !nowRevealed);
+                  wordEl.classList.toggle('text-[var(--accent-crimson)]', !nowRevealed);
+                }
+              } else {
+                wordEl.classList.toggle('hifz-masked', !nowRevealed);
+                wordEl.classList.toggle('hifz-revealed', nowRevealed);
+              }
+            }
+            const verses = Sanctuary.AudioEngine.getCurrentVerses();
+            const v = verses[vidx];
+            if (v && v.words && v.words[widx]) {
+              Sanctuary.SyncEngine.highlightWord(vidx, widx, { fromClick: true });
+            }
+          };
+
+          // Delegated interactions inside #mainViewport (words, bookmarks, notes, links, play buttons, modals)
+          const mainVp = document.getElementById('mainViewport');
+          mainVp.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            const wordEl = e.target.closest('.word-token');
+            if (wordEl) {
+              e.preventDefault();
+              activateWordToken(wordEl);
+              return;
+            }
+            const enEl = e.target.closest('.en-token');
+            if (enEl) {
+              e.preventDefault();
+              Sanctuary.SyncEngine.highlightWord(Number(enEl.dataset.vidx), Number(enEl.dataset.widx), { fromClick: true });
+            }
+          });
+
+          mainVp.addEventListener('click', (e) => {
             const modalTrigger = e.target.closest('[data-open-modal]');
             if (modalTrigger) {
               Sanctuary.Modals.open(modalTrigger.dataset.openModal);
+              return;
+            }
+            const bmBtn = e.target.closest('.verse-bookmark-btn');
+            if (bmBtn) {
+              const s = Number(bmBtn.dataset.surah);
+              const a = Number(bmBtn.dataset.ayah);
+              const vidx = Number(bmBtn.dataset.vidx);
+              const vs = Sanctuary.AudioEngine.getCurrentVerses();
+              const excerpt = (vs[vidx] && (vs[vidx].en || vs[vidx].orig)) || '';
+              const added = Sanctuary.StudyStore.toggleQuranBookmark(s, a, excerpt);
+              Sanctuary.Utils.toast(added ? `Bookmarked ${s}:${a}` : `Removed bookmark ${s}:${a}`);
+              Sanctuary.Views.renderQuran();
+              return;
+            }
+            const noteBtn = e.target.closest('.verse-note-btn');
+            if (noteBtn) {
+              Sanctuary.Modals.openVerseNote(Number(noteBtn.dataset.surah), Number(noteBtn.dataset.ayah));
+              return;
+            }
+            const copyBtn = e.target.closest('.verse-copy-link-btn');
+            if (copyBtn) {
+              const s = Number(copyBtn.dataset.surah);
+              const a = Number(copyBtn.dataset.ayah);
+              const hash = `#quran/${s}/${a}`;
+              const shareUrl = `${window.location.origin}${window.location.pathname}${hash}`;
+              Sanctuary.StudyStore.updateHash('quran', s, a);
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                  Sanctuary.Utils.toast(`Copied link to ${s}:${a}`);
+                }).catch(() => {
+                  Sanctuary.Utils.toast(`Link ready: ${hash}`);
+                });
+              } else {
+                Sanctuary.Utils.toast(`Link ready: ${hash}`);
+              }
               return;
             }
             const masteryBtn = e.target.closest('.hifz-mastery-btn');
@@ -9541,32 +10624,7 @@
             }
             const wordEl = e.target.closest('.word-token');
             if (wordEl) {
-              const vidx = Number(wordEl.dataset.vidx);
-              const widx = Number(wordEl.dataset.widx);
-              const script = wordEl.dataset.script;
-              const revKey = wordEl.dataset.revkey;
-              if (script === 'ar' && Sanctuary.AppState.quran.subMode === 'memorize' && Sanctuary.AppState.quran.hifzMask !== 'none' && revKey) {
-                const nowRevealed = !Sanctuary.AppState.quran.hifzRevealed[revKey];
-                Sanctuary.AppState.quran.hifzRevealed[revKey] = nowRevealed;
-                if (Sanctuary.AppState.quran.hifzMask === 'first-letter') {
-                  const vs = Sanctuary.AudioEngine.getCurrentVerses();
-                  const wd = vs[vidx] && vs[vidx].words && vs[vidx].words[widx];
-                  if (wd) {
-                    const segs = Sanctuary.Utils.segmentGraphemes(wd.t, 'ar');
-                    wordEl.textContent = nowRevealed ? wd.t : (segs.length ? `${segs[0]}•••` : wd.t);
-                    wordEl.classList.toggle('bg-[var(--accent-crimson)]/10', !nowRevealed);
-                    wordEl.classList.toggle('text-[var(--accent-crimson)]', !nowRevealed);
-                  }
-                } else {
-                  wordEl.classList.toggle('hifz-masked', !nowRevealed);
-                  wordEl.classList.toggle('hifz-revealed', nowRevealed);
-                }
-              }
-              const verses = Sanctuary.AudioEngine.getCurrentVerses();
-              const v = verses[vidx];
-              if (v && v.words && v.words[widx]) {
-                Sanctuary.SyncEngine.highlightWord(vidx, widx, { fromClick: true });
-              }
+              activateWordToken(wordEl);
               return;
             }
             const enEl = e.target.closest('.en-token');
@@ -9579,7 +10637,21 @@
             const playBtn = e.target.closest('.play-verse-btn');
             if (playBtn) {
               const vidx = Number(playBtn.dataset.vidx);
-              Sanctuary.AudioEngine.playFrom(vidx);
+              if (
+                Sanctuary.AppState.activeTab === 'quran' &&
+                Sanctuary.AppState.quran.subMode === 'memorize' &&
+                Sanctuary.AppState.quran.hifzLoop !== 1
+              ) {
+                const targetCount = Sanctuary.AppState.quran.hifzLoop === 'inf' ? Infinity : Number(Sanctuary.AppState.quran.hifzLoop) || 3;
+                Sanctuary.AudioEngine.playFrom(vidx, {
+                  type: 'ayah',
+                  fromIdx: vidx,
+                  toIdx: vidx,
+                  target: targetCount
+                });
+              } else {
+                Sanctuary.AudioEngine.playFrom(vidx);
+              }
             }
           });
 
@@ -9655,16 +10727,20 @@
           });
           document.getElementById('audioModeSelect').addEventListener('change', (e) => {
             Sanctuary.AppState.audio.mode = e.target.value;
+            if (Sanctuary.StudyStore) Sanctuary.StudyStore.saveAudioPrefs();
           });
           document.getElementById('audioSpeedSelect').addEventListener('change', (e) => {
             const s = Number(e.target.value);
             Sanctuary.AppState.audio.speed = s;
             Sanctuary.AudioEngine.audioEl.playbackRate = s;
+            if (Sanctuary.StudyStore) Sanctuary.StudyStore.saveAudioPrefs();
           });
           document.getElementById('audioRepeatBtn').addEventListener('click', (e) => {
             Sanctuary.AppState.audio.repeat = !Sanctuary.AppState.audio.repeat;
             e.target.classList.toggle('bg-[var(--accent-crimson)]', Sanctuary.AppState.audio.repeat);
             e.target.classList.toggle('text-[var(--accent-contrast)]', Sanctuary.AppState.audio.repeat);
+            e.target.setAttribute('aria-pressed', Sanctuary.AppState.audio.repeat ? 'true' : 'false');
+            if (Sanctuary.StudyStore) Sanctuary.StudyStore.saveAudioPrefs();
           });
 
           // Minimize / Restore Audio Bar (unified with mobile thumb bar)
@@ -9713,9 +10789,17 @@
             btn.addEventListener('click', () => {
               const mode = btn.dataset.mode;
               const tab = Sanctuary.AppState.activeTab;
-              if (tab === 'quran') { Sanctuary.AppState.quran.displayMode = mode; Sanctuary.Views.renderQuran(); }
-              else if (tab === 'torah') { Sanctuary.AppState.torah.displayMode = mode; Sanctuary.Views.renderTorah(); }
-              else if (tab === 'gospels') { Sanctuary.AppState.gospels.displayMode = mode; Sanctuary.Views.renderGospels(); }
+              if (tab === 'quran') {
+                Sanctuary.AppState.quran.displayMode = mode;
+                try { localStorage.setItem('sanctuary_quran_display_mode', mode); } catch (e) {}
+                Sanctuary.Views.renderQuran();
+              } else if (tab === 'torah') {
+                Sanctuary.AppState.torah.displayMode = mode;
+                Sanctuary.Views.renderTorah();
+              } else if (tab === 'gospels') {
+                Sanctuary.AppState.gospels.displayMode = mode;
+                Sanctuary.Views.renderGospels();
+              }
               if (stDispMobBar) stDispMobBar.classList.add('hidden');
               if (stDispMob) stDispMob.setAttribute('aria-expanded', 'false');
             });
@@ -9810,6 +10894,31 @@
             });
           });
 
+          // Verse Note Modal Save / Delete
+          const noteSaveBtn = document.getElementById('verseNoteSaveBtn');
+          const noteDelBtn = document.getElementById('verseNoteDeleteBtn');
+          if (noteSaveBtn) {
+            noteSaveBtn.addEventListener('click', () => {
+              const tgt = Sanctuary.Modals._noteTarget;
+              const ta = document.getElementById('verseNoteTextarea');
+              if (!tgt || !ta) return;
+              const saved = Sanctuary.StudyStore.saveQuranNote(tgt.surah, tgt.ayah, ta.value);
+              Sanctuary.Modals.close('verseNoteModal');
+              Sanctuary.Utils.toast(saved ? `Saved note for ${tgt.surah}:${tgt.ayah}` : `Removed note for ${tgt.surah}:${tgt.ayah}`);
+              if (Sanctuary.AppState.activeTab === 'quran') Sanctuary.Views.renderQuran();
+            });
+          }
+          if (noteDelBtn) {
+            noteDelBtn.addEventListener('click', () => {
+              const tgt = Sanctuary.Modals._noteTarget;
+              if (!tgt) return;
+              Sanctuary.StudyStore.saveQuranNote(tgt.surah, tgt.ayah, '');
+              Sanctuary.Modals.close('verseNoteModal');
+              Sanctuary.Utils.toast(`Deleted note for ${tgt.surah}:${tgt.ayah}`);
+              if (Sanctuary.AppState.activeTab === 'quran') Sanctuary.Views.renderQuran();
+            });
+          }
+
           // Letter Morphology Modal prev / next navigation
           const lmPrev = document.getElementById('lmPrevLetterBtn');
           const lmNext = document.getElementById('lmNextLetterBtn');
@@ -9834,20 +10943,47 @@
             });
           }
 
-          // Keyboard Left/Right arrows while inspecting letters & Escape to close quiet 49:13 panel
+          // Global Keyboard Accessibility: Escape closes ANY open modal/sheet; Tab traps focus inside open modal
           document.addEventListener('keydown', (e) => {
+            const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
+            const topModal = openModals.length ? openModals[openModals.length - 1] : null;
             if (e.key === 'Escape') {
-              const ee = document.getElementById('easterEgg4913Modal');
-              if (ee && ee.classList.contains('open')) {
-                Sanctuary.Modals.close('easterEgg4913Modal');
+              if (topModal) {
+                e.preventDefault();
+                Sanctuary.Modals.close(topModal.id);
                 return;
+              }
+              const moreSheet = document.getElementById('mobileMoreSheet');
+              if (moreSheet && !moreSheet.classList.contains('hidden')) {
+                e.preventDefault();
+                this.setMoreSheetOpen(false);
+                return;
+              }
+              const searchPanel = document.getElementById('stickySearchPanel');
+              if (searchPanel && !searchPanel.classList.contains('hidden')) {
+                e.preventDefault();
+                this.setStickySearchOpen(false);
+                return;
+              }
+            }
+            if (e.key === 'Tab' && topModal) {
+              const focusables = Sanctuary.Modals.getFocusable(topModal);
+              if (focusables.length) {
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                  e.preventDefault();
+                  last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                  e.preventDefault();
+                  first.focus();
+                }
               }
             }
             const lm = document.getElementById('letterMorphModal');
             if (!lm || !lm.classList.contains('open')) return;
             if (e.key === 'ArrowRight') Sanctuary.Modals.stepLetter(1);
             else if (e.key === 'ArrowLeft') Sanctuary.Modals.stepLetter(-1);
-            else if (e.key === 'Escape') Sanctuary.Modals.close('letterMorphModal');
           });
 
           // Qibla Compass
@@ -9922,25 +11058,91 @@
           if (zCur) zCur.addEventListener('change', () => Sanctuary.Modals.updateZakatCalc());
           if (zInp) zInp.addEventListener('input', () => Sanctuary.Modals.updateZakatCalc());
 
-          // Settings bindings
+          // Settings bindings (persisted)
           document.getElementById('settingReciter').addEventListener('change', (e) => {
             Sanctuary.AppState.audio.reciter = e.target.value;
+            if (Sanctuary.StudyStore) Sanctuary.StudyStore.saveAudioPrefs();
             Sanctuary.SyncEngine.updateSyncBadge();
             Sanctuary.SyncEngine.ensureActiveTimestamps();
-            Sanctuary.Utils.toast('Reciter updated');
+            Sanctuary.Utils.toast('Reciter saved');
           });
           document.getElementById('settingAudioTranslation').addEventListener('change', (e) => {
             Sanctuary.AppState.audio.audioTranslation = e.target.value;
           });
           document.getElementById('settingPauseMs').addEventListener('change', (e) => {
             Sanctuary.AppState.audio.pauseMs = Number(e.target.value);
+            if (Sanctuary.StudyStore) Sanctuary.StudyStore.saveAudioPrefs();
           });
           document.getElementById('clearCacheBtn').addEventListener('click', () => {
             Sanctuary.DataRegistry.cache.clear();
             try { localStorage.removeItem('sanctuary_tasbih'); } catch (e) {}
             Sanctuary.AppState.asma.tasbihCount = 0;
-            Sanctuary.Utils.toast('Local cache cleared.');
+            Sanctuary.Utils.toast('Session cache & Tasbih cleared (bookmarks/notes kept).');
           });
+
+          // JSON Study Backup Export / Import
+          const expBtn = document.getElementById('exportBackupBtn');
+          const impBtn = document.getElementById('importBackupBtn');
+          const impInp = document.getElementById('importBackupInput');
+          if (expBtn) {
+            expBtn.addEventListener('click', () => {
+              try {
+                const payload = Sanctuary.StudyStore.exportBackupPayload();
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `divinerightly-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                Sanctuary.Utils.toast('Study backup JSON downloaded.');
+              } catch (err) {
+                Sanctuary.Utils.toast('Could not export backup.');
+              }
+            });
+          }
+          if (impBtn && impInp) {
+            impBtn.addEventListener('click', () => impInp.click());
+            impInp.addEventListener('change', (e) => {
+              const file = e.target.files && e.target.files[0];
+              if (!file) return;
+              const reader = new FileReader();
+              reader.onload = () => {
+                try {
+                  const parsed = JSON.parse(String(reader.result || ''));
+                  const summary = Sanctuary.StudyStore.importBackupPayload(parsed);
+                  Sanctuary.UI.syncAudioControlsFromState();
+                  Sanctuary.Views.renderQuran();
+                  Sanctuary.Utils.toast(`Backup restored (${summary.bookmarks} bookmarks, ${summary.notes} notes).`);
+                } catch (err) {
+                  Sanctuary.Utils.toast(err && err.message ? err.message : 'Invalid backup JSON file.');
+                } finally {
+                  impInp.value = '';
+                }
+              };
+              reader.readAsText(file);
+            });
+          }
+        },
+
+        syncAudioControlsFromState() {
+          const stA = Sanctuary.AppState.audio;
+          const recSel = document.getElementById('settingReciter');
+          const pauseSel = document.getElementById('settingPauseMs');
+          const modeSel = document.getElementById('audioModeSelect');
+          const spdSel = document.getElementById('audioSpeedSelect');
+          const repBtn = document.getElementById('audioRepeatBtn');
+          if (recSel) recSel.value = stA.reciter || 'ar.alafasy';
+          if (pauseSel) pauseSel.value = String(stA.pauseMs || 900);
+          if (modeSel) modeSel.value = stA.mode || 'bilingual';
+          if (spdSel) spdSel.value = String(stA.speed || 1);
+          if (repBtn) {
+            repBtn.classList.toggle('bg-[var(--accent-crimson)]', !!stA.repeat);
+            repBtn.classList.toggle('text-[var(--accent-contrast)]', !!stA.repeat);
+            repBtn.setAttribute('aria-pressed', stA.repeat ? 'true' : 'false');
+          }
         }
       };
 
@@ -9949,7 +11151,7 @@
       --------------------------------------------------------- */
       Sanctuary.Bootstrap = function () {
         Sanctuary.UI.bindEvents();
-        const isCompactViewport = window.innerWidth < 1024;
+        Sanctuary.UI.syncAudioControlsFromState();
         const isDesktopCodex = window.innerWidth >= 1280;
         let morphPref = isDesktopCodex ? 'full' : 'minimized';
         try {
@@ -9967,11 +11169,52 @@
             Sanctuary.SyncEngine.ensureActiveTimestamps();
           }).catch(() => {});
         }
-        Sanctuary.Views.renderQuran();
+
+        const applyDeepLinkOrLastRead = (fromHashChange) => {
+          const route = Sanctuary.StudyStore ? Sanctuary.StudyStore.parseHash(window.location.hash) : null;
+          if (route) {
+            if (route.tab === 'quran') {
+              Sanctuary.AppState.quran.surah = route.surah;
+              const vIdx = Math.max(0, (route.ayah || 1) - 1);
+              Sanctuary.AppState.activeVerseIdx = vIdx;
+              Sanctuary.AppState.activeTab = 'quran';
+              Sanctuary.Views.renderQuran(vIdx > 0 ? { scrollToVerseIdx: vIdx } : undefined);
+              return true;
+            }
+            if (route.tab === 'torah' || route.tab === 'gospels') {
+              Sanctuary.AppState[route.tab].book = route.book;
+              Sanctuary.AppState[route.tab].chapter = route.chapter || 1;
+              Sanctuary.AppState.activeVerseIdx = 0;
+              Sanctuary.UI.switchTab(route.tab);
+              return true;
+            }
+            if (['asma', 'arabic', 'library'].includes(route.tab)) {
+              Sanctuary.UI.switchTab(route.tab);
+              return true;
+            }
+          }
+          if (!fromHashChange && Sanctuary.AppState.lastRead && Sanctuary.AppState.lastRead.tab === 'quran') {
+            const lr = Sanctuary.AppState.lastRead;
+            if (lr.surah >= 1 && lr.surah <= 114) {
+              Sanctuary.AppState.quran.surah = lr.surah;
+              const vIdx = Math.max(0, (lr.ayah || 1) - 1);
+              Sanctuary.AppState.activeVerseIdx = vIdx;
+              Sanctuary.Views.renderQuran(vIdx > 0 ? { scrollToVerseIdx: vIdx } : undefined);
+              return true;
+            }
+          }
+          return false;
+        };
+
+        if (!applyDeepLinkOrLastRead(false)) {
+          Sanctuary.Views.renderQuran();
+        }
+        window.addEventListener('hashchange', () => applyDeepLinkOrLastRead(true));
+
         Sanctuary.UI.syncStudyToolbar();
         // Pre-populate Live Morphology with Bismi (Al-Fatiha 1:1)
         const firstWord = Sanctuary.SEED_DATA.quran[1].verses[0].words[0];
-        Sanctuary.MorphEngine.inspectWord(firstWord, 'ar', 0);
+        Sanctuary.MorphEngine.inspectWord(firstWord, 'ar', 0, { vidx: 0, widx: 0 });
         Sanctuary.UI.setMorphState(morphPref, false, true);
         Sanctuary.UI.syncHeaderStickyOffset();
         if (document.fonts && document.fonts.ready) {
