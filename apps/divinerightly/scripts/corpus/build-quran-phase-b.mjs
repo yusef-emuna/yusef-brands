@@ -211,6 +211,37 @@ function cleanLex(rawLex) {
   return l;
 }
 
+const MAQAM_MORPH_COLS = [
+  "prc3",
+  "prc2",
+  "prc1",
+  "prc0",
+  "per",
+  "asp",
+  "vox",
+  "mod",
+  "gen",
+  "num",
+  "stt",
+  "cas",
+  "enc0",
+  "enc1",
+];
+
+/**
+ * Pack non-empty MAQAM inflectional & clitic features into a compact pipe-delimited string
+ * (e.g. "prc1=bi_prep|gen=m|num=s|stt=c|cas=g"). Excludes "0", "na", and "u" (undefined).
+ */
+function packMaqamMorph(row) {
+  const parts = [];
+  for (const col of MAQAM_MORPH_COLS) {
+    const val = String(row[col] || "").trim();
+    if (!val || val === "0" || val === "na" || val === "u") continue;
+    parts.push(`${col}=${val}`);
+  }
+  return parts.length ? parts.join("|") : null;
+}
+
 /**
  * Deterministic algorithmic phonetic transliteration from diacritized Uthmani Arabic.
  * Purely mechanical Unicode-to-Latin mapping (zero external unlicensed transliteration text).
@@ -409,8 +440,9 @@ async function main() {
     const lex = cleanLex(r.lex);
     const pos = cleanPos(r.pos);
     const gloss = cleanGloss(r.stemgloss);
+    const morph = packMaqamMorph(r);
 
-    list.push([surface, root, lex, pos, gloss]);
+    list.push([surface, root, lex, pos, gloss, morph]);
 
     if (root) {
       rootTaggedCount++;
@@ -578,11 +610,13 @@ async function main() {
 
   // 7. Update public/data/manifest.json
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  const existingTafsir = manifest.quran?.tafsir;
   manifest.generatedAt = GENERATED_AT;
   manifest.quran = {
     surahs: Array.from({ length: 114 }, (_, i) => String(i + 1)),
     searchIndex: true,
     concordance: sortedLetters,
+    ...(existingTafsir ? { tafsir: existingTafsir } : {}),
   };
   const newSources = [
     "tanzil-uthmani-ccby3",
